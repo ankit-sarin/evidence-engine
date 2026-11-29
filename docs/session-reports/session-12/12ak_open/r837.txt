@@ -1,0 +1,98 @@
+RULING [evidence-engine 12ak-R837] — 12ak-U31B accepted; U31 landed; INT-j12-18, INT-l12-2 and
+  INT-ak12-1 close at the next item 0; the gate's 1144.81 s the second member of the new
+  series; three more files held out and the snapshot's form a tools item; readings; the
+  PI's words: "Continue with U32's Phase A"; no standing rule
+STATUS: PI ruling, 2026-11-29 UTC, session 12ak, on architect recommendation, on the PI's
+  words "Continue with U32's Phase A" and the 12ak-U31B final report (item 0
+  807fe9df0d0c96ffd5e92455698ec0a855d96657; engine
+  9cf683d3947077a5c4f8c2040418b306eaccc28e; evidence
+  c42c882565544ac61a0fd942a5c756e1b3133079). Transcribe at item 0 of the 12ak-U32A brief
+  below, by transcribe_ruling.py, in the block after R836's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ak-U31B final report, quoted; wrapped lines joined): "Health: the full
+    sweep, 20 of 20, no FAIL."; "NV_ERR_NO_MEMORY: two new lines, both inside the sweep's
+    window (57 this boot, last 07:04:40)."; "Nightly: line-for-line match, ids 0 / 0, ran on
+    1fb1929, whose engine tree equals 30b7f16's."; "Header: Tier A 91 → 92; 99 of 1716 → 100
+    of 1890 clauses. Numstat +39 / −17."; "Classified: 3 header lines, 1 new section, 14
+    "Named by" appends, 0 other."; "Plan +298 / −1 (the one "−" is the INT-j12-18 row); "ends
+    at" 188 → 191; INT- rows 215 → 216 (E7 holds)."; "Plan now
+    7504b645f56ff34c86594c502c40f60dc43c8761122481eeef6ba5b126eb598e, 3,670,181 B, 22,335
+    lines, ends R836."; "Ledger d89f7f2deae33ed30c458faebb59660beee381ed, carrying the eleven
+    foreign rows, named."; "On the parent: 10 red (the acceptance test, cases 1, 2, 5×3, 7,
+    8, 9, 10), 5 green (3, 4×2, 6, 11). E1 holds."; "After the edit: 15 passed."; "base.py,
+    +55 / −10, confined to parse_response_to_spans and two import lines (copy, math)";
+    "Pins: byte-identical to 12aj_close/pin_tuples_close.json (aea19354…f24f)."; "Selected
+    runs: 129 passed, none skipped; test_null_converted_to_nr unedited and green.";
+    "Inventory: regenerated and kept — two recorded line numbers in base.py moved (632 →
+    677, 91 → 93)."; "collected 3633 items / 17 deselected / 3616 selected; 3615 passed, 17
+    deselected, 1 xfailed, 2 warnings; exit 0. E3 holds with N = 15."; "Ids: 15 only-gate,
+    all the new file's; 0 only-ref. No phase slower by more than 10 s. No model load in the
+    window."; "Wall 1144.81 s, a reading, the second member of the new series."; "Ledger
+    e3ca8bf518d8ba4e4b721fbd014bc5452b055989, four foreign rows named."; "28 files, +16,340,
+    every copy sha256-equal to its source"; "17 of the gate's nineteen files, plus the
+    launcher's stdout"; "The check's scan found no staged file holding any of the three
+    strings taken from them; control proven on all three."; "Ledger
+    5338b717a7c0aebc1da8467fa0269f1f69bb72a7, no foreign rows. This lane's rows now 708;
+    lane lines still one run at 43."
+  READ (CC's): I2–I4 as the report gives them; findings 1–8; that the six text lines of
+    step 2a are true after R828 and were left.
+  READ (the architect's clone at origin main c42c882565544ac61a0fd942a5c756e1b3133079):
+    the three hashes in STATUS in a straight chain on 1fb1929; 12ak_U31B/brief_12ak_U31B.md
+    and 12ak_open/r834.txt, r835.txt and r836.txt equal to the architect's copies by cmp;
+    the plan's sha256 7504b645f56ff34c86594c502c40f60dc43c8761122481eeef6ba5b126eb598e,
+    3670181 bytes, 22335 lines, last line "The decision log in this file ends at R836.";
+    git diff 807fe9d 9cf683d on engine/cloud/base.py, read whole against R828(c)–(h); git
+    diff --stat 807fe9d 9cf683d, four files (base.py, the new test file, the two inventory
+    files); the new file's fifteen test ids by name and its case 10 read whole;
+    12ak_U31B/gate_u31b/gate_wall.txt "wall: 1144.806980775 s"; seventeen files in
+    12ak_U31B/gate_u31b/; engine/core/extraction_events.py:268 "source_snippet=
+    span.get("source_snippet") or None,".
+  INFERRED: none that a clause below rests on.
+
+R837(a) — The 12ak-U31B final report is accepted as printed. Item 0 807fe9d (Blocks 232–234;
+  the three ruling files and the brief file equal to the architect's copies; "A R834(b)" on
+  the list, the rules file regenerated within R766(b)'s kinds; row INT-ak12-1 in its own
+  table; the note on INT-j12-18; CLAUDE.md less its two lines), ledger d89f7f2. The engine
+  commit 9cf683d, read by the architect clause by clause: the parser deep-copies what it is
+  given before anything else, on every path (R828(h)); a span with no value key is removed,
+  the test on the key (R828(c)); a bool, a list or a dict is removed, the bool test before
+  the numeric one, and a non-finite float is removed (R828(d), (e)); an explicit null still
+  becomes the codebook's sentinel with its snippet cleared, an int or a finite float its
+  str(), a missing snippet key the empty string (R828(e), (f)); each removal a DEBUG line
+  and no other trace (R828(g)); nothing outside parse_response_to_spans and two import
+  lines. Ledger e3ca8bf. The evidence commit c42c882, ledger 5338b71. I1–I4 held. E1, E3,
+  E5 and E7 held; E4 did not: two recorded line numbers moved and the inventory was
+  regenerated and kept. U31 has landed: P1's fix units 39, done 36.
+R837(b) — INT-j12-18, INT-ak12-1 and INT-l12-2 close at the item 0 that transcribes this
+  ruling, in the record's CLOSED form, on 9cf683d (R836(c)); each is counted until P1
+  closes (R607(d)). The dated units line is written there.
+R837(c) — Finding 1 is the architect's, the fourth error of 12ak and of the kind R833(c)
+  names: case 10 of the brief said a claim holds the empty snippet, and the claim holds
+  NULL; the function that writes it was not read, and the read-out's §9 had said so. CC's
+  correction of the test's assertion to the stored form is accepted on its evidence: both
+  parent runs are committed and both show ten red and five green. The count so far in
+  12ak: two stops; no pause; four architect's errors, none reaching an engine file.
+R837(d) — The gate's 1144.81 s is the second member of the series on this host state,
+  launched as a unit, no hold, and carried as confounded (R677(f)): another lane's pytest
+  runs fell inside its window. The 12ak closeout cuts the band. From 2026-11-30 the
+  nightly runs on 9cf683d's tree; until the closeout writes that tree's expected file, a
+  nightly on it is read against 12ak_U31B/gate_u31b/ (3,615 passed / 17 deselected / 1
+  xfailed on 3,633 collected / 3,616 selected) and its collected_ids.txt.
+R837(e) — Three more files are held out under R835(b): ~/scratch/12ak-u31b/hold_snapshot.txt
+  and the gate's two host snapshots. This gate's evidence set in the record is seventeen
+  files and the launcher's stdout; the nineteen stay the set of record (R738(d)) and the
+  two missing are named here. Six files are now held in scratch; whether any is published
+  stays the PI's. A tools item is added to the list the plan carries: launch_gate.sh's host
+  snapshots list other lanes' jobs by command line, and should record such a job by its
+  kind and pid without its path.
+R837(f) — Readings, no row. Finding 4: ledger e3ca8bf's subject carries another lane's row's
+  timestamp; the row is the record and the message stands, not amended (R704(e)). Finding
+  5, the NVRM read's place, and finding 7, the stash made between runs with none going,
+  are accepted. Finding 6: the docs lines on the parser are true and say nothing of the
+  removed shapes; HK-ARCH's. The 2026-11-29 pair is read: the sweep whole, two new
+  NV_ERR_NO_MEMORY lines inside its window (57 this boot), which join the cross-lane
+  readings; the nightly a match.
+R837(g) — This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.
+  Next, on the PI's words: U32's Phase A (the brief below), read-only.

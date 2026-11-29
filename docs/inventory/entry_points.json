@@ -4186,7 +4186,7 @@
         "path_construction": [
           {
             "kind": "literal",
-            "line": 632,
+            "line": 677,
             "role": "code",
             "text": "extraction_codebook.yaml"
           }
@@ -4196,7 +4196,7 @@
         "spec_access": [
           {
             "func": "load_review_spec",
-            "line": 91,
+            "line": 93,
             "scope": "CloudExtractorBase.__init__"
           }
         ],
@@ -6765,7 +6765,7 @@
     "throwaway_copies": []
   },
   "meta": {
-    "generated_at_commit": "0c6a7b78e7ca89a10296abb2d072168ab3b164d0",
+    "generated_at_commit": "807fe9df0d0c96ffd5e92455698ec0a855d96657",
     "scan_roots": [
       "engine",
       "scripts",

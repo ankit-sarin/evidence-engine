@@ -1,7 +1,9 @@
 """Shared logic for cloud extraction arms."""
 
+import copy
 import json
 import logging
+import math
 import re
 import sqlite3
 from datetime import datetime, timezone
@@ -272,8 +274,20 @@ class CloudExtractorBase:
 
         Sets `self._last_salvage` when a shape-repair branch fires, so the caller
         can record it and the completeness guard can report it.
+
+        U31 (R828): the parser writes no value the model did not give. A span
+        with no `value` key, or whose value is a bool, a list, a dict or a
+        non-finite float, is removed before validation, so its field reads
+        missing and the completeness check re-asks (R828(c)–(e)). An explicit
+        null still becomes the codebook's canonical sentinel, an int or a finite
+        float its `str()`, and a missing `source_snippet` key the empty string
+        (R828(e), (f)). It works on a copy: nothing is written into the object
+        it is given, which the transport stores as `extracted_data` (R828(h)).
         """
         self._last_salvage = None
+        # U31 (R828(h)): every patch below is made on a copy, on every path, a
+        # refused response included; the caller's object is the response as received.
+        response_json = copy.deepcopy(response_json)
         if isinstance(response_json, str):
             # Strip markdown ```json ... ``` fences (Anthropic wraps output this way)
             stripped = response_json.strip()
@@ -363,26 +377,57 @@ class CloudExtractorBase:
             if isinstance(span, dict) and "source_snippet" not in span:
                 span["source_snippet"] = ""
 
-        # Null value → the codebook's canonical absence sentinel: Sonnet returns
-        # null for absent fields, but Pydantic requires value: str. The engine
-        # writes the sentinel the codebook declares for this (R132), never a
-        # literal of its own, and clears the snippet.
-        # Also coerce non-string values (int, float) to str — Sonnet sometimes
-        # returns bare numbers for numeric fields like sample_size.
+        # U31 (R828(c)–(f)). An explicit null → the codebook's canonical absence
+        # sentinel: Sonnet returns null for absent fields, but Pydantic requires
+        # value: str. The engine writes the sentinel the codebook declares for
+        # this (R132), never a literal of its own, and clears the snippet. An int
+        # or a finite float → str — Sonnet sometimes returns bare numbers for
+        # numeric fields like sample_size. Nothing else is repaired: a span with
+        # no `value` key (the test is on the key, R828(c)), a bool, a list or a
+        # dict (bool tested before any numeric test; a list is never joined,
+        # R828(d)) and a non-finite float (R828(e)) are removed, so the field
+        # reads missing and is re-asked, never completed.
+        removed = []
         for span in response_json.get("fields", []):
-            if isinstance(span, dict) and span.get("value") is None:
+            if not isinstance(span, dict):
+                continue
+            if "value" not in span:
+                logger.debug(
+                    "No value key → span removed: field '%s'", span.get("field_name"),
+                )
+                removed.append(span)
+                continue
+            value = span["value"]
+            if value is None:
                 logger.debug(
                     "Null value → %s: field '%s'",
                     self._codebook.canonical_absence_sentinel, span.get("field_name"),
                 )
                 span["value"] = self._codebook.canonical_absence_sentinel
                 span["source_snippet"] = ""
-            elif isinstance(span, dict) and not isinstance(span.get("value"), str):
+            elif isinstance(value, (bool, list, dict)):
+                logger.debug(
+                    "%s value → span removed: field '%s', value=%r",
+                    type(value).__name__, span.get("field_name"), value,
+                )
+                removed.append(span)
+            elif isinstance(value, float) and not math.isfinite(value):
+                logger.debug(
+                    "Non-finite float value → span removed: field '%s', value=%r",
+                    span.get("field_name"), value,
+                )
+                removed.append(span)
+            elif not isinstance(value, str):
                 logger.debug(
                     "Non-string value → str: field '%s', value=%r",
-                    span.get("field_name"), span.get("value"),
+                    span.get("field_name"), value,
                 )
-                span["value"] = str(span["value"])
+                span["value"] = str(value)
+        if removed:
+            response_json["fields"] = [
+                span for span in response_json["fields"]
+                if not any(span is gone for gone in removed)
+            ]
 
         try:
             output = ExtractionOutput.model_validate(response_json)

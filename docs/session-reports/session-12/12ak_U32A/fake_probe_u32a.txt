@@ -1,0 +1,118 @@
+canonical sentinel (from the codebook): 'NR'; field under test: sample_size; MAX sends are whatever the run makes (counted)
+
+=== PART 1 — six bodies through both transports (FAKE)
+
+--- A empty string, snippet sent
+  sent span: {'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': '', 'source_snippet': 'Forty patients were enrolled.'}
+  parse_response_to_spans → [('', 'Forty patients were enrolled.')]
+  [openai] handed to store_result (value, snippet, notes): [('', 'Forty patients were enrolled.', None)]
+  [openai] store: refused — UncitedValueError: Paper 1 (openai_o4_mini_2025_04_16_high): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (BLANK_VALUE)
+  [openai] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [openai] cloud_extractions rows 0; extracted_data's span: —
+  [openai] cloud_evidence_spans (value, snippet, notes): []; field_events (type, value, snippet): []; claim_inputs 0
+  [anthropic] handed to store_result (value, snippet, notes): [(None, 'Forty patients were enrolled.', 'empty_string_to_null')]
+  [anthropic] store: refused — UncitedValueError: Paper 1 (anthropic_claude_sonnet_4_6): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (BLANK_VALUE)
+  [anthropic] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [anthropic] cloud_extractions rows 0; extracted_data's span: —
+  [anthropic] cloud_evidence_spans (value, snippet, notes): []; field_events (type, value, snippet): []; claim_inputs 0
+
+--- B empty string, no snippet key
+  sent span: {'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': ''}
+  parse_response_to_spans → [('', '')]
+  [openai] handed to store_result (value, snippet, notes): [('', '', None)]
+  [openai] store: refused — UncitedValueError: Paper 1 (openai_o4_mini_2025_04_16_high): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (VALUE_WITHOUT_CITATION)
+  [openai] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [openai] cloud_extractions rows 0; extracted_data's span: —
+  [openai] cloud_evidence_spans (value, snippet, notes): []; field_events (type, value, snippet): []; claim_inputs 0
+  [anthropic] handed to store_result (value, snippet, notes): [(None, '', 'empty_string_to_null')]
+  [anthropic] store: refused — UncitedValueError: Paper 1 (anthropic_claude_sonnet_4_6): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (VALUE_WITHOUT_CITATION)
+  [anthropic] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [anthropic] cloud_extractions rows 0; extracted_data's span: —
+  [anthropic] cloud_evidence_spans (value, snippet, notes): []; field_events (type, value, snippet): []; claim_inputs 0
+
+--- C whitespace only, snippet sent
+  sent span: {'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': '   ', 'source_snippet': 'Forty patients were enrolled.'}
+  parse_response_to_spans → [('   ', 'Forty patients were enrolled.')]
+  [openai] handed to store_result (value, snippet, notes): [('   ', 'Forty patients were enrolled.', None)]
+  [openai] store: refused — UncitedValueError: Paper 1 (openai_o4_mini_2025_04_16_high): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (BLANK_VALUE)
+  [openai] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [openai] cloud_extractions rows 0; extracted_data's span: —
+  [openai] cloud_evidence_spans (value, snippet, notes): []; field_events (type, value, snippet): []; claim_inputs 0
+  [anthropic] handed to store_result (value, snippet, notes): [('   ', 'Forty patients were enrolled.', None)]
+  [anthropic] store: refused — UncitedValueError: Paper 1 (anthropic_claude_sonnet_4_6): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (BLANK_VALUE)
+  [anthropic] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [anthropic] cloud_extractions rows 0; extracted_data's span: —
+  [anthropic] cloud_evidence_spans (value, snippet, notes): []; field_events (type, value, snippet): []; claim_inputs 0
+
+--- D JSON null, snippet sent
+  sent span: {'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': None, 'source_snippet': 'Forty patients were enrolled.'}
+  parse_response_to_spans → [('NR', '')]
+  [openai] handed to store_result (value, snippet, notes): [('NR', '', None)]
+  [openai] store: stored
+  [openai] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [openai] cloud_extractions rows 1; extracted_data's span: [{'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': None, 'source_snippet': 'Forty patients were enrolled.'}]
+  [openai] cloud_evidence_spans (value, snippet, notes): [('NR', '', None)]; field_events (type, value, snippet): [('asserted', 'NR', None)]; claim_inputs 1
+  [anthropic] handed to store_result (value, snippet, notes): [('NR', '', None)]
+  [anthropic] store: stored
+  [anthropic] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [anthropic] cloud_extractions rows 1; extracted_data's span: [{'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': None, 'source_snippet': 'Forty patients were enrolled.'}]
+  [anthropic] cloud_evidence_spans (value, snippet, notes): [('NR', '', None)]; field_events (type, value, snippet): [('asserted', 'NR', None)]; claim_inputs 1
+
+--- E normal value '40', snippet sent
+  sent span: {'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': '40', 'source_snippet': 'Forty patients were enrolled.'}
+  parse_response_to_spans → [('40', 'Forty patients were enrolled.')]
+  [openai] handed to store_result (value, snippet, notes): [('40', 'Forty patients were enrolled.', None)]
+  [openai] store: stored
+  [openai] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [openai] cloud_extractions rows 1; extracted_data's span: [{'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': '40', 'source_snippet': 'Forty patients were enrolled.'}]
+  [openai] cloud_evidence_spans (value, snippet, notes): [('40', 'Forty patients were enrolled.', None)]; field_events (type, value, snippet): [('asserted', '40', 'Forty patients were enrolled.')]; claim_inputs 1
+  [anthropic] handed to store_result (value, snippet, notes): [('40', 'Forty patients were enrolled.', None)]
+  [anthropic] store: stored
+  [anthropic] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [anthropic] cloud_extractions rows 1; extracted_data's span: [{'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': '40', 'source_snippet': 'Forty patients were enrolled.'}]
+  [anthropic] cloud_evidence_spans (value, snippet, notes): [('40', 'Forty patients were enrolled.', None)]; field_events (type, value, snippet): [('asserted', '40', 'Forty patients were enrolled.')]; claim_inputs 1
+
+--- F the sentinel as a string, empty snippet
+  sent span: {'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': 'NR', 'source_snippet': ''}
+  parse_response_to_spans → [('NR', '')]
+  [openai] handed to store_result (value, snippet, notes): [('NR', '', None)]
+  [openai] store: stored
+  [openai] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [openai] cloud_extractions rows 1; extracted_data's span: [{'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': 'NR', 'source_snippet': ''}]
+  [openai] cloud_evidence_spans (value, snippet, notes): [('NR', '', None)]; field_events (type, value, snippet): [('asserted', 'NR', None)]; claim_inputs 1
+  [anthropic] handed to store_result (value, snippet, notes): [('NR', '', None)]
+  [anthropic] store: stored
+  [anthropic] sends 1; run_calls [('completed', None)]; run closed [('completed', None)]; left run_arm: None
+  [anthropic] cloud_extractions rows 1; extracted_data's span: [{'field_name': 'sample_size', 'confidence': 0.9, 'tier': 1, 'value': 'NR', 'source_snippet': ''}]
+  [anthropic] cloud_evidence_spans (value, snippet, notes): [('NR', '', None)]; field_events (type, value, snippet): [('asserted', 'NR', None)]; claim_inputs 1
+
+=== PART 2 — body by transport
+body | openai | anthropic | agree
+A empty string, snippet sent | nothing stored — BLANK_VALUE, 1 send(s) | nothing stored — BLANK_VALUE, 1 send(s) | True
+    (handed to the store differently: openai [('', 'Forty patients were enrolled.', None)]; anthropic [(None, 'Forty patients were enrolled.', 'empty_string_to_null')])
+B empty string, no snippet key | nothing stored — VALUE_WITHOUT_CITATION, 1 send(s) | nothing stored — VALUE_WITHOUT_CITATION, 1 send(s) | True
+    (handed to the store differently: openai [('', '', None)]; anthropic [(None, '', 'empty_string_to_null')])
+C whitespace only, snippet sent | nothing stored — BLANK_VALUE, 1 send(s) | nothing stored — BLANK_VALUE, 1 send(s) | True
+D JSON null, snippet sent | stored: span [('NR', '', None)], claim [('asserted', 'NR', None)] | stored: span [('NR', '', None)], claim [('asserted', 'NR', None)] | True
+E normal value '40', snippet sent | stored: span [('40', 'Forty patients were enrolled.', None)], claim [('asserted', '40', 'Forty patients were enrolled.')] | stored: span [('40', 'Forty patients were enrolled.', None)], claim [('asserted', '40', 'Forty patients were enrolled.')] | True
+F the sentinel as a string, empty snippet | stored: span [('NR', '', None)], claim [('asserted', 'NR', None)] | stored: span [('NR', '', None)], claim [('asserted', 'NR', None)] | True
+
+=== PART 3 — the acceptance test's statement at HEAD: 'One response body … driven through both transports yields equal stored values'
+  an empty string (A empty string, snippet sent): equal stored values True — openai nothing, anthropic nothing
+  an empty string (B empty string, no snippet key): equal stored values True — openai nothing, anthropic nothing
+  a JSON null (D JSON null, snippet sent): equal stored values True — openai stored, anthropic stored
+  a normal value (E normal value '40', snippet sent): equal stored values True — openai stored, anthropic stored
+
+=== PART 4 — Q6's neighbours (FAKE)
+  fenced complete response [openai]: store stored; sends 1; extracted_data top-level keys ['fields', 'raw']; fields held in it 0; span row [('40', 'Forty patients were enrolled.', None)]
+  fenced complete response [anthropic]: store stored; sends 1; extracted_data top-level keys ['fields']; fields held in it 20; span row [('40', 'Forty patients were enrolled.', None)]
+  stored paper's other columns [openai]: reasoning_trace ''; input_tokens 100; output_tokens 50; reasoning_tokens 0; cost_usd 0.00033000000000000005
+  stored paper's other columns [anthropic]: reasoning_trace 't'; input_tokens 100; output_tokens 50; reasoning_tokens 0; cost_usd 0.00105
+
+=== the record
+fake constructions: openai 8, anthropic 8; keyword sets [('api_key', 'max_retries')]
+provider creates: {'openai': 8, 'anthropic': 8}; sleeps 0; httpx sends 0; socket connects 0
+the real SDK classes were never constructed: openai.OpenAI is the real class outside each case: True; anthropic.Anthropic: True; every construction above was of a fake (each case patches both module attributes)
+
+=== Ollama journal for the probe's window (2026-11-29 21:11:04 → 2026-11-29 21:11:16 UTC)
+-- No entries --

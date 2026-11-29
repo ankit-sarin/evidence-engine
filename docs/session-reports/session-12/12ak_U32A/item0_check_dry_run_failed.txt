@@ -1,0 +1,35 @@
+PASS staged set is exactly the plan, r837.txt and the brief file: [('A', 'docs/session-reports/session-12/12ak_U32A/brief_12ak_U32A.md'), ('A', 'docs/session-reports/session-12/12ak_open/r837.txt'), ('M', 'docs/plan/ENGINE_REFACTOR_PLAN.md')]
+PASS nothing unstaged, nothing untracked
+numstat:
+114	3	docs/plan/ENGINE_REFACTOR_PLAN.md
+436	0	docs/session-reports/session-12/12ak_U32A/brief_12ak_U32A.md
+98	0	docs/session-reports/session-12/12ak_open/r837.txt
+brief file: sha256 5b6d031665f4ffcba017d41f9e38412442fba38529984eeea4f91538080823f8, 32806 B, 436 lines
+PASS brief file runs 'CLAUDE CODE' through the STOP-12AK-U32A line, one trailing newline
+PASS docs/session-reports/session-12/12ak_open/r837.txt = 64e30e25…, 7976 B, 98 lines, equal to Section 1's hash
+PASS the brief's r837.txt section equal to the staged r837.txt
+PASS Block 235 (R837): byte-identical True; generated 12807 B, plan 12807 B
+PASS block235.json transcribed 2026-11-29 = today's UTC date; tag R837; prev_ends R836
+PASS one six-cell INT-j12-18 row at HEAD (line [652])
+PASS one six-cell INT-ak12-1 row at HEAD (line [988])
+PASS one six-cell INT-l12-2 row at HEAD (line [704])
+PASS INT-j12-18: HEAD's row + the tagged CLOSED note in the model's form at the end of its last cell, the delivered text the brief's; six cells; first five cells unchanged
+FAIL INT-ak12-1: HEAD's row + the tagged CLOSED note in the model's form at the end of its last cell, the delivered text the brief's; six cells; first five cells unchanged
+PASS INT-l12-2: HEAD's row + the tagged CLOSED note in the model's form at the end of its last cell, the delivered text the brief's; six cells; first five cells unchanged
+PASS HEAD's last dated line is line 4100 ('*Dated line, no note (R691(d)), 2026-10-22:* two…'), a blank after it
+FAIL the dated units line follows it, then a blank
+  dated line: *Dated line, no note (R691(d)), 2026-10-22:* two ledger commits are accepted as found (R663(b), R654(d)). `695fa14` is this lane's ledger commit; it carried a surgical-cv row (`6dd9c14`, 03:28:19Z) that was uncommitted when found. `bdf3707`, another session's wrap (05:39:42 UTC, no trailers), carried this lane's row for `2c3822b` (05:24:41Z) beside a surgical-cv row (`d1b81ea`). R680(b) stands for this lane's own ledger commits.
+FAIL the staged plan's first 22337 lines = HEAD's with the three rows replaced and the dated line and its blank added, nothing else
+PASS what follows is exactly Block 235 as the tool renders it
+PASS the plan's '−' lines are three, HEAD's three rows and nothing else (read: +114 / −3)
+PASS every earlier ends-at line kept, one added: 191 -> 192
+PASS plan lines 22335 + 114 − 3 = 22446
+plan staged: sha256 91e05660d5ec5908c7663fae1b0e38b1c2a4a90551de719883891ed0680b8afb, 3685193 B, 22446 lines
+PASS last line '…ends at R837.', once
+PASS one Block 235, no Block 236
+PASS six-cell INT- rows 216 before, 216 after
+FAIL the dated line's counts are the recount's on this plan: {'class_1': 95, 'class_2': 59, 'class_3': 136, 'rows': 290, 'without_class': 0}
+PASS docs/plan/STANDING_RULES.md byte-equal to HEAD's (blob abaea8d3f120), not staged
+PASS docs/plan/standing_rules_ids.txt byte-equal to HEAD's (blob 72e066d48e9d), not staged
+PASS docs/plan/standing_rules_glosses.json byte-equal to HEAD's (blob e15eb634c350), not staged
+RESULT: FAIL (4)

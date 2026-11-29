@@ -1,0 +1,33 @@
+--- /home/ankitsarin/scratch/12ak-u32a/helpers/check_item0_u32a_failed.py	2026-11-29 21:07:51.541416221 +0000
++++ /home/ankitsarin/scratch/12ak-u32a/helpers/check_item0_u32a.py	2026-11-29 21:08:12.391087588 +0000
+@@ -35,15 +35,24 @@
+ for row in ROWS:
+     j = [i for i, l in enumerate(OL) if l.startswith(f"| {row} ") and six(l)]; ok(len(j) == 1, f"one six-cell {row} row at HEAD (line {[x + 1 for x in j]})"); idx[row] = j[0]
+ exp = list(OL)
++HUNKS = [(int(m.group(1)), int(m.group(2) or 1), int(m.group(4) or 1)) for m in
++         re.finditer(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", run("git", "diff", "--cached", "-U0", "--", P), flags=re.M)]
++above = lambda j: sum(nn - on for a, on, nn in HUNKS if (a if on else a + 1) + on - 1 < j + 1)   # lines inserted above HEAD line j + 1 (R838(b), R742(b))
+ for row, j in idx.items():
+     want = OL[j][:-2].rstrip() + f" *Note {today} (12ak-U32A item 0, R837(b)):* **CLOSED** on U31 (`{ENGINE}`), by R514: {delivered(row)} Class and package unchanged. Counted until P1 closes (R607(d), R753(d)(ii)). |"
+-    ok(NL[j] == want and six(NL[j]) and OL[j].strip().strip("|").split(" | ")[:5] == NL[j].strip().strip("|").split(" | ")[:5],
+-       f"{row}: HEAD's row + the tagged CLOSED note in the model's form at the end of its last cell, the delivered text the brief's; six cells; first five cells unchanged")
++    k = j + above(j)
++    ok(NL[k] == want and six(NL[k]) and OL[j].strip().strip("|").split(" | ")[:5] == NL[k].strip().strip("|").split(" | ")[:5],
++       f"{row} (HEAD line {j + 1}, staged line {k + 1}: {above(j)} lines inserted above it): HEAD's row + the tagged CLOSED note in the model's form at the end of its last cell, the delivered text the brief's; six cells; first five cells unchanged")
+     exp[j] = want
+-d = [i for i, l in enumerate(OL) if l.startswith("*Dated ")]; last = d[-1]
+-ok(OL[last + 1] == "", f"HEAD's last dated line is line {last + 1} ('{OL[last][:48]}…'), a blank after it")
+-dated = NL[last + 2]
+-ok(dated.startswith(f"*Dated {today} (12ak-U32A item 0, R837(a)):* U31 landed at `{ENGINE[:7]}`") and NL[last + 3] == "", "the dated units line follows it, then a blank")
++W12 = "**L (12w additions, R707).**"
++units = lambda L: [i for i, l in enumerate(L) if l.startswith("*Dated ") and L[i + 1] == "" and (L[i + 2].startswith(W12) or L[i + 2].startswith("*Dated "))]
++last = max(i for i in units(OL) if OL[i + 2].startswith(W12))   # HEAD's last units line: the last "*Dated " line followed by a blank and the 12w head
++anchor = max(i for i, l in enumerate(NL) if l.startswith("*Dated ") and NL[i + 1] == "" and NL[i + 2].startswith(W12))
++ok(OL[last + 1] == "", f"HEAD's last units line is line {last + 1} ('{OL[last][:48]}…'), a blank after it and then the 12w head")
++dated = NL[anchor]
++ok(dated.startswith(f"*Dated {today} (12ak-U32A item 0, R837(a)):* U31 landed at `{ENGINE[:7]}`") and NL[anchor + 1] == "", "the dated units line is the staged plan's last '*Dated ' line followed by a blank and the 12w head")
++ok(anchor == last + 2 and NL[anchor - 1] == "" and NL[anchor - 2] == OL[last], "the units line two lines above it is HEAD's last units line, unchanged, at HEAD's line number")
++print(f"  staged :{last + 1} {NL[last][:52]}… | :{anchor + 1} {NL[anchor][:44]}… | :{anchor + 3} {NL[anchor + 2][:30]}…")
+ print("  dated line: " + dated)
+ exp[last + 2:last + 2] = [dated, ""]
+ if exp[-1] == "": exp = exp[:-1]

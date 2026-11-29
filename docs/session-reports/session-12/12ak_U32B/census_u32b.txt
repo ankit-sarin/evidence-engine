@@ -1,0 +1,123 @@
+
+-- (a') calls of .run in files naming a cloud transport: 23
+  scripts/run_cloud_extraction.py:121 <module>.run_arm | receiver extractor | extractor.run(max_papers=max_papers, max_cost_usd=max_cost)
+  tests/analysis/paper1/test_judge_cli.py:210 <module>.TestArgParsing.test_help_exits_zero | receiver judge_cli | judge_cli.run(["--help"])
+  tests/analysis/paper1/test_judge_cli.py:217 <module>.TestArgParsing.test_missing_review | receiver judge_cli | judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:225 <module>.TestArgParsing.test_unknown_input_rejected | receiver judge_cli | judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:255 <module>.TestArgParsing.test_no_pairs_csv_judges_the_full_grid | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:285 <module>.TestArgParsing.test_pairs_csv_still_works_and_warns_that_it_is_legacy | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:298 <module>.TestArgParsing.test_pass_2_raises_not_implemented | receiver judge_cli | judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:309 <module>.TestArgParsing.test_human_pairs_raises_not_implemented | receiver judge_cli | judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:333 <module>.TestDryRun.test_dry_run_skips_db_writes | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:370 <module>.TestFullFlow.test_all_succeed_writes_expected_rows | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:409 <module>.TestFullFlow.test_partial_failure | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:436 <module>.TestFullFlow.test_all_failed_exit_1 | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:478 <module>.TestFullFlow.test_exit_zero_at_exactly_90pct | receiver judge_cli | code = judge_cli.run([
+  tests/test_cloud_extraction.py:673 <module>.TestSonnetEmptyStringNormalization.test_an_empty_value_is_refused_at_the_write_boundary | receiver extractor | stats = extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:792 <module>.TestSonnetRateLimitBackoff.test_429_triggers_30s_plus_backoff | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:838 <module>.TestSonnetRateLimitBackoff.test_429_uses_retry_after_header | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:896 <module>.TestStoreResultCrashProtection.test_openai_store_failure_continues_run | receiver extractor | stats = extractor.run(max_papers=2)
+  tests/test_cloud_extraction.py:1037 <module>.TestOpenAIRateLimitBackoff.test_429_triggers_30s_plus_backoff | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:1087 <module>.TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:921 <module>.TestStoreResultCrashProtection.test_distribution_collapse_not_caught | receiver extractor | extractor.run(max_papers=0)
+  tests/test_cloud_extraction.py:954 <module>.TestAuthErrorAbort.test_openai_401_aborts_immediately | receiver extractor | extractor.run(max_papers=2)
+  tests/test_cloud_extraction.py:983 <module>.TestAuthErrorAbort.test_anthropic_401_aborts_immediately | receiver extractor | extractor.run(max_papers=2)
+  tests/test_u27_cloud_run_faults.py:180 <module>.test_run_faults_leave_the_cloud_handlers_as_themselves.Probe.run | receiver super() | stash["stats"] = super().run(**kw)
+
+-- (a) calls of extract_paper: 26
+  engine/cloud/base.py:594 <module>.CloudExtractorBase.extract_with_completeness | receiver self | result = self.extract_paper(paper_id, parsed_text)
+  tests/test_citation_guard.py:156 <module>.test_uncited_value_never_reaches_the_database | receiver E | E.extract_paper(pid, "The paper reports a trial.", spec, db,
+  tests/test_cloud_extraction.py:461 <module>.TestOpenAIExtractor.test_extract_paper | receiver extractor | result = extractor.extract_paper(pid, "Test paper text about surgery.")
+  tests/test_cloud_extraction.py:485 <module>.TestOpenAIExtractor.test_cost_calculation | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:530 <module>.TestAnthropicExtractor.test_extract_paper | receiver extractor | result = extractor.extract_paper(pid, "Test paper text about surgery.")
+  tests/test_cloud_extraction.py:552 <module>.TestAnthropicExtractor.test_reasoning_trace_from_thinking_blocks | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:573 <module>.TestAnthropicExtractor.test_json_extracted_from_text_blocks | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:599 <module>.TestAnthropicExtractor.test_cost_calculation | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:707 <module>.TestSonnetEmptyStringNormalization.test_null_converted_to_nr | receiver extractor | result = extractor.extract_paper(pending[0]["paper_id"], "Test text.")
+  tests/test_cloud_extraction.py:739 <module>.TestSonnetEmptyStringNormalization.test_nonempty_string_unchanged | receiver extractor | result = extractor.extract_paper(pending[0]["paper_id"], "Test text.")
+  tests/test_elicitation_pipeline.py:326 <module>.test_dispatch_follows_the_spec_flag | receiver E | E.extract_paper(7, PAPER, _Spec(), _DB(review), run_id=1)  # 9b-2b: required
+  tests/test_extraction_events.py:139 <module>._legacy | receiver E | return E.extract_paper(PID, "The paper reports a trial.", spec, db, attempt=attempt,
+  tests/test_extraction_run_link.py:230 <module>.test_t6_extract_paper_hands_the_unit_map_dir_name_to_the_elicited_path | receiver E | E.extract_paper(PID, "text", elicited, db, unit_map_dir_name="run_X", run_id=1)
+  tests/test_extraction_run_link.py:119 <module>.test_t1_run_id_is_required | receiver E | lambda db, spec: E.extract_paper(PID, "text", spec, db),
+  tests/test_request_capture.py:366 <module>.test_openai_request_as_sent | receiver ex | ex.extract_paper(1, "Paper text.")
+  tests/test_request_capture.py:394 <module>.test_anthropic_request_as_sent | receiver ex | ex.extract_paper(1, "Paper text.")
+  tests/test_u29_cloud_call_record.py:207 <module>.test_a_truncated_or_refused_response_is_an_error_row_with_its_detail_and_a_digest | receiver i | i.extract_paper(pids[1], i.load_parsed_text(pids[1]))
+  tests/test_u29_cloud_call_record.py:226 <module>.test_a_complete_response_is_completed_with_a_content_digest | receiver i | i.extract_paper(pids[2], text)
+  tests/test_u29_cloud_call_record.py:228 <module>.test_a_complete_response_is_completed_with_a_content_digest | receiver i | i.extract_paper(pids[2], text)
+  tests/test_u29_cloud_call_record.py:247 <module>.test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | receiver i | r = i.extract_paper(pid, text)
+  tests/test_u29_cloud_call_record.py:174 <module>.test_a_cloud_send_that_raises_still_records_its_call | receiver i | i.extract_paper(pids[0], text)
+  tests/test_u29_cloud_call_record.py:245 <module>.test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | receiver i | i.extract_paper(pid, text)
+  tests/test_u29_cloud_call_record.py:292 <module>.test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault | receiver i | i.extract_paper(pids[0], i.load_parsed_text(pids[0]))
+  tests/test_u29_cloud_call_record.py:307 <module>.test_outside_a_run_nothing_is_recorded_and_the_exception_passes | receiver i | i.extract_paper(pids[0], i.load_parsed_text(pids[0]))
+  tests/test_u40_cloud_claim_events.py:128 <module>._extract | receiver inst | result = inst.extract_paper(pid, text)
+  tests/test_u40_cloud_claim_events.py:223 <module>.test_a_refused_cloud_store_leaves_nothing_in_either_store | receiver inst | result = inst.extract_paper(pid, "Paper text the instance did not load.")
+
+-- (b) notes read or written: 10
+  analysis/paper1/human_import.py:122 <module>.parse_workbook | ["notes"] WRITE | record["notes"] = (
+  analysis/paper1/human_import.py:257 <module>.store_human_extractions | .get('notes') | notes = row.get("notes")
+  analysis/paper1/pi_audit_unblind.py:319 <module>.run_integrity_gate | .get('notes') | pi_notes=c.get("notes"),
+  engine/adjudication/ft_screening_adjudicator.py:549 <module>._apply_ft_decisions | ["notes"] read | (paper_id, pr["title"], pr["reason_code"], decision, pr["notes"], now, now),
+  engine/adjudication/screening_adjudicator.py:673 <module>._apply_abstract_decisions | .get('notes') | notes = pr.get("notes", "")
+  engine/cloud/anthropic_extractor.py:139 <module>.AnthropicExtractor.extract_paper | ["notes"] WRITE | span["notes"] = "empty_string_to_null"
+  engine/cloud/base.py:534 <module>.CloudExtractorBase.store_result | .get('notes') | span.get("notes"),
+  tests/analysis/paper1/test_judge_storage.py:159 <module>.TestCreateJudgeRun.test_notes_none_stored_as_null | ["notes"] read | assert row["notes"] is None
+  tests/test_cloud_extraction.py:716 <module>.TestSonnetEmptyStringNormalization.test_null_converted_to_nr | .get('notes') | assert nr_span.get("notes") is None
+  tests/test_cloud_extraction.py:742 <module>.TestSonnetEmptyStringNormalization.test_nonempty_string_unchanged | .get('notes') | assert span.get("notes") is None
+
+-- (c) empty_string_to_null (text lines, the four trees): 2
+  engine/cloud/anthropic_extractor.py:139 | span["notes"] = "empty_string_to_null"
+  tests/test_cloud_extraction.py:715 | # No empty_string_to_null annotation (value is "NR", not "")
+
+-- (e) tests of an empty, whitespace or None value, or naming empty_string_to_null: 15
+  tests/analysis/paper1/test_judge_loader.py:427 test_null_value_yields_none_and_all_false_flags | value kinds [] | names the string False | params ['tmp_path', 'seeded_db']
+      assert len(inputs) == 1
+      assert a.value is None
+      assert a.precheck_flags.span_present in (True, False)
+      assert a.precheck_flags.value_in_span is False
+  tests/test_cloud_extraction.py:340 test_store_result_rejects_empty_spans | value kinds [] | names the string False | params ['test_db', 'spec_path']
+      assert row[0] == 0
+  tests/test_cloud_extraction.py:648 test_an_empty_value_is_refused_at_the_write_boundary | value kinds ['empty string'] | names the string False | params ['mock_anthropic_cls', 'test_db', 'spec_path']
+      assert stats['failed'] == 1
+      assert stats['extracted'] == 0
+      assert extractor._conn.execute('SELECT COUNT(*) FROM cloud_extractions WHERE paper_id = ? AND arm = ?', (pid, extractor.arm_nam
+  tests/test_cloud_extraction.py:685 test_null_converted_to_nr | value kinds ['None'] | names the string False | params ['mock_anthropic_cls', 'test_db', 'spec_path']
+      assert len(result['spans']) == 2
+      assert nr_span['value'] == 'NR'
+      assert nr_span['source_snippet'] == ''
+      assert nr_span.get('notes') is None
+      assert num_span['value'] == '42'
+  tests/test_cloud_extraction.py:723 test_nonempty_string_unchanged | value kinds [] | names the string False | params ['mock_anthropic_cls', 'test_db', 'spec_path']
+      assert span['value'] == 'RCT'
+      assert span.get('notes') is None
+  tests/test_codebook_provenance.py:57 test_existing_rows_are_null_not_backfilled | value kinds [] | names the string False | params ['db_copy']
+      assert nulls == total
+  tests/test_completeness_guard.py:117 test_empty_is_incomplete | value kinds [] | names the string False | params ['expected']
+      assert check_completeness([], expected).complete is False
+      assert check_completeness(None, expected).complete is False
+  tests/test_database.py:412 test_cloud_null_confidence_raises_integrity_error | value kinds [] | names the string False | params ['tmp_path']
+  tests/test_database.py:441 test_cloud_null_tier_raises_integrity_error | value kinds [] | names the string False | params ['tmp_path']
+  tests/test_extraction_validator.py:213 test_empty_cell_is_skipped | value kinds ['None'] | names the string False | params ['review', 'codebook']
+      assert validate_extraction(codebook, 1, [{'field_name': 'study_type', 'value': None}, {'field_name': 'sample_size', 'value': No
+      assert _issues(review) == []
+  tests/test_run_manifest.py:178 test_an_untagged_head_is_allowed_with_engine_state_null | value kinds [] | names the string False | params ['review', 'spec']
+      assert tuple(row) == (None, None)
+  tests/test_u28_cloud_gate_and_boundary.py:146 test_an_arm_holding_no_non_null_values_is_reported_skipped | value kinds [] | names the string False | params ['cloud', 'half']
+      assert summary['skipped'] is True
+      assert summary['skip_reason'] == NO_VALUES
+      assert len(summary['results']) == len(dm._load_categorical_fields(codebook_path))
+      assert results and all((r['status'] == 'OK' and r['total_non_null'] == 0 for r in results))
+  tests/test_u28_cloud_gate_and_boundary.py:164 test_store_result_refuses_an_uncited_or_empty_value | value kinds [] | names the string False | params ['cloud', 'case']
+      assert ('surgical_domain', code) in exc_info.value.offenders
+      assert _rows(db_path, arm, pid) == 0
+      assert _rows(db_path, arm, pid) == 1
+  tests/test_u31_cloud_response_repair.py:180 test_3_an_explicit_null_yields_the_canonical_sentinel_with_the_snippet_cleared | value kinds [] | names the string False | params ['parser']
+  tests/test_u31_cloud_response_repair.py:205 test_6_a_string_value_with_no_snippet_key_comes_back_with_an_empty_snippet | value kinds [] | names the string False | params ['parser']
+      assert span['value'] == '40'
+      assert span['source_snippet'] == ''
+
+== counts
+(a') calls of .run in files naming a cloud transport: 23
+(a) calls of extract_paper: 26
+(b) notes read or written: 10
+(c) empty_string_to_null (text lines, the four trees): 2
+(e) tests of an empty, whitespace or None value, or naming empty_string_to_null: 15

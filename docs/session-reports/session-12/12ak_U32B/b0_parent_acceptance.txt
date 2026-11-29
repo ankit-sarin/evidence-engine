@@ -1,0 +1,44 @@
+# b0: tests/test_u32_cloud_transports_agree.py on the parent (HEAD 3e53da6736d3ecd35c989efc0fa4bb13c49c73d3, engine/cloud/anthropic_extractor.py sha256 9bfa5e42ec6b7774b42ac9bd4f3faa37c572e7a55094e183120a50edae40e1b8, unedited), 2026-11-29T21:33:04Z
+tests/test_u32_cloud_transports_agree.py::test_both_transports_store_the_same_response_identically[A_empty_string_with_a_snippet] PASSED [  7%]
+tests/test_u32_cloud_transports_agree.py::test_both_transports_store_the_same_response_identically[D_json_null] PASSED [ 15%]
+tests/test_u32_cloud_transports_agree.py::test_both_transports_store_the_same_response_identically[E_normal_value] PASSED [ 23%]
+tests/test_u32_cloud_transports_agree.py::test_2_the_neighbouring_bodies_are_stored_identically_too[B_empty_string_no_snippet_key] PASSED [ 30%]
+tests/test_u32_cloud_transports_agree.py::test_2_the_neighbouring_bodies_are_stored_identically_too[C_whitespace_only] PASSED [ 38%]
+tests/test_u32_cloud_transports_agree.py::test_2_the_neighbouring_bodies_are_stored_identically_too[F_the_sentinel_as_a_string] PASSED [ 46%]
+tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[A_empty_string_with_a_snippet] FAILED [ 53%]
+tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[B_empty_string_no_snippet_key] FAILED [ 61%]
+tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[C_whitespace_only] PASSED [ 69%]
+tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[D_json_null] PASSED [ 76%]
+tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[E_normal_value] PASSED [ 84%]
+tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[F_the_sentinel_as_a_string] PASSED [ 92%]
+tests/test_u32_cloud_transports_agree.py::test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it FAILED [100%]
+E       AssertionError: assert [{'confidence...olled.', ...}] == [{'confidence...ier': 1, ...}]
+E         
+E         At index 0 diff: {'field_name': 'sample_size', 'value': None, 'source_snippet': 'Forty patients were enrolled.', 'confidence': 0.9, 'tier': 1, 'notes': 'empty_string_to_null'} != {'field_name': 'sample_size', '
+E         
+E         Full diff:
+E           [
+E               {
+E                   'confidence': 0.9,...
+E         
+E         ...Full output truncated (10 lines hidden), use '-vv' to show
+[Cloud o4-mini] 1/1 (100.0%) | Paper EE-001 FAILED | 0s | ETA ~0s | 1 failed
+[Cloud Sonnet] 1/1 (100.0%) | Paper EE-001 FAILED | 0s | ETA ~0s | 1 failed
+ERROR    engine.cloud.openai_extractor:openai_extractor.py:246 Paper 1: store_result failed: Paper 1 (openai_o4_mini_2025_04_16_high): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (BLANK_VALUE)
+ERROR    engine.cloud.anthropic_extractor:anthropic_extractor.py:269 Paper 1: store_result failed: Paper 1 (anthropic_claude_sonnet_4_6): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (BLANK_VALUE)
+E       AssertionError: assert [{'confidence...et': '', ...}] == [{'confidence...ier': 1, ...}]
+E         
+E         At index 0 diff: {'field_name': 'sample_size', 'value': None, 'source_snippet': '', 'confidence': 0.9, 'tier': 1, 'notes': 'empty_string_to_null'} != {'field_name': 'sample_size', 'value': '', 'source_snippet':
+E         
+E         Full diff:
+E           [
+E               {
+E                   'confidence': 0.9,...
+E         
+E         ...Full output truncated (10 lines hidden), use '-vv' to show
+[Cloud o4-mini] 1/1 (100.0%) | Paper EE-001 FAILED | 0s | ETA ~0s | 1 failed
+[Cloud Sonnet] 1/1 (100.0%) | Paper EE-001 FAILED | 0s | ETA ~0s | 1 failed
+ERROR    engine.cloud.openai_extractor:openai_extractor.py:246 Paper 1: store_result failed: Paper 1 (openai_o4_mini_2025_04_16_high): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (VALUE_WITHOUT_C
+ERROR    engine.cloud.anthropic_extractor:anthropic_extractor.py:269 Paper 1: store_result failed: Paper 1 (anthropic_claude_sonnet_4_6): 1 field(s) carry a value with no evidence [mode=legacy]. sample_size (VALUE_WITHOU
+E       AssertionError: assert None == ''
+======================== 3 failed, 10 passed in 17.23s =========================

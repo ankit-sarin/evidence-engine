@@ -1,0 +1,38 @@
+PASS staged set is exactly the plan, r838.txt, r839.txt and the brief file: [('A', 'docs/session-reports/session-12/12ak_U32B/brief_12ak_U32B.md'), ('A', 'docs/session-reports/session-12/12ak_open/r838.txt'), ('A', 'docs/session-reports/session-12/12ak_open/r839.txt'), ('M', 'docs/plan/ENGINE_REFACTOR_PLAN.md')]
+PASS nothing unstaged, nothing untracked
+numstat:
+174	1	docs/plan/ENGINE_REFACTOR_PLAN.md
+499	0	docs/session-reports/session-12/12ak_U32B/brief_12ak_U32B.md
+58	0	docs/session-reports/session-12/12ak_open/r838.txt
+87	0	docs/session-reports/session-12/12ak_open/r839.txt
+brief file: sha256 48837b97cda34b3b1c32f5250d31616d8b6edb3d77957d144d5da299c0b23a81, 37467 B, 499 lines
+PASS brief file runs 'CLAUDE CODE' through the STOP-12AK-U32B line, one trailing newline
+PASS docs/session-reports/session-12/12ak_open/r838.txt = de0c8411…, 4624 B, 58 lines, equal to Section 1's hash
+PASS docs/session-reports/session-12/12ak_open/r839.txt = e1db1706…, 6846 B, 87 lines, equal to Section 1's hash
+PASS the brief's r839.txt section equal to the staged r839.txt
+PASS r838.txt equal to the lines between the markers of the committed brief_12ak_U32A_R1.md
+PASS Block 236 (R838): byte-identical True; generated 7522 B, plan 7522 B
+PASS block236.json transcribed 2026-11-29 = today's UTC date; tag R838; prev_ends R837
+PASS Block 237 (R839): byte-identical True; generated 11036 B, plan 11036 B
+PASS block237.json transcribed 2026-11-29 = today's UTC date; tag R839; prev_ends R838
+PASS one six-cell INT-j12-19 row at HEAD (line [653])
+PASS one 'L (12ak additions, R836)' head at HEAD
+PASS that table's last row at HEAD is INT-ak12-1 (line 990), a blank and a heading after it
+PASS INT-j12-19 (HEAD line 653, staged line 653: 0 lines inserted above it): HEAD's row + the tagged note at the end of its last cell, the note the brief's text; six cells; first five cells unchanged
+PASS the table 'L (12ak additions, R839)' directly after INT-ak12-1's row (staged line 990) and before the heading that followed it: blank, head paragraph, blank, two header lines, the row as the brief carries it
+  head paragraph: **L (12ak additions, R839).** *Opened 2026-11-29 (12ak-U32B item 0) under R509 and R839(c).* One row: `INT-ak12-2` from U32's Phase A read-out (`12ak_U32A/12ak_U32A.md`, `0b051cf`), its Q6 item 1 and finding 5 (R839(c)), placed in its own table so that the earlier recounts' bounds are unchanged (R649(a), R651(a)). The text cells are the architect's, as the 12ak-U32B brief carries them; class and package are R839(c)'s. U32 changes nothing of it.
+  header: | # | On disk (`12ak_U32A.md`, under R839(c)) | Class | Owning package | Governing ruling | Evidence |
+PASS the staged plan's first 22452 lines = HEAD's with that one row replaced and the six table lines inserted, nothing else
+PASS what follows is exactly the two blocks as the tool renders them
+PASS the plan's one '−' line is HEAD's INT-j12-19 row (read: +174 / −1)
+PASS every earlier ends-at line kept, two added: 192 -> 194
+PASS plan lines 22446 + 174 − 1 = 22619
+plan staged: sha256 10f0de43b342fe9d7f17438cb00746f1b7e3d062c569bbe75e7e4720a62f9f63, 3705657 B, 22619 lines
+PASS last line '…ends at R839.', once
+PASS one each of Blocks 236 and 237, no Block 238
+PASS six-cell INT- rows 216 before, 217 after: the one new row (E5)
+PASS one line begins '| INT-ak12-2 '
+PASS docs/plan/STANDING_RULES.md byte-equal to HEAD's (blob abaea8d3f120), not staged
+PASS docs/plan/standing_rules_ids.txt byte-equal to HEAD's (blob 72e066d48e9d), not staged
+PASS docs/plan/standing_rules_glosses.json byte-equal to HEAD's (blob e15eb634c350), not staged
+RESULT: PASS

@@ -1,0 +1,37 @@
+PASS staged set is exactly the plan, r837.txt and the brief file: [('A', 'docs/session-reports/session-12/12ak_U32A/brief_12ak_U32A.md'), ('A', 'docs/session-reports/session-12/12ak_open/r837.txt'), ('M', 'docs/plan/ENGINE_REFACTOR_PLAN.md')]
+PASS nothing unstaged, nothing untracked
+numstat:
+114	3	docs/plan/ENGINE_REFACTOR_PLAN.md
+436	0	docs/session-reports/session-12/12ak_U32A/brief_12ak_U32A.md
+98	0	docs/session-reports/session-12/12ak_open/r837.txt
+brief file: sha256 5b6d031665f4ffcba017d41f9e38412442fba38529984eeea4f91538080823f8, 32806 B, 436 lines
+PASS brief file runs 'CLAUDE CODE' through the STOP-12AK-U32A line, one trailing newline
+PASS docs/session-reports/session-12/12ak_open/r837.txt = 64e30e25…, 7976 B, 98 lines, equal to Section 1's hash
+PASS the brief's r837.txt section equal to the staged r837.txt
+PASS Block 235 (R837): byte-identical True; generated 12807 B, plan 12807 B
+PASS block235.json transcribed 2026-11-29 = today's UTC date; tag R837; prev_ends R836
+PASS one six-cell INT-j12-18 row at HEAD (line [652])
+PASS one six-cell INT-ak12-1 row at HEAD (line [988])
+PASS one six-cell INT-l12-2 row at HEAD (line [704])
+PASS INT-j12-18 (HEAD line 652, staged line 652: 0 lines inserted above it): HEAD's row + the tagged CLOSED note in the model's form at the end of its last cell, the delivered text the brief's; six cells; first five cells unchanged
+PASS INT-ak12-1 (HEAD line 988, staged line 990: 2 lines inserted above it): HEAD's row + the tagged CLOSED note in the model's form at the end of its last cell, the delivered text the brief's; six cells; first five cells unchanged
+PASS INT-l12-2 (HEAD line 704, staged line 704: 0 lines inserted above it): HEAD's row + the tagged CLOSED note in the model's form at the end of its last cell, the delivered text the brief's; six cells; first five cells unchanged
+PASS HEAD's last units line is line 940 ('*Dated 2026-11-20 (12ai-CLNA item 0, R821(a)):* …'), a blank after it and then the 12w head
+PASS the dated units line is the staged plan's last '*Dated ' line followed by a blank and the 12w head
+PASS the units line two lines above it is HEAD's last units line, unchanged, at HEAD's line number
+  staged :940 *Dated 2026-11-20 (12ai-CLNA item 0, R821(a)):* U30 … | :942 *Dated 2026-11-29 (12ak-U32A item 0, R837(a)… | :944 **L (12w additions, R707).** *…
+  dated line: *Dated 2026-11-29 (12ak-U32A item 0, R837(a)):* U31 landed at `9cf683d`; INT-j12-18, INT-ak12-1 and INT-l12-2 CLOSED on it and counted until P1 closes (R514, R607(d), R837(b)). P1's fix units 39, done 36 (U01–U31, U37–U41). Rows 290 (95 / 59 / 136, 0 unclassed), measured on this plan by `recount_12ae_close.py`'s count, the method the 12ai-CLNA line names (run in a scratch clone, R673(b); it reads every section-L row after its table head, the 12ak table's row included, and exits 1 because its own expectation no longer holds); rows in 1 (INT-ak12-1, opened at 12ak-U31B item 0, R836(b)), rows out 0.
+PASS the staged plan's first 22337 lines = HEAD's with the three rows replaced and the dated line and its blank added, nothing else
+PASS what follows is exactly Block 235 as the tool renders it
+PASS the plan's '−' lines are three, HEAD's three rows and nothing else (read: +114 / −3)
+PASS every earlier ends-at line kept, one added: 191 -> 192
+PASS plan lines 22335 + 114 − 3 = 22446
+plan staged: sha256 91e05660d5ec5908c7663fae1b0e38b1c2a4a90551de719883891ed0680b8afb, 3685193 B, 22446 lines
+PASS last line '…ends at R837.', once
+PASS one Block 235, no Block 236
+PASS six-cell INT- rows 216 before, 216 after
+PASS the dated line's counts are the recount's on this plan: {'class_1': 95, 'class_2': 59, 'class_3': 136, 'rows': 290, 'without_class': 0}
+PASS docs/plan/STANDING_RULES.md byte-equal to HEAD's (blob abaea8d3f120), not staged
+PASS docs/plan/standing_rules_ids.txt byte-equal to HEAD's (blob 72e066d48e9d), not staged
+PASS docs/plan/standing_rules_glosses.json byte-equal to HEAD's (blob e15eb634c350), not staged
+RESULT: PASS

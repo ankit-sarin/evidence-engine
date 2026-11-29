@@ -131,19 +131,6 @@ class AnthropicExtractor(CloudExtractorBase):
         # Parse into spans
         spans = self.parse_response_to_spans(extracted_data)
 
-        # Normalize empty strings → null with annotation
-        normalized_fields = []
-        for span in spans:
-            if span.get("value") == "":
-                span["value"] = None
-                span["notes"] = "empty_string_to_null"
-                normalized_fields.append(span["field_name"])
-        if normalized_fields:
-            logger.debug(
-                "Paper %d: normalized empty strings to null for fields: %s",
-                paper_id, ", ".join(normalized_fields),
-            )
-
         return {
             "paper_id": paper_id,
             "finish_reason": stop_reason,

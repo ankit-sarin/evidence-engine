@@ -627,7 +627,9 @@ class TestCLI:
 
 
 class TestSonnetEmptyStringNormalization:
-    """Verify Anthropic extractor normalizes empty strings to null with annotation."""
+    """What the Anthropic transport does with an empty, a null and a normal value. The class keeps its
+    name; the step it was named for — an empty string turned into null with an annotation — was removed
+    under R839(b), so `extract_paper` returns the parser's spans unchanged."""
 
     def _make_mock_response(self, content_json, input_toks=2000, output_toks=1000):
         thinking_block = SimpleNamespace(
@@ -686,8 +688,8 @@ class TestSonnetEmptyStringNormalization:
         """Null value from Sonnet is converted to 'NR' before Pydantic validation.
 
         After Fix 2, null values are converted to 'NR' in parse_response_to_spans,
-        so they survive Pydantic validation. The empty-string normalization in
-        extract_paper does NOT fire (value is 'NR', not '').
+        so they survive Pydantic validation. `extract_paper` adds nothing to a span: the
+        empty-string step it once had is removed (R839(b)).
         """
         mock_client = MagicMock()
         mock_anthropic_cls.return_value = mock_client
@@ -712,7 +714,7 @@ class TestSonnetEmptyStringNormalization:
         nr_span = [s for s in result["spans"] if s["field_name"] == "study_type"][0]
         assert nr_span["value"] == "NR"
         assert nr_span["source_snippet"] == ""
-        # No empty_string_to_null annotation (value is "NR", not "")
+        # No annotation: the transport adds no "notes" key to any span (R839(b))
         assert nr_span.get("notes") is None
         # Non-null span unchanged
         num_span = [s for s in result["spans"] if s["field_name"] == "sample_size"][0]

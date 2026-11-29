@@ -111,7 +111,7 @@ Validated by `engine/utils/ollama_preflight.py`:
 | ARM identifier | `anthropic_sonnet_4_6` |
 | max_tokens | 16,000 |
 | thinking | enabled, budget_tokens=10,000 |
-| Post-processing | Markdown ` ```json ` fence stripping, empty string → null conversion |
+| Post-processing | Markdown ` ```json ` fence stripping; no change to the parser's spans (the empty string → null conversion was removed, U32, R839(b)) |
 | Retry attempts | 3 per paper (exponential backoff) |
 | Rate limit backoff | retry-after header or 30s × 2^attempt (30s/60s/120s) |
 | Auth error | Immediate re-raise — aborts entire run |

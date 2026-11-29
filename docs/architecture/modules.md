@@ -275,7 +275,7 @@ All acquisition modules use `ReviewDatabase` as a context manager. Terminal stat
 
 ### `anthropic_extractor.py`
 **Purpose:** Anthropic Sonnet 4.6 extraction arm.
-- `AnthropicExtractor(CloudExtractorBase)` — ARM="anthropic_sonnet_4_6", extended thinking (budget=10K), max_tokens=16K. Markdown fence stripping, empty string → null
+- `AnthropicExtractor(CloudExtractorBase)` — ARM="anthropic_sonnet_4_6", extended thinking (budget=10K), max_tokens=16K. Markdown fence stripping; the parser's spans are returned unchanged (the empty string → null step was removed, U32, R839(b))
 
 ### `schema.py`
 **Purpose:** Cloud extraction table DDL.

@@ -1,0 +1,87 @@
+RULING [evidence-engine 12ak-R839] — 12ak-U32A accepted as resumed; U32's row is not true at
+  HEAD since U28; the PI's words on its two decisions; U32's design: the dead Anthropic step
+  is removed and the entry's test is a pin with one fail-first case; row INT-ak12-2 for the
+  fence difference, Class 3, P7; an architect's error; no standing rule
+STATUS: PI ruling, 2026-11-29 UTC, session 12ak, on architect recommendation, on the PI's
+  words "Pin and remove the dead step" and "Open a row, Class 3, package P7, and leave the
+  code", and the 12ak-U32A-R1 final report (item 0
+  cdcec111b8de08ee7889e12e7339256014ae6e41; read-out
+  0b051cf44a2c2c39ffdf2a57d69bbb6552b61d4e). Transcribe at item 0 of the 12ak-U32B brief
+  below, by transcribe_ruling.py, in the block after R838's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ak-U32A-R1 final report, quoted; wrapped lines joined): "Q2 in one
+    sentence: the row's finding is not true at HEAD — both transports refuse an empty string
+    and store a JSON null, a normal value and the sentinel identically — and the commit that
+    changed it is 24ce26b (U28, R794(f))."; "R2: both runs RESULT: PASS (28 passes, 0
+    fails)."; "Plan +114 / −3; now
+    91e05660d5ec5908c7663fae1b0e38b1c2a4a90551de719883891ed0680b8afb, 3,685,193 B, 22,446
+    lines, ends R837. Rules files untouched."; "Ledger
+    9e373c02f859e88eb10335e5af2ba9c3efefbe2f, four foreign rows named."; "Ledger
+    ee163f0816e1f7af82a2de599ed56d47e373622d, no foreign rows."; "Probe record: 8 fake
+    constructions and 8 creates per provider; 0 httpx sends, 0 socket connects; neither real
+    SDK class constructed; Ollama journal window empty."; "The passing run's output
+    (1f_check.txt) is in scratch, not committed."
+  READ (the committed read-out, 12ak_U32A/12ak_U32A.md, sha256
+    acbbcff1223772427b027151adf8ec7aba715be1a3b1fd61d111c0712d9838da, read whole; quoted,
+    wrapped lines joined): its blocking answer, "The step now changes only spans the store
+    refuses: no path at HEAD stores a span it has changed (Q4), and nothing reads the
+    `notes` column (§4)."; Q2's table, six bodies, "agree" yes on each; Q3, "`24ce26b` (U28),
+    which rewrote it in place as `test_an_empty_value_is_refused_at_the_write_boundary`";
+    Q4, "**No SELECT under `engine/`, `scripts/`, `analysis/` or `tests/` names the
+    column**"; finding 5, "A fenced response is stored with a different `extracted_data` by
+    transport"; §7.2, "`anthropic_extractor.py:134–145` deleted, so both transports hand
+    the store the same span for every body"; §7.5, "the
+    probe compares, per body, whether anything is stored, the spans row `(value,
+    source_snippet, notes)` and the asserted claim `(value, source_snippet)`"; finding 3,
+    "The acceptance test as worded is green on the parent."
+  READ (the architect's clone at origin main 0b051cf): the two hashes in STATUS in a
+    straight chain on c42c882; 12ak_U32A/brief_12ak_U32A.md, brief_12ak_U32A_R1.md and
+    12ak_open/r837.txt equal to the architect's copies by cmp; the plan's sha256
+    91e05660d5ec5908c7663fae1b0e38b1c2a4a90551de719883891ed0680b8afb, 3685193 bytes, 22446
+    lines, last line "The decision log in this file ends at R837."; the dated units line
+    at plan :942; nine files in 12ak_U32A/; the plan's table rows searched for "fence":
+    none names a markdown fence in a cloud response; engine/cloud/anthropic_extractor.py
+    :134–145 as the read-out quotes it; docs/architecture/modules.md:278 and models.md:114,
+    each naming an "empty string → null" step.
+  INFERRED: none that a clause below rests on.
+
+R839(a) — The 12ak-U32A-R1 final report is accepted as printed. Item 0 cdcec11 (Block 235;
+  INT-j12-18, INT-ak12-1 and INT-l12-2 CLOSED; the dated units line: fix units 39, done 36,
+  rows 290 with 95 / 59 / 136; the ruling file and the brief file equal to the architect's
+  copies; the rules files untouched), ledger 9e373c0. R838(b)'s two terms were met and the
+  corrected check passed twice. The read-out 0b051cf, with its census, its probe on both
+  transports, the resume file, the failed dry run's output and the check's diff, ledger
+  ee163f0. The brief's E1–E3 held.
+R839(b) — The PI's ruling on the first decision, in his words: "Pin and remove the dead
+  step" (the read-out's §7.2). U32's design: the Anthropic transport's empty-string step is
+  removed, so its extract_paper returns the parser's spans unchanged, as the OpenAI
+  transport's does. The entry's acceptance test is written for both transports and is a pin,
+  green on the parent (R736(c)). "Equal stored values" means, for one body through each
+  transport: whether anything is stored; the spans row's value, snippet and notes; the
+  asserted claim's value and snippet; and, where nothing is stored, the refusal's code and
+  the number of sends. extracted_data is not compared. One case is fail-first: for an empty
+  value, the spans the two transports hand to the store are equal. The notes column and
+  the store's write of it stay as they are; a schema change is 023's. The test class whose
+  name describes the removed step keeps its name, its ids being record; its docstring and
+  the text lines that describe the step are brought to the fact. One engine commit,
+  confined to engine/cloud/anthropic_extractor.py, its tests and that text; the pins
+  unmoved. INT-j12-19 gains a dated note at the item 0 that transcribes this ruling and
+  closes, Class 3 unchanged, at the item 0 after the engine commit lands.
+R839(c) — The PI's ruling on the second decision, in his words: "Open a row, Class 3, package
+  P7, and leave the code". The fence difference the read-out found (its Q6 item 1 and
+  finding 5) enters the pre-tag list as INT-ak12-2, Class 3, P7, at the same item 0, its
+  text cells the architect's as the brief carries them. U32 changes nothing of it.
+R839(d) — The read-out's §7.3 is not taken: an empty value is not dropped in the parser and
+  re-asked. A reading beside INT-ae12-2, which holds the retry budget: since U31 a span
+  with no value key is re-asked, and an empty value fails its paper at the store after one
+  send.
+R839(e) — Finding 4 is the architect's, the sixth error of 12ak: R838(b) ordered the failed
+  dry run's output committed "beside the passing run's", and the resume's R4 named a staged
+  set without the passing run's. CC followed R4. The passing run's output is committed with
+  U32's evidence, into 12ak_U32A/, unedited. Findings 5 and 7 are CC's and are readings.
+  The count so far in 12ak: three stops; no pause; six architect's errors, none reaching
+  an engine file.
+R839(f) — This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.
+  Next: U32's build, the brief below.

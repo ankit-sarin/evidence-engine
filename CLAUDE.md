@@ -610,8 +610,6 @@ PYTHONPATH=. python scripts/run_cloud_extraction.py --review surgical_autonomy -
 python -m engine.validators.distribution_monitor --review surgical_autonomy --arm local
 python -m engine.validators.distribution_monitor --review surgical_autonomy --arm anthropic_sonnet_4_6
 
-# Cloud span backfill (for extractions missing span rows)
-PYTHONPATH=. python scripts/backfill_cloud_spans.py --review surgical_autonomy [--dry-run]
 
 # Workflow status
 python -m engine.adjudication.advance_stage --review surgical_autonomy --status

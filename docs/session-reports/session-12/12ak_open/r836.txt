@@ -1,0 +1,88 @@
+RULING [evidence-engine 12ak-R836] — 12ak-OPEN accepted as resumed; session 12ak is open; the
+  PI's words on the new row's class and package and on CLAUDE.md's two lines: "yes to both";
+  the record of claude-config's foreign commits; a correction to the 12ak block; readings; no
+  standing rule; next, U31's build
+STATUS: PI ruling, 2026-11-29 UTC, session 12ak, on architect recommendation, on the PI's
+  words "yes to both" and the 12ak-OPEN-R2 final report (evidence
+  1fb1929ac301cb5bdddf93fac946f05c98c796af). Transcribe at item 0 of the 12ak-U31B brief
+  below, by transcribe_ruling.py, in the block after R835's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ak-OPEN-R2 final report, quoted; wrapped lines joined): "claude-config: HEAD
+    6e09b4b8973537fb08d1f70ff3e54dd02079e1d5, level; 4ee83ee… is its parent."; "Lane lines:
+    one run, s = 43, five lines equal one of the five."; "the path (45 characters): held by 0
+    file(s)"; "its last component (18 characters): held by 0 file(s)"; "negative control:
+    hold_snapshot.txt alone holds the path on 1 line(s) -> search proven"; "Commit
+    1fb1929ac301cb5bdddf93fac946f05c98c796af, parent 9bd5f2c…; 46 files, +13,952 / −0.";
+    "Every copy is sha256-equal to its scratch source; no path named hold_snapshot.txt or
+    lane_models_read.txt."; "Pushed, 0 0; fingerprint IDENTICAL before and after the push.";
+    "Ledger 0a3ef15fa76904e00cc97d6ff1a1b9442f11596b, parent 6e09b4b…, row timestamp
+    2026-11-29T05:15:18Z; pushed, level, clean."; "It carries four foreign rows, counted from
+    the diff and named in the message"; "After it: lane lines still one run at 43; this
+    lane's rows 705."; from its table, hold_snapshot.txt
+    248353be52d6a57260bee2d11758d1f0f762de0416fd92b8c1cf57bf05f215c7, 781 B, 5 lines, and
+    lane_models_read.txt cb9050b1fa12159c7ccdf6bcec31091b4074480ed83ead3448c5f566aab85609,
+    948 B, 14 lines.
+  MEASURED (the 12ak-OPEN stop report and the 12ak-OPEN-R1 stop report, for (d); short
+    hashes as they give them): fourteen commits past the 12aj lane-line commit at the first
+    report, four of ledger rows only and ten committed changes; two more at the second; one
+    more at the third.
+  READ (CC's): findings 1–4 of the final report.
+  READ (the architect's clone at origin main 1fb1929ac301cb5bdddf93fac946f05c98c796af,
+    parent 9bd5f2c): 12ak_open/brief_12ak_OPEN_R1.md and brief_12ak_OPEN_R2.md equal to the
+    architect's copies by cmp; git diff --stat 9bd5f2c 1fb1929, "46 files changed, 13952
+    insertions(+)"; 12ak_open/gate_12ak_open/gate_wall.txt "wall: 1134.027015536 s"; its
+    collected_ids.txt equal by sha256 to 12aj_close/collected_ids_12aj_close.txt; the plan's
+    line 1617, "Class 1 — integrity: can make any review's stored results, their provenance,
+    or a human gate wrong or silent."; row INT-j12-18 at plan :652, one dated note, of
+    2026-10-11; the table "L (12ai additions, R819)" at plan :977; CLAUDE.md:613–614, "# Cloud
+    span backfill (for extractions missing span rows)" and "PYTHONPATH=. python
+    scripts/backfill_cloud_spans.py --review surgical_autonomy [--dry-run]"; in both
+    transports, the object passed to parse_response_to_spans is the object later passed to
+    store_result as extracted_data (engine/cloud/openai_extractor.py:127, :133 and :234;
+    anthropic_extractor.py:132, :151 and :257).
+  INFERRED: none that a clause below rests on.
+
+R836(a) — The 12ak-OPEN-R2 final report is accepted as printed: the evidence commit 1fb1929
+  (the gate's nineteen files and the launcher's stdout, the job reads of 2026-11-23 to
+  2026-11-28, the between-session read, the two resume files equal to the architect's
+  copies), ledger 0a3ef15 carrying four rows of another lane, named. R835's blocking item
+  held, its control proven. With item 0 9bd5f2c (R835(c)), session 12ak is open on a
+  verified base. The control found the path on one line where the resume said lines 2–3;
+  the resume's words were the stop report's and nothing rested on them. The count so far in
+  12ak: two stops; no pause; three architect's errors.
+R836(b) — The PI's ruling, in his words: "yes to both", on the two questions the architect
+  put. First: the row R828(h) orders enters the pre-tag list as INT-ak12-1, Class 1
+  (conditional: behind R71), package P1, closing with unit U31 beside INT-j12-18. Its class
+  is the plan's own definition read on its finding: the column is the stored record of what
+  the provider returned. Its text cells are the architect's, as the 12ak-U31B brief carries
+  them. The list's count after it is measured at that item 0, and the closeout writes the
+  next recount script (R678(f)). Second: CLAUDE.md's lines 613–614, the comment line and
+  the command line for the retired backfill script, are removed at the same item 0: those
+  two lines and no other.
+R836(c) — INT-j12-18 gains one dated note at that item 0, stating U31's design as R828 rules
+  it. INT-j12-18, INT-l12-2 and INT-ak12-1 close at the item 0 after U31's engine commit
+  lands: R832(c) governs, and R833(e)'s "at its item 0" is read as that later item 0.
+R836(d) — claude-config's commits by other lanes since the 12aj lane-line commit 6497c1d are
+  accepted under R663(b) as R834(b) reads it, and this clause is the dated note R663(b)
+  orders; no note is written into the plan. Ledger rows only: f154886, bec06b1, 3cc8c51,
+  912c288. Committed changes: a0b8803, 8a8f941 and 45b672c (dgx-infra); f960726, 213abe2,
+  0a2666c, 6a6fea3, d99abee and 8bcc73a (claude-config's own lane); 7f3bc9a (hello-ai);
+  211463b, 4ee83ee and 6e09b4b (other lanes', the lane not stated in the reports). Each left
+  this lane's ledger rows and its five lane lines intact. A later one is classed and
+  reported by the step 0 that finds it.
+R836(e) — A correction, in place of a note. The 12ak expected-values block gives timers.txt's
+  hash as "5924d33a…813d" (plan :6258). The file reads
+  5924d33a780362a7c08d430d3cea96d8a96cf40bfcc7d445b83b7c2727f2126e, as the 12aj closure
+  (:6149) and Block 229 have it. The block's line is record and is not edited; this clause
+  governs.
+R836(f) — Readings, no row. Four files are now held in scratch and not published: the three
+  of R832(f) and ~/scratch/12ak-open/hold_snapshot.txt (R835(b)); whether any is published
+  stays the PI's. lane_models_read.txt stays in scratch; deepseek-r1:32b is still not in
+  the Evidence Engine block of dgx-infra's lane-model list, which the PI carries to the
+  workbench. The 2026-11-29 pair and each later one is read by the first brief after it
+  runs (R749(b)), against 12aj_close/expected_nightly_20261123.md while the engine tree is
+  30b7f16's; a nightly on a later tree is read against that tree's gate.
+R836(g) — This ruling states no standing rule. R834(b) is the one standing rule this item 0
+  enters: the id list gains "A R834(b)" and STANDING_RULES.md is regenerated there
+  (R766(b)). Next: U31's build under R828(c)–(i) and (k), the brief below.

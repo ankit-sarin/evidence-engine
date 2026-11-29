@@ -1,0 +1,155 @@
+# 12ak-OPEN step 0h — between-session readings (read-only). Each command with its UTC timestamp, output beneath.
+# (v) was read first, before step 0b's fetch, as the brief orders; its lines below are that read's own file (0h_v_refs.txt), copied in whole. Then (i)–(iv), (vi) and (viii).
+# (vii), the lane-model list, is written to ~/scratch/12ak-open/lane_models_read.txt and to no other file (the brief's 0h(vii)); nothing of it is here.
+## (v) the refs (I6), read before 0b's fetch
+
+0h(v) read at 2026-11-29 04:34:54 UTC
+2026-11-23 07:38:44.773997759 +0000 .git/FETCH_HEAD
+478dc256bc9a932e67d1f0dad59d17859cd80fc8		branch 'main' of github.com:ankit-sarin/evidence-engine
+-- reflog HEAD
+478dc25 HEAD@{2026-11-23 07:33:59 +0000}: commit: docs(plan): 12aj-CLOSE — session 12aj closed; the closure; the 12ak expected values; 12aj_close/
+bc42a1f HEAD@{2026-11-23 07:16:25 +0000}: commit: docs(plan): 12aj-CLOSE item 0 — R829–R832 as Blocks 227–230; the brief file
+e5a844e HEAD@{2026-11-23 07:07:14 +0000}: commit: docs(session-reports): 12aj-U31R, resumed under R829–R831 — the retirement's evidence: the read-out, the I2 and I3 reads, the gate, the pins, the resume files
+30b7f16 HEAD@{2026-11-23 06:38:58 +0000}: commit: chore(scripts): retire the two cloud-span repair scripts under R31 (U31; R828(j), R612(o))
+0c6a7b7 HEAD@{2026-11-23 06:33:45 +0000}: reset: moving to HEAD
+0c6a7b7 HEAD@{2026-11-23 06:13:50 +0000}: commit: docs(plan): 12aj-U31R item 0 — R828 as Block 226; the brief file
+8ae879f HEAD@{2026-11-23 05:27:16 +0000}: commit: docs(session-reports): 12aj-U31A — U31's Phase A read-out: what the cloud response parser changes, the two repair scripts, R800(c)
+fed257b HEAD@{2026-11-23 05:17:37 +0000}: commit: docs(plan): 12aj-U31A item 0 — R826 and R827 as Blocks 224–225; the brief file
+-- reflog main
+478dc25 main@{2026-11-23 07:33:59 +0000}: commit: docs(plan): 12aj-CLOSE — session 12aj closed; the closure; the 12ak expected values; 12aj_close/
+bc42a1f main@{2026-11-23 07:16:25 +0000}: commit: docs(plan): 12aj-CLOSE item 0 — R829–R832 as Blocks 227–230; the brief file
+e5a844e main@{2026-11-23 07:07:14 +0000}: commit: docs(session-reports): 12aj-U31R, resumed under R829–R831 — the retirement's evidence: the read-out, the I2 and I3 reads, the gate, the pins, the resume files
+30b7f16 main@{2026-11-23 06:38:58 +0000}: commit: chore(scripts): retire the two cloud-span repair scripts under R31 (U31; R828(j), R612(o))
+0c6a7b7 main@{2026-11-23 06:13:50 +0000}: commit: docs(plan): 12aj-U31R item 0 — R828 as Block 226; the brief file
+8ae879f main@{2026-11-23 05:27:16 +0000}: commit: docs(session-reports): 12aj-U31A — U31's Phase A read-out: what the cloud response parser changes, the two repair scripts, R800(c)
+-- reflog origin/main
+478dc25 refs/remotes/origin/main@{2026-11-23 07:34:02 +0000}: update by push
+bc42a1f refs/remotes/origin/main@{2026-11-23 07:16:28 +0000}: update by push
+e5a844e refs/remotes/origin/main@{2026-11-23 07:07:16 +0000}: update by push
+30b7f16 refs/remotes/origin/main@{2026-11-23 06:55:48 +0000}: update by push
+0c6a7b7 refs/remotes/origin/main@{2026-11-23 06:13:53 +0000}: update by push
+8ae879f refs/remotes/origin/main@{2026-11-23 05:27:18 +0000}: update by push
+HEAD 478dc256bc9a932e67d1f0dad59d17859cd80fc8 main 478dc256bc9a932e67d1f0dad59d17859cd80fc8 origin/main 478dc256bc9a932e67d1f0dad59d17859cd80fc8
+
+## (i) the health job (I5)
+
+$ crontab -l | grep -n ollama_health    # 2026-11-29T04:36:50.378Z
+7:0 7 * * * /bin/bash /home/ankitsarin/scripts/ollama_health_check.sh >> /home/ankitsarin/logs/ollama_health_cron.log 2>&1
+
+$ readlink -f ~/scripts/ollama_health_check.sh; sha256sum ~/projects/dgx-infra/scripts/ollama_health_check.sh ~/projects/dgx-infra/scripts/ollama_check_one.py    # 2026-11-29T04:36:50.384Z
+/home/ankitsarin/projects/dgx-infra/scripts/ollama_health_check.sh
+42c11f18ba8d3411b79196cc7c39c893ed67331669fc9cc7fa1ae058cd7de50b  /home/ankitsarin/projects/dgx-infra/scripts/ollama_health_check.sh
+971a03f96d001deae09fb35dd20109e9feda8468cd9f778ecf4305a373e8188b  /home/ankitsarin/projects/dgx-infra/scripts/ollama_check_one.py
+
+$ GIT_OPTIONAL_LOCKS=0 git -C ~/projects/dgx-infra log -1 --format="%H %cI %s" -- scripts/ollama_health_check.sh scripts/ollama_check_one.py; GIT_OPTIONAL_LOCKS=0 git -C ~/projects/dgx-infra status --porcelain -- scripts/ollama_health_check.sh scripts/ollama_check_one.py; echo "(status lines for the two scripts: above; empty = clean)"    # 2026-11-29T04:36:50.389Z
+b5af93d854060402a33bdf767adfa0ff286d8dbe 2026-11-15T23:55:39+00:00 ollama health check: daily light check, full sweep on Sundays (PI 2026-11-15, OHC-1)
+(status lines for the two scripts: above; empty = clean)
+
+$ grep -nE "date -u \+%u|MODE=|MODE_WHY|flock|experiment.lock|LOCK|ollama list|LOG=|LOGFILE|ollama_health_" ~/projects/dgx-infra/scripts/ollama_health_check.sh    # 2026-11-29T04:36:50.397Z
+14:#           standing down while the experiment lock is held.
+18:#           load, so it neither consults nor holds the experiment lock.
+20:#   --light | --full     force a mode (or OLLAMA_HEALTH_MODE=light|full)
+32:MODE="${OLLAMA_HEALTH_MODE:-}"
+33:MODE_WHY="forced"
+37:    --light)   MODE=light ;;
+38:    --full)    MODE=full ;;
+45:  if [[ "$(date -u +%u)" == 7 ]]; then
+46:    MODE=full;  MODE_WHY="Sunday (UTC) full sweep"
+48:    MODE=light; MODE_WHY="weekday light check; full sweep on Sundays (UTC)"
+57:LOGFILE="$LOGDIR/ollama_health_$(date +%Y%m%d).log"
+61:# Dict is the source of truth — survives `ollama list` format changes.
+103:  echo "DRY RUN — mode: $MODE ($MODE_WHY). Server: $OLLAMA_URL. No log is written."
+110:  echo "Would consult the experiment lock (flock -n ${OLLAMA_EXPERIMENT_LOCK:-$HOME/.ollama_experiment.lock}) and stand down if held."
+111:  # A real run enumerates with `ollama list` (GET /api/tags, plus a HEAD /);
+129:# ── OPS-GUARD-01 (B): experiment lock ────────────────────────────────────
+133:# flock(2) only — never an existence check. The lock file is created once and
+146:LOCKFILE="${OLLAMA_EXPERIMENT_LOCK:-$HOME/.ollama_experiment.lock}"
+148:  LOCK_STATE="NOT_CONSULTED"
+150:  LOCK_OK=true
+151:  exec 9>>"$LOCKFILE" 2>/dev/null || LOCK_OK=false
+152:  if ! $LOCK_OK; then
+153:    LOCK_STATE="ERROR"
+154:  elif flock -n 9; then
+155:    LOCK_STATE="ACQUIRED"
+157:    LOCK_STATE="HELD"
+172:  echo "Mode: $MODE ($MODE_WHY)"
+185:} > "$LOGFILE"
+204:  } >> "$LOGFILE"
+206:    echo "ALERT — see $LOGFILE" >&2
+214:if [[ "$LOCK_STATE" == "HELD" ]]; then
+218:  msg="SKIPPED — experiment lock held ($LOCKFILE)"
+225:  } >> "$LOGFILE"
+229:if [[ "$LOCK_STATE" == "ERROR" ]]; then
+230:  msg="WARN: cannot open experiment lock $LOCKFILE (FAIL: guard unavailable)"
+234:    echo "Skipped inference because experiment-lock state is unknown."
+238:  } >> "$LOGFILE"
+242:MODELS=$(ollama list 2>/dev/null | tail -n +2 | awk '{print $1}')
+245:  echo "No models found in ollama list" >> "$LOGFILE"
+251:  echo "Resident at start: $resident" >> "$LOGFILE"
+253:  echo "Resident at start: unknown (/api/ps unreadable)" >> "$LOGFILE"
+269:  printf '%-30s %-40s %8ss\n' "$model" "$status" "$elapsed" >> "$LOGFILE"
+278:} >> "$LOGFILE"
+281:  echo "ALERT — see $LOGFILE" >&2
+
+$ cat /etc/timezone; timedatectl | grep "Time zone"    # 2026-11-29T04:36:50.401Z
+Etc/UTC
+                Time zone: Etc/UTC (UTC, +0000)
+
+## (ii) the snapshot timer
+
+$ systemctl cat dgx-snapshot-user.timer | grep -E "^OnCalendar|^Persistent|^RandomizedDelay"    # 2026-11-29T04:36:50.517Z
+OnCalendar=*-*-* 10:30:00 UTC
+RandomizedDelaySec=120
+Persistent=true
+
+$ systemctl show dgx-snapshot-user.timer -p LastTriggerUSec -p NextElapseUSecRealtime    # 2026-11-29T04:36:50.524Z
+NextElapseUSecRealtime=Sun 2026-11-29 10:31:47 UTC
+LastTriggerUSec=Sat 2026-11-28 10:32:05 UTC
+
+## (iii) ollama.service (E7)
+
+$ systemctl show ollama -p ExecMainStartTimestamp -p MainPID -p NRestarts -p RestartUSec    # 2026-11-29T04:36:50.531Z
+RestartUSec=10s
+MainPID=3633749
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-11-16 00:06:51 UTC
+
+$ systemctl show ollama -p Environment --value | tr " " "\n" | grep "^OLLAMA_KEEP_ALIVE="    # 2026-11-29T04:36:50.537Z
+OLLAMA_KEEP_ALIVE=30m
+
+$ curl -s -m 10 http://127.0.0.1:11434/api/version; echo; curl -s -m 10 http://127.0.0.1:11434/api/ps; echo    # 2026-11-29T04:36:50.544Z
+{"version":"0.21.0"}
+{"models":[]}
+
+## (iv) the eight kept clones (E6, V6), from outside only
+
+$ python3 -I -B ~/scratch/12ak-open/helpers/clones_outside.py ~/scratch/12ai-open/recount ~/scratch/12ai-u41b/clone ~/scratch/12ai-u30b/clone ~/scratch/12ai-clna/clone ~/scratch/12ai-close/recount_clone ~/scratch/12aj-open/recount ~/scratch/12aj-u31r/clone ~/scratch/12aj-close/recount_clone    # 2026-11-29T04:36:50.555Z
+kept  present, a directory  mtime 2026-11-19 15:08:40Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-open/recount
+kept  present, a directory  mtime 2026-11-20 05:20:42Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-u41b/clone
+kept  present, a directory  mtime 2026-11-20 21:11:01Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-u30b/clone
+kept  present, a directory  mtime 2026-11-20 22:08:20Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-clna/clone
+kept  present, a directory  mtime 2026-11-20 23:05:34Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-close/recount_clone
+kept  present, a directory  mtime 2026-11-23 04:04:47Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12aj-open/recount
+kept  present, a directory  mtime 2026-11-23 06:15:08Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12aj-u31r/clone
+kept  present, a directory  mtime 2026-11-23 07:30:39Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12aj-close/recount_clone
+kept present 8 of 8; not present as a directory: []
+
+## (vi) how this open's config is supplied (R11)
+
+$ cd ~/projects/evidence-engine && sed -n 2p docs/session-reports/tools/session_open_check.py    # 2026-11-29T04:36:50.572Z
+"""The session-open check (R746(e)(iii)). usage, from the repository root: session_open_check.py <expected.json>
+
+$ ls -la --time-style=full-iso ~/scratch/12aj-open/expected_12aj_r1.json && sha256sum ~/scratch/12aj-open/expected_12aj_r1.json    # 2026-11-29T04:36:50.576Z
+-rw-r--r-- 1 ankitsarin ankitsarin 3615 2026-11-23 04:04:32.959885975 +0000 /home/ankitsarin/scratch/12aj-open/expected_12aj_r1.json
+b60c4ee4641c594d589830e2dcbee07030b0ba298d6384380364273fa6a2016f  /home/ankitsarin/scratch/12aj-open/expected_12aj_r1.json
+
+$ cd ~/projects/evidence-engine && git ls-files | grep -iE "expected.*\.json$" | cat; echo "(committed expected*.json: above)"    # 2026-11-29T04:36:50.582Z
+docs/session-reports/session-12/12aa_SETUP/open_expected_validation.json
+(committed expected*.json: above)
+
+## (viii) the three held files (V7, E9), hashed where they lie; nothing of their content is printed
+
+$ for f in ~/scratch/12aj-open/between_sessions_read.txt ~/scratch/12aj-u31r/crontab_l.txt ~/scratch/12aj-u31r/timers.txt; do echo "$(sha256sum < $f | cut -d" " -f1)  $(wc -c < $f) B  $(wc -l < $f) lines  $f"; done    # 2026-11-29T04:36:50.588Z
+7fd1a1724e3aa88b8cf341fba87a40f1f33de742849a1ffca44a0987d62d462b  22029 B  311 lines  /home/ankitsarin/scratch/12aj-open/between_sessions_read.txt
+2dad51473c9562ec38ecee8333cc22b75ab33cdbf37f0d87271abe47ca02fdca  827 B  8 lines  /home/ankitsarin/scratch/12aj-u31r/crontab_l.txt
+5924d33a780362a7c08d430d3cea96d8a96cf40bfcc7d445b83b7c2727f2126e  4788 B  39 lines  /home/ankitsarin/scratch/12aj-u31r/timers.txt

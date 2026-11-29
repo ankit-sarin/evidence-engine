@@ -1,0 +1,37 @@
+2026-11-28T07:00:01+00:00 spark-59e4 ollama[3633749]: [GIN] 2026/11/28 - 07:00:01 | 200 |      30.432µs |       127.0.0.1 | GET      "/api/version"
+2026-11-28T07:00:01+00:00 spark-59e4 ollama[3633749]: [GIN] 2026/11/28 - 07:00:01 | 200 |      10.944µs |       127.0.0.1 | GET      "/api/ps"
+2026-11-28T07:00:01+00:00 spark-59e4 ollama[3633749]: [GIN] 2026/11/28 - 07:00:01 | 200 |    1.129825ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-28T07:03:19+00:00 spark-59e4 ollama[3633749]: [GIN] 2026/11/28 - 07:03:19 | 200 |      30.032µs |       127.0.0.1 | GET      "/api/ps"
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.487Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/local/bin/ollama runner --ollama-engine --port 38709"
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.907Z level=INFO source=server.go:259 msg="enabling flash attention"
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.907Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/local/bin/ollama runner --ollama-engine --model /usr/share/ollama/.ollama/models/blobs/sha256-f5ee307a2982106a6eb82b62b2c00b575c9072145a759ae4660378acda8dcf2d --port 37287"
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.908Z level=INFO source=sched.go:484 msg="system memory" total="119.7 GiB" free="105.8 GiB" free_swap="12.8 GiB"
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.908Z level=INFO source=sched.go:491 msg="gpu memory" id=GPU-91d9614a-e11e-939d-23b9-f0574b41f801 library=CUDA available="105.3 GiB" free="105.8 GiB" minimum="457.0 MiB" overhead="0 B"
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.908Z level=INFO source=server.go:771 msg="loading model" "model layers"=41 requested=-1
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.916Z level=INFO source=runner.go:1417 msg="starting ollama engine"
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.916Z level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:37287"
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.919Z level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:32768 KvCacheType:f16 NumThreads:20 GPULayers:41[ID:GPU-91d9614a-e11e-939d-23b9-f0574b41f801 Layers:41(0..40)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:34.951Z level=INFO source=ggml.go:136 msg="" architecture=qwen35moe file_type=Q4_K_M name="" description="" num_tensors=1194 num_key_values=57
+2026-11-28T07:10:34+00:00 spark-59e4 ollama[3633749]: load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu.so
+2026-11-28T07:10:35+00:00 spark-59e4 ollama[3633749]: ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+2026-11-28T07:10:35+00:00 spark-59e4 ollama[3633749]: ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+2026-11-28T07:10:35+00:00 spark-59e4 ollama[3633749]: ggml_cuda_init: found 1 CUDA devices:
+2026-11-28T07:10:35+00:00 spark-59e4 ollama[3633749]:   Device 0: NVIDIA GB10, compute capability 12.1, VMM: yes, ID: GPU-91d9614a-e11e-939d-23b9-f0574b41f801
+2026-11-28T07:10:35+00:00 spark-59e4 ollama[3633749]: load_backend: loaded CUDA backend from /usr/local/lib/ollama/cuda_v13/libggml-cuda.so
+2026-11-28T07:10:35+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:35.193Z level=INFO source=ggml.go:104 msg=system CPU.0.NEON=1 CPU.0.ARM_FMA=1 CPU.0.LLAMAFILE=1 CPU.1.NEON=1 CPU.1.ARM_FMA=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=750,800,860,870,890,900,1000,1030,1100,1200,1210 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(clang)
+2026-11-28T07:10:36+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:36.180Z level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:32768 KvCacheType:f16 NumThreads:20 GPULayers:41[ID:GPU-91d9614a-e11e-939d-23b9-f0574b41f801 Layers:41(0..40)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:32768 KvCacheType:f16 NumThreads:20 GPULayers:41[ID:GPU-91d9614a-e11e-939d-23b9-f0574b41f801 Layers:41(0..40)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=ggml.go:482 msg="offloading 40 repeating layers to GPU"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=ggml.go:494 msg="offloaded 41/41 layers to GPU"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=device.go:240 msg="model weights" device=CUDA0 size="22.0 GiB"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=device.go:245 msg="model weights" device=CPU size="277.3 MiB"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=device.go:251 msg="kv cache" device=CUDA0 size="2.2 GiB"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=device.go:262 msg="compute graph" device=CUDA0 size="776.2 MiB"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=device.go:267 msg="compute graph" device=CPU size="15.8 MiB"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=device.go:272 msg="total memory" size="25.2 GiB"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=sched.go:561 msg="loaded runners" count=1
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.039Z level=INFO source=server.go:1364 msg="waiting for llama runner to start responding"
+2026-11-28T07:10:39+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:39.040Z level=INFO source=server.go:1398 msg="waiting for server to become available" status="llm server loading model"
+2026-11-28T07:10:42+00:00 spark-59e4 ollama[3633749]: time=2026-11-28T07:10:42.053Z level=INFO source=server.go:1402 msg="llama runner started in 7.15 seconds"
+2026-11-28T07:10:49+00:00 spark-59e4 ollama[3633749]: [GIN] 2026/11/28 - 07:10:49 | 200 | 15.176008839s |       127.0.0.1 | POST     "/api/chat"

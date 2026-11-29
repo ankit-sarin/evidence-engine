@@ -1,0 +1,30 @@
+gate ids 3616 ref 3601
+only-gate: 15; only-ref: 0
+  only-gate tests/test_u31_cloud_response_repair.py::test_10_the_stored_extracted_data_is_the_response_as_received
+  only-gate tests/test_u31_cloud_response_repair.py::test_11_a_whole_response_the_provider_calls_truncated_is_stored_as_now
+  only-gate tests/test_u31_cloud_response_repair.py::test_1_a_span_with_no_value_key_is_dropped_and_its_field_reads_missing
+  only-gate tests/test_u31_cloud_response_repair.py::test_2_a_list_a_dict_or_a_bool_is_dropped_not_stored_as_its_repr
+  only-gate tests/test_u31_cloud_response_repair.py::test_3_an_explicit_null_yields_the_canonical_sentinel_with_the_snippet_cleared
+  only-gate tests/test_u31_cloud_response_repair.py::test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet[40.5]
+  only-gate tests/test_u31_cloud_response_repair.py::test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet[40]
+  only-gate tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[-inf]
+  only-gate tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[inf]
+  only-gate tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[nan]
+  only-gate tests/test_u31_cloud_response_repair.py::test_6_a_string_value_with_no_snippet_key_comes_back_with_an_empty_snippet
+  only-gate tests/test_u31_cloud_response_repair.py::test_7_the_object_given_to_the_parser_is_unchanged_by_it
+  only-gate tests/test_u31_cloud_response_repair.py::test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored
+  only-gate tests/test_u31_cloud_response_repair.py::test_9_a_second_complete_response_is_the_one_stored
+  only-gate tests/test_u31_cloud_response_repair.py::test_a_span_with_no_value_key_or_a_non_scalar_value_is_not_repaired
+phases ref 2713 gate 2841
+slower by >10 s: 0
+-- summary line
+=== 3615 passed, 17 deselected, 1 xfailed, 2 warnings in 1142.90s (0:19:02) ====
+-- warnings
+===============================
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+    k = xp.sum(w_mat * confusion) / xp.sum(w_mat * expected)

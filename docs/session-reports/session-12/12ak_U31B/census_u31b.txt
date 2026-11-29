@@ -1,0 +1,71 @@
+
+-- (a) calls of parse_response_to_spans: 9
+  engine/cloud/anthropic_extractor.py:132 <module>.AnthropicExtractor.extract_paper | receiver self | spans = self.parse_response_to_spans(extracted_data)
+  engine/cloud/openai_extractor.py:127 <module>.OpenAIExtractor.extract_paper | receiver self | spans = self.parse_response_to_spans(extracted_data)
+  tests/test_cloud_extraction.py:298 <module>.TestCloudExtractorBase.test_parse_response_valid_json | receiver base | spans = base.parse_response_to_spans(SAMPLE_RESPONSE)
+  tests/test_cloud_extraction.py:310 <module>.TestCloudExtractorBase.test_parse_response_malformed_json | receiver base | spans = base.parse_response_to_spans("not json at all")
+  tests/test_cloud_extraction.py:314 <module>.TestCloudExtractorBase.test_parse_response_malformed_json | receiver base | spans = base.parse_response_to_spans({"study_type": "RCT"})
+  tests/test_cloud_extraction.py:321 <module>.TestCloudExtractorBase.test_parse_response_bare_list | receiver base | spans = base.parse_response_to_spans(SAMPLE_FIELDS)
+  tests/test_cloud_extraction.py:327 <module>.TestCloudExtractorBase.test_parse_response_data_extraction_key | receiver base | spans = base.parse_response_to_spans({"data_extraction": SAMPLE_FIELDS})
+  tests/test_cloud_extraction.py:336 <module>.TestCloudExtractorBase.test_parse_response_recovers_from_raw | receiver base | spans = base.parse_response_to_spans({"fields": [], "raw": raw_json})
+  tests/test_u30_cloud_interrupt.py:313 <module>._store_first_paper | receiver ex | spans = ex.parse_response_to_spans(_content())
+
+-- (g') tests that call the parser or extract_paper with string values only: 22
+  tests/test_cloud_extraction.py:296 test_parse_response_valid_json | names ['parse_response_to_spans'] | value kinds [] | params ['test_db', 'spec_path'] | asserts 4
+  tests/test_cloud_extraction.py:306 test_parse_response_malformed_json | names ['parse_response_to_spans'] | value kinds [] | params ['test_db', 'spec_path'] | asserts 2
+  tests/test_cloud_extraction.py:319 test_parse_response_bare_list | names ['parse_response_to_spans'] | value kinds [] | params ['test_db', 'spec_path'] | asserts 1
+  tests/test_cloud_extraction.py:325 test_parse_response_data_extraction_key | names ['parse_response_to_spans'] | value kinds [] | params ['test_db', 'spec_path'] | asserts 2
+  tests/test_cloud_extraction.py:332 test_parse_response_recovers_from_raw | names ['parse_response_to_spans'] | value kinds [] | params ['test_db', 'spec_path'] | asserts 1
+  tests/test_cloud_extraction.py:445 test_extract_paper | names ['extract_paper'] | value kinds [] | params ['mock_openai_cls', 'test_db', 'spec_path'] | asserts 6
+  tests/test_cloud_extraction.py:472 test_cost_calculation | names ['extract_paper'] | value kinds [] | params ['mock_openai_cls', 'test_db', 'spec_path'] | asserts 1
+  tests/test_cloud_extraction.py:516 test_extract_paper | names ['extract_paper'] | value kinds [] | params ['mock_anthropic_cls', 'test_db', 'spec_path'] | asserts 4
+  tests/test_cloud_extraction.py:539 test_reasoning_trace_from_thinking_blocks | names ['extract_paper'] | value kinds [] | params ['mock_anthropic_cls', 'test_db', 'spec_path'] | asserts 1
+  tests/test_cloud_extraction.py:560 test_json_extracted_from_text_blocks | names ['extract_paper'] | value kinds [] | params ['mock_anthropic_cls', 'test_db', 'spec_path'] | asserts 2
+  tests/test_cloud_extraction.py:582 test_cost_calculation | names ['extract_paper'] | value kinds [] | params ['mock_anthropic_cls', 'test_db', 'spec_path'] | asserts 1
+  tests/test_cloud_extraction.py:723 test_nonempty_string_unchanged | names ['extract_paper'] | value kinds [] | params ['mock_anthropic_cls', 'test_db', 'spec_path'] | asserts 2
+  tests/test_request_capture.py:225 test_extraction_pass1_pass2_and_snippet_retry | names ['extract_paper'] | value kinds [] | params ['capture', 'spec', 'tmp_path'] | asserts 1
+  tests/test_request_capture.py:350 test_openai_request_as_sent | names ['extract_paper'] | value kinds [] | params ['tmp_path', 'spec'] | asserts 5
+  tests/test_request_capture.py:378 test_anthropic_request_as_sent | names ['extract_paper'] | value kinds [] | params ['tmp_path', 'spec'] | asserts 4
+  tests/test_u29_cloud_call_record.py:165 test_a_cloud_send_that_raises_still_records_its_call | names ['extract_paper'] | value kinds [] | params ['world', 'provider'] | asserts 5
+  tests/test_u29_cloud_call_record.py:195 test_a_truncated_or_refused_response_is_an_error_row_with_its_detail_and_a_digest | names ['extract_paper'] | value kinds [] | params ['world', 'provider', 'form', 'detail'] | asserts 4
+  tests/test_u29_cloud_call_record.py:218 test_a_complete_response_is_completed_with_a_content_digest | names ['extract_paper'] | value kinds [] | params ['world', 'provider'] | asserts 2
+  tests/test_u29_cloud_call_record.py:236 test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | names ['extract_paper'] | value kinds [] | params ['world', 'provider'] | asserts 3
+  tests/test_u29_cloud_call_record.py:279 test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault | names ['extract_paper'] | value kinds [] | params ['world', 'provider', 'monkeypatch'] | asserts 2
+  tests/test_u29_cloud_call_record.py:299 test_outside_a_run_nothing_is_recorded_and_the_exception_passes | names ['extract_paper'] | value kinds [] | params ['world', 'provider'] | asserts 2
+  tests/test_u40_cloud_claim_events.py:217 test_a_refused_cloud_store_leaves_nothing_in_either_store | names ['extract_paper'] | value kinds [] | params ['cloud', 'case', 'refusal'] | asserts 3
+
+-- (g) tests coupled — holding a null, missing-key, non-string or empty value, or a missing snippet: 2
+  tests/test_cloud_extraction.py:648 test_an_empty_value_is_refused_at_the_write_boundary | names [] | value kinds ['empty string'] | params ['mock_anthropic_cls', 'test_db', 'spec_path']
+      assert stats['failed'] == 1
+      assert stats['extracted'] == 0
+      assert extractor._conn.execute('SELECT COUNT(*) FROM cloud_extractions WHERE paper_id = ? AND arm = ?', (pid, extract
+  tests/test_cloud_extraction.py:685 test_null_converted_to_nr | names ['extract_paper'] | value kinds ['None'] | params ['mock_anthropic_cls', 'test_db', 'spec_path']
+      assert len(result['spans']) == 2
+      assert nr_span['value'] == 'NR'
+      assert nr_span['source_snippet'] == ''
+      assert nr_span.get('notes') is None
+      assert num_span['value'] == '42'
+
+-- (h') tests passing a named object to the parser: 2
+  tests/test_cloud_extraction.py:298 test_parse_response_valid_json | argument SAMPLE_RESPONSE | read again after the call at lines none
+  tests/test_cloud_extraction.py:321 test_parse_response_bare_list | argument SAMPLE_FIELDS | read again after the call at lines none
+
+-- (h) tests naming extracted_data: 9
+  tests/test_cloud_extraction.py:268 test_get_pending_excludes_completed | asserts naming it 0
+  tests/test_cloud_extraction.py:340 test_store_result_rejects_empty_spans | asserts naming it 0
+  tests/test_cloud_extraction.py:371 test_store_result_atomic | asserts naming it 0
+  tests/test_cloud_extraction.py:560 test_json_extracted_from_text_blocks | asserts naming it 2
+      assert 'fields' in result['extracted_data']
+      assert len(result['extracted_data']['fields']) == len(COMPLETE_FIELDS)
+  tests/test_codebook_staleness.py:133 test_013_rebuilds_a_database_that_still_has_the_constraint | asserts naming it 0
+  tests/test_db_backup.py:98 test_backup_production_shape | asserts naming it 0
+  tests/test_u29_cloud_call_record.py:236 test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | asserts naming it 0
+  tests/test_u30_cloud_interrupt.py:350 test_9_a_cited_field_outside_the_codebook_is_dropped_before_any_write | asserts naming it 0
+  tests/test_u40_cloud_claim_events.py:217 test_a_refused_cloud_store_leaves_nothing_in_either_store | asserts naming it 0
+
+== counts
+(a) calls of parse_response_to_spans: 9
+(g') tests that call the parser or extract_paper with string values only: 22
+(g) tests coupled — holding a null, missing-key, non-string or empty value, or a missing snippet: 2
+(h') tests passing a named object to the parser: 2
+(h) tests naming extracted_data: 9

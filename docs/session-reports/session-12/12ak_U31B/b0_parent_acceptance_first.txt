@@ -1,0 +1,129 @@
+# b0: tests/test_u31_cloud_response_repair.py on the parent (engine tree at 807fe9df0d0c96ffd5e92455698ec0a855d96657, engine/cloud/base.py sha256 ce3e8fd9e8b78b5e9e67dbca067b69302f4a8f1760d220c48817eb73ca82a62b, unedited), 2026-11-29T19:40:27Z
+tests/test_u31_cloud_response_repair.py::test_a_span_with_no_value_key_or_a_non_scalar_value_is_not_repaired FAILED [  6%]
+tests/test_u31_cloud_response_repair.py::test_1_a_span_with_no_value_key_is_dropped_and_its_field_reads_missing FAILED [ 13%]
+tests/test_u31_cloud_response_repair.py::test_2_a_list_a_dict_or_a_bool_is_dropped_not_stored_as_its_repr FAILED [ 20%]
+tests/test_u31_cloud_response_repair.py::test_3_an_explicit_null_yields_the_canonical_sentinel_with_the_snippet_cleared PASSED [ 26%]
+tests/test_u31_cloud_response_repair.py::test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet[40] PASSED [ 33%]
+tests/test_u31_cloud_response_repair.py::test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet[40.5] PASSED [ 40%]
+tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[nan] FAILED [ 46%]
+tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[inf] FAILED [ 53%]
+tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[-inf] FAILED [ 60%]
+tests/test_u31_cloud_response_repair.py::test_6_a_string_value_with_no_snippet_key_comes_back_with_an_empty_snippet PASSED [ 66%]
+tests/test_u31_cloud_response_repair.py::test_7_the_object_given_to_the_parser_is_unchanged_by_it FAILED [ 73%]
+tests/test_u31_cloud_response_repair.py::test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored FAILED [ 80%]
+tests/test_u31_cloud_response_repair.py::test_9_a_second_complete_response_is_the_one_stored FAILED [ 86%]
+tests/test_u31_cloud_response_repair.py::test_10_the_stored_extracted_data_is_the_response_as_received FAILED [ 93%]
+tests/test_u31_cloud_response_repair.py::test_11_a_whole_response_the_provider_calls_truncated_is_stored_as_now PASSED [100%]
+E       AssertionError: assert [{'confidence...ier': 1, ...}] == []
+E         
+E         Left contains one more item: {'confidence': 0.9, 'field_name': 'sample_size', 'source_snippet': '', 'tier': 1, ...}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+E       AssertionError: assert [{'confidence...ier': 1, ...}] == []
+E         
+E         Left contains one more item: {'confidence': 0.9, 'field_name': 'sample_size', 'source_snippet': '', 'tier': 1, ...}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+E           AssertionError: ['40', '38']
+E           assert [{'confidence...ier': 1, ...}] == []
+E             
+E             Left contains one more item: {'confidence': 0.9, 'field_name': 'sample_size', 'source_snippet': 'Forty patients were enrolled.', 'tier': 1, ...}
+E             
+E             Full diff:
+E             - []
+E             + [
+E             +     {...
+E             
+E             ...Full output truncated (7 lines hidden), use '-vv' to show
+E       AssertionError: assert [{'confidence...ier': 1, ...}] == []
+E         
+E         Left contains one more item: {'confidence': 0.9, 'field_name': 'sample_size', 'source_snippet': 'Forty patients were enrolled.', 'tier': 1, ...}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+E       AssertionError: assert [{'confidence...ier': 1, ...}] == []
+E         
+E         Left contains one more item: {'confidence': 0.9, 'field_name': 'sample_size', 'source_snippet': 'Forty patients were enrolled.', 'tier': 1, ...}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+E       AssertionError: assert [{'confidence...ier': 1, ...}] == []
+E         
+E         Left contains one more item: {'confidence': 0.9, 'field_name': 'sample_size', 'source_snippet': 'Forty patients were enrolled.', 'tier': 1, ...}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+E       AssertionError: assert {'fields': [{...2, ...}, ...]} == {'fields': [{...2, ...}, ...]}
+E         
+E         Differing items:
+E         {'fields': [{'confidence': 0.9, 'field_name': 'study_type', 'source_snippet': 'Snippet for study_type.', 'tier': 1, .....idence': 0.9, 'field_name': 'autonomy_level', 'source_snippet': 'Forty patients were enrolled.', 't
+E         
+E         Full diff:
+E           {
+E               'fields': [...
+E         
+E         ...Full output truncated (154 lines hidden), use '-vv' to show
+E       AssertionError: assert {'claim_input..., 'spans': 20} == {'claim_input...0, 'spans': 0}
+E         
+E         Differing items:
+E         {'cloud_extractions': 1} != {'cloud_extractions': 0}
+E         {'field_events': 20} != {'field_events': 0}
+E         {'spans': 20} != {'spans': 0}
+E         {'claim_inputs': 1} != {'claim_inputs': 0}
+E         ...
+E         
+E         ...Full output truncated (17 lines hidden), use '-vv' to show
+[Cloud o4-mini] 1/1 (100.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+E       assert 1 == 2
+E        +  where 1 = len(['{"fields": [{"field_name": "study_type", "value": "Original Research", "source_snippet": "Snippet for study_type.", "confidence": 0.9, "tier": 1}, {"field_name": "robot_platform", "value": "NR", "source
+[Cloud o4-mini] 1/1 (100.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+E       AssertionError: assert {'fields': [{...2, ...}, ...]} == {'fields': [{...2, ...}, ...]}
+E         
+E         Differing items:
+E         {'fields': [{'confidence': 0.9, 'field_name': 'study_type', 'source_snippet': 'Snippet for study_type.', 'tier': 1, .....: '', 'tier': 1, ...}, {'confidence': 0.9, 'field_name': 'autonomy_level', 'source_snippet': '', 't
+E         
+E         Full diff:
+E           {
+E               'fields': [...
+E         
+E         ...Full output truncated (146 lines hidden), use '-vv' to show
+[Cloud o4-mini] 1/1 (100.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/1 (100.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+PASSED tests/test_u31_cloud_response_repair.py::test_3_an_explicit_null_yields_the_canonical_sentinel_with_the_snippet_cleared
+PASSED tests/test_u31_cloud_response_repair.py::test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet[40]
+PASSED tests/test_u31_cloud_response_repair.py::test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet[40.5]
+PASSED tests/test_u31_cloud_response_repair.py::test_6_a_string_value_with_no_snippet_key_comes_back_with_an_empty_snippet
+PASSED tests/test_u31_cloud_response_repair.py::test_11_a_whole_response_the_provider_calls_truncated_is_stored_as_now
+FAILED tests/test_u31_cloud_response_repair.py::test_a_span_with_no_value_key_or_a_non_scalar_value_is_not_repaired
+FAILED tests/test_u31_cloud_response_repair.py::test_1_a_span_with_no_value_key_is_dropped_and_its_field_reads_missing
+FAILED tests/test_u31_cloud_response_repair.py::test_2_a_list_a_dict_or_a_bool_is_dropped_not_stored_as_its_repr
+FAILED tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[nan]
+FAILED tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[inf]
+FAILED tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[-inf]
+FAILED tests/test_u31_cloud_response_repair.py::test_7_the_object_given_to_the_parser_is_unchanged_by_it
+FAILED tests/test_u31_cloud_response_repair.py::test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored
+FAILED tests/test_u31_cloud_response_repair.py::test_9_a_second_complete_response_is_the_one_stored
+FAILED tests/test_u31_cloud_response_repair.py::test_10_the_stored_extracted_data_is_the_response_as_received
+======================== 10 failed, 5 passed in 10.08s =========================

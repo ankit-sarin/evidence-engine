@@ -1,0 +1,125 @@
+{
+ "baseline_12ai": {
+  "class_1": 94,
+  "class_2": 59,
+  "class_3": 136,
+  "rows": 289,
+  "without_class": 0
+ },
+ "baseline_json_sha256": "7f1de39c4b6e1f09c60e904db1c66336d9a5efdcca34f92fc5d86b775f8f0f00",
+ "by_package_and_class": {
+  "whole_list": {
+   "P1": {
+    "class_1": 26,
+    "class_2": 26,
+    "class_3": 12,
+    "rows": 64
+   },
+   "P2": {
+    "class_1": 12,
+    "class_2": 7,
+    "class_3": 1,
+    "rows": 20
+   },
+   "P3": {
+    "class_1": 10,
+    "class_2": 2,
+    "class_3": 2,
+    "rows": 14
+   },
+   "P4": {
+    "class_1": 24,
+    "class_2": 11,
+    "class_3": 0,
+    "rows": 35
+   },
+   "P5": {
+    "class_1": 15,
+    "class_2": 9,
+    "class_3": 0,
+    "rows": 24
+   },
+   "P6": {
+    "class_1": 8,
+    "class_2": 3,
+    "class_3": 1,
+    "rows": 12
+   },
+   "P7": {
+    "class_1": 0,
+    "class_2": 1,
+    "class_3": 121,
+    "rows": 122
+   }
+  }
+ },
+ "class_moves": [],
+ "closed_this_session_still_counted": [
+  "INT-j12-18",
+  "INT-ak12-1",
+  "INT-l12-2",
+  "INT-j12-19"
+ ],
+ "expected": {
+  "P1_rows": 64,
+  "P4_rows": 35,
+  "P5_rows": 24,
+  "P6_rows": 12,
+  "P7_rows": 122,
+  "class_1": 95,
+  "class_2": 59,
+  "class_3": 137,
+  "dated_done": 37,
+  "dated_units": 39,
+  "fix_units": 35,
+  "rows": 291,
+  "rows_opened": [
+   "INT-ak12-1",
+   "INT-ak12-2"
+  ],
+  "without_class": 0
+ },
+ "expected_holds": true,
+ "fix_units": 35,
+ "fix_units_dated_lines": {
+  "done": 37,
+  "units": 39
+ },
+ "fix_units_literal_12w": {
+  "done": 19,
+  "units": 37
+ },
+ "now": {
+  "class_1": 95,
+  "class_2": 59,
+  "class_3": 137,
+  "rows": 291,
+  "without_class": 0
+ },
+ "r510_session_12ak": {
+  "class_moves": 0,
+  "rows_in": 2,
+  "rows_in_ids": [
+   "INT-ak12-1",
+   "INT-ak12-2"
+  ],
+  "rows_out": 0
+ },
+ "rows_opened": {
+  "count": 2,
+  "rows": [
+   {
+    "class": "1",
+    "id": "INT-ak12-1",
+    "package": "P1",
+    "ruling": "R828(h); R836(b)"
+   },
+   {
+    "class": "3",
+    "id": "INT-ak12-2",
+    "package": "P7",
+    "ruling": "R839(c)"
+   }
+  ]
+ }
+}

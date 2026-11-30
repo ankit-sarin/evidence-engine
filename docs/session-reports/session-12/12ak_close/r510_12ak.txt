@@ -1,0 +1,4 @@
+# R510 for session 12ak: six-cell INT- rows at 478dc25 (HEAD at the 12ak open, the 12aj closeout) and at 7265c08 (12ak-CLOSE item 0)
+478dc25: 215; 7265c08: 217; rows in 2 ['INT-ak12-1', 'INT-ak12-2']; rows out 0 []
+no class or package move: True [] (leading digit of the Class cell and first token of the Owning-package cell compared, row by row)
+method: lines starting '| INT-' with six ' | '-separated cells, as 12aj_close/r510_12aj.txt's method line

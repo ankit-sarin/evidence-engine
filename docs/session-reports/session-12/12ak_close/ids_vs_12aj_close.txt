@@ -1,0 +1,30 @@
+# collected_ids_12ak_close.txt (the U32B gate's, 3629) against 12aj_close/collected_ids_12aj_close.txt (3601); a set comparison
+only-12ak: 28; only-12aj: 0; net +28
+  only-12ak tests/test_u31_cloud_response_repair.py::test_10_the_stored_extracted_data_is_the_response_as_received
+  only-12ak tests/test_u31_cloud_response_repair.py::test_11_a_whole_response_the_provider_calls_truncated_is_stored_as_now
+  only-12ak tests/test_u31_cloud_response_repair.py::test_1_a_span_with_no_value_key_is_dropped_and_its_field_reads_missing
+  only-12ak tests/test_u31_cloud_response_repair.py::test_2_a_list_a_dict_or_a_bool_is_dropped_not_stored_as_its_repr
+  only-12ak tests/test_u31_cloud_response_repair.py::test_3_an_explicit_null_yields_the_canonical_sentinel_with_the_snippet_cleared
+  only-12ak tests/test_u31_cloud_response_repair.py::test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet[40.5]
+  only-12ak tests/test_u31_cloud_response_repair.py::test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet[40]
+  only-12ak tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[-inf]
+  only-12ak tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[inf]
+  only-12ak tests/test_u31_cloud_response_repair.py::test_5_a_non_finite_float_is_dropped[nan]
+  only-12ak tests/test_u31_cloud_response_repair.py::test_6_a_string_value_with_no_snippet_key_comes_back_with_an_empty_snippet
+  only-12ak tests/test_u31_cloud_response_repair.py::test_7_the_object_given_to_the_parser_is_unchanged_by_it
+  only-12ak tests/test_u31_cloud_response_repair.py::test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored
+  only-12ak tests/test_u31_cloud_response_repair.py::test_9_a_second_complete_response_is_the_one_stored
+  only-12ak tests/test_u31_cloud_response_repair.py::test_a_span_with_no_value_key_or_a_non_scalar_value_is_not_repaired
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_2_the_neighbouring_bodies_are_stored_identically_too[B_empty_string_no_snippet_key]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_2_the_neighbouring_bodies_are_stored_identically_too[C_whitespace_only]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_2_the_neighbouring_bodies_are_stored_identically_too[F_the_sentinel_as_a_string]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[A_empty_string_with_a_snippet]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[B_empty_string_no_snippet_key]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[C_whitespace_only]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[D_json_null]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[E_normal_value]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_3_both_transports_hand_the_store_equal_spans[F_the_sentinel_as_a_string]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_both_transports_store_the_same_response_identically[A_empty_string_with_a_snippet]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_both_transports_store_the_same_response_identically[D_json_null]
+  only-12ak tests/test_u32_cloud_transports_agree.py::test_both_transports_store_the_same_response_identically[E_normal_value]

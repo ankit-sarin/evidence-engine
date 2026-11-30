@@ -1,0 +1,7 @@
+# git diff --stat 478dc25 HEAD -- engine tests scripts analysis review_specs, at 2026-11-30T00:27:48Z, HEAD 7265c08d6f920186df69a1318a519987c5a232a6
+ engine/cloud/anthropic_extractor.py      |  13 -
+ engine/cloud/base.py                     |  65 ++++-
+ tests/test_cloud_extraction.py           |  10 +-
+ tests/test_u31_cloud_response_repair.py  | 423 +++++++++++++++++++++++++++++++
+ tests/test_u32_cloud_transports_agree.py | 294 +++++++++++++++++++++
+ 5 files changed, 778 insertions(+), 27 deletions(-)

@@ -1,0 +1,74 @@
+RULING [evidence-engine 12ak-R840] — 12ak-U32B accepted; U32 landed; INT-j12-19 closes at the
+  closeout's item 0; two architect's errors; the held files counted from disk at the
+  closeout; the gate's 999.15 s the third member of the new series; the PI's word: close
+  the session now; no standing rule
+STATUS: PI ruling, 2026-11-30 UTC, session 12ak, on architect recommendation, on the PI's
+  word "1" (the first of two options the architect put: close the session now) and the
+  12ak-U32B final report (item 0 3e53da6736d3ecd35c989efc0fa4bb13c49c73d3; engine
+  911be7809e45f22e49c8fddc0c32a8927cbbd749; evidence
+  86df0870d9af5e98b241a70ab4cca9f0f8d99f8c). Transcribe at item 0 of the 12ak-CLOSE brief
+  below, by transcribe_ruling.py, in the block after R839's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ak-U32B final report, quoted; wrapped lines joined): "Check: 28 of 28 on
+    the dry run and again in the chain"; "Plan +174 / −1 (the INT-j12-19 row); "ends at" 192
+    → 194; INT- rows 216 → 217 (E5 holds). Plan now
+    10f0de43b342fe9d7f17438cb00746f1b7e3d062c569bbe75e7e4720a62f9f63, 3,705,657 B, 22,619
+    lines, ends R839. Rules files untouched."; "Ledger
+    b07240f3e2a885d630200f251b78e6bf6afa07b9, no foreign rows."; "The engine diff:
+    anthropic_extractor.py, 13 deletions, no addition — HEAD's lines 134–146."; "E1 holds: 3
+    red, 10 green on the parent; 13 passed after."; "Pins: byte-identical to
+    12ak_U31B/pin_tuples_u31b.json."; "tests/test_cloud_extraction.py ran (36 passed, none
+    skipped); the three named tests are unedited in name and assertion, and green.";
+    "collected 3646 items / 17 deselected / 3629 selected; 3628 passed, 17 deselected, 1
+    xfailed, 2 warnings; exit 0. E3 holds with N = 13."; "Ids: 13 only-gate, all the new
+    file's; 0 only-ref. No phase slower by more than 10 s. No model load in the window.";
+    "Wall 999.15 s, a reading, the third member of the new series. No other pytest run fell
+    inside its window"; "Ledger 080af5bc9a064aca0f0032f114f8c19362b7fba7, no foreign rows.";
+    "Ledger f041cffd02723248d87c17a7d0b85d8193b47b13, no foreign rows. This lane's rows now
+    713; lane lines still one run at 43."; "Eight files are now held in scratch: the six
+    before, plus this gate's before-snapshot and hold snapshot."
+  READ (CC's): I2 and I3 as the report gives them; findings 1–5.
+  READ (the architect's clone at origin main 86df0870d9af5e98b241a70ab4cca9f0f8d99f8c):
+    the three hashes in STATUS in a straight chain on 0b051cf; 12ak_U32B/brief_12ak_U32B.md
+    and 12ak_open/r838.txt and r839.txt equal to the architect's copies by cmp; git diff
+    3e53da6 911be78 on engine/, read whole: one file, thirteen "−" lines, no "+"; git diff
+    --stat 3e53da6 911be78, five files (the transport, the two architecture files, the
+    test file's text, the new test file); 12ak_U32B/gate_u32b/gate_wall.txt "wall:
+    999.145667205 s"; the rulings' own words on the held files: R832(f) three, R835(b) one
+    more, R837(e) three more.
+  INFERRED: none that a clause below rests on.
+
+R840(a) — The 12ak-U32B final report is accepted as printed. Item 0 3e53da6 (Blocks 236 and
+  237; the two ruling files and the brief file equal to the architect's copies; row
+  INT-ak12-2 in its own table; the note on INT-j12-19; the rules files untouched), ledger
+  b07240f. The engine commit 911be78, read by the architect: the Anthropic transport's
+  empty-string step is gone, thirteen lines, the step and the blank line that closed it,
+  and nothing else under engine/ changed. Ledger 080af5b. The evidence commit 86df087,
+  ledger f041cff. I2 and I3 held; E1, E2, E3 and E5 held; E4 did not: the inventory
+  records no line of that file and was not regenerated. U32 has landed: P1's fix units
+  39, done 37.
+R840(b) — INT-j12-19 closes at the item 0 that transcribes this ruling, in the record's
+  CLOSED form, on 911be78, Class 3 unchanged, counted until P1 closes (R607(d)). The dated
+  units line is written there.
+R840(c) — Finding 1, the thirteenth line, is accepted: leaving the blank would have left
+  two. Finding 2 is the architect's, the seventh error of 12ak: the brief's rule for text
+  covered every comment and docstring line the edit made false, and its Touched line said
+  two lines; CC followed the rule, and the third line is accepted. Finding 4: the census
+  script of step 2b is committed with the closeout, into 12ak_U32B/, unedited.
+R840(d) — The held files. By the rulings' own words there are three under R832(f), one more
+  under R835(b), three more under R837(e) and two more here: nine. R837(e) says six and
+  the report says eight. R837(e) took its figure from a report's count without adding the
+  rulings' own, and that is the architect's eighth error. The closeout lists every held
+  file from disk, each with its sha256, bytes and lines, and that list is the count of
+  record. Whether any is published stays the PI's.
+R840(e) — The gate's 999.15 s is the third member of the series on this host state, launched
+  as a unit, no hold, nothing beside it. The closeout computes a figure from the three
+  standard gates this state has (R835(e)), the first two carried as confounded (R677(f));
+  the wrap ruling sets the band.
+R840(f) — The PI's ruling, in his word: "1". Session 12ak closes: the closeout below, then
+  the wrap ruling on its report. The count so far in 12ak: three stops; no pause; eight
+  architect's errors, none reaching an engine file. This ruling states no standing rule;
+  the session stated one, R834(b), entered at 807fe9d. The id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes this ruling, asserted by
+  content.

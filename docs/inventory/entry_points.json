@@ -4186,7 +4186,7 @@
         "path_construction": [
           {
             "kind": "literal",
-            "line": 677,
+            "line": 762,
             "role": "code",
             "text": "extraction_codebook.yaml"
           }
@@ -4196,7 +4196,7 @@
         "spec_access": [
           {
             "func": "load_review_spec",
-            "line": 93,
+            "line": 119,
             "scope": "CloudExtractorBase.__init__"
           }
         ],
@@ -6408,7 +6408,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 151,
+            "line": 164,
             "names": [
               "--review"
             ],
@@ -6417,7 +6417,7 @@
           {
             "default": "None",
             "dest": null,
-            "line": 156,
+            "line": 169,
             "names": [
               "--arm"
             ],
@@ -6426,7 +6426,7 @@
           {
             "default": "None",
             "dest": null,
-            "line": 162,
+            "line": 175,
             "names": [
               "--spec"
             ],
@@ -6435,7 +6435,7 @@
           {
             "default": "None",
             "dest": null,
-            "line": 167,
+            "line": 180,
             "names": [
               "--db"
             ],
@@ -6444,7 +6444,7 @@
           {
             "default": "None",
             "dest": null,
-            "line": 172,
+            "line": 185,
             "names": [
               "--max-papers"
             ],
@@ -6453,7 +6453,7 @@
           {
             "default": "None",
             "dest": null,
-            "line": 178,
+            "line": 191,
             "names": [
               "--max-cost"
             ],
@@ -6462,7 +6462,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 184,
+            "line": 198,
             "names": [
               "--progress"
             ],
@@ -6471,7 +6471,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 189,
+            "line": 203,
             "names": [
               "--dry-run"
             ],
@@ -6485,13 +6485,13 @@
         "path_construction": [
           {
             "kind": "literal",
-            "line": 165,
+            "line": 178,
             "role": "help_text",
             "text": "Override the Review Spec path. Defaults to review_specs/<review>.yaml; an override must carry the same review_id."
           },
           {
             "kind": "literal",
-            "line": 170,
+            "line": 183,
             "role": "help_text",
             "text": "Path to database (default: data/<review>/review.db)"
           }
@@ -6506,17 +6506,17 @@
           },
           {
             "func": "load_spec_for",
-            "line": 200,
+            "line": 214,
             "scope": "main"
           },
           {
             "func": "data_root_for",
-            "line": 201,
+            "line": 215,
             "scope": "main"
           },
           {
             "func": "spec_path_for",
-            "line": 202,
+            "line": 216,
             "scope": "main"
           }
         ],
@@ -6765,7 +6765,7 @@
     "throwaway_copies": []
   },
   "meta": {
-    "generated_at_commit": "807fe9df0d0c96ffd5e92455698ec0a855d96657",
+    "generated_at_commit": "6729814313e3cec2828558a8eb2a9230576307e3",
     "scan_roots": [
       "engine",
       "scripts",

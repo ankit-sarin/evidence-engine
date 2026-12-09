@@ -72,7 +72,10 @@ def record_call(
     """Append one telemetry record. Never raises — telemetry must not break a run.
 
     `outcome` is one of: 'stored', 'incomplete_retry', 'incomplete_exhausted',
-    'contract_retry', 'contract_exhausted', 'error'. The 'contract_*' pair covers
+    'incomplete_ceiling', 'contract_retry', 'contract_exhausted', 'error'.
+    'incomplete_ceiling' (U33, R843(b)(4)) is a cloud attempt that was incomplete with
+    attempts left and was not re-asked, because the run's paid cost had passed its
+    `--max-cost` ceiling; it stands where 'incomplete_retry' would. The 'contract_*' pair covers
     every pre-write refusal that is not a missing field — a Pass-1 evidence
     contract violation or an uncited value at the write boundary
     (ELICIT-DESIGN-01) — and shares the incomplete pair's bounded retry budget. `finish_reason` carries the provider's own field verbatim

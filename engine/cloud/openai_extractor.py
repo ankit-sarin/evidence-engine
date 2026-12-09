@@ -15,6 +15,7 @@ from engine.cloud.base import (
     FINISH_REFUSED,
     FINISH_TRUNCATED,
     CloudExtractorBase,
+    CostCeilingReached,
     ResponseReading,
     outbound_messages,
 )
@@ -146,123 +147,142 @@ class OpenAIExtractor(CloudExtractorBase):
         max_cost_usd: float | None = None,
     ) -> dict:
         """Run extraction on pending papers."""
-        pending = self.get_pending_papers(self.arm_name)
-        total = len(pending)
-        if max_papers:
-            pending = pending[:max_papers]
-
-        logger.info(
-            "OpenAI extraction: %d pending, processing %d",
-            total, len(pending),
-        )
-
-        from engine.utils.progress import ProgressReporter
-
+        # U33 (R843(b)): the paid figure and the two call counts start at zero for this
+        # run, a ceiling not above zero is refused before any provider call, and the
+        # one report line is printed on every exit (the finally below).
+        self.begin_cost_accounting(max_cost_usd)
         stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
-        progress = ProgressReporter(len(pending), "Cloud o4-mini")
+        try:
+            pending = self.get_pending_papers(self.arm_name)
+            total = len(pending)
+            if max_papers:
+                pending = pending[:max_papers]
 
-        for i, paper in enumerate(pending, 1):
-            pid = paper["paper_id"]
-            t_paper = time.time()
+            logger.info(
+                "OpenAI extraction: %d pending, processing %d",
+                total, len(pending),
+            )
 
-            try:
-                parsed_text = self.load_parsed_text(pid)
-            except FileNotFoundError as exc:
-                logger.warning("Paper %d: %s — skipping", pid, exc)
-                stats["failed"] += 1
-                progress.report(pid, "FAILED", time.time() - t_paper)
-                continue
+            from engine.utils.progress import ProgressReporter
 
-            # Retry logic — auth errors abort immediately, rate limits use long backoff
-            result = None
-            for attempt in range(3):
+            progress = ProgressReporter(len(pending), "Cloud o4-mini")
+
+            for i, paper in enumerate(pending, 1):
+                pid = paper["paper_id"]
+                t_paper = time.time()
+
                 try:
-                    result = self.extract_with_completeness(pid, parsed_text)
-                    break
-                except IncompleteExtractionError as exc:
-                    # Already retried the identical request to exhaustion inside
-                    # extract_with_completeness. Retrying again here would only
-                    # multiply cost; fail the paper loudly and move on.
-                    logger.error("Paper %d: %s — marking FAILED, nothing stored", pid, exc)
+                    parsed_text = self.load_parsed_text(pid)
+                except FileNotFoundError as exc:
+                    logger.warning("Paper %d: %s — skipping", pid, exc)
                     stats["failed"] += 1
-                    break
-                except openai.AuthenticationError as exc:
-                    logger.critical(
-                        "OpenAI API key is invalid or expired — aborting run: %s", exc,
-                    )
-                    raise
-                except openai.RateLimitError as exc:
-                    retry_after = None
-                    if hasattr(exc, "response") and exc.response is not None:
-                        retry_after = exc.response.headers.get("retry-after")
-                    wait = int(retry_after) if retry_after else 30 * (2 ** attempt)
-                    if attempt < 2:
-                        logger.info(
-                            "Paper %d: rate limited (attempt %d/3) — waiting %ds",
-                            pid, attempt + 1, wait,
-                        )
-                        time.sleep(wait)
-                    else:
-                        logger.error(
-                            "Paper %d failed after 3 rate-limited attempts: %s",
-                            pid, exc,
-                        )
+                    progress.report(pid, "FAILED", time.time() - t_paper)
+                    continue
+
+                # Retry logic — auth errors abort immediately, rate limits use long backoff
+                result = None
+                pending_at_ceiling = False
+                for attempt in range(3):
+                    try:
+                        result = self.extract_with_completeness(pid, parsed_text)
+                        break
+                    except IncompleteExtractionError as exc:
+                        # Already retried the identical request to exhaustion inside
+                        # extract_with_completeness. Retrying again here would only
+                        # multiply cost; fail the paper loudly and move on.
+                        logger.error("Paper %d: %s — marking FAILED, nothing stored", pid, exc)
                         stats["failed"] += 1
+                        break
+                    except CostCeilingReached as exc:
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+                        # incomplete attempt with attempts left. Not re-asked, not
+                        # retried: the paper is left pending, uncounted, nothing stored.
+                        logger.warning("%s — stopping the run", exc)
+                        pending_at_ceiling = True
+                        break
+                    except openai.AuthenticationError as exc:
+                        logger.critical(
+                            "OpenAI API key is invalid or expired — aborting run: %s", exc,
+                        )
+                        raise
+                    except openai.RateLimitError as exc:
+                        retry_after = None
+                        if hasattr(exc, "response") and exc.response is not None:
+                            retry_after = exc.response.headers.get("retry-after")
+                        wait = int(retry_after) if retry_after else 30 * (2 ** attempt)
+                        if attempt < 2:
+                            logger.info(
+                                "Paper %d: rate limited (attempt %d/3) — waiting %ds",
+                                pid, attempt + 1, wait,
+                            )
+                            time.sleep(wait)
+                        else:
+                            logger.error(
+                                "Paper %d failed after 3 rate-limited attempts: %s",
+                                pid, exc,
+                            )
+                            stats["failed"] += 1
+                    except Exception as exc:
+                        if is_run_fault(exc):
+                            raise
+                        if attempt < 2:
+                            wait = 2 ** (attempt + 1)
+                            logger.warning(
+                                "Paper %d attempt %d failed: %s — retrying in %ds",
+                                pid, attempt + 1, exc, wait,
+                            )
+                            time.sleep(wait)
+                        else:
+                            logger.exception("Paper %d failed after 3 attempts: %s", pid, exc)
+                            stats["failed"] += 1
+
+                if result is None:
+                    if not pending_at_ceiling:
+                        progress.report(pid, "FAILED", time.time() - t_paper)
+                    if self.stop_at_cost_ceiling():
+                        break
+                    continue
+
+                try:
+                    self.store_result(
+                        paper_id=pid,
+                        arm=self.arm_name,
+                        model_string=self.model_string,
+                        extracted_data=result["extracted_data"],
+                        reasoning_trace=result["reasoning_trace"],
+                        prompt_text=result["prompt_text"],
+                        input_tokens=result["input_tokens"],
+                        output_tokens=result["output_tokens"],
+                        reasoning_tokens=result["reasoning_tokens"],
+                        cost_usd=result["cost_usd"],
+                        spans=result["spans"],
+                    )
                 except Exception as exc:
                     if is_run_fault(exc):
                         raise
-                    if attempt < 2:
-                        wait = 2 ** (attempt + 1)
-                        logger.warning(
-                            "Paper %d attempt %d failed: %s — retrying in %ds",
-                            pid, attempt + 1, exc, wait,
-                        )
-                        time.sleep(wait)
-                    else:
-                        logger.exception("Paper %d failed after 3 attempts: %s", pid, exc)
-                        stats["failed"] += 1
+                    logger.exception(
+                        "Paper %d: store_result failed: %s", pid, exc,
+                    )
+                    stats["failed"] += 1
+                    progress.report(pid, "FAILED", time.time() - t_paper)
+                    if self.stop_at_cost_ceiling():
+                        break
+                    continue
 
-            if result is None:
-                progress.report(pid, "FAILED", time.time() - t_paper)
-                continue
+                stats["extracted"] += 1
+                stats["total_cost"] += result["cost_usd"]
+                progress.report(pid, "EXTRACTED", time.time() - t_paper)
 
-            try:
-                self.store_result(
-                    paper_id=pid,
-                    arm=self.arm_name,
-                    model_string=self.model_string,
-                    extracted_data=result["extracted_data"],
-                    reasoning_trace=result["reasoning_trace"],
-                    prompt_text=result["prompt_text"],
-                    input_tokens=result["input_tokens"],
-                    output_tokens=result["output_tokens"],
-                    reasoning_tokens=result["reasoning_tokens"],
-                    cost_usd=result["cost_usd"],
-                    spans=result["spans"],
-                )
-            except Exception as exc:
-                if is_run_fault(exc):
-                    raise
-                logger.exception(
-                    "Paper %d: store_result failed: %s", pid, exc,
-                )
-                stats["failed"] += 1
-                progress.report(pid, "FAILED", time.time() - t_paper)
-                continue
+                if self.stop_at_cost_ceiling():
+                    break
 
-            stats["extracted"] += 1
-            stats["total_cost"] += result["cost_usd"]
-            progress.report(pid, "EXTRACTED", time.time() - t_paper)
+            progress.summary()
 
-            if max_cost_usd and stats["total_cost"] > max_cost_usd:
-                print(f"Cost ceiling ${max_cost_usd:.2f} exceeded — stopping")
-                break
+            # Post-extraction distribution check
+            monitor = self.run_distribution_check(stats)
+            if not monitor["skipped"]:
+                stats["distribution_monitor"] = monitor
 
-        progress.summary()
-
-        # Post-extraction distribution check
-        monitor = self.run_distribution_check(stats)
-        if not monitor["skipped"]:
-            stats["distribution_monitor"] = monitor
-
-        return stats
+            return stats
+        finally:
+            self.finish_cost_accounting(stats)

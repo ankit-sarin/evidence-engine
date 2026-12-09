@@ -78,7 +78,7 @@ def show_progress(db_path: str, spec_path: str):
             f"{arm}: "
             f"{progress['completed']}/{progress['total_papers']} papers "
             f"({progress['remaining']} remaining) — "
-            f"${progress['total_cost_usd']:.2f} spent"
+            f"${progress['total_cost_usd']:.2f} cost of stored extractions (not total spend)"
         )
     base.close()
 
@@ -144,6 +144,19 @@ def run_arm(
         extractor.close()
 
 
+def _cost_ceiling(text: str) -> float:
+    """U33 (R843(b)(5)): --max-cost's value. A ceiling that is not greater than zero —
+    zero, a negative value, a NaN — is refused at the argument (argparse exits 2), before
+    any database or run is opened."""
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a number: {text!r}")
+    if not (value > 0):
+        raise argparse.ArgumentTypeError(f"must be greater than 0, got {text!r}")
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Run cloud extraction arms for concordance study"
@@ -177,9 +190,10 @@ def main():
     )
     parser.add_argument(
         "--max-cost",
-        type=float,
+        type=_cost_ceiling,
         default=None,
-        help="Maximum cost ceiling in USD",
+        help="Cost ceiling in USD, greater than 0, for each arm of this invocation: no provider "
+             "call is made once the cost of the calls that returned has passed it",
     )
     parser.add_argument(
         "--progress",

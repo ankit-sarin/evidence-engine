@@ -58,6 +58,22 @@ PAYLOAD_DESCRIPTION = (
 FINISH_COMPLETE, FINISH_TRUNCATED, FINISH_REFUSED = "complete", "truncated", "refused"
 
 
+class CostCeilingReached(Exception):
+    """U33 (R843(b)(3)): the paid figure passed the run's cost ceiling on an incomplete
+    attempt that still had attempts left, so the identical request is not re-issued.
+    Raised by `extract_with_completeness`, after that attempt's telemetry row
+    (`incomplete_ceiling`). It is not an `IncompleteExtractionError` and not a run
+    fault, and it is never retried: each transport's `run()` catches it in a clause of
+    its own, leaves the paper pending and uncounted, and stops."""
+
+    def __init__(self, paper_id: int, arm: str, paid_cost: float, ceiling: float, attempt: int):
+        self.paper_id, self.arm = paper_id, arm
+        self.paid_cost, self.ceiling, self.attempt = paid_cost, ceiling, attempt
+        super().__init__(
+            f"Paper {paper_id} ({arm}): paid ${paid_cost:.2f} is past the cost ceiling "
+            f"${ceiling:.2f} after attempt {attempt}; the request is not re-issued")
+
+
 class ResponseReading(NamedTuple):
     """What a transport's `read_response` returns (R800(e)): the response's text and
     thinking (R800(d)'s digest inputs), its finish classified as complete, truncated
@@ -87,6 +103,16 @@ class CloudExtractorBase:
     """
 
     PROVIDER: str = ""  # "openai" | "anthropic" — the transport, not the arm
+
+    #: U33 (R843(b)(1), (2)): what one `run()` call paid — the cost of every provider
+    #: call that returned, whatever became of its response — with the count of those
+    #: calls and of the calls that raised (no usage exists for one, so it is counted
+    #: and not priced). Set to zero by `begin_cost_accounting` at the start of each
+    #: `run()`; `_cost_ceiling` is that run's `max_cost_usd`, None for no ceiling.
+    paid_cost: float = 0.0
+    calls_returned: int = 0
+    calls_raised: int = 0
+    _cost_ceiling: float | None = None
 
     def __init__(self, db_path: str, review_spec_path: str, arm_name: str | None = None):
         self.db_path = db_path
@@ -154,6 +180,44 @@ class CloudExtractorBase:
                 f"name the {self.PROVIDER} arm: the spec declares {candidates or 'none'}")
         return candidates[0]
 
+    # ── U33: the paid figure and the cost ceiling (R843(b)) ─────────────
+    def begin_cost_accounting(self, max_cost_usd: float | None) -> None:
+        """Start one `run()`'s figures at zero and set its ceiling (R843(b)(1), (5), (6)).
+        A ceiling that is not greater than zero — zero, a negative value, a NaN — is
+        refused before any provider call; no ceiling is None."""
+        if max_cost_usd is not None and not (max_cost_usd > 0):
+            raise ValueError(
+                f"max_cost_usd must be greater than 0, or None for no ceiling; got {max_cost_usd!r}")
+        self.paid_cost = 0.0
+        self.calls_returned = 0
+        self.calls_raised = 0
+        self._cost_ceiling = max_cost_usd
+
+    def cost_ceiling_passed(self) -> bool:
+        """True once the paid figure is greater than this run's ceiling (R843(b)(3))."""
+        ceiling = getattr(self, "_cost_ceiling", None)
+        return ceiling is not None and getattr(self, "paid_cost", 0.0) > ceiling
+
+    def stop_at_cost_ceiling(self) -> bool:
+        """The run loop's test after a paper's turn: when the paid figure has passed the
+        ceiling, print the ceiling line and answer True, so the loop ends and no further
+        provider call is made (R843(b)(3))."""
+        if not self.cost_ceiling_passed():
+            return False
+        print(f"Cost ceiling ${self._cost_ceiling:.2f} exceeded — stopping")
+        return True
+
+    def finish_cost_accounting(self, stats: dict) -> None:
+        """Put the three figures beside `run()`'s present keys and print the one line
+        that states them with the stored extractions' cost (R843(b)(7)). Called from a
+        `finally`, so it runs on every exit of the run, the ones that raise included."""
+        stats["paid_cost"] = self.paid_cost
+        stats["calls_returned"] = self.calls_returned
+        stats["calls_raised"] = self.calls_raised
+        print(f"{self.arm_name}: paid ${self.paid_cost:.2f} over {self.calls_returned} returned call(s); "
+              f"{self.calls_raised} call(s) raised, cost not known; "
+              f"stored extractions' cost ${stats['total_cost']:.2f}")
+
     def request_payload(self, prompt: str) -> dict:
         """Every keyword the provider call receives — the complete outbound
         request (C16). Overridden per provider."""
@@ -201,10 +265,12 @@ class CloudExtractorBase:
         try:
             response = self._create(**payload)
         except Exception as exc:
+            self.calls_raised += 1  # U33 (R843(b)(2)): counted, not priced
             if self.run_id is not None:
                 record(None, "error", f"{type(exc).__name__}: {exc}")
             raise
         except (KeyboardInterrupt, rm.RunInterrupted) as exc:
+            self.calls_raised += 1  # U33 (R843(b)(2)): an interrupted call included
             if self.run_id is not None:
                 record(None, "error", f"{type(exc).__name__}: {exc}")
             raise
@@ -213,6 +279,7 @@ class CloudExtractorBase:
         try:
             reading = self.read_response(response)
         except Exception as exc:
+            self.calls_raised += 1  # U33 (R844(d)): returned but unreadable, cost not known
             record(None, "error", f"{type(exc).__name__}: {exc}")
             raise
         digest = rm.response_digest(reading.text, reading.thinking)
@@ -592,6 +659,12 @@ class CloudExtractorBase:
         last_error: IncompleteExtractionError | None = None
         for attempt in range(1, max_attempts + 1):
             result = self.extract_paper(paper_id, parsed_text)
+            # U33 (R843(b)(1)): every returned call is paid for, whatever its finish and
+            # whatever becomes of it after; counted before its telemetry row is written.
+            self.paid_cost = getattr(self, "paid_cost", 0.0) + (result.get("cost_usd") or 0.0)
+            self.calls_returned = getattr(self, "calls_returned", 0) + 1
+            ceiling = getattr(self, "_cost_ceiling", None)
+            past_ceiling = ceiling is not None and self.paid_cost > ceiling
             spans = result.get("spans", [])
             check = check_completeness(spans, self.expected_fields)
             salvage = self._last_salvage
@@ -602,7 +675,9 @@ class CloudExtractorBase:
                 paper_id=paper_id,
                 attempt=attempt,
                 outcome="stored" if check.complete else (
-                    "incomplete_retry" if attempt < max_attempts else "incomplete_exhausted"
+                    "incomplete_exhausted" if attempt >= max_attempts else (
+                        # U33 (R843(b)(4)): no retry follows this attempt
+                        "incomplete_ceiling" if past_ceiling else "incomplete_retry")
                 ),
                 model=getattr(self, "model_string", None),
                 finish_reason=result.get("finish_reason"),
@@ -623,6 +698,16 @@ class CloudExtractorBase:
                         paper_id, self.arm_name, attempt, max_attempts,
                     )
                 return result
+
+            if past_ceiling and attempt < max_attempts:
+                # U33 (R843(b)(3)): no provider call is made once the paid figure is
+                # greater than the ceiling; the paper is left pending by run().
+                logger.warning(
+                    "Paper %d (%s): INCOMPLETE attempt %d/%d and paid $%.2f is past the cost "
+                    "ceiling $%.2f — not re-issuing; the paper is left pending.",
+                    paper_id, self.arm_name, attempt, max_attempts, self.paid_cost, ceiling,
+                )
+                raise CostCeilingReached(paper_id, self.arm_name, self.paid_cost, ceiling, attempt)
 
             last_error = IncompleteExtractionError(
                 paper_id=paper_id, arm=self.arm_name, missing=check.missing,

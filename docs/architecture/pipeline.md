@@ -250,7 +250,7 @@ python -m engine.agents.ft_screener ... --verify-only
 
 **No paper status change:** a cloud extraction is stored in the two cloud tables and as the arm's claim events, with no paper event (U40, R798). **Every provider call inside a run is one `run_calls` row** (U29, R800): a call that raises is `error` with `Class: message`, and so is one an interrupt ends, the interrupt re-raised (U30, R805(d)(3)); an interrupted run rolls back and closes `interrupted` with its signal's reason (R805(d)(1), (2)); a returned response is `completed` when complete, or `error` with `truncated: <field>=<value>` / `refused: <field>=<value>`, and carries `rm.response_digest` of its text and thinking (each transport's `read_response`). Both SDK clients are built with `max_retries=0`, so one recorded call is one HTTP send
 
-**Cost tracking:** Per-extraction `cost_usd` = (input_tokens × rate / 1M) + (output_tokens × rate / 1M). Batch runs accept `--max-cost` to cap total spend
+**Cost tracking:** Per-extraction `cost_usd` = (input_tokens × rate / 1M) + (output_tokens × rate / 1M). A run accepts `--max-cost`, a ceiling for each arm of one invocation on the cost of every provider call that returned: no call is made once that figure has passed it, a call that raises is counted and not priced, and a ceiling not above zero is refused (U33, R843(b)).
 
 **CLI:**
 ```bash

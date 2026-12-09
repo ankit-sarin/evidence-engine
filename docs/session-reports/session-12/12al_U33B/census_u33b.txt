@@ -1,0 +1,324 @@
+
+-- (a) cost_usd: 40
+  engine/cloud/anthropic_extractor.py:144 <module>.AnthropicExtractor.extract_paper | dict-literal key WRITE | "cost_usd": cost_usd,
+  engine/cloud/anthropic_extractor.py:264 <module>.AnthropicExtractor.run | […] read | stats["total_cost"] += result["cost_usd"]
+  engine/cloud/anthropic_extractor.py:240 <module>.AnthropicExtractor.run | keyword argument (passed) | self.store_result(
+  engine/cloud/anthropic_extractor.py:250 <module>.AnthropicExtractor.run | […] read | cost_usd=result["cost_usd"],
+  engine/cloud/anthropic_extractor.py:126 | PLAIN TEXT | cost_usd = (
+  engine/cloud/base.py:460 <module>.CloudExtractorBase.store_result | function parameter | cost_usd: float,
+  engine/cloud/base.py:507 | PLAIN TEXT | cost_usd, extracted_at,
+  engine/cloud/base.py:515 | PLAIN TEXT | cost_usd, now,
+  engine/cloud/base.py:658 | PLAIN TEXT | "SELECT COALESCE(SUM(cost_usd), 0) FROM cloud_extractions WHERE arm = ?",
+  engine/cloud/openai_extractor.py:139 <module>.OpenAIExtractor.extract_paper | dict-literal key WRITE | "cost_usd": cost_usd,
+  engine/cloud/openai_extractor.py:254 <module>.OpenAIExtractor.run | […] read | stats["total_cost"] += result["cost_usd"]
+  engine/cloud/openai_extractor.py:230 <module>.OpenAIExtractor.run | keyword argument (passed) | self.store_result(
+  engine/cloud/openai_extractor.py:240 <module>.OpenAIExtractor.run | […] read | cost_usd=result["cost_usd"],
+  engine/cloud/openai_extractor.py:121 | PLAIN TEXT | cost_usd = (
+  engine/cloud/schema.py:17 | PLAIN TEXT | cost_usd                REAL,
+  engine/migrations/018_cloud_shape_and_audit_adjudication.py:62 | PLAIN TEXT | "cost_usd", "extraction_schema_hash", "extracted_at", "codebook_hash",
+  engine/migrations/018_cloud_shape_and_audit_adjudication.py:86 | PLAIN TEXT | cost_usd                REAL,
+  tests/_corpus_fixture.py:62 | PLAIN TEXT | cost_usd REAL
+  tests/_corpus_fixture.py:124 | PLAIN TEXT | "INSERT INTO cloud_extractions (paper_id, arm, cost_usd) VALUES (?, 'openai', 1.5)",
+  tests/test_cloud_extraction.py:382 <module>.TestCloudExtractorBase.test_store_result_atomic | keyword argument (passed) | ext_id = base.store_result(
+  tests/test_cloud_extraction.py:278 <module>.TestCloudExtractorBase.test_get_pending_excludes_completed | keyword argument (passed) | base.store_result(
+  tests/test_cloud_extraction.py:349 <module>.TestCloudExtractorBase.test_store_result_rejects_empty_spans | keyword argument (passed) | base.store_result(
+  tests/test_cloud_extraction.py:402 <module>.TestCloudExtractorBase.test_store_result_atomic | […] read | assert row["cost_usd"] == 0.001
+  tests/test_cloud_extraction.py:491 <module>.TestOpenAIExtractor.test_cost_calculation | […] read | assert abs(result["cost_usd"] - expected_cost) < 0.01
+  tests/test_cloud_extraction.py:604 <module>.TestAnthropicExtractor.test_cost_calculation | […] read | assert abs(result["cost_usd"] - expected_cost) < 0.01
+  tests/test_cloud_extraction.py:236 | PLAIN TEXT | assert "cost_usd" in ext_cols
+  tests/test_cloud_extraction.py:288 | PLAIN TEXT | cost_usd=0.001,
+  tests/test_cloud_extraction.py:359 | PLAIN TEXT | cost_usd=0.0,
+  tests/test_cloud_extraction.py:392 | PLAIN TEXT | cost_usd=0.001,
+  tests/test_migration_018_cloud_shape.py:41 | PLAIN TEXT | cost_usd                REAL,
+  tests/test_u28_cloud_gate_and_boundary.py:119 <module>._store | keyword argument (passed) | return base.store_result(paper_id=pid, arm=arm, model_string="fake", extracted_data={"fields": []}, reasoning_trace="",
+  tests/test_u28_cloud_gate_and_boundary.py:120 | PLAIN TEXT | prompt_text="p", input_tokens=1, output_tokens=1, reasoning_tokens=0, cost_usd=0.0, spans=spans)
+  tests/test_u29_cloud_call_record.py:248 <module>.test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | keyword argument (passed) | i.store_result(paper_id=pid, arm=i.arm_name, model_string=i.model_string, extracted_data=r["extracted_data"],
+  tests/test_u29_cloud_call_record.py:250 <module>.test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | […] read | output_tokens=r["output_tokens"], reasoning_tokens=r["reasoning_tokens"], cost_usd=r["cost_usd"], spans=r["spans"])
+  tests/test_u30_cloud_interrupt.py:314 <module>._store_first_paper | keyword argument (passed) | ex.store_result(paper_id=pid, arm=ex.arm_name, model_string="m", extracted_data={}, reasoning_trace="",
+  tests/test_u30_cloud_interrupt.py:315 | PLAIN TEXT | prompt_text="", input_tokens=0, output_tokens=0, reasoning_tokens=0, cost_usd=0.0, spans=spans)
+  tests/test_u33_cloud_max_cost.py:239 | PLAIN TEXT | return _db(db_path, "SELECT paper_id, cost_usd FROM cloud_extractions WHERE arm = ? ORDER BY paper_id", arm)
+  tests/test_u40_cloud_claim_events.py:134 <module>._store | keyword argument (passed) | return inst.store_result(paper_id=pid, arm=inst.arm_name, model_string=inst.model_string,
+  tests/test_u40_cloud_claim_events.py:138 <module>._store | […] read | cost_usd=result["cost_usd"], spans=result["spans"])
+  tests/test_u40_cloud_claim_events.py:227 <module>.test_a_refused_cloud_store_leaves_nothing_in_either_store | dict-literal key WRITE | "output_tokens": 1, "reasoning_tokens": 0, "cost_usd": 0.0, "spans": _spans(cbk)}
+
+-- (a) max_cost: 6
+  scripts/run_cloud_extraction.py:103 <module>.run_arm | function parameter | max_cost: float | None,
+  scripts/run_cloud_extraction.py:232 <module>.main | attribute read | run_arm(arm, db_path, spec_path, args.max_papers, args.max_cost)
+  scripts/run_cloud_extraction.py:121 | PLAIN TEXT | extractor.run(max_papers=max_papers, max_cost_usd=max_cost)
+  tests/test_u33_cloud_max_cost.py:212 <module>.Seams.run_arm | function parameter | def run_arm(self, arm, db_path, spec_path, pattern, max_cost, *, fresh_counter=True):
+  tests/test_u33_cloud_max_cost.py:217 | PLAIN TEXT | cli.run_arm(arm, str(db_path), str(spec_path), None, max_cost)
+  tests/test_u33_cloud_max_cost.py:431 | PLAIN TEXT | """Case 8, a pin (R736(c); R843(b)(5): no ceiling is None, as now): with max_cost None every paper is
+
+-- (a) max_cost_usd: 8
+  engine/cloud/anthropic_extractor.py:151 <module>.AnthropicExtractor.run | function parameter | max_cost_usd: float | None = None,
+  engine/cloud/anthropic_extractor.py:267 | PLAIN TEXT | if max_cost_usd and stats["total_cost"] > max_cost_usd:
+  engine/cloud/anthropic_extractor.py:268 | PLAIN TEXT | print(f"Cost ceiling ${max_cost_usd:.2f} exceeded — stopping")
+  engine/cloud/openai_extractor.py:146 <module>.OpenAIExtractor.run | function parameter | max_cost_usd: float | None = None,
+  engine/cloud/openai_extractor.py:257 | PLAIN TEXT | if max_cost_usd and stats["total_cost"] > max_cost_usd:
+  engine/cloud/openai_extractor.py:258 | PLAIN TEXT | print(f"Cost ceiling ${max_cost_usd:.2f} exceeded — stopping")
+  scripts/run_cloud_extraction.py:121 <module>.run_arm | keyword argument (passed) | extractor.run(max_papers=max_papers, max_cost_usd=max_cost)
+  tests/test_u33_cloud_max_cost.py:365 <module>.test_run_refuses_a_ceiling_that_is_not_above_zero | keyword argument (passed) | ex.run(max_cost_usd=ceiling)
+
+-- (a) total_cost: 14
+  engine/cloud/anthropic_extractor.py:166 <module>.AnthropicExtractor.run | dict-literal key WRITE | stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+  engine/cloud/anthropic_extractor.py:264 <module>.AnthropicExtractor.run | […] WRITE | stats["total_cost"] += result["cost_usd"]
+  engine/cloud/anthropic_extractor.py:267 <module>.AnthropicExtractor.run | […] read | if max_cost_usd and stats["total_cost"] > max_cost_usd:
+  engine/cloud/base.py:657 | PLAIN TEXT | total_cost = self._conn.execute(
+  engine/cloud/base.py:666 | PLAIN TEXT | "total_cost_usd": round(total_cost, 4),
+  engine/cloud/openai_extractor.py:161 <module>.OpenAIExtractor.run | dict-literal key WRITE | stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+  engine/cloud/openai_extractor.py:254 <module>.OpenAIExtractor.run | […] WRITE | stats["total_cost"] += result["cost_usd"]
+  engine/cloud/openai_extractor.py:257 <module>.OpenAIExtractor.run | […] read | if max_cost_usd and stats["total_cost"] > max_cost_usd:
+  tests/test_u33_cloud_max_cost.py:275 <module>.test_max_cost_counts_every_paid_attempt | […] read | assert stats["failed"] == 0 and stats["extracted"] == 0 and stats["total_cost"] == 0.0
+  tests/test_u33_cloud_max_cost.py:293 <module>.test_a_complete_result_that_passes_the_ceiling_is_stored_and_the_run_then_stops | […] read | assert stats["paid_cost"] == 2 * CALL_COST and stats["total_cost"] == CALL_COST
+  tests/test_u33_cloud_max_cost.py:311 <module>.test_a_response_the_store_refuses_is_paid_for_and_stops_the_run | […] read | assert stats["paid_cost"] == 2 * CALL_COST and stats["total_cost"] == 0.0
+  tests/test_u33_cloud_max_cost.py:438 <module>.test_with_no_ceiling_every_paper_is_reached_and_stored_as_before | […] read | assert (stats["extracted"], stats["failed"], stats["total_cost"]) == (3, 0, 3.0)
+  tests/test_u33_cloud_max_cost.py:287 | PLAIN TEXT | calls; the first paper stored; paid is two calls' cost and total_cost one call's; no third call."""
+  tests/test_u33_cloud_max_cost.py:432 | PLAIN TEXT | reached and stored, and extracted, failed and total_cost are what the parent returns. The new keys
+
+-- (a) total_cost_usd: 6
+  engine/cloud/base.py:666 <module>.CloudExtractorBase.get_progress | dict-literal key WRITE | "total_cost_usd": round(total_cost, 4),
+  scripts/run_cloud_extraction.py:81 <module>.show_progress | […] read | f"${progress['total_cost_usd']:.2f} spent"
+  tests/test_cloud_extraction.py:419 | PLAIN TEXT | assert "total_cost_usd" in progress
+  tests/test_corpus_authority.py:37 <module> | dict-literal key WRITE | PREPATCH_CLOUD_PROGRESS = {'completed': 2, 'remaining': 49, 'total_cost_usd': 3.0, 'total_papers': 51}
+  tests/test_corpus_authority.py:210 <module>.test_cloud_get_progress_counts_the_corpus_from_the_axis | […] read | assert progress["total_cost_usd"] == PREPATCH_CLOUD_PROGRESS["total_cost_usd"]
+  tests/test_corpus_authority.py:210 <module>.test_cloud_get_progress_counts_the_corpus_from_the_axis | […] read | assert progress["total_cost_usd"] == PREPATCH_CLOUD_PROGRESS["total_cost_usd"]
+
+-- (b) cost_input_per_m: 5
+  engine/cloud/anthropic_extractor.py:127 <module>.AnthropicExtractor.extract_paper | attribute read | input_tokens * self.cost_input_per_m / 1_000_000
+  engine/cloud/base.py:104 <module>.CloudExtractorBase.__init__ | attribute WRITE | self.cost_input_per_m = price.input_per_m
+  engine/cloud/openai_extractor.py:122 <module>.OpenAIExtractor.extract_paper | attribute read | input_tokens * self.cost_input_per_m / 1_000_000
+  tests/test_cloud_extraction.py:1127 <module>.TestSpecDrivenConfig.test_openai_reads_from_spec | attribute read | assert (extractor.cost_input_per_m, extractor.cost_output_per_m) == (2.0, 8.0)
+  tests/test_cloud_extraction.py:1142 <module>.TestSpecDrivenConfig.test_anthropic_reads_from_spec | attribute read | assert (extractor.cost_input_per_m, extractor.cost_output_per_m) == (5.0, 25.0)
+
+-- (b) cost_output_per_m: 5
+  engine/cloud/anthropic_extractor.py:128 <module>.AnthropicExtractor.extract_paper | attribute read | + output_tokens * self.cost_output_per_m / 1_000_000
+  engine/cloud/base.py:105 <module>.CloudExtractorBase.__init__ | attribute WRITE | self.cost_output_per_m = price.output_per_m
+  engine/cloud/openai_extractor.py:123 <module>.OpenAIExtractor.extract_paper | attribute read | + output_tokens * self.cost_output_per_m / 1_000_000
+  tests/test_cloud_extraction.py:1127 <module>.TestSpecDrivenConfig.test_openai_reads_from_spec | attribute read | assert (extractor.cost_input_per_m, extractor.cost_output_per_m) == (2.0, 8.0)
+  tests/test_cloud_extraction.py:1142 <module>.TestSpecDrivenConfig.test_anthropic_reads_from_spec | attribute read | assert (extractor.cost_input_per_m, extractor.cost_output_per_m) == (5.0, 25.0)
+
+-- (b) input_per_m: 8
+  engine/cloud/base.py:104 <module>.CloudExtractorBase.__init__ | attribute read | self.cost_input_per_m = price.input_per_m
+  engine/core/review_spec.py:654 <module>.CloudPrice | annotated field (declared) | input_per_m: float = Field(ge=0, description="USD per 1M input tokens")
+  tests/test_cloud_extraction.py:490 <module>.TestOpenAIExtractor.test_cost_calculation | attribute read | expected_cost = price.input_per_m + price.output_per_m  # 1M each
+  tests/test_cloud_extraction.py:587 <module>.TestAnthropicExtractor.test_cost_calculation | attribute read | A_IN, A_OUT = price.input_per_m, price.output_per_m
+  tests/test_cloud_extraction.py:1122 | PLAIN TEXT | d["cloud"]["prices"] = {"openai_custom": {"input_per_m": 2.0, "output_per_m": 8.0}}
+  tests/test_cloud_extraction.py:1137 | PLAIN TEXT | d["cloud"]["prices"] = {"anthropic_custom": {"input_per_m": 5.0, "output_per_m": 25.0}}
+  tests/test_u33_cloud_max_cost.py:154 | PLAIN TEXT | old = next(l for l in text.splitlines() if l.strip().startswith(f"{a.name}: {{input_per_m"))
+  tests/test_u33_cloud_max_cost.py:155 | PLAIN TEXT | text = text.replace(old, f"    {a.name}: {{input_per_m: 1.0, output_per_m: 1.0}}")
+
+-- (b) output_per_m: 7
+  engine/cloud/base.py:105 <module>.CloudExtractorBase.__init__ | attribute read | self.cost_output_per_m = price.output_per_m
+  engine/core/review_spec.py:655 <module>.CloudPrice | annotated field (declared) | output_per_m: float = Field(ge=0, description="USD per 1M output tokens")
+  tests/test_cloud_extraction.py:490 <module>.TestOpenAIExtractor.test_cost_calculation | attribute read | expected_cost = price.input_per_m + price.output_per_m  # 1M each
+  tests/test_cloud_extraction.py:587 <module>.TestAnthropicExtractor.test_cost_calculation | attribute read | A_IN, A_OUT = price.input_per_m, price.output_per_m
+  tests/test_cloud_extraction.py:1122 | PLAIN TEXT | d["cloud"]["prices"] = {"openai_custom": {"input_per_m": 2.0, "output_per_m": 8.0}}
+  tests/test_cloud_extraction.py:1137 | PLAIN TEXT | d["cloud"]["prices"] = {"anthropic_custom": {"input_per_m": 5.0, "output_per_m": 25.0}}
+  tests/test_u33_cloud_max_cost.py:155 | PLAIN TEXT | text = text.replace(old, f"    {a.name}: {{input_per_m: 1.0, output_per_m: 1.0}}")
+
+-- (c) cache_creation_input_tokens: 1
+  engine/cloud/anthropic_extractor.py:120 <module>.AnthropicExtractor.extract_paper | hasattr() read | if hasattr(usage, "cache_creation_input_tokens"):
+
+-- (c) completion_tokens: 1
+  engine/cloud/openai_extractor.py:115 <module>.OpenAIExtractor.extract_paper | attribute read | output_tokens = usage.completion_tokens if usage else 0
+
+-- (c) completion_tokens_details: 4
+  engine/cloud/openai_extractor.py:117 <module>.OpenAIExtractor.extract_paper | hasattr() read | if usage and hasattr(usage, "completion_tokens_details"):
+  engine/cloud/openai_extractor.py:118 <module>.OpenAIExtractor.extract_paper | attribute read | details = usage.completion_tokens_details
+  engine/cloud/openai_extractor.py:99 <module>.OpenAIExtractor.extract_paper | hasattr() read | elif hasattr(response, "usage") and hasattr(response.usage, "completion_tokens_details"):
+  engine/cloud/openai_extractor.py:100 <module>.OpenAIExtractor.extract_paper | attribute read | details = response.usage.completion_tokens_details
+
+-- (c) input_tokens: 1
+  engine/cloud/anthropic_extractor.py:115 <module>.AnthropicExtractor.extract_paper | attribute read | input_tokens = usage.input_tokens if usage else 0
+
+-- (c) output_tokens: 1
+  engine/cloud/anthropic_extractor.py:116 <module>.AnthropicExtractor.extract_paper | attribute read | output_tokens = usage.output_tokens if usage else 0
+
+-- (c) prompt_tokens: 1
+  engine/cloud/openai_extractor.py:114 <module>.OpenAIExtractor.extract_paper | attribute read | input_tokens = usage.prompt_tokens if usage else 0
+
+-- (c) reasoning_tokens: 2
+  engine/cloud/openai_extractor.py:119 <module>.OpenAIExtractor.extract_paper | getattr() read | reasoning_tokens = getattr(details, "reasoning_tokens", 0) if details else 0
+  engine/cloud/openai_extractor.py:101 <module>.OpenAIExtractor.extract_paper | getattr() read | reasoning_toks = getattr(details, "reasoning_tokens", 0) if details else 0
+
+-- (c) thinking_tokens: 2
+  engine/cloud/anthropic_extractor.py:123 <module>.AnthropicExtractor.extract_paper | hasattr() read | if hasattr(usage, "thinking_tokens"):
+  engine/cloud/anthropic_extractor.py:124 <module>.AnthropicExtractor.extract_paper | attribute read | reasoning_tokens = usage.thinking_tokens or 0
+
+-- (c) usage: 5
+  engine/cloud/anthropic_extractor.py:114 <module>.AnthropicExtractor.extract_paper | attribute read | usage = response.usage
+  engine/cloud/openai_extractor.py:113 <module>.OpenAIExtractor.extract_paper | attribute read | usage = response.usage
+  engine/cloud/openai_extractor.py:99 <module>.OpenAIExtractor.extract_paper | hasattr() read | elif hasattr(response, "usage") and hasattr(response.usage, "completion_tokens_details"):
+  engine/cloud/openai_extractor.py:99 <module>.OpenAIExtractor.extract_paper | attribute read | elif hasattr(response, "usage") and hasattr(response.usage, "completion_tokens_details"):
+  engine/cloud/openai_extractor.py:100 <module>.OpenAIExtractor.extract_paper | attribute read | details = response.usage.completion_tokens_details
+
+-- (d) calls of .extract_paper in files naming a cloud transport: 22
+  engine/cloud/base.py:594 <module>.CloudExtractorBase.extract_with_completeness | receiver self | result = self.extract_paper(paper_id, parsed_text)
+  tests/test_cloud_extraction.py:461 <module>.TestOpenAIExtractor.test_extract_paper | receiver extractor | result = extractor.extract_paper(pid, "Test paper text about surgery.")
+  tests/test_cloud_extraction.py:485 <module>.TestOpenAIExtractor.test_cost_calculation | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:530 <module>.TestAnthropicExtractor.test_extract_paper | receiver extractor | result = extractor.extract_paper(pid, "Test paper text about surgery.")
+  tests/test_cloud_extraction.py:552 <module>.TestAnthropicExtractor.test_reasoning_trace_from_thinking_blocks | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:573 <module>.TestAnthropicExtractor.test_json_extracted_from_text_blocks | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:599 <module>.TestAnthropicExtractor.test_cost_calculation | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:709 <module>.TestSonnetEmptyStringNormalization.test_null_converted_to_nr | receiver extractor | result = extractor.extract_paper(pending[0]["paper_id"], "Test text.")
+  tests/test_cloud_extraction.py:741 <module>.TestSonnetEmptyStringNormalization.test_nonempty_string_unchanged | receiver extractor | result = extractor.extract_paper(pending[0]["paper_id"], "Test text.")
+  tests/test_request_capture.py:366 <module>.test_openai_request_as_sent | receiver ex | ex.extract_paper(1, "Paper text.")
+  tests/test_request_capture.py:394 <module>.test_anthropic_request_as_sent | receiver ex | ex.extract_paper(1, "Paper text.")
+  tests/test_u29_cloud_call_record.py:207 <module>.test_a_truncated_or_refused_response_is_an_error_row_with_its_detail_and_a_digest | receiver i | i.extract_paper(pids[1], i.load_parsed_text(pids[1]))
+  tests/test_u29_cloud_call_record.py:226 <module>.test_a_complete_response_is_completed_with_a_content_digest | receiver i | i.extract_paper(pids[2], text)
+  tests/test_u29_cloud_call_record.py:228 <module>.test_a_complete_response_is_completed_with_a_content_digest | receiver i | i.extract_paper(pids[2], text)
+  tests/test_u29_cloud_call_record.py:247 <module>.test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | receiver i | r = i.extract_paper(pid, text)
+  tests/test_u29_cloud_call_record.py:174 <module>.test_a_cloud_send_that_raises_still_records_its_call | receiver i | i.extract_paper(pids[0], text)
+  tests/test_u29_cloud_call_record.py:245 <module>.test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | receiver i | i.extract_paper(pid, text)
+  tests/test_u29_cloud_call_record.py:292 <module>.test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault | receiver i | i.extract_paper(pids[0], i.load_parsed_text(pids[0]))
+  tests/test_u29_cloud_call_record.py:307 <module>.test_outside_a_run_nothing_is_recorded_and_the_exception_passes | receiver i | i.extract_paper(pids[0], i.load_parsed_text(pids[0]))
+  tests/test_u32_cloud_transports_agree.py:286 <module>.test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it | receiver ex | result = ex.extract_paper(pid, "Paper text.")
+  tests/test_u40_cloud_claim_events.py:128 <module>._extract | receiver inst | result = inst.extract_paper(pid, text)
+  tests/test_u40_cloud_claim_events.py:223 <module>.test_a_refused_cloud_store_leaves_nothing_in_either_store | receiver inst | result = inst.extract_paper(pid, "Paper text the instance did not load.")
+
+-- (d) calls of .extract_with_completeness in files naming a cloud transport: 3
+  engine/cloud/anthropic_extractor.py:185 <module>.AnthropicExtractor.run | receiver self | result = self.extract_with_completeness(pid, parsed_text)
+  engine/cloud/openai_extractor.py:180 <module>.OpenAIExtractor.run | receiver self | result = self.extract_with_completeness(pid, parsed_text)
+  tests/test_completeness_guard.py:250 <module>._driver | receiver CloudExtractorBase | return CloudExtractorBase.extract_with_completeness(fake, 277, "text")
+
+-- (d) calls of .run in files naming a cloud transport: 25
+  scripts/run_cloud_extraction.py:121 <module>.run_arm | receiver extractor | extractor.run(max_papers=max_papers, max_cost_usd=max_cost)
+  tests/analysis/paper1/test_judge_cli.py:210 <module>.TestArgParsing.test_help_exits_zero | receiver judge_cli | judge_cli.run(["--help"])
+  tests/analysis/paper1/test_judge_cli.py:217 <module>.TestArgParsing.test_missing_review | receiver judge_cli | judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:225 <module>.TestArgParsing.test_unknown_input_rejected | receiver judge_cli | judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:255 <module>.TestArgParsing.test_no_pairs_csv_judges_the_full_grid | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:285 <module>.TestArgParsing.test_pairs_csv_still_works_and_warns_that_it_is_legacy | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:298 <module>.TestArgParsing.test_pass_2_raises_not_implemented | receiver judge_cli | judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:309 <module>.TestArgParsing.test_human_pairs_raises_not_implemented | receiver judge_cli | judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:333 <module>.TestDryRun.test_dry_run_skips_db_writes | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:370 <module>.TestFullFlow.test_all_succeed_writes_expected_rows | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:409 <module>.TestFullFlow.test_partial_failure | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:436 <module>.TestFullFlow.test_all_failed_exit_1 | receiver judge_cli | code = judge_cli.run([
+  tests/analysis/paper1/test_judge_cli.py:478 <module>.TestFullFlow.test_exit_zero_at_exactly_90pct | receiver judge_cli | code = judge_cli.run([
+  tests/test_cloud_extraction.py:675 <module>.TestSonnetEmptyStringNormalization.test_an_empty_value_is_refused_at_the_write_boundary | receiver extractor | stats = extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:794 <module>.TestSonnetRateLimitBackoff.test_429_triggers_30s_plus_backoff | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:840 <module>.TestSonnetRateLimitBackoff.test_429_uses_retry_after_header | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:898 <module>.TestStoreResultCrashProtection.test_openai_store_failure_continues_run | receiver extractor | stats = extractor.run(max_papers=2)
+  tests/test_cloud_extraction.py:1039 <module>.TestOpenAIRateLimitBackoff.test_429_triggers_30s_plus_backoff | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:1089 <module>.TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:923 <module>.TestStoreResultCrashProtection.test_distribution_collapse_not_caught | receiver extractor | extractor.run(max_papers=0)
+  tests/test_cloud_extraction.py:956 <module>.TestAuthErrorAbort.test_openai_401_aborts_immediately | receiver extractor | extractor.run(max_papers=2)
+  tests/test_cloud_extraction.py:985 <module>.TestAuthErrorAbort.test_anthropic_401_aborts_immediately | receiver extractor | extractor.run(max_papers=2)
+  tests/test_u27_cloud_run_faults.py:180 <module>.test_run_faults_leave_the_cloud_handlers_as_themselves.Probe.run | receiver super() | stash["stats"] = super().run(**kw)
+  tests/test_u33_cloud_max_cost.py:365 <module>.test_run_refuses_a_ceiling_that_is_not_above_zero | receiver ex | ex.run(max_cost_usd=ceiling)
+  tests/test_u33_cloud_max_cost.py:124 <module>.Seams.__init__.probe_of.Probe.run | receiver super() | stats = super().run(**kw)
+
+-- (d) calls of .send in files naming a cloud transport: 6
+  engine/cloud/anthropic_extractor.py:81 <module>.AnthropicExtractor.extract_paper | receiver self | response = self.send(paper_id, prompt)
+  engine/cloud/openai_extractor.py:83 <module>.OpenAIExtractor.extract_paper | receiver self | response = self.send(paper_id, prompt)
+  tests/test_cloud_extraction.py:200 <module>._give_reference_and_chain | receiver base | base.send(pid, "prompt text")
+  tests/test_run_manifest.py:395 <module>.test_a_cloud_call_records_the_hash_of_its_complete_payload | receiver ex | ex.send(None, "prompt text")
+  tests/test_u28_cloud_gate_and_boundary.py:118 <module>._store | receiver base | base.send(pid, "prompt text")  # U29, R800(g): the instance's own send keeps the chain
+  tests/test_u29_cloud_call_record.py:321 <module>.test_an_unreadable_response_is_an_error_row_and_raises | receiver i | i.send(pids[0], "prompt text")
+
+-- (d) calls of record_call: 19
+  engine/agents/extractor.py:948 <module>.extract_paper_with_completeness | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'model', 'finish_reason', 'raw_content', 'spans_parsed', 'fields_expected', 'missing_fields', 'thinking_present', 'thinking_chars', 'parse_branch', 'pass1_done_reason', 'pass1_prompt_eval_count', 'pass2_prompt_eval_count', 'pass1_eval_count', 'pass2_eval_count', 'extra']
+  engine/agents/extractor.py:891 <module>.extract_paper_with_completeness | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'model', 'finish_reason', 'raw_content', 'spans_parsed', 'fields_expected', 'missing_fields', 'thinking_present', 'thinking_chars', 'parse_branch', 'pass1_done_reason', 'pass1_prompt_eval_count', 'pass2_prompt_eval_count', 'pass1_eval_count', 'pass2_eval_count', 'error', 'extra']
+  engine/agents/extractor.py:921 <module>.extract_paper_with_completeness | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'model', 'finish_reason', 'raw_content', 'spans_parsed', 'fields_expected', 'missing_fields', 'thinking_present', 'thinking_chars', 'parse_branch', 'pass1_done_reason', 'pass1_prompt_eval_count', 'pass2_prompt_eval_count', 'pass1_eval_count', 'pass2_eval_count', 'error', 'extra']
+  engine/cloud/base.py:197 <module>.CloudExtractorBase.send.record | receiver rm | keywords ['outcome', 'outcome_detail']
+  engine/cloud/base.py:599 <module>.CloudExtractorBase.extract_with_completeness | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'model', 'finish_reason', 'raw_content', 'spans_parsed', 'fields_expected', 'missing_fields', 'salvage', 'input_tokens', 'output_tokens', 'reasoning_tokens']
+  engine/core/extraction_events.py:729 <module>.write_extraction_events | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'model', 'finish_reason', 'pass1_done_reason', 'pass1_prompt_eval_count', 'error', 'extra']
+  engine/core/run_manifest.py:1220 <module>.record_active_ollama_call | receiver (bare name) | keywords ['outcome', 'outcome_detail', 'request_hash']
+  tests/migrations/test_022_run_kinds_and_audit_tables.py:426 <module>.test_T6_record_call_on_a_fixture_writes_outcome_completed | receiver rm | keywords ['outcome']
+  tests/test_completeness_guard.py:180 <module>.test_telemetry_records_a_call | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'model', 'finish_reason', 'raw_content', 'spans_parsed', 'fields_expected', 'missing_fields', 'salvage', 'input_tokens', 'output_tokens', 'reasoning_tokens']
+  tests/test_completeness_guard.py:205 <module>.test_telemetry_truncates_a_huge_response_and_says_so | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'raw_content']
+  tests/test_completeness_guard.py:199 <module>.test_telemetry_appends_one_line_per_attempt | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome']
+  tests/test_completeness_guard.py:214 <module>.test_telemetry_never_raises_on_a_bad_path | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome']
+  tests/test_exporters.py:497 <module>.run_db | receiver rm | keywords ['outcome']
+  tests/test_presented_context.py:447 <module>.test_T8_cloud_send_still_computes_its_own_hash_unaffected | receiver rm | keywords ['outcome']
+  tests/test_thinking_channel.py:195 <module>.test_telemetry_schema_is_v3_and_carries_the_thinking_fields | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'thinking_present', 'thinking_chars', 'parse_branch']
+  tests/test_thinking_channel.py:206 <module>.test_telemetry_thinking_fields_default_to_none_for_cloud_arms | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome']
+  tests/test_thinking_channel.py:222 <module>.test_telemetry_records_pass1_done_reason_and_prompt_eval_counts | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'finish_reason', 'pass1_done_reason', 'pass1_prompt_eval_count', 'pass2_prompt_eval_count']
+  tests/test_thinking_channel.py:262 <module>.test_telemetry_v3_fields_default_to_none_and_v2_rows_stay_readable | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome']
+  tests/test_thinking_channel.py:248 <module>.test_telemetry_records_each_passs_eval_count_under_schema_v4.one_attempt | receiver (bare name) | keywords ['arm', 'paper_id', 'attempt', 'outcome', 'pass1_eval_count', 'pass2_eval_count']
+
+-- (e) SQL text naming a cost or token column: 9
+  analysis/eval/parse01/sweep.py:114 <module>.main | ['SELECT'] | tables ['cloud_extractions'] | columns ['input_tokens']
+  analysis/paper1/spanloss_autopsy.py:137 <module>.load_extractions | ['SELECT'] | tables ['cloud_extractions', 'cloud_evidence_spans'] | columns ['input_tokens', 'output_tokens', 'reasoning_tokens']
+  engine/cloud/base.py:504 <module>.CloudExtractorBase.store_result | ['INSERT'] | tables ['cloud_extractions'] | columns ['cost_usd', 'input_tokens', 'output_tokens', 'reasoning_tokens']
+  engine/cloud/base.py:658 <module>.CloudExtractorBase.get_progress | ['SELECT'] SUM | tables ['cloud_extractions'] | columns ['cost_usd']
+  engine/cloud/schema.py:5 <module> | ['CREATE'] | tables ['cloud_extractions', 'cloud_evidence_spans'] | columns ['cost_usd', 'input_tokens', 'output_tokens', 'reasoning_tokens']
+  tests/_corpus_fixture.py:49 <module> | ['CREATE'] | tables ['cloud_extractions', 'extractions'] | columns ['cost_usd']
+  tests/_corpus_fixture.py:124 <module>.build_fixture | ['INSERT'] | tables ['cloud_extractions'] | columns ['cost_usd']
+  tests/test_migration_018_cloud_shape.py:26 <module> | ['CREATE'] | tables ['cloud_extractions', 'cloud_evidence_spans'] | columns ['cost_usd', 'input_tokens', 'output_tokens', 'reasoning_tokens']
+  tests/test_u33_cloud_max_cost.py:239 <module>._stored | ['SELECT'] | tables ['cloud_extractions'] | columns ['cost_usd']
+
+-- (f') test files holding max_cost (text): 1
+  tests/test_u33_cloud_max_cost.py | lines [212, 217, 261, 365, 431]
+
+-- (f) tests with an assert on a cost: 16
+  tests/test_cloud_extraction.py:221 test_tables_have_expected_columns
+      :236 assert 'cost_usd' in ext_cols
+  tests/test_cloud_extraction.py:371 test_store_result_atomic
+      :402 assert row['cost_usd'] == 0.001
+  tests/test_cloud_extraction.py:412 test_get_progress
+      :419 assert 'total_cost_usd' in progress
+  tests/test_cloud_extraction.py:472 test_cost_calculation
+      :491 assert abs(result['cost_usd'] - expected_cost) < 0.01
+  tests/test_cloud_extraction.py:582 test_cost_calculation
+      :604 assert abs(result['cost_usd'] - expected_cost) < 0.01
+  tests/test_cloud_extraction.py:1116 test_openai_reads_from_spec
+      :1127 assert (extractor.cost_input_per_m, extractor.cost_output_per_m) == (2.0, 8.0)
+  tests/test_cloud_extraction.py:1131 test_anthropic_reads_from_spec
+      :1142 assert (extractor.cost_input_per_m, extractor.cost_output_per_m) == (5.0, 25.0)
+  tests/test_corpus_authority.py:201 test_cloud_get_progress_counts_the_corpus_from_the_axis
+      :210 assert progress['total_cost_usd'] == PREPATCH_CLOUD_PROGRESS['total_cost_usd']
+  tests/test_u33_cloud_max_cost.py:261 test_max_cost_counts_every_paid_attempt
+      :271 assert stats['paid_cost'] == seams.calls(provider) * CALL_COST == 2.0
+      :275 assert stats['failed'] == 0 and stats['extracted'] == 0 and (stats['total_cost'] == 0.0)
+  tests/test_u33_cloud_max_cost.py:285 test_a_complete_result_that_passes_the_ceiling_is_stored_and_the_run_then_stops
+      :293 assert stats['paid_cost'] == 2 * CALL_COST and stats['total_cost'] == CALL_COST
+  tests/test_u33_cloud_max_cost.py:301 test_a_response_the_store_refuses_is_paid_for_and_stops_the_run
+      :311 assert stats['paid_cost'] == 2 * CALL_COST and stats['total_cost'] == 0.0
+  tests/test_u33_cloud_max_cost.py:319 test_a_truncated_refused_or_unparsed_response_counts_as_an_incomplete_one_does
+      :326 assert stats['paid_cost'] == 2 * CALL_COST and stats['calls_returned'] == 2
+  tests/test_u33_cloud_max_cost.py:337 test_a_raised_call_is_counted_and_not_priced
+      :348 assert stats['paid_cost'] == seams.returned[provider] * CALL_COST
+  tests/test_u33_cloud_max_cost.py:397 test_the_report_line_is_printed_when_run_returns
+      :403 assert (stats['paid_cost'], stats['calls_returned'], stats['calls_raised']) == (2.0, 2, 0)
+  tests/test_u33_cloud_max_cost.py:430 test_with_no_ceiling_every_paper_is_reached_and_stored_as_before
+      :438 assert (stats['extracted'], stats['failed'], stats['total_cost']) == (3, 0, 3.0)
+  tests/test_u33_cloud_max_cost.py:456 test_the_progress_line_names_its_figure_as_the_stored_extractions_cost
+      :465 assert line.endswith('$2.00 cost of stored extractions (not total spend)')
+
+-- (g) --max-cost / max_cost outside the four trees: 6
+  CLAUDE.md:606 | PYTHONPATH=. python scripts/run_cloud_extraction.py --review surgical_autonomy --arm <arm_name> [<arm_name>] --max-cost 25.00
+  docs/architecture/modules.md:438 | | `run_cloud_extraction.py` | Cloud concordance arms | `--arm`, `--max-cost`, `--progress`, `--dry-run` |
+  docs/architecture/pipeline.md:253 | **Cost tracking:** Per-extraction `cost_usd` = (input_tokens × rate / 1M) + (output_tokens × rate / 1M). Batch runs accept `--max-cost` to cap total spend
+  docs/architecture/pipeline.md:257 | PYTHONPATH=. python scripts/run_cloud_extraction.py --arm both --max-cost 25.00
+  docs/inventory/entry_points.json:6458 | "--max-cost"
+  docs/inventory/entry_points.md:141 | | `scripts/run_cloud_extraction.py` | `--review` required; `--arm`=None; `--spec`=None; `--db`=None; `--max-papers`=None; `--max-cost`=None; `--progress`; `--dry-run` | d
+
+== counts
+(a) cost_usd: 40
+(a) max_cost: 6
+(a) max_cost_usd: 8
+(a) total_cost: 14
+(a) total_cost_usd: 6
+(b) cost_input_per_m: 5
+(b) cost_output_per_m: 5
+(b) input_per_m: 8
+(b) output_per_m: 7
+(c) cache_creation_input_tokens: 1
+(c) completion_tokens: 1
+(c) completion_tokens_details: 4
+(c) input_tokens: 1
+(c) output_tokens: 1
+(c) prompt_tokens: 1
+(c) reasoning_tokens: 2
+(c) thinking_tokens: 2
+(c) usage: 5
+(d) calls of .extract_paper in files naming a cloud transport: 22
+(d) calls of .extract_with_completeness in files naming a cloud transport: 3
+(d) calls of .run in files naming a cloud transport: 25
+(d) calls of .send in files naming a cloud transport: 6
+(d) calls of record_call: 19
+(e) SQL text naming a cost or token column: 9
+(f') test files holding max_cost (text): 1
+(f) tests with an assert on a cost: 16
+(g) --max-cost / max_cost outside the four trees: 6

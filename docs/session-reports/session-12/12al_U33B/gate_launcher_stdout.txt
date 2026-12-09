@@ -1,0 +1,17 @@
+Running as unit: gate-12al_u33b.service; invocation ID: 9cb5c1658e3147dbb21198e7d8c1bb56
+2026-12-09T07:58:18.186301163Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12al_u33b --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12al-u33b/gate_u33b/run_gate.sh /home/ankitsarin/scratch/12al-u33b/gate_u33b 12al_u33b docs/session-reports/session-12/12ak_close/collected_ids_12ak_close.txt docs/session-reports/session-12/12ak_close/durations_12ak_u32b.txt 
+● gate-12al_u33b.service - /usr/bin/bash /home/ankitsarin/scratch/12al-u33b/gate_u33b/run_gate.sh /home/ankitsarin/scratch/12al-u33b/gate_u33b 12al_u33b docs/session-reports/session-12/12ak_close/collected_ids_12ak_close.txt docs/session-reports/session-12/12ak_close/durations_12ak_u32b.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12al_u33b.service; transient)
+  Transient: yes
+     Active: active (running) since Wed 2026-12-09 07:58:18 UTC; 6ms ago
+   Main PID: 1251386 (bash)
+      Tasks: 2 (limit: 153552)
+     Memory: 2.0M (peak: 2.0M)
+        CPU: 5ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12al_u33b.service
+             ├─1251386 /usr/bin/bash /home/ankitsarin/scratch/12al-u33b/gate_u33b/run_gate.sh /home/ankitsarin/scratch/12al-u33b/gate_u33b 12al_u33b docs/session-reports/session-12/12ak_close/collected_ids_12ak_close.txt docs/session-reports/session-12/12ak_close/durations_12ak_u32b.txt
+             └─1251396 /usr/bin/bash /home/ankitsarin/scratch/12al-u33b/gate_u33b/run_gate.sh /home/ankitsarin/scratch/12al-u33b/gate_u33b 12al_u33b docs/session-reports/session-12/12ak_close/collected_ids_12ak_close.txt docs/session-reports/session-12/12ak_close/durations_12ak_u32b.txt
+
+Dec 09 07:58:18 spark-59e4 systemd[2837]: Started gate-12al_u33b.service - /usr/bin/bash /home/ankitsarin/scratch/12al-u33b/gate_u33b/run_gate.sh /home/ankitsarin/scratch/12al-u33b/gate_u33b 12al_u33b docs/session-reports/session-12/12ak_close/collected_ids_12ak_close.txt docs/session-reports/session-12/12ak_close/durations_12ak_u32b.txt.
+Linger=yes

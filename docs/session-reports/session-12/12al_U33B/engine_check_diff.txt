@@ -1,0 +1,13 @@
+35c35,36
+<     ok(outside(o, cls, "run") == outside(n, cls, "run"), f"{p}: every line outside {cls}.run is HEAD's (the diff lies inside run())")
+---
+>     oo, nn = outside(o, cls, "run"), outside(n, cls, "run"); imp = [l for l in nn if l not in oo]
+>     ok(imp == ["    CostCeilingReached,"] and [l for l in nn if l not in imp] == oo, f"{p}: outside {cls}.run, HEAD's lines kept in order and one line added, the import of CostCeilingReached from engine.cloud.base (R844(c))")
+44c45
+< ok(len(sn) == len(so) + 2 and [l for l in sn if l not in extra] == so and all("self.calls_raised += 1" in l for l in extra), f"base.py send: HEAD's lines kept in order, two lines added, each the raised count: {[l.strip()[:60] for l in extra]}")
+---
+> ok(len(sn) == len(so) + 3 and [l for l in sn if l not in extra] == so and all("self.calls_raised += 1" in l for l in extra), f"base.py send: HEAD's lines kept in order, three lines added (R844(d)), each the raised count: {[l.strip()[:60] for l in extra]}")
+51c52
+< dd = [l for l in run("git", "diff", "--cached", "-U0", "--", DOC).split("\n") if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+---
+> dd = [l for l in run("git", "diff", "--cached", "-U0", "--", DOC).split("\n") if l[:1] in ("+", "-") and not l.startswith(("+++", "---"))]

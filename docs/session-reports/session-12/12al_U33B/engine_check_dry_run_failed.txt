@@ -1,0 +1,26 @@
+PASS staged set is exactly the nine files: [('A', 'tests/test_u33_cloud_max_cost.py'), ('M', 'docs/architecture/pipeline.md'), ('M', 'docs/inventory/entry_points.json'), ('M', 'docs/inventory/entry_points.md'), ('M', 'engine/cloud/anthropic_extractor.py'), ('M', 'engine/cloud/base.py'), ('M', 'engine/cloud/openai_extractor.py'), ('M', 'engine/core/extraction_telemetry.py'), ('M', 'scripts/run_cloud_extraction.py')]
+PASS nothing unstaged, nothing untracked
+numstat:
+1	1	docs/architecture/pipeline.md
+16	16	docs/inventory/entry_points.json
+2	2	docs/inventory/entry_points.md
+137	116	engine/cloud/anthropic_extractor.py
+85	1	engine/cloud/base.py
+132	111	engine/cloud/openai_extractor.py
+4	1	engine/core/extraction_telemetry.py
+17	3	scripts/run_cloud_extraction.py
+467	0	tests/test_u33_cloud_max_cost.py
+PASS engine/cloud/openai_extractor.py: every line outside OpenAIExtractor.run is HEAD's (the diff lies inside run())
+PASS engine/cloud/openai_extractor.py: same functions; extract_paper, read_response, request_payload and the rest source-identical
+PASS engine/cloud/anthropic_extractor.py: every line outside AnthropicExtractor.run is HEAD's (the diff lies inside run())
+PASS engine/cloud/anthropic_extractor.py: same functions; extract_paper, read_response, request_payload and the rest source-identical
+PASS base.py: the functions that changed are ['CloudExtractorBase.extract_with_completeness', 'CloudExtractorBase.send'] and no other (parse_response_to_spans, store_result, get_progress, request_payload, build_prompt untouched)
+  base.py functions added: ['CloudExtractorBase.begin_cost_accounting', 'CloudExtractorBase.cost_ceiling_passed', 'CloudExtractorBase.finish_cost_accounting', 'CloudExtractorBase.stop_at_cost_ceiling', 'CostCeilingReached.__init__']
+PASS base.py: the functions added are the new exception's and the four cost-accounting methods
+PASS base.py send: HEAD's lines kept in order, two lines added, each the raised count: ['self.calls_raised += 1  # U33 (R843(b)(2)): counted, not pri', 'self.calls_raised += 1  # U33 (R843(b)(2)): an interrupted c']
+  base.py '−' lines (1):
+    -                    "incomplete_retry" if attempt < max_attempts else "incomplete_exhausted"
+PASS extraction_telemetry.py: only record_call's docstring changed; its body and SCHEMA_VERSION are HEAD's
+FAIL pipeline.md: one line replaced (3 changed lines)
+PASS no migration and no schema file staged
+RESULT: FAIL (1)

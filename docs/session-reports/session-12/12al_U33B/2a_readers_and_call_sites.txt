@@ -1,0 +1,34 @@
+# 12al-U33B step 2a — telemetry-outcome readers (I3) and call sites of extract_with_completeness (I4), read at HEAD 6729814 before any edit
+# (commands: grep -rn over engine/ scripts/ analysis/ tests/ for the outcome tokens, 'extraction_calls', 'read_calls', '["outcome"]', 'extract_with_completeness')
+
+I3 — readers of a telemetry row's outcome, each with what it does on a token it does not know
+engine/core/extraction_telemetry.py:141 read_calls — returns every row as a dict; reads no outcome; an unknown token passes through. Called by tests only.
+engine/, scripts/ — no other reader of the telemetry file or of a row's outcome.
+analysis/eval/analyze_prime01.py:48 — builds the file's path and records whether it exists ("telemetry_file_exists"); reads no row.
+tests/test_citation_record.py:281 — {r["paper_id"]: r for r in rows if r["outcome"] == "stored"}: a row with any other token is left out; local path.
+tests/test_completeness_guard.py:191, :261, :274, :297 — exact tokens of its own scenarios (a stand-in with no ceiling): incomplete_retry, stored, incomplete_exhausted.
+tests/test_duplicate_on_pass1_attempt_2.py:171, :219–220, :241–242; tests/test_elicitation_pipeline.py:462; tests/test_floor_and_stored_attempt.py:288;
+  tests/test_extraction_events.py:287; tests/test_thinking_channel.py:265 — the local path's rows, exact tokens of their own scenarios; none is a cloud run with a ceiling.
+The module's rule for a new outcome token: none stated. record_call takes `outcome: str` and writes it as given (no closed set, no check).
+  Its docstring (:74–75) lists six tokens; two more are already written at HEAD without being in that list and without a version change:
+  "below_floor" (engine/agents/extractor.py:893) and "input_exceeds_context" (engine/core/extraction_events.py:101, :730).
+  SCHEMA_VERSION ("extraction-telemetry-4", :31) has moved for new KEYS only (its comments: schema -2, -3 "additive", -4 "additive").
+  Followed: incomplete_ceiling joins the docstring's list; SCHEMA_VERSION is unchanged.
+I3 holds.
+
+I4 — every call of extract_with_completeness, classed
+engine/cloud/openai_extractor.py:180 — run(), the outer loop: the caller U33 changes.
+engine/cloud/anthropic_extractor.py:185 — run(), the outer loop: the caller U33 changes.
+tests/test_completeness_guard.py:250 — CloudExtractorBase.extract_with_completeness(fake, 277, "text") on _FakeCloud (:228), a stand-in that is not a
+  CloudExtractorBase, has no ceiling attribute and whose results carry no cost_usd. Its four tests assert a re-ask after an incomplete attempt and
+  exhaustion with no ceiling, which R843(b)(3) keeps ("With no ceiling nothing of this is reached"). Consequence for the edit: the function reads
+  the paid figure, the count and the ceiling with defaults, so it runs on that stand-in unchanged.
+engine/agents/extractor.py:827 and the two transports' comments (:184, :189) — text that names the function; not calls.
+I4 holds.
+
+Text lines that state what --max-cost counts or that the progress figure is what was spent (docs/architecture/, tests' comments and docstrings; CLAUDE.md read, not edited)
+docs/architecture/pipeline.md:253 "Batch runs accept `--max-cost` to cap total spend" — false after R843(b) as worded; replaced by the brief's sentence (2d).
+docs/architecture/pipeline.md:257 "--arm both --max-cost 25.00" — states nothing of what the flag counts; "--arm both" is stale (HK-ARCH's; left).
+docs/architecture/modules.md:438 — names the flag only; true.
+CLAUDE.md:606 — names the flag in a command line only; true; not edited.
+tests/ — no comment or docstring states what --max-cost counts or that the progress figure is what was spent (grep 'max-cost|max_cost|spent' over tests/*.py: the only hits for "spent" are about attempts).

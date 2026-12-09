@@ -1,0 +1,216 @@
+fixed usage per returned call: 1000000 input tokens, 0 output tokens; scratch prices 1.0 / 1.0 per million for both cloud arms; so each call that returns costs $1.00 by each transport's formula. MAX_COMPLETENESS_ATTEMPTS = 3; the outer loop is range(3).
+
+=== PART 1 — the scenarios through both transports (FAKE)
+
+--- S1 every paper complete at its first attempt: 3 papers pending, --max-cost 1.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [openai] calls made 2 (returned 2, raised 0); run_calls rows [('completed', 2)]; error details []
+  [openai] paid = sum of cost over every call that returned: $2.00
+  [openai] run() returned extracted 2, failed 0, total_cost 2.0
+  [openai] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0)]; SUM(cost_usd) 2.0; get_progress total_cost_usd 2.0
+  [openai] papers reached 2 of 3; printed: ['Cost ceiling $1.50 exceeded — stopping']; sleeps asked for in this case []
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [anthropic] calls made 2 (returned 2, raised 0); run_calls rows [('completed', 2)]; error details []
+  [anthropic] paid = sum of cost over every call that returned: $2.00
+  [anthropic] run() returned extracted 2, failed 0, total_cost 2.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0)]; SUM(cost_usd) 2.0; get_progress total_cost_usd 2.0
+  [anthropic] papers reached 2 of 3; printed: ['Cost ceiling $1.50 exceeded — stopping']; sleeps asked for in this case []
+
+--- S2 every attempt incomplete, to exhaustion: 3 papers pending, --max-cost 1.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [openai] calls made 9 (returned 9, raised 0); run_calls rows [('completed', 9)]; error details []
+  [openai] paid = sum of cost over every call that returned: $9.00
+  [openai] run() returned extracted 0, failed 3, total_cost 0.0
+  [openai] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [openai] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [anthropic] calls made 9 (returned 9, raised 0); run_calls rows [('completed', 9)]; error details []
+  [anthropic] paid = sum of cost over every call that returned: $9.00
+  [anthropic] run() returned extracted 0, failed 3, total_cost 0.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [anthropic] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+
+--- S3 incomplete, then complete: 4 papers pending, --max-cost 2.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 2.5}]; left run_arm: None
+  [openai] calls made 6 (returned 6, raised 0); run_calls rows [('completed', 6)]; error details []
+  [openai] paid = sum of cost over every call that returned: $6.00
+  [openai] run() returned extracted 3, failed 0, total_cost 3.0
+  [openai] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0), (3, 1.0)]; SUM(cost_usd) 3.0; get_progress total_cost_usd 3.0
+  [openai] papers reached 3 of 4; printed: ['Cost ceiling $2.50 exceeded — stopping']; sleeps asked for in this case []
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 2.5}]; left run_arm: None
+  [anthropic] calls made 6 (returned 6, raised 0); run_calls rows [('completed', 6)]; error details []
+  [anthropic] paid = sum of cost over every call that returned: $6.00
+  [anthropic] run() returned extracted 3, failed 0, total_cost 3.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0), (3, 1.0)]; SUM(cost_usd) 3.0; get_progress total_cost_usd 3.0
+  [anthropic] papers reached 3 of 4; printed: ['Cost ceiling $2.50 exceeded — stopping']; sleeps asked for in this case []
+
+--- S4 a generic error, then complete: 3 papers pending, --max-cost 1.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [openai] calls made 4 (returned 2, raised 2); run_calls rows [('completed', 2), ('error', 2)]; error details ['RuntimeError: generic provider error (fake)']
+  [openai] paid = sum of cost over every call that returned: $2.00 (+ 2 raised call(s) of unknown cost)
+  [openai] run() returned extracted 2, failed 0, total_cost 2.0
+  [openai] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0)]; SUM(cost_usd) 2.0; get_progress total_cost_usd 2.0
+  [openai] papers reached 2 of 3; printed: ['Cost ceiling $1.50 exceeded — stopping']; sleeps asked for in this case [2, 2]
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [anthropic] calls made 4 (returned 2, raised 2); run_calls rows [('completed', 2), ('error', 2)]; error details ['RuntimeError: generic provider error (fake)']
+  [anthropic] paid = sum of cost over every call that returned: $2.00 (+ 2 raised call(s) of unknown cost)
+  [anthropic] run() returned extracted 2, failed 0, total_cost 2.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0)]; SUM(cost_usd) 2.0; get_progress total_cost_usd 2.0
+  [anthropic] papers reached 2 of 3; printed: ['Cost ceiling $1.50 exceeded — stopping']; sleeps asked for in this case [2, 2]
+
+--- S5 a rate-limit error (no retry-after), then complete: 3 papers pending, --max-cost 1.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [openai] calls made 4 (returned 2, raised 2); run_calls rows [('completed', 2), ('error', 2)]; error details ['RateLimitError: rate limited (fake)']
+  [openai] paid = sum of cost over every call that returned: $2.00 (+ 2 raised call(s) of unknown cost)
+  [openai] run() returned extracted 2, failed 0, total_cost 2.0
+  [openai] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0)]; SUM(cost_usd) 2.0; get_progress total_cost_usd 2.0
+  [openai] papers reached 2 of 3; printed: ['Cost ceiling $1.50 exceeded — stopping']; sleeps asked for in this case [30, 30]
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [anthropic] calls made 4 (returned 2, raised 2); run_calls rows [('completed', 2), ('error', 2)]; error details ['RateLimitError: rate limited (fake)']
+  [anthropic] paid = sum of cost over every call that returned: $2.00 (+ 2 raised call(s) of unknown cost)
+  [anthropic] run() returned extracted 2, failed 0, total_cost 2.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0)]; SUM(cost_usd) 2.0; get_progress total_cost_usd 2.0
+  [anthropic] papers reached 2 of 3; printed: ['Cost ceiling $1.50 exceeded — stopping']; sleeps asked for in this case [30, 30]
+
+--- S6a every response truncated: 3 papers pending, --max-cost 1.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [openai] calls made 9 (returned 9, raised 0); run_calls rows [('error', 9)]; error details ['truncated: finish_reason=length']
+  [openai] paid = sum of cost over every call that returned: $9.00
+  [openai] run() returned extracted 0, failed 3, total_cost 0.0
+  [openai] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [openai] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [anthropic] calls made 9 (returned 9, raised 0); run_calls rows [('error', 9)]; error details ['truncated: stop_reason=max_tokens']
+  [anthropic] paid = sum of cost over every call that returned: $9.00
+  [anthropic] run() returned extracted 0, failed 3, total_cost 0.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [anthropic] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+
+--- S6b every response refused: 3 papers pending, --max-cost 1.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [openai] calls made 9 (returned 9, raised 0); run_calls rows [('error', 9)]; error details ['refused: finish_reason=content_filter']
+  [openai] paid = sum of cost over every call that returned: $9.00
+  [openai] run() returned extracted 0, failed 3, total_cost 0.0
+  [openai] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [openai] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [anthropic] calls made 9 (returned 9, raised 0); run_calls rows [('error', 9)]; error details ['refused: stop_reason=refusal']
+  [anthropic] paid = sum of cost over every call that returned: $9.00
+  [anthropic] run() returned extracted 0, failed 3, total_cost 0.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [anthropic] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+
+--- S7 every response not JSON: 3 papers pending, --max-cost 1.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [openai] calls made 9 (returned 9, raised 0); run_calls rows [('completed', 9)]; error details []
+  [openai] paid = sum of cost over every call that returned: $9.00
+  [openai] run() returned extracted 0, failed 3, total_cost 0.0
+  [openai] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [openai] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [anthropic] calls made 9 (returned 9, raised 0); run_calls rows [('completed', 9)]; error details []
+  [anthropic] paid = sum of cost over every call that returned: $9.00
+  [anthropic] run() returned extracted 0, failed 3, total_cost 0.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [anthropic] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+
+--- S8 complete response the store refuses (an empty value): 3 papers pending, --max-cost 1.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [openai] calls made 3 (returned 3, raised 0); run_calls rows [('completed', 3)]; error details []
+  [openai] paid = sum of cost over every call that returned: $3.00
+  [openai] run() returned extracted 0, failed 3, total_cost 0.0
+  [openai] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [openai] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 1.5}]; left run_arm: None
+  [anthropic] calls made 3 (returned 3, raised 0); run_calls rows [('completed', 3)]; error details []
+  [anthropic] paid = sum of cost over every call that returned: $3.00
+  [anthropic] run() returned extracted 0, failed 3, total_cost 0.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) []; SUM(cost_usd) 0; get_progress total_cost_usd 0
+  [anthropic] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+
+--- S9 a ceiling of 0, every paper complete: 3 papers pending, --max-cost 0.0
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 0.0}]; left run_arm: None
+  [openai] calls made 3 (returned 3, raised 0); run_calls rows [('completed', 3)]; error details []
+  [openai] paid = sum of cost over every call that returned: $3.00
+  [openai] run() returned extracted 3, failed 0, total_cost 3.0
+  [openai] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0), (3, 1.0)]; SUM(cost_usd) 3.0; get_progress total_cost_usd 3.0
+  [openai] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 0.0}]; left run_arm: None
+  [anthropic] calls made 3 (returned 3, raised 0); run_calls rows [('completed', 3)]; error details []
+  [anthropic] paid = sum of cost over every call that returned: $3.00
+  [anthropic] run() returned extracted 3, failed 0, total_cost 3.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) [(1, 1.0), (2, 1.0), (3, 1.0)]; SUM(cost_usd) 3.0; get_progress total_cost_usd 3.0
+  [anthropic] papers reached 3 of 3; printed: no Cost-ceiling line; sleeps asked for in this case []
+
+--- S10 two papers, the first alone passes the ceiling: 2 papers pending, --max-cost 0.5
+  [openai] run() was given [{'max_papers': None, 'max_cost_usd': 0.5}]; left run_arm: None
+  [openai] calls made 1 (returned 1, raised 0); run_calls rows [('completed', 1)]; error details []
+  [openai] paid = sum of cost over every call that returned: $1.00
+  [openai] run() returned extracted 1, failed 0, total_cost 1.0
+  [openai] cloud_extractions rows (paper, cost_usd) [(1, 1.0)]; SUM(cost_usd) 1.0; get_progress total_cost_usd 1.0
+  [openai] papers reached 1 of 2; printed: ['Cost ceiling $0.50 exceeded — stopping']; sleeps asked for in this case []
+  [anthropic] run() was given [{'max_papers': None, 'max_cost_usd': 0.5}]; left run_arm: None
+  [anthropic] calls made 1 (returned 1, raised 0); run_calls rows [('completed', 1)]; error details []
+  [anthropic] paid = sum of cost over every call that returned: $1.00
+  [anthropic] run() returned extracted 1, failed 0, total_cost 1.0
+  [anthropic] cloud_extractions rows (paper, cost_usd) [(1, 1.0)]; SUM(cost_usd) 1.0; get_progress total_cost_usd 1.0
+  [anthropic] papers reached 1 of 2; printed: ['Cost ceiling $0.50 exceeded — stopping']; sleeps asked for in this case []
+
+--- S11a one arm run twice on one database (4 papers, every call complete, --max-cost 1.5 both times)
+  [openai] invocation 1: calls 2, paid $2.00; run() returned total_cost 2.0, extracted 2; SUM(cost_usd) on the database now 2.0; printed ['Cost ceiling $1.50 exceeded — stopping']
+  [openai] invocation 2: calls 2, paid $2.00; run() returned total_cost 2.0, extracted 2; SUM(cost_usd) on the database now 4.0; printed ['Cost ceiling $1.50 exceeded — stopping']
+  [anthropic] invocation 1: calls 2, paid $2.00; run() returned total_cost 2.0, extracted 2; SUM(cost_usd) on the database now 2.0; printed ['Cost ceiling $1.50 exceeded — stopping']
+  [anthropic] invocation 2: calls 2, paid $2.00; run() returned total_cost 2.0, extracted 2; SUM(cost_usd) on the database now 4.0; printed ['Cost ceiling $1.50 exceeded — stopping']
+
+--- S11b two arms in one invocation (run_arm once per arm with the same --max-cost 1.5, as main()'s loop calls it; 3 papers, every call complete)
+  [openai] arm openai_o4_mini_2025_04_16_high: calls 2, paid $2.00; run() returned total_cost 2.0; papers reached 2 of 3; printed ['Cost ceiling $1.50 exceeded — stopping']
+  [anthropic] arm anthropic_claude_sonnet_4_6: calls 2, paid $2.00; run() returned total_cost 2.0; papers reached 2 of 3; printed ['Cost ceiling $1.50 exceeded — stopping']
+  the invocation's paid total over both arms: $4.00 against one --max-cost of 1.5
+
+=== PART 2 — scenario by transport
+scenario | transport | paid (returned calls) | raised calls | counted (stats.total_cost) | stored papers | papers reached / pending | Cost-ceiling line printed
+S1 | openai | $2.00 | 0 | 2.0 | 2 | 2 / 3 | True
+S1 | anthropic | $2.00 | 0 | 2.0 | 2 | 2 / 3 | True
+S2 | openai | $9.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S2 | anthropic | $9.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S3 | openai | $6.00 | 0 | 3.0 | 3 | 3 / 4 | True
+S3 | anthropic | $6.00 | 0 | 3.0 | 3 | 3 / 4 | True
+S4 | openai | $2.00 | 2 | 2.0 | 2 | 2 / 3 | True
+S4 | anthropic | $2.00 | 2 | 2.0 | 2 | 2 / 3 | True
+S5 | openai | $2.00 | 2 | 2.0 | 2 | 2 / 3 | True
+S5 | anthropic | $2.00 | 2 | 2.0 | 2 | 2 / 3 | True
+S6a | openai | $9.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S6a | anthropic | $9.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S6b | openai | $9.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S6b | anthropic | $9.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S7 | openai | $9.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S7 | anthropic | $9.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S8 | openai | $3.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S8 | anthropic | $3.00 | 0 | 0.0 | 0 | 3 / 3 | False
+S9 | openai | $3.00 | 0 | 3.0 | 3 | 3 / 3 | False
+S9 | anthropic | $3.00 | 0 | 3.0 | 3 | 3 / 3 | False
+S10 | openai | $1.00 | 0 | 1.0 | 1 | 1 / 2 | True
+S10 | anthropic | $1.00 | 0 | 1.0 | 1 | 1 / 2 | True
+S11a.1 | openai | $2.00 | 0 | 2.0 | 2 | 2 / 4 | True
+S11a.2 | openai | $2.00 | 0 | 2.0 | 4 | 4 / 4 | True
+S11a.1 | anthropic | $2.00 | 0 | 2.0 | 2 | 2 / 4 | True
+S11a.2 | anthropic | $2.00 | 0 | 2.0 | 4 | 4 / 4 | True
+S11b | openai | $2.00 | 0 | 2.0 | 2 | 2 / 3 | True
+S11b | anthropic | $2.00 | 0 | 2.0 | 2 | 2 / 3 | True
+
+=== PART 3 — the acceptance test's two statements at HEAD, for S2 (every response incomplete, at a fixed cost)
+  [openai] 'the run stops once paid cost passes the ceiling': False — paid $9.00 against a ceiling of 1.5, papers reached 3 of 3, Cost-ceiling line printed False
+  [openai] 'the reported total equals the sum over every call made': False — reported 0.0, sum over every call made $9.00
+  [anthropic] 'the run stops once paid cost passes the ceiling': False — paid $9.00 against a ceiling of 1.5, papers reached 3 of 3, Cost-ceiling line printed False
+  [anthropic] 'the reported total equals the sum over every call made': False — reported 0.0, sum over every call made $9.00
+
+=== the record
+fake constructions: openai 14, anthropic 14; keyword sets [('api_key', 'max_retries')]
+provider calls: returned {'openai': 61, 'anthropic': 61}, raised {'openai': 4, 'anthropic': 4}; httpx sends 0; socket connects 0
+sleeps: time.sleep was replaced for the whole probe; it was asked 8 time(s) for [2, 30] seconds and waited for none
+the real SDK classes were never constructed: openai.OpenAI is the real class outside each case: True; anthropic.Anthropic: True; every construction above was of a fake (each case patches both module attributes)
+
+=== the window
+probe started 2026-12-09T07:14:53Z, ended 2026-12-09T07:15:12Z (UTC); stderr held the progress reporter's summaries only (0 tracebacks)
+journalctl -u ollama --utc --since '2026-12-09 07:14:53' --until '2026-12-09 07:15:13':
+-- No entries --

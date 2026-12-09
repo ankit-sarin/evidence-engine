@@ -1,0 +1,36 @@
+# health job reads, 2026-12-06, read at 12al-OPEN (2026-12-09T06:23:23Z). FORM: full sweep, written by the light/full script (dgx-infra b5af93d 2026-11-15T23:55:39Z); the dated log's own mode line: 'Mode: full (Sunday (UTC) full sweep)'. From /home/ankitsarin/logs/ollama_health_cron.log (mtime 2026-12-08 07:00:01.319643 +0000); the log carries no date lines, so the 2026-12-06 run is the 20-line block starting at line 4474 (the last of 119 blocks each opening 'Testing qwen3.6:35b-a3b'), its length the dated log's own row count, confirmed against the same run's dated log /home/ankitsarin/logs/ollama_health_20261206.log (mtime 2026-12-06 07:03:45.314491 +0000): model, status and elapsed equal line for line: True (R737(c))
+loads OK/total: 20/20; FAIL lines: 0
+models tested: 20 (beside the twenty of 2026-11-29; the sweep tests every model `ollama list` returns that day)
+POST /api/generate in the journal window: 20
+the lock, as the log shows it: 0 line(s) of the dated log name the lock; the script writes a lock line only when it stands down (SKIPPED, lock HELD) or cannot open the lock (WARN), so a sweep that ran with no such line consulted the lock and acquired it (script :147-159, :214-235); the log itself records neither the consultation nor the state
+-- dated log: Ollama Health Check — Sun Dec  6 07:00:01 AM UTC 2026; Mode: full (Sunday (UTC) full sweep); Resident at start: none; Done: Sun Dec  6 07:03:45 AM UTC 2026
+-- journal 06:59–07:12 (health_journal_20261206.txt)
+lines 2709
+GIN 67
+GIN non-200 0
+GIN by method and path: GET /api/ps x45; GET /api/tags x1; HEAD / x1; POST /api/generate x20
+model loads (starting runner --model) 20
+-- kernel NV_ERR_NO_MEMORY lines inside 06:59–07:12: 1
+2026-12-06T07:03:15+00:00 spark-59e4 kernel: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1359
+   load beside it: llama3.3:70b
+-- the 20 lines
+Testing qwen3.6:35b-a3b                (300s) ... OK 7.5s
+Testing qwen3.6:27b                    (300s) ... OK 19.2s
+Testing gpt-oss:20b                    (300s) ... OK 5.9s
+Testing gemma4:26b                     (300s) ... OK 6.3s
+Testing qwen3:30b-instruct             (300s) ... OK 4.8s
+Testing gemma4:31b                     (300s) ... OK 9.2s
+Testing qwen3.5:27b                    (300s) ... OK 21.9s
+Testing gemma3:27b                     (300s) ... OK 5.4s
+Testing qwen2.5vl:7b                   (120s) ... OK 4.1s
+Testing qwen3:8b                       (120s) ... OK 5.8s
+Testing qwen3:32b                      (300s) ... OK 14.0s
+Testing minicpm-v:latest               (120s) ... OK 5.9s
+Testing qwen3-vl:8b                    (120s) ... OK 11.5s
+Testing qwen2.5:7b-instruct            (120s) ... OK 4.4s
+Testing deepseek-r1:32b                (300s) ... OK 17.0s
+Testing mistral:7b                     (120s) ... OK 4.1s
+Testing gemma2:27b                     (300s) ... OK 10.8s
+Testing qwen2.5:32b                    (300s) ... OK 11.8s
+Testing llama3.3:70b                   (600s) ... OK 48.9s
+Testing llama3.2:3b                    (120s) ... OK 4.9s

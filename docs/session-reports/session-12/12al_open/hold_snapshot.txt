@@ -1,0 +1,3 @@
+Wed Dec  9 06:26:24 UTC 2026
+741724 ppid 1 start 2026-11-30T08:11:47Z /home/ankitsarin/projects/surgical-cv/.venv/bin/python3 /home/ankitsarin/projects/surgical-cv/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 7865
+user processes scanned 40 (ancestry [2769, 1073482, 1073491, 1073500, 1073518, 1073536, 1073586, 1073590, 1073664, 1169298, 1169790, 1174505, 1174524] excluded); matching 1

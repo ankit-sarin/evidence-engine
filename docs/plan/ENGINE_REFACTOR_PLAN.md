@@ -23015,3 +23015,116 @@ R841(h) — Session 12ak closes now. After R841(f) has landed, run /wrap; this r
 | 2026-11-30 | R841(a) — The 12ak-CLOSE closeout is accepted as committed: item 0 7265c08 (Block 238; r840.txt and the brief file equal to the architect's copies; INT-j12-19 CLOSED on 911be78; the dated units line; the rules files untouched), the closeout 820b451 (the closure and the 12al expected-values block; 12ak_close/'s files; the new recount script at 291 with 39 / 37; the retention file and the expected-nightly file each read by its reader; the held files listed from disk, nine; the census script of R840(c)), ledgers 9ddcf00 and 15a09f9. E1–E8 held, E7 as expected. R841(b) — The PI's ruling, in his words: "The clean gate alone, 900–1099 s, for 12al only". The band for session 12al is 900–1099 s: ±10% of the one standard gate on this host state with nothing beside it, the U32B gate's 999.15 s, rounded inward. This sets aside R677(f) once, for 12al only, and on the PI's word: the two confounded gates (1134.03 and 1144.81 s) do not enter the figure. R677(f) is not amended and stands for every later cut. The reason, as a reading: the three-gate figure, 984–1201 s, would read a clean gate at the suite's speed on this host state as outside, while both nightlies on the new library (972.05 and 971.75 s, pytest's own seconds) fall inside 900–1099 s. A 12al gate outside the band is reported with its concurrent jobs, not adapted to. The 12al closeout computes its figure under R677(f) as written, from the standard gates this host state then has, with the clean gates' figure beside it as a reading, and its wrap ruling sets the band. R841(c) — The stops, counted from the rulings: three. R834(a), the architect's; R835(a), on the brief's own line; R838(a), CC's. Pauses: none. The architect's errors this session, eight, as R840(f) counts them; three of them are of the kind R833(c) names, a statement about a file or a mechanism not worked through, and four are two lines of one brief or ruling that did not agree. The session's measured point for the estimate: one CC session, from the open's step 0 at 04:34 UTC on 2026-11-29 to this wrap; two fix units landed, U31 and U32; two Phase A read-outs and two design rulings in 12aj and 12ak; three gates; one standing rule; three stops, no pause. R841(d) — Readings, no row. The closeout's four choices are accepted as made. Finding 1 is CC's: the forms were not read as whole as the FORM clause asked, and the departure was reported after the work and not before (R835(d)); the closeout's element order was checked against the 12aj block by the architect's read of the 12al block, read in part, and is accepted this once. Finding 2, the closeout's scan testing only for worktree paths, joins the tools item of R837(e). Finding 4, CC's slip in its own scratch clone, is a reading: the repository was not touched. Finding 6 is answered by (b). Finding 7, the model change and the two attribution trailers, is a reading: a brief does not dictate attribution lines. Findings 3, 5 and 8 are readings. R841(e) — Carried to 12al and the plan, from the closure's "Carried forward": U33's Phase A, then U34–U36; INT-ak12-2 (Class 3, P7); INT-ai12-2 (Class 2, P4); INT-ae12-2 with R839(d)'s reading; the read-out R819(k) orders before the freeze; the tools items, the snapshot's and the scan's among them; R807(d)'s first and third items; the nine held files, their publication the PI's; the cross-lane readings for dgx-infra and what is owed between lanes; the 2026-11-30 and later nightlies against 12ak_close/expected_nightly_20261130.md while the engine tree is 911be78's. This ruling states no standing rule: the id list, the glosses file and STANDING_RULES.md are untouched at 12al-OPEN's item 0, asserted by content. R841(f) — The PI's ruling, in his word: "approve". The lane line (sha256 804034f7a4b359b6e9b2db3916c2d0d41b4b36affe4a2f9f3a36e4d6b23f65ec, 8,404 bytes, 10 lines, ~/scratch/12ak-close/lane_line_12ak.txt) is approved on the condition above, its fifth line's closing mark kept as the form has it. First verify the file's sha256 and quote its fifth "+" line whole from the file, its code marks shown. If it is the line the closeout report quotes — its "next:" clause running from 12al-OPEN through U33's Phase A and U34–U36 to the freeze, the tag and Run 7 with no words missing — apply it: in ~/claude-config/primer.md, find this lane's five lane lines by content as one run (R834(b)), which must equal the file's five "−" lines, and replace them with its five "+" lines, applied from the file, not from a paste; commit primer.md with any uncommitted hook row ("ledger" form, trailers, the row's exact timestamp, foreign rows counted from the diff and named by hash); push; level. If the line differs in the file, or the five "−" lines are not one run in primer.md, STOP before anything is applied and report what stands; the architect then rules. R841(g) — 12al-OPEN checks claude-config at the commit the wrap leaves (the lane-line commit, or a child carrying only hook rows, reported), level and clean but for other lanes' hook rows, the lane lines found by content (R834(b)). Its item 0 writes this ruling with transcribe_ruling.py as the next block (Block 239) and copies lane_line_12ak.txt into docs/session-reports/session-12/12ak_close/, with r841.txt beside it; no standing rule, the three rules files untouched by content. It runs session_open_check.py and the steps R747(b) keeps explicit against the "Expected values at session-12al open" block; the recount by 12ak_close/recount_12ak_close.py (291; 39 done 37); reads the 2026-11-30 and every later job run before it against 12ak_close/expected_nightly_20261130.md; the gate by the wrapper as a unit, against 900–1099 s (R841(b)), its references 12ak_close/collected_ids_12ak_close.txt and durations_12ak_u32b.txt. Its brief is committed at its item 0 as brief_12al_OPEN.md (R784(g)(v)), in 12ak_open/brief_12ak_OPEN.md's form. Then U33's Phase A. R841(h) — Session 12ak closes now. After R841(f) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12al-OPEN. Report the lane-line commit's hash and parent, the fifth "+" line as quoted from the file, the wrap's verdict, and the archive command to be run after /exit. | PI, 2026-11-30, during session 12ak, on architect recommendation, on the PI's words "The clean gate alone, 900–1099 s, for 12al only and approve for lane" and the 12ak-CLOSE closeout report (item 0 7265c08; closeout 820b451) |
 
 The decision log in this file ends at R841.
+
+**Block 240.** *Transcribed 2026-12-09 (item 0 of the 12al-U33A brief), in its own commit with the brief file it orders, in the R597(e) form:* ruling R842, made by PI on architect recommendation on 2026-12-09 UTC, during session 12al, on the PI's words "after its report, U33's Phase A (12al-U33A)" and the 12al-OPEN final report (item 0 `44695ed9df242cae40dcb7241b589ab579216f19`; evidence `51b907ae8970ff9cdba6d80a0bea8259527d4962`). The 12al-U33A brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12al-R842] — 12al-OPEN accepted; session 12al is open; the gate's
+  1000.13 s inside the band and the fourth member of the series; the host's reboot a reading;
+  the shared log directory is not another lane's place; the record of claude-config's foreign
+  commits; readings; the PI's words: "after its report, U33's Phase A (12al-U33A)"; no
+  standing rule
+STATUS: PI ruling, 2026-12-09 UTC, session 12al, on architect recommendation, on the PI's
+  words "after its report, U33's Phase A (12al-U33A)" and the 12al-OPEN final report (item 0
+  44695ed9df242cae40dcb7241b589ab579216f19; evidence
+  51b907ae8970ff9cdba6d80a0bea8259527d4962). Transcribe at item 0 of the 12al-U33A brief
+  below, by transcribe_ruling.py, in the block after R841's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12al-OPEN final report, quoted; wrapped lines joined): "Nothing stopped and
+    no file was held out."; "All nine nightlies match
+    12ak_close/expected_nightly_20261130.md line for line, each run on 820b451 (engine tree
+    equal to 911be78's), ids 3,629 with 0/0, journal window empty, lock mtime unchanged.";
+    "NVRM: 1 NV_ERR_NO_MEMORY line this boot, 2026-12-06T07:03:15Z, inside the sweep's
+    window, the load beside it llama3.3:70b."; "Check: PASS, dry and in the chain, outputs
+    equal. Plan +129 / −0; "ends at" lines 195 → 196; rules files byte-equal to HEAD's; INT-
+    rows 217 / 217; staged set exactly the four files."; "Plan now:
+    4540eb7925a0c2fa5fc38b940e8aab76d4d32dd52a2a4c374bda964db33448a2, 3,769,946 B, 23,017
+    lines, ends R841."; "Ledger cf90a1d3a25f231a6a4694904ce1c0ff869339d5, parent 920f85b, row
+    2026-12-09T06:24:33Z; carries three foreign rows"; "Open check: exit 0, RESULT: PASS (0
+    mismatches), 40 MATCH lines."; "Recount: 291 rows (95 / 59 / 137, 0 unclassed); dated
+    lines 39 with 37 done; expected_holds true"; "R510: 217 at 820b451, 217 at 44695ed; in
+    0, out 0; no class or package move."; "Hold: not needed. The snapshot at 06:26:24 named
+    one process, surgical-cv's uvicorn."; "3628 passed, 17 deselected, 1 xfailed, 2 warnings
+    in 997.58s"; "ids 0 / 0; no phase slower by more than 10 s."; "Wall time: 1000.13 s,
+    inside 900–1099 s."; "Journal window: no model load"; "all equal to the close record (E5
+    holds)"; "D12's read: 59 files read, 29 home paths found, none an untracked path of
+    another lane; no file held out. Negative control over
+    ~/scratch/12ak-open/hold_snapshot.txt found its path."; "59 new files, +16,458; every
+    copy sha256-equal to its source; scratch untouched."; "Ledger
+    9ea72104859f1a14d4655e2c8d773a2bc1e23d4f, parent cf90a1d, row 2026-12-09T06:44:22Z, no
+    foreign rows."; "ollama.service stopped at 2026-11-30T00:55:47Z, the system came up at
+    00:59:33, and the service started at 01:01:23 (MainPID 2743). Boot id is now
+    28c259b3-9066-4919-9662-d53ab21975ee"; "nine ~/logs/ollama_health_<date>.log names are
+    in no tracked file."; "40 POST /api/show, 5 GET /api/tags, 1 each of /api/ps and
+    /api/version, all 200, no load."
+  READ (CC's): the step-0 table and its I1, I2, I5 and I6 rows; the classing of the four
+    claude-config commits, with the hashes as the report gives them; findings 1–8.
+  READ (the architect's clone at origin main 51b907ae8970ff9cdba6d80a0bea8259527d4962): the
+    two hashes in STATUS in a straight chain on 820b451; 12al_open/brief_12al_OPEN.md and
+    12ak_close/r841.txt equal to the architect's copies by cmp; the plan's sha256
+    4540eb7925a0c2fa5fc38b940e8aab76d4d32dd52a2a4c374bda964db33448a2, 3769946 bytes, 23017
+    lines, last line "The decision log in this file ends at R841."; git diff --numstat
+    820b451 44695ed listing four files, the plan "129 0"; git diff --stat 44695ed 51b907a,
+    "59 files changed, 16458 insertions(+)"; nineteen files in 12al_open/gate_12al_open/, its
+    gate_wall.txt "wall: 1000.130982133 s"; git diff --stat 911be78 HEAD on engine tests
+    scripts analysis review_specs, empty; 12ad_close/health_job_20261102.txt holding the name
+    "logs/ollama_health_20261102.log".
+  INFERRED: none that a clause below rests on.
+
+R842(a) — The 12al-OPEN final report is accepted as printed. Item 0 44695ed (Block 239 by the
+  tool, its header one sentence in Block 231's order; r841.txt and the brief file equal to
+  the architect's copies; the 12ak lane-line copy; the plan +129 / −0; the rules files
+  untouched), ledger cf90a1d carrying three rows of another lane, named. The evidence commit
+  51b907a (the gate's nineteen files, the launcher's stdout and the hold snapshot; the job
+  reads of 2026-11-30 to 2026-12-08; the between-session read), ledger 9ea7210. I1 to I7
+  held. E3 and E7 did not hold where the reboot of (c) changed them, and E3 did not hold for
+  2026-11-30's light check, a reading in (f). Session 12al is open on a verified base. The
+  count so far in 12al: no stop; no pause; one architect's error, in (d).
+R842(b) — The gate is accepted as green: the 12al block's counts line for line, ids 0 / 0, no
+  model load in its window, launched as a unit, no hold, nothing beside it but surgical-cv's
+  uvicorn. Its wall time, 1000.13 s, is inside 900–1099 s (R841(b)) and is the fourth
+  member of the series on this host state: 1134.03 and 1144.81, both confounded, 999.15 and
+  1000.13. The four band values are unchanged across the reboot of (c), so the series does
+  not restart. The 12al closeout cuts its figure as R841(b) orders.
+R842(c) — The host was rebooted between the sessions, a reading: the service stopped at
+  2026-11-30 00:55:47 UTC, after the 12ak session's last entry, and started at 01:01:23 UTC
+  with MainPID 2743; the boot id is 28c259b3-9066-4919-9662-d53ab21975ee. These replace the
+  12al block's service start, MainPID and boot id as the values a later step reads against.
+  The count of NV_ERR_NO_MEMORY lines restarted with the boot and stands at one, inside the
+  2026-12-06 sweep's window. The 12al closeout's host state records the reboot, and it joins
+  Run 7's confounder statement beside the library change of 2026-11-28.
+R842(d) — Finding 5 is the architect's, the first error of 12al and of the kind R833(c)
+  names: D12 of the 12al-OPEN brief spoke of "a home folder or worktree of another lane" and
+  did not say what the host's shared log directory is. CC's choice is accepted: ~/logs is
+  the host's shared log directory and not another lane's place, and a dated health-log name
+  under it is of a form the record already holds (12ad_close/health_job_20261102.txt). The
+  nine health_job_ files stand as pushed. A later brief's scan of this session reads ~/logs
+  so and says so itself; this is a reading for 12al's briefs and not a standing rule.
+R842(e) — claude-config's commits by other lanes since the 12ak lane-line commit 3c090fd are
+  accepted under R663(b) as R834(b) reads it, and this clause is the dated note R663(b)
+  orders; no note is written into the plan. Committed changes: 8f9b5114 and 30ed74ab
+  (dgx-infra). Ledger rows only: 42eb4dc6 and 920f85b4. Each left this lane's ledger rows,
+  715 and none missing, and its five lane lines intact, one run. A later one is classed and
+  reported by the step 0 that finds it.
+R842(f) — Readings, no row. Finding 3: two model loads on 2026-11-30, at 05:40:55 and 07:40:42
+  UTC, the same blob, not the health job's and not this lane's, their senders not
+  established, outside every sweep window and outside every nightly's journal window; they
+  join the cross-lane readings for dgx-infra. Finding 4: the 2026-11-30 light-check window
+  holds 47 read-only requests and no load. Finding 6: CC's opening of another lane's session
+  record far enough to class it is accepted; I2 holds. Findings 7 and 8 are readings. The
+  lane-model list is unchanged since b5af93d, which the PI carries to the workbench. Nine
+  files stay held in scratch and no file was added to them; whether any is published stays
+  the PI's. The 2026-12-09 pair and each later one is read by the first brief after it runs
+  (R749(b)), against 12ak_close/expected_nightly_20261130.md while the engine tree is
+  911be78's.
+R842(g) — This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.
+  Next, on the PI's words: U33's Phase A (the brief below), read-only.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-09 | R842(a) — The 12al-OPEN final report is accepted as printed. Item 0 44695ed (Block 239 by the tool, its header one sentence in Block 231's order; r841.txt and the brief file equal to the architect's copies; the 12ak lane-line copy; the plan +129 / −0; the rules files untouched), ledger cf90a1d carrying three rows of another lane, named. The evidence commit 51b907a (the gate's nineteen files, the launcher's stdout and the hold snapshot; the job reads of 2026-11-30 to 2026-12-08; the between-session read), ledger 9ea7210. I1 to I7 held. E3 and E7 did not hold where the reboot of (c) changed them, and E3 did not hold for 2026-11-30's light check, a reading in (f). Session 12al is open on a verified base. The count so far in 12al: no stop; no pause; one architect's error, in (d). R842(b) — The gate is accepted as green: the 12al block's counts line for line, ids 0 / 0, no model load in its window, launched as a unit, no hold, nothing beside it but surgical-cv's uvicorn. Its wall time, 1000.13 s, is inside 900–1099 s (R841(b)) and is the fourth member of the series on this host state: 1134.03 and 1144.81, both confounded, 999.15 and 1000.13. The four band values are unchanged across the reboot of (c), so the series does not restart. The 12al closeout cuts its figure as R841(b) orders. R842(c) — The host was rebooted between the sessions, a reading: the service stopped at 2026-11-30 00:55:47 UTC, after the 12ak session's last entry, and started at 01:01:23 UTC with MainPID 2743; the boot id is 28c259b3-9066-4919-9662-d53ab21975ee. These replace the 12al block's service start, MainPID and boot id as the values a later step reads against. The count of NV_ERR_NO_MEMORY lines restarted with the boot and stands at one, inside the 2026-12-06 sweep's window. The 12al closeout's host state records the reboot, and it joins Run 7's confounder statement beside the library change of 2026-11-28. R842(d) — Finding 5 is the architect's, the first error of 12al and of the kind R833(c) names: D12 of the 12al-OPEN brief spoke of "a home folder or worktree of another lane" and did not say what the host's shared log directory is. CC's choice is accepted: ~/logs is the host's shared log directory and not another lane's place, and a dated health-log name under it is of a form the record already holds (12ad_close/health_job_20261102.txt). The nine health_job_ files stand as pushed. A later brief's scan of this session reads ~/logs so and says so itself; this is a reading for 12al's briefs and not a standing rule. R842(e) — claude-config's commits by other lanes since the 12ak lane-line commit 3c090fd are accepted under R663(b) as R834(b) reads it, and this clause is the dated note R663(b) orders; no note is written into the plan. Committed changes: 8f9b5114 and 30ed74ab (dgx-infra). Ledger rows only: 42eb4dc6 and 920f85b4. Each left this lane's ledger rows, 715 and none missing, and its five lane lines intact, one run. A later one is classed and reported by the step 0 that finds it. R842(f) — Readings, no row. Finding 3: two model loads on 2026-11-30, at 05:40:55 and 07:40:42 UTC, the same blob, not the health job's and not this lane's, their senders not established, outside every sweep window and outside every nightly's journal window; they join the cross-lane readings for dgx-infra. Finding 4: the 2026-11-30 light-check window holds 47 read-only requests and no load. Finding 6: CC's opening of another lane's session record far enough to class it is accepted; I2 holds. Findings 7 and 8 are readings. The lane-model list is unchanged since b5af93d, which the PI carries to the workbench. Nine files stay held in scratch and no file was added to them; whether any is published stays the PI's. The 2026-12-09 pair and each later one is read by the first brief after it runs (R749(b)), against 12ak_close/expected_nightly_20261130.md while the engine tree is 911be78's. R842(g) — This ruling states no standing rule: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next, on the PI's words: U33's Phase A (the brief below), read-only. | PI, 2026-12-09, during session 12al, on architect recommendation, on the PI's words "after its report, U33's Phase A (12al-U33A)" and the 12al-OPEN final report (item 0 44695ed; evidence 51b907a) |
+
+The decision log in this file ends at R842.

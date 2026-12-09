@@ -1,0 +1,102 @@
+RULING [evidence-engine 12al-R842] — 12al-OPEN accepted; session 12al is open; the gate's
+  1000.13 s inside the band and the fourth member of the series; the host's reboot a reading;
+  the shared log directory is not another lane's place; the record of claude-config's foreign
+  commits; readings; the PI's words: "after its report, U33's Phase A (12al-U33A)"; no
+  standing rule
+STATUS: PI ruling, 2026-12-09 UTC, session 12al, on architect recommendation, on the PI's
+  words "after its report, U33's Phase A (12al-U33A)" and the 12al-OPEN final report (item 0
+  44695ed9df242cae40dcb7241b589ab579216f19; evidence
+  51b907ae8970ff9cdba6d80a0bea8259527d4962). Transcribe at item 0 of the 12al-U33A brief
+  below, by transcribe_ruling.py, in the block after R841's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12al-OPEN final report, quoted; wrapped lines joined): "Nothing stopped and
+    no file was held out."; "All nine nightlies match
+    12ak_close/expected_nightly_20261130.md line for line, each run on 820b451 (engine tree
+    equal to 911be78's), ids 3,629 with 0/0, journal window empty, lock mtime unchanged.";
+    "NVRM: 1 NV_ERR_NO_MEMORY line this boot, 2026-12-06T07:03:15Z, inside the sweep's
+    window, the load beside it llama3.3:70b."; "Check: PASS, dry and in the chain, outputs
+    equal. Plan +129 / −0; "ends at" lines 195 → 196; rules files byte-equal to HEAD's; INT-
+    rows 217 / 217; staged set exactly the four files."; "Plan now:
+    4540eb7925a0c2fa5fc38b940e8aab76d4d32dd52a2a4c374bda964db33448a2, 3,769,946 B, 23,017
+    lines, ends R841."; "Ledger cf90a1d3a25f231a6a4694904ce1c0ff869339d5, parent 920f85b, row
+    2026-12-09T06:24:33Z; carries three foreign rows"; "Open check: exit 0, RESULT: PASS (0
+    mismatches), 40 MATCH lines."; "Recount: 291 rows (95 / 59 / 137, 0 unclassed); dated
+    lines 39 with 37 done; expected_holds true"; "R510: 217 at 820b451, 217 at 44695ed; in
+    0, out 0; no class or package move."; "Hold: not needed. The snapshot at 06:26:24 named
+    one process, surgical-cv's uvicorn."; "3628 passed, 17 deselected, 1 xfailed, 2 warnings
+    in 997.58s"; "ids 0 / 0; no phase slower by more than 10 s."; "Wall time: 1000.13 s,
+    inside 900–1099 s."; "Journal window: no model load"; "all equal to the close record (E5
+    holds)"; "D12's read: 59 files read, 29 home paths found, none an untracked path of
+    another lane; no file held out. Negative control over
+    ~/scratch/12ak-open/hold_snapshot.txt found its path."; "59 new files, +16,458; every
+    copy sha256-equal to its source; scratch untouched."; "Ledger
+    9ea72104859f1a14d4655e2c8d773a2bc1e23d4f, parent cf90a1d, row 2026-12-09T06:44:22Z, no
+    foreign rows."; "ollama.service stopped at 2026-11-30T00:55:47Z, the system came up at
+    00:59:33, and the service started at 01:01:23 (MainPID 2743). Boot id is now
+    28c259b3-9066-4919-9662-d53ab21975ee"; "nine ~/logs/ollama_health_<date>.log names are
+    in no tracked file."; "40 POST /api/show, 5 GET /api/tags, 1 each of /api/ps and
+    /api/version, all 200, no load."
+  READ (CC's): the step-0 table and its I1, I2, I5 and I6 rows; the classing of the four
+    claude-config commits, with the hashes as the report gives them; findings 1–8.
+  READ (the architect's clone at origin main 51b907ae8970ff9cdba6d80a0bea8259527d4962): the
+    two hashes in STATUS in a straight chain on 820b451; 12al_open/brief_12al_OPEN.md and
+    12ak_close/r841.txt equal to the architect's copies by cmp; the plan's sha256
+    4540eb7925a0c2fa5fc38b940e8aab76d4d32dd52a2a4c374bda964db33448a2, 3769946 bytes, 23017
+    lines, last line "The decision log in this file ends at R841."; git diff --numstat
+    820b451 44695ed listing four files, the plan "129 0"; git diff --stat 44695ed 51b907a,
+    "59 files changed, 16458 insertions(+)"; nineteen files in 12al_open/gate_12al_open/, its
+    gate_wall.txt "wall: 1000.130982133 s"; git diff --stat 911be78 HEAD on engine tests
+    scripts analysis review_specs, empty; 12ad_close/health_job_20261102.txt holding the name
+    "logs/ollama_health_20261102.log".
+  INFERRED: none that a clause below rests on.
+
+R842(a) — The 12al-OPEN final report is accepted as printed. Item 0 44695ed (Block 239 by the
+  tool, its header one sentence in Block 231's order; r841.txt and the brief file equal to
+  the architect's copies; the 12ak lane-line copy; the plan +129 / −0; the rules files
+  untouched), ledger cf90a1d carrying three rows of another lane, named. The evidence commit
+  51b907a (the gate's nineteen files, the launcher's stdout and the hold snapshot; the job
+  reads of 2026-11-30 to 2026-12-08; the between-session read), ledger 9ea7210. I1 to I7
+  held. E3 and E7 did not hold where the reboot of (c) changed them, and E3 did not hold for
+  2026-11-30's light check, a reading in (f). Session 12al is open on a verified base. The
+  count so far in 12al: no stop; no pause; one architect's error, in (d).
+R842(b) — The gate is accepted as green: the 12al block's counts line for line, ids 0 / 0, no
+  model load in its window, launched as a unit, no hold, nothing beside it but surgical-cv's
+  uvicorn. Its wall time, 1000.13 s, is inside 900–1099 s (R841(b)) and is the fourth
+  member of the series on this host state: 1134.03 and 1144.81, both confounded, 999.15 and
+  1000.13. The four band values are unchanged across the reboot of (c), so the series does
+  not restart. The 12al closeout cuts its figure as R841(b) orders.
+R842(c) — The host was rebooted between the sessions, a reading: the service stopped at
+  2026-11-30 00:55:47 UTC, after the 12ak session's last entry, and started at 01:01:23 UTC
+  with MainPID 2743; the boot id is 28c259b3-9066-4919-9662-d53ab21975ee. These replace the
+  12al block's service start, MainPID and boot id as the values a later step reads against.
+  The count of NV_ERR_NO_MEMORY lines restarted with the boot and stands at one, inside the
+  2026-12-06 sweep's window. The 12al closeout's host state records the reboot, and it joins
+  Run 7's confounder statement beside the library change of 2026-11-28.
+R842(d) — Finding 5 is the architect's, the first error of 12al and of the kind R833(c)
+  names: D12 of the 12al-OPEN brief spoke of "a home folder or worktree of another lane" and
+  did not say what the host's shared log directory is. CC's choice is accepted: ~/logs is
+  the host's shared log directory and not another lane's place, and a dated health-log name
+  under it is of a form the record already holds (12ad_close/health_job_20261102.txt). The
+  nine health_job_ files stand as pushed. A later brief's scan of this session reads ~/logs
+  so and says so itself; this is a reading for 12al's briefs and not a standing rule.
+R842(e) — claude-config's commits by other lanes since the 12ak lane-line commit 3c090fd are
+  accepted under R663(b) as R834(b) reads it, and this clause is the dated note R663(b)
+  orders; no note is written into the plan. Committed changes: 8f9b5114 and 30ed74ab
+  (dgx-infra). Ledger rows only: 42eb4dc6 and 920f85b4. Each left this lane's ledger rows,
+  715 and none missing, and its five lane lines intact, one run. A later one is classed and
+  reported by the step 0 that finds it.
+R842(f) — Readings, no row. Finding 3: two model loads on 2026-11-30, at 05:40:55 and 07:40:42
+  UTC, the same blob, not the health job's and not this lane's, their senders not
+  established, outside every sweep window and outside every nightly's journal window; they
+  join the cross-lane readings for dgx-infra. Finding 4: the 2026-11-30 light-check window
+  holds 47 read-only requests and no load. Finding 6: CC's opening of another lane's session
+  record far enough to class it is accepted; I2 holds. Findings 7 and 8 are readings. The
+  lane-model list is unchanged since b5af93d, which the PI carries to the workbench. Nine
+  files stay held in scratch and no file was added to them; whether any is published stays
+  the PI's. The 2026-12-09 pair and each later one is read by the first brief after it runs
+  (R749(b)), against 12ak_close/expected_nightly_20261130.md while the engine tree is
+  911be78's.
+R842(g) — This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.
+  Next, on the PI's words: U33's Phase A (the brief below), read-only.

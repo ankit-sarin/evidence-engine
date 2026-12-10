@@ -1,0 +1,45 @@
+RULING [evidence-engine 12al-R846] — the 12al-CLOSE stop at step 0 is correct; the untracked
+  directory in claude-config is not this lane's, is left as it lies and is a reading; two
+  commits of other lanes accepted; the closeout resumes; no standing rule
+STATUS: PI ruling, 2026-12-10 UTC, session 12al, on architect recommendation, on the
+  12al-CLOSE stop report (stopped at step 0, nothing written to either repository).
+  Transcribe at the next item 0 after the closeout's, by transcribe_ruling.py, in the
+  block after R845's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "~/claude-config/skills/.trash/,
+    untracked (?? skills/.trash/), created 2026-12-09 20:57:45 UTC. It holds 15 entries, 32
+    files, 503,495 bytes"; "It is not ignored: .gitignore covers skills/synced/ (line 57,
+    "Harness-managed cache: claude.ai skills synced down by Claude Code") and nothing
+    covers .trash."; "I did not open any file in it, and I cannot say which process wrote
+    it."; "no session of this lane was running at 20:57 UTC on 2026-12-09."; "HEAD
+    71ad4188b0a14a7133487839f88a3962fb3e69ec, level with origin."; "faebdfc9 — the
+    dgx-infra lane, primer.md +15 (a restore-test paragraph)"; "71ad4188 — ledger rows
+    only, three rows of surgical-cv-wks."; "The five lane lines are one run at s = 43;
+    this lane's rows are 722, none missing; no ledger row is pending."; "my ledger commits
+    stage PROJECT_LEDGER.md only, so they would not carry it"; "Nothing has been written
+    to either repository".
+  READ (CC's): the step-0 table, every row as the brief states it.
+  INFERRED — BLOCKING (verified by the resume's R0 before anything is written; false =
+    STOP): the untracked directory is the only entry of claude-config's working tree that
+    is neither committed nor a pending ledger row, and a ledger commit of this lane stages
+    PROJECT_LEDGER.md and no other path.
+
+R846(a) — The stop is correct, on the brief's step-0 line: claude-config's working tree was
+  not clean for a reason R654(d) does not cover. It is the second stop of 12al and neither
+  CC's fault nor an architect's error: the directory was written by something outside this
+  lane after the last report. The count for 12al: two stops; no pause; three architect's
+  errors.
+R846(b) — The directory skills/.trash/ in claude-config is not this lane's. It is not
+  opened, listed further, moved, removed, ignored or staged by this lane, and no file of
+  it is named in anything this lane commits beyond the directory's own path, its entry
+  count, file count, bytes and creation time, as readings. For the rest of 12al and for
+  the next open, "clean" for claude-config means clean but for other lanes' pending ledger
+  rows and this one untracked directory, while it is the only such entry; the next open's
+  brief says so itself. Whether it is ignored or removed is for the lane that owns
+  claude-config's settings and for the PI, to whom the architect carries it.
+R846(c) — claude-config's two commits past 67fd48f are accepted under R663(b) as R834(b) reads
+  it, and this clause is the dated note: faebdfc9, a committed change of the dgx-infra
+  lane; 71ad4188, ledger rows only. Each left this lane's rows, 722 and none missing, and
+  its five lane lines intact, one run.
+R846(d) — This ruling states no standing rule. The closeout resumes under the resume below.

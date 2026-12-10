@@ -23619,3 +23619,277 @@ R845(f) — The PI's words: "close 12al". Session 12al closes after this closeou
 | 2026-12-10 | R845(a) — The 12al-U33B-R1 final report is accepted as printed. The engine commit 43c1810 was read by the architect against R843(b) and R844(c) and (d), part by part: the paid figure and the two counts start at zero in each run() and are added to in extract_with_completeness before the telemetry row; the raised count has three added lines in send and no changed one; an incomplete attempt with attempts left and the figure past the ceiling writes incomplete_ceiling and raises CostCeilingReached, which each run() catches in its own clause, leaving the paper pending; the ceiling is tested after a failed paper, a store refusal and a stored paper; a ceiling not above zero is refused in run() and at the script's argument; the report line is printed from a finally; the import is at the top of each transport; the two run() diffs are equal. The parent run, the gate and the evidence commit 7b055d7 are accepted, with ledgers 165e419 and 67fd48f. U33 has landed. R845(b) — INT-j12-31 closes at the closeout's item 0, CLOSED on 43c1810, Class 2 unchanged, and is counted until P1 closes (R514, R607(d)). P1's fix units are 39, done 38 (U01–U33, U37–U41). No row was opened in 12al and no other row closed. R845(c) — The gate is accepted as green at 3,667 / 1 xfailed / 17 on 3,685 / 3,668, with nothing beside it. Its wall time, 1025.09 s, is inside 900–1099 s and is the fifth member of the series on this host state: 1134.03 and 1144.81, both confounded, then 999.15, 1000.13 and 1025.09. The closeout computes its figure under R677(f) as written from the five, with the three clean gates' figure beside it as a reading, and the wrap ruling sets the band (R841(b)). R845(d) — The 2026-12-09 nightly, which ran after the engine commit, and each later one run before the closeout's read, is read by the closeout against the U33 gate's counts and its collected ids (R843(e), R844(f)). The closeout writes that tree's expected file, and it governs each nightly after the closeout's read while the engine tree is 43c1810's. R845(e) — Readings, no row. Finding 1: the stop report's "one assertion of 13" was CC's miscount, and R844 quoted it as printed; the check has twelve assertions, and the closure says so. Finding 3, a ledger subject that names another lane's row's timestamp, and finding 4, another lane's commit twelve seconds after the gate started with no job of it beside the gate, are readings. Finding 5, the inventory regenerated twice, is as R793(e) reads it. Finding 6, the check's stale docstring, is a reading: the check is scratch and its assertions are what ran. The count for 12al: one stop, R844(a)'s, CC's; no pause; three architect's errors, R842(d), R844(c) and R844(d), none reaching an engine file as committed. R845(f) — The PI's words: "close 12al". Session 12al closes after this closeout and its wrap ruling. This ruling states no standing rule: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. | PI, 2026-12-10, during session 12al, on architect recommendation, on the PI's words "close 12al" and the 12al-U33B-R1 final report (item 0 6729814; engine 43c1810; evidence 7b055d7) |
 
 The decision log in this file ends at R845.
+
+**Block 244.** *Transcribed 2026-12-10 (item 0 of the 12am-OPEN brief), in its own commit with Blocks 245 and 246, the lane-line copy, the dated addendum to 12al_close/band_computation.txt and the brief file it orders, in the R597(e) form:* ruling R846, made by PI on architect recommendation on 2026-12-10 UTC, during session 12al, on the 12al-CLOSE stop report (stopped at step 0, nothing written to either repository). The 12al-CLOSE-R1 resume that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12al-R846] — the 12al-CLOSE stop at step 0 is correct; the untracked
+  directory in claude-config is not this lane's, is left as it lies and is a reading; two
+  commits of other lanes accepted; the closeout resumes; no standing rule
+STATUS: PI ruling, 2026-12-10 UTC, session 12al, on architect recommendation, on the
+  12al-CLOSE stop report (stopped at step 0, nothing written to either repository).
+  Transcribe at the next item 0 after the closeout's, by transcribe_ruling.py, in the
+  block after R845's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "~/claude-config/skills/.trash/,
+    untracked (?? skills/.trash/), created 2026-12-09 20:57:45 UTC. It holds 15 entries, 32
+    files, 503,495 bytes"; "It is not ignored: .gitignore covers skills/synced/ (line 57,
+    "Harness-managed cache: claude.ai skills synced down by Claude Code") and nothing
+    covers .trash."; "I did not open any file in it, and I cannot say which process wrote
+    it."; "no session of this lane was running at 20:57 UTC on 2026-12-09."; "HEAD
+    71ad4188b0a14a7133487839f88a3962fb3e69ec, level with origin."; "faebdfc9 — the
+    dgx-infra lane, primer.md +15 (a restore-test paragraph)"; "71ad4188 — ledger rows
+    only, three rows of surgical-cv-wks."; "The five lane lines are one run at s = 43;
+    this lane's rows are 722, none missing; no ledger row is pending."; "my ledger commits
+    stage PROJECT_LEDGER.md only, so they would not carry it"; "Nothing has been written
+    to either repository".
+  READ (CC's): the step-0 table, every row as the brief states it.
+  INFERRED — BLOCKING (verified by the resume's R0 before anything is written; false =
+    STOP): the untracked directory is the only entry of claude-config's working tree that
+    is neither committed nor a pending ledger row, and a ledger commit of this lane stages
+    PROJECT_LEDGER.md and no other path.
+
+R846(a) — The stop is correct, on the brief's step-0 line: claude-config's working tree was
+  not clean for a reason R654(d) does not cover. It is the second stop of 12al and neither
+  CC's fault nor an architect's error: the directory was written by something outside this
+  lane after the last report. The count for 12al: two stops; no pause; three architect's
+  errors.
+R846(b) — The directory skills/.trash/ in claude-config is not this lane's. It is not
+  opened, listed further, moved, removed, ignored or staged by this lane, and no file of
+  it is named in anything this lane commits beyond the directory's own path, its entry
+  count, file count, bytes and creation time, as readings. For the rest of 12al and for
+  the next open, "clean" for claude-config means clean but for other lanes' pending ledger
+  rows and this one untracked directory, while it is the only such entry; the next open's
+  brief says so itself. Whether it is ignored or removed is for the lane that owns
+  claude-config's settings and for the PI, to whom the architect carries it.
+R846(c) — claude-config's two commits past 67fd48f are accepted under R663(b) as R834(b) reads
+  it, and this clause is the dated note: faebdfc9, a committed change of the dgx-infra
+  lane; 71ad4188, ledger rows only. Each left this lane's rows, 722 and none missing, and
+  its five lane lines intact, one run.
+R846(d) — This ruling states no standing rule. The closeout resumes under the resume below.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-10 | R846(a) — The stop is correct, on the brief's step-0 line: claude-config's working tree was not clean for a reason R654(d) does not cover. It is the second stop of 12al and neither CC's fault nor an architect's error: the directory was written by something outside this lane after the last report. The count for 12al: two stops; no pause; three architect's errors. R846(b) — The directory skills/.trash/ in claude-config is not this lane's. It is not opened, listed further, moved, removed, ignored or staged by this lane, and no file of it is named in anything this lane commits beyond the directory's own path, its entry count, file count, bytes and creation time, as readings. For the rest of 12al and for the next open, "clean" for claude-config means clean but for other lanes' pending ledger rows and this one untracked directory, while it is the only such entry; the next open's brief says so itself. Whether it is ignored or removed is for the lane that owns claude-config's settings and for the PI, to whom the architect carries it. R846(c) — claude-config's two commits past 67fd48f are accepted under R663(b) as R834(b) reads it, and this clause is the dated note: faebdfc9, a committed change of the dgx-infra lane; 71ad4188, ledger rows only. Each left this lane's rows, 722 and none missing, and its five lane lines intact, one run. R846(d) — This ruling states no standing rule. The closeout resumes under the resume below. | PI, 2026-12-10, during session 12al, on architect recommendation, on the 12al-CLOSE stop report (stopped at step 0, nothing written to either repository) |
+
+The decision log in this file ends at R846.
+
+**Block 245.** *Transcribed 2026-12-10 (item 0 of the 12am-OPEN brief), in its own commit with Blocks 244 and 246, the lane-line copy, the dated addendum to 12al_close/band_computation.txt and the brief file it orders, in the R597(e) form:* ruling R847, made by PI on architect recommendation on 2026-12-10 UTC, during session 12al, on the PI's words "Publish none", "Adopt rule" and "1 A 2 fine", and the 12al-CLOSE closeout report as resumed under R846 (item 0 `0fa9748a5ee6e24ce12e367a98de5567435701b5`; closeout `1004e8135fd9f658bfcf38f88de5c10d84ce82f5`). The 12am-OPEN brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12al-R847] — wrap ruling: closeout accepted; the PI's words on the band:
+  the three clean gates alone, 908–1108 s, for 12am only, R677(f) set aside once more; an
+  architect's error on what R677(f) cuts from; two stops, no pause, four architect's errors;
+  the PI's words: the held files are not published, and the architect's rule on brief
+  consistency is adopted; readings; no standing rule; lane line approved on two replacements
+  and applied; close now
+STATUS: PI ruling, 2026-12-10 UTC, session 12al, on architect recommendation, on the PI's
+  words "Publish none", "Adopt rule" and "1 A 2 fine", and the 12al-CLOSE closeout report as
+  resumed under R846 (item 0 0fa9748a5ee6e24ce12e367a98de5567435701b5; closeout
+  1004e8135fd9f658bfcf38f88de5c10d84ce82f5). Transcribe at item 0 of 12am-OPEN by
+  transcribe_ruling.py, after R846, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the closeout report, quoted; wrapped lines joined): "git status --porcelain in
+    claude-config, whole: ?? skills/.trash/ and nothing else."; "PROJECT_LEDGER.md and no
+    other path, both times."; "r844.txt, from the committed resume file's marker lines:
+    75cb49ee…bf3b, 5,979 B, 76 lines, equal to the architect's hash."; "r845.txt, from
+    Section 1: 28df9980…f8da, 6,523 B, 81 lines, equal."; "Plan +182 / −1, the one "−" line
+    HEAD's INT-j12-31 row; "ends at" 198 → 200; rows 217 / 217"; "Ledger
+    baf978a382b39ae0be2ddfd97c5b339ccc8112b3, parent 71ad418, row 2026-12-10T04:52:55Z, no
+    foreign rows."; "26 files, +7,368 (the plan, 24 files in 12al_close/, the resume
+    file)."; "Ledger 0103f8e2db95b681cb2cab6cba83d30407542250, parent baf978a, row
+    2026-12-10T05:00:30Z, no foreign rows."; "Plan now:
+    be89cc7507addc1d520c3a8ecfbdf857992e1057e6d83ca8c79d4ce33cb28d98, 3,861,442 B, 23,621
+    lines, ends R845."; "Against the U33B gate it matches line for line"; "291 rows, 95 /
+    59 / 137, 0 unclassed"; "dated line 39 / 38"; "R510: 217 at 820b451, 217 at 0fa9748, in
+    0, out 0."; "23 MATCH / 0 MISMATCH; the reader's rule takes 23 lines of three tokens
+    (lines 2–24) and no other"; "nine of nine at 12ak's values; none added"; "mean 1060.640
+    s; x0.9 954.576; x1.1 1166.704"; "mean 1008.122 s; x0.9 907.310; x1.1 1108.934; inward
+    908–1108 s"; "Three model loads of qwen3:32b on 2026-12-09, at 21:32:12, 22:26:14 and
+    23:06:22 UTC"; the lane line "290d96b0da963a093217b40b1f5845a0d145731962175934665376f4aca4f063,
+    8,670 B, 10 lines; not applied".
+  READ (CC's): the closeout's seven choices and findings 1–6; the lane line's five "+" lines
+    as the report prints them.
+  READ (the architect's clone at origin main 1004e8135fd9f658bfcf38f88de5c10d84ce82f5): the
+    two hashes in STATUS in a straight chain on 7b055d7; 12al_CLOSE/brief_12al_CLOSE.md,
+    12al_CLOSE/brief_12al_CLOSE_R1.md and 12al_open/r845.txt equal to the architect's copies
+    by cmp; the plan's sha256
+    be89cc7507addc1d520c3a8ecfbdf857992e1057e6d83ca8c79d4ce33cb28d98, 23621 lines, last line
+    "The decision log in this file ends at R845."; twenty-four files in 12al_close/; git
+    diff --stat 43c1810 HEAD on engine tests scripts analysis review_specs, empty;
+    docs/plan/STANDING_RULES.md, R677(f), "cut from the last four standard gates on this
+    host state"; 12aj_close/band_computation.txt, "inputs (the last four standard gates on
+    this host state)"; 12al_close/band_computation.txt, "inputs (the five standard gates
+    this host state has): 1134.03, 1144.81, 999.15, 1000.13, 1025.09" and "rounded inward:
+    955–1166 s (the figure under R677(f) as written"; the four gate_wall.txt values
+    1144.806980775, 999.145667205, 1000.130982133 and 1025.089589875, whose mean is 1042.293
+    s, x0.9 938.064, x1.1 1146.523.
+  INFERRED — BLOCKING (verified before R847(h) is carried out; false = STOP, nothing
+    applied): the lane-line file's sha256 is the report's, and each of the two passages
+    R847(h) replaces occurs in it once, in the line named.
+
+R847(a) — The 12al-CLOSE closeout is accepted as committed: item 0 0fa9748 (Blocks 242 and
+  243; r844.txt and r845.txt at the architect's hashes and the brief file equal to the
+  architect's copy; INT-j12-31 CLOSED on 43c1810; the dated units line; the rules files
+  untouched), the closeout 1004e81 (the closure and the 12am expected-values block;
+  12al_close/'s files; the new recount script at 291 with 39 / 38; the retention file and
+  the expected-nightly file each read by its reader; the 2026-12-09 nightly matched to the
+  U33 gate; the held files listed from disk, nine; the resume file), ledgers baf978a and
+  0103f8e. E1 to E8 held as measured; E2 is corrected by (c).
+R847(b) — The PI's ruling on the band, in his word: "A", the first of two options the
+  architect put. The band for session 12am is 908–1108 s: ±10% of the three standard gates
+  on this host state with nothing beside them, 999.15, 1000.13 and 1025.09 s (mean 1008.122
+  s), rounded inward. This sets aside R677(f) once more, for 12am only, and on the PI's
+  word. R677(f) is not amended and stands for every later cut. A 12am gate outside the
+  band is reported with its concurrent jobs, not adapted to. The 12am closeout computes
+  its figure under R677(f) as written, from the last four standard gates this host state
+  then has, with the clean gates' figure beside it as a reading, and its wrap ruling sets
+  the band.
+R847(c) — An architect's error, the fourth of 12al and of the kind R833(c) names: the
+  closeout brief's E2 and 2d, and R845(c) before them, ordered R677(f)'s figure cut from
+  all five gates of this host state, and R677(f) cuts from the last four. Its figure at
+  this closeout is from 1144.81, 999.15, 1000.13 and 1025.09 s: mean 1042.293 s, rounded
+  inward 939–1146 s. The committed 12al_close/band_computation.txt names 955–1166 s "the
+  figure under R677(f) as written"; that figure is the five gates' and is not R677(f)'s.
+  The file stands unedited. 12am-OPEN's item 0 adds a dated addendum to it that says so,
+  its text carried in that brief, and the closure's and the 12am block's band lines are
+  read with this clause.
+R847(d) — The stops, counted from the rulings: two. R844(a), CC's, a fault in its own check;
+  R846(a), on the closeout brief's step-0 line. Pauses: none. The architect's errors this
+  session, four: R842(d), R844(c), R844(d) and (c) above; three are a statement about a
+  file, a rule or a mechanism not worked through, and one is a bound drawn wider than its
+  reason. None is two lines of one brief that did not agree. The session's measured point
+  for the estimate: one CC session, from the open's step 0 at 06:20 UTC on 2026-12-09 to
+  this wrap; one fix unit landed, U33; one Phase A read-out and one design ruling; two
+  gates; no standing rule; two stops, no pause.
+R847(e) — The PI's rulings on two matters carried since 12ak, in his words. "Publish none":
+  none of the nine held files is published; they stay in scratch, listed with their hashes
+  in 12al_close/held_files_close.txt, and a later held-out file joins that list at its
+  closeout until the PI rules otherwise. "Adopt rule": the architect's rule on brief
+  consistency — before a brief or a ruling is issued, every list in it is set beside every
+  clause in it that names the same files or steps, and they are made to agree — is adopted
+  as an architect's rule in the unified plan's section 8. It is not a clause of
+  STANDING_RULES.md, and this ruling states no standing rule: the id list, the glosses file
+  and STANDING_RULES.md are untouched at 12am-OPEN's item 0, asserted by content.
+R847(f) — Readings, no row. The closeout's seven choices are accepted as made; the seventh,
+  two older forms not read, was reported after the work and not before (R835(d)), CC's.
+  Finding 1: three loads of qwen3:32b on 2026-12-09, an engine model loaded by something
+  outside this lane with no run of this lane open and nothing written to live; it joins
+  the cross-lane readings for dgx-infra and Run 7's confounder statement (R693(c),
+  R694(b)). Finding 2 is as R846(b) reads it. Finding 3, the user manager's failed units,
+  none this lane's, is a reading. Finding 4, a second row beside the held list, and finding
+  6, three clones of this session left as they are, are accepted: the clones named and not
+  entered are now fourteen. Finding 5 is as the resume ordered.
+R847(g) — Carried to 12am and the plan, from the closure's "Carried forward": U34's Phase A,
+  then U35 and U36; INT-ak12-2; INT-ai12-2; INT-ae12-2 with its readings; INT-j12-53 with
+  its reading; 023's question of a token or cost column on run_calls; the read-out R819(k)
+  orders before the freeze; the tools items; R807(d)'s first and third items; the HK-ARCH
+  lines; the cross-lane readings and what is owed between lanes; the untracked directory in
+  claude-config, the PI's and its owning lane's; the 2026-12-10 and later nightlies against
+  12al_close/expected_nightly_20261210.md while the engine tree is 43c1810's.
+R847(h) — The PI's ruling on the lane line, in his word: "fine". The lane line (sha256
+  290d96b0da963a093217b40b1f5845a0d145731962175934665376f4aca4f063, 8,670 bytes, 10 lines,
+  ~/scratch/12al-close/lane_line_12al.txt) is approved with two replacements. First verify
+  the file's sha256. Then write ~/scratch/12al-close/lane_line_12al_r847.txt, the file with
+  these two changes and no other, each passage quoted from the file before it is replaced:
+  (1) in its first "+" line, "three architect's errors by the rulings' count" becomes "four
+  architect's errors by the rulings' count (the fourth in R847(c))"; (2) in its second "+"
+  line, the passage that begins "**the closeout's figure for the wrap ruling" and ends
+  "the three clean gates alone 908–1108 s, a reading" becomes the text between the markers:
+  ----- BEGIN replacement -----
+  **the band for 12am 908–1108 s (R847(b))**, ±10% of the three gates with nothing beside them (mean 1008.122 s), R677(f) set aside once more on the PI's word; R677(f)'s own figure, from the last four gates, is 939–1146 s, and the closeout file's 955–1166 s was cut from all five and is not R677(f)'s (R847(c))
+  ----- END replacement -----
+  Print the new file's sha256, bytes and lines, its diff against the draft, and its fifth
+  "+" line whole. If the sha256 differs, or either passage is absent from its line or
+  occurs more than once, STOP before anything is applied and report what stands. Otherwise
+  apply the new file: in ~/claude-config/primer.md, find this lane's five lane lines by
+  content as one run (R834(b)), which must equal the file's five "−" lines, and replace
+  them with its five "+" lines, applied from the file, not from a paste; commit primer.md
+  with any uncommitted hook row, the staged names printed first and nothing of
+  skills/.trash/ among them (R846(b)); push; level.
+R847(i) — 12am-OPEN checks claude-config at the commit the wrap leaves (the lane-line commit,
+  or a child carrying only hook rows, reported), level and clean as R846(b) reads "clean",
+  the lane lines found by content. Its item 0 writes R846, from the marker lines of the
+  committed 12al_CLOSE/brief_12al_CLOSE_R1.md, and this ruling, as the next two blocks
+  (Blocks 244 and 245), copies lane_line_12al_r847.txt into 12al_close/ with r846.txt and
+  r847.txt beside it, and adds (c)'s dated addendum to 12al_close/band_computation.txt; no
+  standing rule, the three rules files untouched by content. It runs session_open_check.py
+  and the explicit steps against the "Expected values at session-12am open" block; the
+  recount by 12al_close/recount_12al_close.py (291; 39 done 38); reads the 2026-12-10 and
+  every later job run before it against 12al_close/expected_nightly_20261210.md; the gate
+  by the wrapper as a unit, against 908–1108 s (b), its references
+  12al_close/collected_ids_12al_close.txt and durations_12al_u33b.txt. Its brief is
+  committed at its item 0 as brief_12am_OPEN.md, in 12al_open/brief_12al_OPEN.md's form.
+  Then U34's Phase A.
+R847(j) — Session 12al closes now. After R847(h) has landed, run /wrap; this ruling authorizes
+  /wrap's own commits and pushes and nothing else. The project primer and the global primer
+  record the session as the lane line states it. Lane status: closed clean; next,
+  12am-OPEN. Report the new lane-line file's sha256, bytes and lines, the two passages as
+  quoted from the draft, the lane-line commit's hash and parent, the wrap's verdict, and
+  the archive command to be run after /exit.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-10 | R847(a) — The 12al-CLOSE closeout is accepted as committed: item 0 0fa9748 (Blocks 242 and 243; r844.txt and r845.txt at the architect's hashes and the brief file equal to the architect's copy; INT-j12-31 CLOSED on 43c1810; the dated units line; the rules files untouched), the closeout 1004e81 (the closure and the 12am expected-values block; 12al_close/'s files; the new recount script at 291 with 39 / 38; the retention file and the expected-nightly file each read by its reader; the 2026-12-09 nightly matched to the U33 gate; the held files listed from disk, nine; the resume file), ledgers baf978a and 0103f8e. E1 to E8 held as measured; E2 is corrected by (c). R847(b) — The PI's ruling on the band, in his word: "A", the first of two options the architect put. The band for session 12am is 908–1108 s: ±10% of the three standard gates on this host state with nothing beside them, 999.15, 1000.13 and 1025.09 s (mean 1008.122 s), rounded inward. This sets aside R677(f) once more, for 12am only, and on the PI's word. R677(f) is not amended and stands for every later cut. A 12am gate outside the band is reported with its concurrent jobs, not adapted to. The 12am closeout computes its figure under R677(f) as written, from the last four standard gates this host state then has, with the clean gates' figure beside it as a reading, and its wrap ruling sets the band. R847(c) — An architect's error, the fourth of 12al and of the kind R833(c) names: the closeout brief's E2 and 2d, and R845(c) before them, ordered R677(f)'s figure cut from all five gates of this host state, and R677(f) cuts from the last four. Its figure at this closeout is from 1144.81, 999.15, 1000.13 and 1025.09 s: mean 1042.293 s, rounded inward 939–1146 s. The committed 12al_close/band_computation.txt names 955–1166 s "the figure under R677(f) as written"; that figure is the five gates' and is not R677(f)'s. The file stands unedited. 12am-OPEN's item 0 adds a dated addendum to it that says so, its text carried in that brief, and the closure's and the 12am block's band lines are read with this clause. R847(d) — The stops, counted from the rulings: two. R844(a), CC's, a fault in its own check; R846(a), on the closeout brief's step-0 line. Pauses: none. The architect's errors this session, four: R842(d), R844(c), R844(d) and (c) above; three are a statement about a file, a rule or a mechanism not worked through, and one is a bound drawn wider than its reason. None is two lines of one brief that did not agree. The session's measured point for the estimate: one CC session, from the open's step 0 at 06:20 UTC on 2026-12-09 to this wrap; one fix unit landed, U33; one Phase A read-out and one design ruling; two gates; no standing rule; two stops, no pause. R847(e) — The PI's rulings on two matters carried since 12ak, in his words. "Publish none": none of the nine held files is published; they stay in scratch, listed with their hashes in 12al_close/held_files_close.txt, and a later held-out file joins that list at its closeout until the PI rules otherwise. "Adopt rule": the architect's rule on brief consistency — before a brief or a ruling is issued, every list in it is set beside every clause in it that names the same files or steps, and they are made to agree — is adopted as an architect's rule in the unified plan's section 8. It is not a clause of STANDING_RULES.md, and this ruling states no standing rule: the id list, the glosses file and STANDING_RULES.md are untouched at 12am-OPEN's item 0, asserted by content. R847(f) — Readings, no row. The closeout's seven choices are accepted as made; the seventh, two older forms not read, was reported after the work and not before (R835(d)), CC's. Finding 1: three loads of qwen3:32b on 2026-12-09, an engine model loaded by something outside this lane with no run of this lane open and nothing written to live; it joins the cross-lane readings for dgx-infra and Run 7's confounder statement (R693(c), R694(b)). Finding 2 is as R846(b) reads it. Finding 3, the user manager's failed units, none this lane's, is a reading. Finding 4, a second row beside the held list, and finding 6, three clones of this session left as they are, are accepted: the clones named and not entered are now fourteen. Finding 5 is as the resume ordered. R847(g) — Carried to 12am and the plan, from the closure's "Carried forward": U34's Phase A, then U35 and U36; INT-ak12-2; INT-ai12-2; INT-ae12-2 with its readings; INT-j12-53 with its reading; 023's question of a token or cost column on run_calls; the read-out R819(k) orders before the freeze; the tools items; R807(d)'s first and third items; the HK-ARCH lines; the cross-lane readings and what is owed between lanes; the untracked directory in claude-config, the PI's and its owning lane's; the 2026-12-10 and later nightlies against 12al_close/expected_nightly_20261210.md while the engine tree is 43c1810's. R847(h) — The PI's ruling on the lane line, in his word: "fine". The lane line (sha256 290d96b0da963a093217b40b1f5845a0d145731962175934665376f4aca4f063, 8,670 bytes, 10 lines, ~/scratch/12al-close/lane_line_12al.txt) is approved with two replacements. First verify the file's sha256. Then write ~/scratch/12al-close/lane_line_12al_r847.txt, the file with these two changes and no other, each passage quoted from the file before it is replaced: (1) in its first "+" line, "three architect's errors by the rulings' count" becomes "four architect's errors by the rulings' count (the fourth in R847(c))"; (2) in its second "+" line, the passage that begins "**the closeout's figure for the wrap ruling" and ends "the three clean gates alone 908–1108 s, a reading" becomes the text between the markers: ----- BEGIN replacement ----- **the band for 12am 908–1108 s (R847(b))**, ±10% of the three gates with nothing beside them (mean 1008.122 s), R677(f) set aside once more on the PI's word; R677(f)'s own figure, from the last four gates, is 939–1146 s, and the closeout file's 955–1166 s was cut from all five and is not R677(f)'s (R847(c)) ----- END replacement ----- Print the new file's sha256, bytes and lines, its diff against the draft, and its fifth "+" line whole. If the sha256 differs, or either passage is absent from its line or occurs more than once, STOP before anything is applied and report what stands. Otherwise apply the new file: in ~/claude-config/primer.md, find this lane's five lane lines by content as one run (R834(b)), which must equal the file's five "−" lines, and replace them with its five "+" lines, applied from the file, not from a paste; commit primer.md with any uncommitted hook row, the staged names printed first and nothing of skills/.trash/ among them (R846(b)); push; level. R847(i) — 12am-OPEN checks claude-config at the commit the wrap leaves (the lane-line commit, or a child carrying only hook rows, reported), level and clean as R846(b) reads "clean", the lane lines found by content. Its item 0 writes R846, from the marker lines of the committed 12al_CLOSE/brief_12al_CLOSE_R1.md, and this ruling, as the next two blocks (Blocks 244 and 245), copies lane_line_12al_r847.txt into 12al_close/ with r846.txt and r847.txt beside it, and adds (c)'s dated addendum to 12al_close/band_computation.txt; no standing rule, the three rules files untouched by content. It runs session_open_check.py and the explicit steps against the "Expected values at session-12am open" block; the recount by 12al_close/recount_12al_close.py (291; 39 done 38); reads the 2026-12-10 and every later job run before it against 12al_close/expected_nightly_20261210.md; the gate by the wrapper as a unit, against 908–1108 s (b), its references 12al_close/collected_ids_12al_close.txt and durations_12al_u33b.txt. Its brief is committed at its item 0 as brief_12am_OPEN.md, in 12al_open/brief_12al_OPEN.md's form. Then U34's Phase A. R847(j) — Session 12al closes now. After R847(h) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12am-OPEN. Report the new lane-line file's sha256, bytes and lines, the two passages as quoted from the draft, the lane-line commit's hash and parent, the wrap's verdict, and the archive command to be run after /exit. | PI, 2026-12-10, during session 12al, on architect recommendation, on the PI's words "Publish none", "Adopt rule" and "1 A 2 fine", and the 12al-CLOSE closeout report as resumed under R846 (item 0 0fa9748; closeout 1004e81) |
+
+The decision log in this file ends at R847.
+
+**Block 246.** *Transcribed 2026-12-10 (item 0 of the 12am-OPEN brief), in its own commit with Blocks 244 and 245, the lane-line copy, the dated addendum to 12al_close/band_computation.txt and the brief file it orders, in the R597(e) form:* ruling R848, made by PI on architect recommendation on 2026-12-10 UTC, during session 12al, on the stop report on R847(h) (nothing written, nothing applied; evidence-engine at `1004e8135fd9f658bfcf38f88de5c10d84ce82f5`, claude-config at `0103f8e2db95b681cb2cab6cba83d30407542250`). The 12am-OPEN brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12al-R848] — the stop before the lane line is correct and the fault
+  the architect's: R847(h) named the wrong lines; the two replacements are made where the
+  passages are; the count of the architect's errors is five; R847 otherwise stands; close
+  now
+STATUS: PI ruling, 2026-12-10 UTC, session 12al, on architect recommendation, on the stop
+  report on R847(h) (nothing written, nothing applied; evidence-engine at
+  1004e8135fd9f658bfcf38f88de5c10d84ce82f5, claude-config at
+  0103f8e2db95b681cb2cab6cba83d30407542250). Transcribe at item 0 of 12am-OPEN by
+  transcribe_ruling.py, after R847, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "The lane-line draft's hash is
+    the report's, but neither passage is in the line R847(h) names"; "The file has five "+"
+    lines. Its first is the short opening line that ends "pushed and""; passage (1) "second
+    "+" line", occurrences in the whole file "1"; passage (2) "third "+" line", "the whole
+    passage 1; its opening words 2; its closing words 1"; "the file's third "−" line (the
+    12ak lane line being replaced) also holds "the closeout's figure for the wrap ruling
+    984–1201 s""; "No lane_line_12al_r847.txt exists."
+  INFERRED: none that a clause below rests on.
+
+R848(a) — The stop is correct, the third of 12al, and its cause is the architect's, the fifth
+  error of 12al and of the kind R833(c) names: R847(h) counted the lane line's "+" lines
+  from the closeout report's layout and not from the file, whose first "+" line is the
+  short opening line. The count for 12al: three stops; no pause; five architect's errors.
+R848(b) — R847(h) is carried out with these terms and no other change. Replacement (1) is
+  made in the draft's second "+" line, where "three architect's errors by the rulings'
+  count" occurs once in the file, and its new text is "five architect's errors by the
+  rulings' count (the fourth in R847(c), the fifth in R848(a))". Replacement (2) is made in
+  the draft's third "+" line, on the one passage in a "+" line that runs from "the
+  closeout's figure for the wrap ruling 955–1166 s" to "the three clean gates alone
+  908–1108 s, a reading", with any emphasis marks that open or close it in the file, and
+  its new text is R847(h)'s, between R847(h)'s markers, unchanged. In the same second "+"
+  line, "two stops (R844(a), CC's, a fault in its own check; R846(a), an untracked
+  directory in claude-config that is not this lane's)" gains, inside its bracket and
+  after R846(a)'s words, "; R848(a), the architect's, on the wrap ruling's own line", and
+  its "two stops" becomes "three stops"; if that passage is not in the line once as
+  quoted, it is left as it is and reported, and the rest goes on. No "−" line is changed.
+  Each passage is quoted from the file before it is replaced, and the new file's sha256,
+  bytes and lines, its diff against the draft and its fifth "+" line are printed before it
+  is applied. A passage of (1) or (2) not found once where this clause places it = STOP
+  before anything is applied.
+R848(c) — R847 otherwise stands as issued, its (h) read with (b) above and its (d) with (a)'s
+  count. 12am-OPEN's item 0 writes R846, R847 and this ruling as the next three blocks
+  (Blocks 244 to 246), with r848.txt beside the other two in 12al_close/. This ruling
+  states no standing rule. Session 12al closes now, as R847(j) orders.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-10 | R848(a) — The stop is correct, the third of 12al, and its cause is the architect's, the fifth error of 12al and of the kind R833(c) names: R847(h) counted the lane line's "+" lines from the closeout report's layout and not from the file, whose first "+" line is the short opening line. The count for 12al: three stops; no pause; five architect's errors. R848(b) — R847(h) is carried out with these terms and no other change. Replacement (1) is made in the draft's second "+" line, where "three architect's errors by the rulings' count" occurs once in the file, and its new text is "five architect's errors by the rulings' count (the fourth in R847(c), the fifth in R848(a))". Replacement (2) is made in the draft's third "+" line, on the one passage in a "+" line that runs from "the closeout's figure for the wrap ruling 955–1166 s" to "the three clean gates alone 908–1108 s, a reading", with any emphasis marks that open or close it in the file, and its new text is R847(h)'s, between R847(h)'s markers, unchanged. In the same second "+" line, "two stops (R844(a), CC's, a fault in its own check; R846(a), an untracked directory in claude-config that is not this lane's)" gains, inside its bracket and after R846(a)'s words, "; R848(a), the architect's, on the wrap ruling's own line", and its "two stops" becomes "three stops"; if that passage is not in the line once as quoted, it is left as it is and reported, and the rest goes on. No "−" line is changed. Each passage is quoted from the file before it is replaced, and the new file's sha256, bytes and lines, its diff against the draft and its fifth "+" line are printed before it is applied. A passage of (1) or (2) not found once where this clause places it = STOP before anything is applied. R848(c) — R847 otherwise stands as issued, its (h) read with (b) above and its (d) with (a)'s count. 12am-OPEN's item 0 writes R846, R847 and this ruling as the next three blocks (Blocks 244 to 246), with r848.txt beside the other two in 12al_close/. This ruling states no standing rule. Session 12al closes now, as R847(j) orders. | PI, 2026-12-10, during session 12al, on architect recommendation, on the stop report on R847(h) (nothing written, nothing applied; evidence-engine at 1004e81, claude-config at 0103f8e) |
+
+The decision log in this file ends at R848.

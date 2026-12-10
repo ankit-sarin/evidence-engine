@@ -1,0 +1,45 @@
+RULING [evidence-engine 12al-R848] — the stop before the lane line is correct and the fault
+  the architect's: R847(h) named the wrong lines; the two replacements are made where the
+  passages are; the count of the architect's errors is five; R847 otherwise stands; close
+  now
+STATUS: PI ruling, 2026-12-10 UTC, session 12al, on architect recommendation, on the stop
+  report on R847(h) (nothing written, nothing applied; evidence-engine at
+  1004e8135fd9f658bfcf38f88de5c10d84ce82f5, claude-config at
+  0103f8e2db95b681cb2cab6cba83d30407542250). Transcribe at item 0 of 12am-OPEN by
+  transcribe_ruling.py, after R847, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "The lane-line draft's hash is
+    the report's, but neither passage is in the line R847(h) names"; "The file has five "+"
+    lines. Its first is the short opening line that ends "pushed and""; passage (1) "second
+    "+" line", occurrences in the whole file "1"; passage (2) "third "+" line", "the whole
+    passage 1; its opening words 2; its closing words 1"; "the file's third "−" line (the
+    12ak lane line being replaced) also holds "the closeout's figure for the wrap ruling
+    984–1201 s""; "No lane_line_12al_r847.txt exists."
+  INFERRED: none that a clause below rests on.
+
+R848(a) — The stop is correct, the third of 12al, and its cause is the architect's, the fifth
+  error of 12al and of the kind R833(c) names: R847(h) counted the lane line's "+" lines
+  from the closeout report's layout and not from the file, whose first "+" line is the
+  short opening line. The count for 12al: three stops; no pause; five architect's errors.
+R848(b) — R847(h) is carried out with these terms and no other change. Replacement (1) is
+  made in the draft's second "+" line, where "three architect's errors by the rulings'
+  count" occurs once in the file, and its new text is "five architect's errors by the
+  rulings' count (the fourth in R847(c), the fifth in R848(a))". Replacement (2) is made in
+  the draft's third "+" line, on the one passage in a "+" line that runs from "the
+  closeout's figure for the wrap ruling 955–1166 s" to "the three clean gates alone
+  908–1108 s, a reading", with any emphasis marks that open or close it in the file, and
+  its new text is R847(h)'s, between R847(h)'s markers, unchanged. In the same second "+"
+  line, "two stops (R844(a), CC's, a fault in its own check; R846(a), an untracked
+  directory in claude-config that is not this lane's)" gains, inside its bracket and
+  after R846(a)'s words, "; R848(a), the architect's, on the wrap ruling's own line", and
+  its "two stops" becomes "three stops"; if that passage is not in the line once as
+  quoted, it is left as it is and reported, and the rest goes on. No "−" line is changed.
+  Each passage is quoted from the file before it is replaced, and the new file's sha256,
+  bytes and lines, its diff against the draft and its fifth "+" line are printed before it
+  is applied. A passage of (1) or (2) not found once where this clause places it = STOP
+  before anything is applied.
+R848(c) — R847 otherwise stands as issued, its (h) read with (b) above and its (d) with (a)'s
+  count. 12am-OPEN's item 0 writes R846, R847 and this ruling as the next three blocks
+  (Blocks 244 to 246), with r848.txt beside the other two in 12al_close/. This ruling
+  states no standing rule. Session 12al closes now, as R847(j) orders.

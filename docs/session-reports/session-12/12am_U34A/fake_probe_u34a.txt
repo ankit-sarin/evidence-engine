@@ -1,0 +1,349 @@
+installed (importlib.metadata): openai 2.24.0, anthropic 0.84.0, httpx 0.28.1
+
+=== PART 0 — the pinned SDKs' own parser on each header set, beside int() on the retry-after value (no client; the parser is called as a plain function)
+  H1 retry-after '45': headers.get('retry-after') -> '45'; int() -> 45; SDK parser -> openai 45.0; anthropic 45.0
+  H2 retry-after '1.5': headers.get('retry-after') -> '1.5'; int() -> ValueError: invalid literal for int() with base 10: '1.5'; SDK parser -> openai 1.5; anthropic 1.5
+  H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT': headers.get('retry-after') -> 'Wed, 21 Oct 2026 07:28:00 GMT'; int() -> ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'; SDK parser -> openai a negative float (date in the past, minus now); anthropic a negative float (date in the past, minus now)
+  H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT': headers.get('retry-after') -> 'Wednesday, 21-Oct-26 07:28:00 GMT'; int() -> ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'; SDK parser -> openai a negative float (date in the past, minus now); anthropic a negative float (date in the past, minus now)
+  H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026': headers.get('retry-after') -> 'Wed Oct 21 07:28:00 2026'; int() -> ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'; SDK parser -> openai a negative float (date in the past, minus now); anthropic a negative float (date in the past, minus now)
+  H4 retry-after '0': headers.get('retry-after') -> '0'; int() -> 0; SDK parser -> openai 0.0; anthropic 0.0
+  H5 retry-after '-1': headers.get('retry-after') -> '-1'; int() -> -1; SDK parser -> openai -1.0; anthropic -1.0
+  H6 retry-after '' (empty): headers.get('retry-after') -> ''; int() -> not called (value '' is falsy: the handlers take their backoff); SDK parser -> openai None; anthropic None
+  H7 retry-after 'soon': headers.get('retry-after') -> 'soon'; int() -> ValueError: invalid literal for int() with base 10: 'soon'; SDK parser -> openai None; anthropic None
+  H8 retry-after '9999999999': headers.get('retry-after') -> '9999999999'; int() -> 9999999999; SDK parser -> openai 9999999999.0; anthropic 9999999999.0
+  H9 no retry-after header: headers.get('retry-after') -> None; int() -> not called (value None is falsy: the handlers take their backoff); SDK parser -> openai None; anthropic None
+  H10 'Retry-After: 45' (other letter case): headers.get('retry-after') -> '45'; int() -> 45; SDK parser -> openai 45.0; anthropic 45.0
+  H11a retry-after-ms '1500', no retry-after: headers.get('retry-after') -> None; int() -> not called (value None is falsy: the handlers take their backoff); SDK parser -> openai 1.5; anthropic 1.5
+  H11b x-should-retry 'false', no retry-after: headers.get('retry-after') -> None; int() -> not called (value None is falsy: the handlers take their backoff); SDK parser -> openai None; anthropic None
+  httpx.Headers is case-insensitive: httpx.Headers({'Retry-After': '45'}).get('retry-after') -> '45'; type(exc.response.headers) -> httpx.Headers
+  the real time.sleep(-1) on Python 3.12.3: raised ValueError: sleep length must be non-negative (elapsed 0.0000 s)
+  openai.RateLimitError('x', response=None, body=None): refused by its constructor: AttributeError: 'NoneType' object has no attribute 'request'
+  anthropic.RateLimitError('x', response=None, body=None): refused by its constructor: AttributeError: 'NoneType' object has no attribute 'request'
+
+=== PART 1 — each header on the FIRST attempt of the first paper, every later call complete (FAKE)
+
+--- H1 retry-after '45'
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [45]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [45]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- H2 retry-after '1.5'
+  [openai] run() raised ValueError: invalid literal for int() with base 10: '1.5'
+  [openai] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: invalid literal for int() with base 10: '1.5'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: '1.5'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: invalid literal for int() with base 10: '1.5'
+  [anthropic] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: invalid literal for int() with base 10: '1.5'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: '1.5'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT'
+  [openai] run() raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'
+  [openai] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'
+  [anthropic] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT'
+  [openai] run() raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'
+  [openai] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'
+  [anthropic] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026'
+  [openai] run() raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'
+  [openai] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'
+  [anthropic] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H4 retry-after '0'
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [0]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [0]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- H5 retry-after '-1'
+  [openai] run() raised ValueError: sleep length must be non-negative
+  [openai] time.sleep was given [-1]; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: sleep length must be non-negative; the run's manifest (end_status, end_reason) ('failed', 'ValueError: sleep length must be non-negative'); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: sleep length must be non-negative
+  [anthropic] time.sleep was given [-1]; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: sleep length must be non-negative; the run's manifest (end_status, end_reason) ('failed', 'ValueError: sleep length must be non-negative'); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H6 retry-after '' (empty)
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- H7 retry-after 'soon'
+  [openai] run() raised ValueError: invalid literal for int() with base 10: 'soon'
+  [openai] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: invalid literal for int() with base 10: 'soon'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'soon'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: invalid literal for int() with base 10: 'soon'
+  [anthropic] time.sleep was given []; provider calls made 1; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: invalid literal for int() with base 10: 'soon'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'soon'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H8 retry-after '9999999999'
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [9999999999]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [9999999999]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- H9 no retry-after header
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- H10 'Retry-After: 45' (other letter case)
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [45]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [45]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- H11a retry-after-ms '1500', no retry-after
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- H11b x-should-retry 'false', no retry-after
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- H12 RateLimitError with response None (built outside its constructor)
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: rate limited (fake, response None)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [30]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['RateLimitError: rate limited (fake, response None)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+=== PART 2 — the THIRD attempt of three: two rate-limit errors with no retry-after, then one carrying the header (FAKE)
+
+--- H1 retry-after '45', on attempt 3 of 3
+  [openai] run() returned: extracted 2, failed 1, paid_cost 0.003080, calls_returned 2, calls_raised 3
+  [openai] time.sleep was given [30, 60]; provider calls made 5; papers attempted 3 of 3 [1, 2, 3]; stored 2
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 2), ('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 2 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 2, failed 1, paid_cost 0.009000, calls_returned 2, calls_raised 3
+  [anthropic] time.sleep was given [30, 60]; provider calls made 5; papers attempted 3 of 3 [1, 2, 3]; stored 2
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 2), ('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 2 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- H2 retry-after '1.5', on attempt 3 of 3
+  [openai] run() raised ValueError: invalid literal for int() with base 10: '1.5'
+  [openai] time.sleep was given [30, 60]; provider calls made 3; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: invalid literal for int() with base 10: '1.5'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: '1.5'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: invalid literal for int() with base 10: '1.5'
+  [anthropic] time.sleep was given [30, 60]; provider calls made 3; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: invalid literal for int() with base 10: '1.5'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: '1.5'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT', on attempt 3 of 3
+  [openai] run() raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'
+  [openai] time.sleep was given [30, 60]; provider calls made 3; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'
+  [anthropic] time.sleep was given [30, 60]; provider calls made 3; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT', on attempt 3 of 3
+  [openai] run() raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'
+  [openai] time.sleep was given [30, 60]; provider calls made 3; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'
+  [anthropic] time.sleep was given [30, 60]; provider calls made 3; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026', on attempt 3 of 3
+  [openai] run() raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'
+  [openai] time.sleep was given [30, 60]; provider calls made 3; papers attempted 1 of 3 [1]; stored 0
+  [openai] run_arm raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'
+  [anthropic] time.sleep was given [30, 60]; provider calls made 3; papers attempted 1 of 3 [1]; stored 0
+  [anthropic] run_arm raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'; the run's manifest (end_status, end_reason) ('failed', "ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'"); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- H9 no retry-after header, on attempt 3 of 3
+  [openai] run() returned: extracted 2, failed 1, paid_cost 0.003080, calls_returned 2, calls_raised 3
+  [openai] time.sleep was given [30, 60]; provider calls made 5; papers attempted 3 of 3 [1, 2, 3]; stored 2
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 2), ('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 2 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run() returned: extracted 2, failed 1, paid_cost 0.009000, calls_returned 2, calls_raised 3
+  [anthropic] time.sleep was given [30, 60]; provider calls made 5; papers attempted 3 of 3 [1, 2, 3]; stored 2
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 2), ('error', 3)]; error details ['RateLimitError: status 429 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 2 returned call(s); 3 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+=== PART 3 — beside the row: another status error of the pinned SDK carrying retry-after '45' on the first attempt (FAKE); it reaches the sibling `except Exception`
+
+--- openai.InternalServerError (503) with retry-after '45'
+  [openai] run() returned: extracted 3, failed 0, paid_cost 0.004620, calls_returned 3, calls_raised 1
+  [openai] time.sleep was given [2]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [openai] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [openai] run_calls rows [('completed', 3), ('error', 1)]; error details ['InternalServerError: status 503 (fake)']; report line ["openai_o4_mini_2025_04_16_high: paid $0.00 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- anthropic.InternalServerError (503) with retry-after '45'
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [2]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['InternalServerError: status 503 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- anthropic.OverloadedError (529) with retry-after '45'
+  [anthropic] run() returned: extracted 3, failed 0, paid_cost 0.013500, calls_returned 3, calls_raised 1
+  [anthropic] time.sleep was given [2]; provider calls made 4; papers attempted 3 of 3 [1, 2, 3]; stored 3
+  [anthropic] run_arm returned; the run's manifest (end_status, end_reason) ('completed', ''); manifests on the scratch database 2 (the first is the fixture's seed, never closed)
+  [anthropic] run_calls rows [('completed', 3), ('error', 1)]; error details ['OverloadedError: status 529 (fake)']; report line ["anthropic_claude_sonnet_4_6: paid $0.01 over 3 returned call(s); 1 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+=== PART 4 — header value by transport
+header | attempt | transport | run() | waits requested (time.sleep's arguments) | papers attempted of 3 | run_arm closed the run
+H1 retry-after '45' | first attempt | openai | returned | [45] | 3 | completed
+H1 retry-after '45' | first attempt | anthropic | returned | [45] | 3 | completed
+H2 retry-after '1.5' | first attempt | openai | raised ValueError | [] | 1 | failed
+H2 retry-after '1.5' | first attempt | anthropic | raised ValueError | [] | 1 | failed
+H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT' | first attempt | openai | raised ValueError | [] | 1 | failed
+H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT' | first attempt | anthropic | raised ValueError | [] | 1 | failed
+H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT' | first attempt | openai | raised ValueError | [] | 1 | failed
+H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT' | first attempt | anthropic | raised ValueError | [] | 1 | failed
+H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026' | first attempt | openai | raised ValueError | [] | 1 | failed
+H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026' | first attempt | anthropic | raised ValueError | [] | 1 | failed
+H4 retry-after '0' | first attempt | openai | returned | [0] | 3 | completed
+H4 retry-after '0' | first attempt | anthropic | returned | [0] | 3 | completed
+H5 retry-after '-1' | first attempt | openai | raised ValueError | [-1] | 1 | failed
+H5 retry-after '-1' | first attempt | anthropic | raised ValueError | [-1] | 1 | failed
+H6 retry-after '' (empty) | first attempt | openai | returned | [30] | 3 | completed
+H6 retry-after '' (empty) | first attempt | anthropic | returned | [30] | 3 | completed
+H7 retry-after 'soon' | first attempt | openai | raised ValueError | [] | 1 | failed
+H7 retry-after 'soon' | first attempt | anthropic | raised ValueError | [] | 1 | failed
+H8 retry-after '9999999999' | first attempt | openai | returned | [9999999999] | 3 | completed
+H8 retry-after '9999999999' | first attempt | anthropic | returned | [9999999999] | 3 | completed
+H9 no retry-after header | first attempt | openai | returned | [30] | 3 | completed
+H9 no retry-after header | first attempt | anthropic | returned | [30] | 3 | completed
+H10 'Retry-After: 45' (other letter case) | first attempt | openai | returned | [45] | 3 | completed
+H10 'Retry-After: 45' (other letter case) | first attempt | anthropic | returned | [45] | 3 | completed
+H11a retry-after-ms '1500', no retry-after | first attempt | openai | returned | [30] | 3 | completed
+H11a retry-after-ms '1500', no retry-after | first attempt | anthropic | returned | [30] | 3 | completed
+H11b x-should-retry 'false', no retry-after | first attempt | openai | returned | [30] | 3 | completed
+H11b x-should-retry 'false', no retry-after | first attempt | anthropic | returned | [30] | 3 | completed
+H12 RateLimitError with response None (built outside its constructor) | first attempt | openai | returned | [30] | 3 | completed
+H12 RateLimitError with response None (built outside its constructor) | first attempt | anthropic | returned | [30] | 3 | completed
+H1 retry-after '45' | third attempt | openai | returned | [30, 60] | 3 | completed
+H1 retry-after '45' | third attempt | anthropic | returned | [30, 60] | 3 | completed
+H2 retry-after '1.5' | third attempt | openai | raised ValueError | [30, 60] | 1 | failed
+H2 retry-after '1.5' | third attempt | anthropic | raised ValueError | [30, 60] | 1 | failed
+H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT' | third attempt | openai | raised ValueError | [30, 60] | 1 | failed
+H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT' | third attempt | anthropic | raised ValueError | [30, 60] | 1 | failed
+H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT' | third attempt | openai | raised ValueError | [30, 60] | 1 | failed
+H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT' | third attempt | anthropic | raised ValueError | [30, 60] | 1 | failed
+H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026' | third attempt | openai | raised ValueError | [30, 60] | 1 | failed
+H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026' | third attempt | anthropic | raised ValueError | [30, 60] | 1 | failed
+H9 no retry-after header | third attempt | openai | returned | [30, 60] | 3 | completed
+H9 no retry-after header | third attempt | anthropic | returned | [30, 60] | 3 | completed
+
+=== PART 5 — the acceptance test's statement at HEAD: 'A rate-limit error whose header is `1.5`, or an HTTP date, does not raise out of the run'
+  [openai] H2 retry-after '1.5', first attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: '1.5'
+  [anthropic] H2 retry-after '1.5', first attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: '1.5'
+  [openai] H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT', first attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'
+  [anthropic] H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT', first attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'
+  [openai] H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT', first attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'
+  [anthropic] H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT', first attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'
+  [openai] H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026', first attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'
+  [anthropic] H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026', first attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'
+  [openai] H2 retry-after '1.5', third attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: '1.5'
+  [anthropic] H2 retry-after '1.5', third attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: '1.5'
+  [openai] H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT', third attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'
+  [anthropic] H3 retry-after HTTP date, IMF-fixdate 'Wed, 21 Oct 2026 07:28:00 GMT', third attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wed, 21 Oct 2026 07:28:00 GMT'
+  [openai] H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT', third attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'
+  [anthropic] H3 retry-after HTTP date, rfc850 'Wednesday, 21-Oct-26 07:28:00 GMT', third attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wednesday, 21-Oct-26 07:28:00 GMT'
+  [openai] H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026', third attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'
+  [anthropic] H3 retry-after HTTP date, asctime 'Wed Oct 21 07:28:00 2026', third attempt: does not raise out of the run: False — run() raised ValueError: invalid literal for int() with base 10: 'Wed Oct 21 07:28:00 2026'
+
+=== the record
+fake constructions: {'openai': 22, 'anthropic': 23}; provider calls returned 71, raised 69; httpx sends 0; socket connects 0
+sleeps: time.sleep in both transport modules was replaced for the whole probe; it was asked 47 time(s), for the values [-1, 0, 2, 30, 45, 60, 9999999999], and waited for none
+the real time.sleep was called by the recorder for negative values only: [(-1, 'raised ValueError', 0.0), (-1, 'raised ValueError', 0.0)]
+the real SDK classes were never constructed: openai.OpenAI is the real class outside each case: True; anthropic.Anthropic: True; every construction above was of a fake (each case patches both module attributes)
+
+=== the window
+probe started 2026-12-10 23:06:24, ended 2026-12-10 23:07:08 (UTC); stderr held the progress reporter's summaries only (0 tracebacks). The Ollama journal for that window (`journalctl -u ollama --utc --since '2026-12-10 23:06:24' --until '2026-12-10 23:07:08'`): 22 lines; model loads (`starting runner`) 0; requests by method and path: GET /api/tags ×2; POST /api/show ×20. The probe opened no socket (socket connects 0), so these are another sender's, read-only, a reading (R696(b)); the window is empty of loads.
+2026-12-10T23:07:00+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:00 | 200 |    1.674691ms |       127.0.0.1 | GET      "/api/tags"
+2026-12-10T23:07:00+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:00 | 200 |     888.929µs |       127.0.0.1 | GET      "/api/tags"
+2026-12-10T23:07:00+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:00 | 200 |  181.973844ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:00+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:00 | 200 |  136.777112ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:00+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:00 | 200 |  212.718072ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:01+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:01 | 200 |  213.563578ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:01+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:01 | 200 |   65.218271ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:01+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:01 | 200 |  231.215576ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:01+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:01 | 200 |  172.600213ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:01+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:01 | 200 |  245.157695ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:01+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:01 | 200 |   76.073953ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |    94.21752ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |   82.951836ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |   79.915832ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |   99.344633ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |   88.322262ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |   96.160483ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |   11.566276ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |   96.100627ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |   91.464411ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |   91.993308ms |       127.0.0.1 | POST     "/api/show"
+2026-12-10T23:07:02+00:00 spark-59e4 ollama[2743]: [GIN] 2026/12/10 - 23:07:02 | 200 |  123.421905ms |       127.0.0.1 | POST     "/api/show"

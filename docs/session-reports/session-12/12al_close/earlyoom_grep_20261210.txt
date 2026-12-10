@@ -1,0 +1,4 @@
+# earlyoom kill count this boot, 2026-12-10T04:54:19Z; boot 28c259b3-9066-4919-9662-d53ab21975ee
+-- loose pattern 'sending SIG': 1 lines
+2026-11-30T01:01:19+00:00 spark-59e4 earlyoom[2095]: sending SIGTERM when mem <=  6.00% and swap <= 100.00%,
+-- kill wording 'sending SIG.* to process' (the count of record): 0

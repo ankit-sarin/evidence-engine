@@ -1,0 +1,15 @@
+# held files at the 12al closeout, 2026-12-10T04:54:48Z (R840(d), R845): every file held in scratch and not published, hashed where it lies by bytes; nothing of a file's content is here. The list is the count of record.
+# ruling | path | sha256 | bytes | lines
+R832(f) | ~/scratch/12aj-open/between_sessions_read.txt | 7fd1a1724e3aa88b8cf341fba87a40f1f33de742849a1ffca44a0987d62d462b | 22029 | 311
+R832(f) | ~/scratch/12aj-u31r/crontab_l.txt | 2dad51473c9562ec38ecee8333cc22b75ab33cdbf37f0d87271abe47ca02fdca | 827 | 8
+R832(f) | ~/scratch/12aj-u31r/timers.txt | 5924d33a780362a7c08d430d3cea96d8a96cf40bfcc7d445b83b7c2727f2126e | 4788 | 39
+R835(b) | ~/scratch/12ak-open/hold_snapshot.txt | 248353be52d6a57260bee2d11758d1f0f762de0416fd92b8c1cf57bf05f215c7 | 781 | 5
+R837(e) | ~/scratch/12ak-u31b/hold_snapshot.txt | 283627a886df8d8c1d619ad1195e68bfdbc39faeb1ceb30e0c816aee57145cfe | 2069 | 11
+R837(e) | ~/scratch/12ak-u31b/gate_u31b/host_snapshot_before_gate.txt | 350555d6038ccca4225622205428ac34ce4d780cf5c81c422583d5d171e44cf5 | 3292 | 39
+R837(e) | ~/scratch/12ak-u31b/gate_u31b/host_snapshot_after_gate.txt | 56034f3ed3caeedcd1a81b556b77b5c66ab96ee04906d5a1efcfecf92f1448eb | 2861 | 38
+R840(d) | ~/scratch/12ak-u32b/hold_snapshot.txt | 5dc225e792317cb097d81ed69bc1b6a787147927695c47874d6efaefe86c6118 | 607 | 4
+R840(d) | ~/scratch/12ak-u32b/gate_u32b/host_snapshot_before_gate.txt | 43251fad29c06fd51b381b8536af95c922f3b794648ddcddb6081ec8018093e9 | 2389 | 35
+# count: 9 of 9 found where the rulings name them; none added in 12al (the 12al-OPEN, 12al-U33A and 12al-U33B-R1 reports: no file held out)
+# beside the list, not held files: kept in scratch and not committed by their briefs' own steps (0h(vii) of the 12ak and 12al opens; R836(f))
+R836(f) | ~/scratch/12ak-open/lane_models_read.txt | cb9050b1fa12159c7ccdf6bcec31091b4074480ed83ead3448c5f566aab85609 | 948 | 14
+R836(f) | ~/scratch/12al-open/lane_models_read.txt | de2c8b11b677f04f957c449d3e1a5a96bf9fd43cbe2f9c75ea0b7bed663ad4fe | 1034 | 14

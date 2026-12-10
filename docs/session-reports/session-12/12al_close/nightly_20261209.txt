@@ -1,0 +1,21 @@
+-- lines
+12:collecting ... collected 3685 items / 17 deselected / 3668 selected
+6472:=== 3667 passed, 17 deselected, 1 xfailed, 2 warnings in 1021.24s (0:17:01) ====
+6474:pytest exit code: 0
+last line: pytest exit code: 0
+durations: 2776 lines, 294078 B
+-- journal ollama 09:00–09:25
+-- No entries --
+-- warnings
+3683:=============================== warnings summary ===============================
+3685:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+3689:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+-- the HEAD it ran on (read at 12al-CLOSE): log Run line; reflog: HEAD@ last move before the run, and the first after it
+Run: 2026-12-09 09:00:01 UTC
+7b055d7 HEAD@{2026-12-09 08:16:41 +0000}: commit: docs(session-reports): 12al-U33B, resumed under R844 — U33's evidence: the parent run, the census, the readers and call sites, the gate, the pins, the checks' runs
+next move: 0fa9748 HEAD@{2026-12-10 04:52:55 +0000}: commit: docs(plan): 12al-CLOSE item 0 — R844 and R845 as Blocks 242–243; INT-j12-31 CLOSED; the dated units line (U33 landed); the brief file
+so the 2026-12-09 09:00:01 UTC run read 7b055d7's tree; git diff --stat 43c1810 7b055d7 -- engine tests scripts analysis review_specs: (empty) (I3)
+-- lock
+2026-07-27 23:22:08.906609268 +0000 /home/ankitsarin/.ollama_experiment.lock
+-- read against the gate of the tree it ran on, 12al_U33B/gate_u33b/ (R843(e), R844(f), R845(d)), its lines as 12al_close/expected_nightly_20261210.md states them: 'collected 3685 items / 17 deselected / 3668 selected', '3667 passed, 17 deselected, 1 xfailed, 2 warnings', 'pytest exit code: 0' last; ids against 12al_close/collected_ids_12al_close.txt, a copy of that gate's collected_ids.txt (3668 ids)
+-- match: collection True; summary True; exit-last True; durations True; journal-empty True; lock True; ids True; head True

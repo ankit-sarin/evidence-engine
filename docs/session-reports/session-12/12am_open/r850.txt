@@ -1,0 +1,124 @@
+RULING [evidence-engine 12am-R850] — 12am-U34A accepted; U34's row is true at HEAD and wider
+  than it says; the PI's words on its design: "U34 as recommended"; U34's design: a
+  retry-after the engine cannot use falls back to the backoff, a usable one is a whole
+  number of seconds from 1 to 60, the rule lives once in the base class, the conversion
+  never raises, the log line says where the wait came from; readings; no standing rule
+STATUS: PI ruling, 2026-12-10 UTC, session 12am, on architect recommendation, on the PI's
+  words "U34 as recommended" and the 12am-U34A final report (item 0
+  07275906b1a96f94eaec85e2738047c58ca3684d; read-out
+  934c9871d8e994136418bd823fe41045253f443b). Transcribe at item 0 of the 12am-U34B brief
+  below, by transcribe_ruling.py, in the block after R849's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12am-U34A final report, quoted; wrapped lines joined): "12am-U34A is complete
+    with no stop: the row is still true at HEAD on both transports, and the read-out, census
+    and probe are committed and pushed."; "Plan: +124 / −0, "ends at" lines 203 → 204, INT-
+    rows 217 / 217; now 34efe10a57507fc993d15e84ccada34e06d243b1181fd508d717e3d07d16f058,
+    3,910,591 B, 24,019 lines."; "Ledger: 380eadc, parent d4c6fcf, row 2026-12-10T23:02:04Z,
+    no foreign rows."; "Jobs: no health run or nightly of 2026-12-11 had run, at step 0 or
+    at the end (23:12 UTC), so no job-read file is carried."; "the row's finding is true at
+    HEAD on both transports for 1.5 and for an HTTP date in each of the three forms the
+    SDKs' parser accepts, on the first attempt and on the third, and no commit since the
+    row was written changed it."; "Every case that raised also raised out of run_arm, left
+    only error rows in run_calls, stored nothing, and still printed U33's report line.";
+    "no real SDK client constructed, 0 httpx sends, 0 socket connects; time.sleep asked 47
+    times and waited for none; the real time.sleep was called only with -1, twice, and
+    raised at once."; "The four commits of this brief carry Co-Authored-By only; the session
+    line was dropped under the harness's current attribution guidance."; "Second ledger
+    commit: 0473c20, parent 380eadc, row 2026-12-10T23:12:07Z, carrying three rows of
+    surgical-cv-doc-1, named."
+  READ (the committed read-out, 12am_U34A/12am_U34A.md, sha256
+    bdde41ccb19c6da4ca389beba1eb94ec2af0abb0a9fd66b4f6b9c2153072c356; its list of the
+    transports' differences and its §5 and §7 to §9 read whole; quoted, wrapped lines
+    joined): "A:213 carries a comment, `# 429: use retry-after header or exponential backoff
+    (30s, 60s, 120s)`; O has none. The 120 is never waited"; "a value `int()` refuses is
+    treated as no header: `30 * (2 ** attempt)`"; "used only when `0 < value <= 60`, else
+    the handler's backoff"; "a provider that asks for more than 60 s is retried early, at 30
+    then 60 s; the figure 60 is the SDK's, not this engine's, and would be a declared
+    constant here"; "The entry's acceptance test does not require any bound: it would be
+    green under (a) with 7.1(a)."; "a third file on the entry's list"; "red at HEAD for
+    both values on both transports"; the three date forms its Q2 table drove, "Wed, 21 Oct
+    2026 07:28:00 GMT", "Wednesday, 21-Oct-26 07:28:00 GMT" and "Wed Oct 21 07:28:00 2026".
+  READ (the architect's clone at origin main 934c9871d8e994136418bd823fe41045253f443b): the
+    two hashes in STATUS in a straight chain on 7a0b77a; 12am_U34A/brief_12am_U34A.md and
+    12am_open/r849.txt equal to the architect's copies by cmp; the plan's sha256
+    34efe10a57507fc993d15e84ccada34e06d243b1181fd508d717e3d07d16f058, 3910591 bytes, 24019
+    lines, last line "The decision log in this file ends at R849."; git diff --stat 0727590
+    934c987, "5 files changed, 1656 insertions(+)"; git diff --stat 43c1810 HEAD on engine
+    tests scripts analysis review_specs, empty; docs/plan/STANDING_RULES.md holds no line
+    with "Co-Authored" or "Claude-Session".
+  INFERRED — BLOCKING (verified at the build's step 2a; false = STOP before any edit): no
+    test or caller outside the two rate-limit clauses depends on a retry-after of zero
+    being an immediate retry, or on an integer above 60 being waited for as sent.
+
+R850(a) — The 12am-U34A final report is accepted as printed. Item 0 0727590 (Block 247 by the
+  tool; r849.txt and the brief file equal to the architect's copies; the plan +124 / −0; the
+  rules files untouched), ledger 380eadc. The read-out 934c987 (the read-out, the census
+  and the probe, each with its output; no job-read file, none being due), ledger 0473c20
+  carrying three rows of another lane, named. Row INT-j12-32 is true at HEAD on both
+  transports. E1 held and is wider than stated: any value int() refuses aborts the run,
+  and a negative integer does so through time.sleep. E2 held: with both clients built
+  max_retries=0, the row's condition "that survives the SDK's own retries" no longer
+  narrows it. The count so far in 12am: no stop; no pause; no architect's error.
+R850(b) — The PI's ruling, in his words: "U34 as recommended", on the five decisions the
+  architect put with the read-out's §7, each with its recommendation. U34's design:
+  (1) [§7.1(a)] A retry-after the engine cannot use is treated as no header, and the wait
+      is the handler's own backoff, 30 * (2 ** attempt) seconds. No fraction, no date and
+      no retry-after-ms is parsed, and no header other than retry-after is read.
+  (2) [§7.2(c)] A retry-after is usable when its text, with surrounding white space
+      removed, is one or more of the ASCII digits 0 to 9 and its value is from 1 to 60
+      inclusive. Everything else falls to the backoff of (1): zero, a negative value, a
+      value above 60, a fraction, a date, a word, an empty value, no header, and an
+      exception that carries no response. The figure 60 is the pinned SDKs' own bound and
+      is a declared constant in engine/cloud/base.py. The conversion raises for no header
+      text. Two consequences the PI has accepted with this choice: a header of 0 is no
+      longer an immediate retry, and a provider that asks for more than 60 s is retried at
+      30 s, then 60 s.
+  (3) [§7.3(b)] The rule lives once, in a helper of CloudExtractorBase in
+      engine/cloud/base.py, named by CC, which is given the exception and the attempt and
+      returns the wait in whole seconds and where it came from. It does not sleep, log or
+      count. Both transports' rate-limit clauses call it and keep no conversion of their
+      own. engine/cloud/base.py joins the entry's list of files. The run loops are not
+      hoisted.
+  (4) [§7.4(a)] The helper is called on every attempt, the third included, where no wait
+      follows, as the conversion is now.
+  (5) [§7.5(b)] The rate-limit log line also says where the wait came from: the header;
+      the backoff because no header was sent; or the backoff because the header was not
+      usable, with the header's text as received, its first 40 characters at most. The
+      line's words are carried in the build brief.
+  Nothing else of the two loops changes: the three attempts, the wait taken on the first
+  two only, the third attempt's failure of the paper, and the sibling clause.
+R850(c) — The entry's acceptance test, test_a_non_integer_retry_after_falls_back_to_backoff,
+  is written for both transports and is fail-first: a rate-limit error of the pinned SDK's
+  own class, built around a response that carries the header, with the value 1.5 and with
+  each of the three date forms the read-out drove; the run does not raise, the wait asked
+  for is the backoff, the paper is extracted on the next call and the run goes on to the
+  next paper. One engine commit, confined to the helper and its constant in
+  engine/cloud/base.py, the rate-limit clause of each transport's run(), their tests and
+  the inventory; the pins unmoved. The comment in the Anthropic transport that states a
+  120 s wait never taken is inside that clause and is replaced in the same commit.
+  INT-j12-32 gains a dated note at the item 0 that transcribes this ruling and closes,
+  Class 2 unchanged, at the item 0 after the engine commit lands.
+R850(d) — Not taken, and whose each is. Parsing a fraction, a date or retry-after-ms as the
+  SDKs do (§7.1(b)): not taken. x-should-retry: no row names it, and none is written. A
+  retry-after on a 503 or a 529 reaching the sibling clause's 2 s and 4 s waits, and the
+  retry budget: INT-ae12-2's. The two lines of docs/architecture/models.md that state
+  "(30s/60s/120s)": the HK-ARCH line's. The existing tests' dict headers and their file's
+  fixture: B14's, under F15. Whether either provider sends a non-integer value stays the
+  row's condition, not established. Whether 60 s is the right ceiling for a live provider
+  cannot be measured while R71 keeps the cloud arms off; it is a reading to revisit when
+  an arm is enabled.
+R850(e) — Readings, no row. Finding 3, the handlers' guard for a response of None, which the
+  pinned constructor refuses: the helper keeps that case safe and nothing more is made of
+  it. Finding 6, 22 read-only requests of another sender inside the probe's window, no
+  load: as R849(e) reads such requests. Finding 7, the probe run three times with the
+  committed output the third's, is CC's and is a reading. Finding 8: the commits of 12am-U34A
+  carry one attribution line where the 12am open's carry two; no clause of
+  STANDING_RULES.md orders either, and a brief does not dictate them (the architect's rule
+  4), so it is a reading. The read-out's §9 stands as what was not established. From the
+  engine commit of U34 the nightly runs on a new tree: until the closeout writes that
+  tree's expected file, a nightly on it is read against the U34 gate's own counts and its
+  collected ids.
+R850(f) — This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.
+  Next: U34's build, the brief below.

@@ -1,0 +1,14 @@
+Thu Dec 10 20:07:48 UTC 2026
+2775940 ppid 1 start 2026-12-10T05:45:39Z /home/ankitsarin/projects/surgical-cv/.venv/bin/python3 /home/ankitsarin/projects/surgical-cv/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 7865
+3839579 ppid 3800586 start 2026-12-10T20:05:25Z /bin/bash -c source /home/ankitsarin/.claude/shell-snapshots/snapshot-bash-1796933073248-8fd0ya.sh 2>/dev/null || true && \builtin shopt -u extglob failglob 2>/dev/null || true && { \builtin unalias -
+3839582 ppid 3839579 start 2026-12-10T20:05:25Z /bin/bash -c source /home/ankitsarin/.claude/shell-snapshots/snapshot-bash-1796933073248-8fd0ya.sh 2>/dev/null || true && \builtin shopt -u extglob failglob 2>/dev/null || true && { \builtin unalias -
+3839583 ppid 3839582 start 2026-12-10T20:05:25Z venv/bin/python -m pytest -q -rs tests/
+user processes scanned 65 (ancestry [3445878, 3445882, 3445986, 3776558, 3777018, 3844668, 3844686] excluded); matching 4
+the hold (R805(f)): the snapshot above names another lane's full test suite, pid 3839583 (venv/bin/python -m pytest -q -rs tests/, started 2026-12-10T20:05:25Z); the gate's launch waits for it: one wait, by pid, nothing signalled, bounded at sixty minutes and by the day's opening (launch bound 08:30 UTC on 2026-12-11)
+wait pid 3845504 start 2026-12-10T20:08:04Z on pid 3839583
+pid 3839583 gone 2026-12-10T20:10:44Z after about 160s
+-- after the wait:
+Thu Dec 10 20:10:46 UTC 2026
+2775940 ppid 1 start 2026-12-10T05:45:39Z /home/ankitsarin/projects/surgical-cv/.venv/bin/python3 /home/ankitsarin/projects/surgical-cv/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 7865
+user processes scanned 43 (ancestry [3445878, 3445882, 3445986, 3776558, 3777018, 3851883, 3851886] excluded); matching 1
+the hold ended with the job's own exit, before the bound; the gate is launched on this second snapshot

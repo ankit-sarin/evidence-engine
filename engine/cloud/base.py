@@ -57,6 +57,11 @@ PAYLOAD_DESCRIPTION = (
 #: U29 (R800(c), (e)): how a transport classifies a returned response's finish.
 FINISH_COMPLETE, FINISH_TRUNCATED, FINISH_REFUSED = "complete", "truncated", "refused"
 
+#: U34 (R850(b)(2)): the longest wait, in whole seconds, a rate-limit error's
+#: `retry-after` header can ask of a cloud run. The figure is the pinned SDKs' own
+#: bound (their retry code uses a parsed value only when `0 < retry_after <= 60`).
+RETRY_AFTER_MAX_SECONDS = 60
+
 
 class CostCeilingReached(Exception):
     """U33 (R843(b)(3)): the paid figure passed the run's cost ceiling on an incomplete
@@ -217,6 +222,39 @@ class CloudExtractorBase:
         print(f"{self.arm_name}: paid ${self.paid_cost:.2f} over {self.calls_returned} returned call(s); "
               f"{self.calls_raised} call(s) raised, cost not known; "
               f"stored extractions' cost ${stats['total_cost']:.2f}")
+
+    # ── U34: the wait after a rate-limit error (R850(b)) ────────────────
+    def rate_limit_wait(self, exc: BaseException, attempt: int) -> tuple[int, str]:
+        """The wait, in whole seconds, after a rate-limit error on `attempt` (the run
+        loop's index: 0, 1, 2), and where that wait came from (R850(b)(1)–(3), (5)).
+
+        The `retry-after` header is read from the exception's response when it has one
+        that is not None. It is usable when its text, with surrounding white space
+        removed, is one or more of the ASCII digits 0 to 9 and its value is from 1 to
+        `RETRY_AFTER_MAX_SECONDS` inclusive; the wait is then that value. In every other
+        case — a fraction, a date, a word, zero, a negative value, a value above the
+        bound, an empty value, no header, no response — the wait is the handler's own
+        backoff, `30 * (2 ** attempt)`. No other header is read.
+
+        It raises for no header text of any content or length, does not sleep, does
+        not log and changes no count: the two run loops call it on every attempt and do
+        the waiting and the logging themselves."""
+        backoff = 30 * (2 ** attempt)
+        response = getattr(exc, "response", None)
+        header = response.headers.get("retry-after") if response is not None else None
+        if header is None or header == "":
+            return backoff, "backoff: no retry-after header"
+        text = header if isinstance(header, str) else str(header)
+        digits = text.strip()
+        if re.fullmatch(r"[0-9]+", digits):
+            # Leading zeros carry no value; what is left is converted only when it is
+            # short enough to be within the bound, so int() is never given a long text.
+            significant = digits.lstrip("0")
+            if 1 <= len(significant) <= len(str(RETRY_AFTER_MAX_SECONDS)):
+                seconds = int(significant)
+                if 1 <= seconds <= RETRY_AFTER_MAX_SECONDS:
+                    return seconds, "retry-after header"
+        return backoff, f"backoff: retry-after header not usable: {text[:40]!r}"
 
     def request_payload(self, prompt: str) -> dict:
         """Every keyword the provider call receives — the complete outbound

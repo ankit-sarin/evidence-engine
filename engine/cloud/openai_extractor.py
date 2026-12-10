@@ -206,14 +206,11 @@ class OpenAIExtractor(CloudExtractorBase):
                         )
                         raise
                     except openai.RateLimitError as exc:
-                        retry_after = None
-                        if hasattr(exc, "response") and exc.response is not None:
-                            retry_after = exc.response.headers.get("retry-after")
-                        wait = int(retry_after) if retry_after else 30 * (2 ** attempt)
+                        wait, source = self.rate_limit_wait(exc, attempt)
                         if attempt < 2:
                             logger.info(
-                                "Paper %d: rate limited (attempt %d/3) — waiting %ds",
-                                pid, attempt + 1, wait,
+                                "Paper %d: rate limited (attempt %d/3) — waiting %ds (%s)",
+                                pid, attempt + 1, wait, source,
                             )
                             time.sleep(wait)
                         else:

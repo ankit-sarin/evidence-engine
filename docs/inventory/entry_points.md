@@ -1,7 +1,7 @@
 # Entry-point and authority-reader inventory
 
 **GENERATED — DO NOT EDIT.** Regenerate with `python -m engine.tools.inventory --write`.
-Generated at commit `6729814313e3cec2828558a8eb2a9230576307e3` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
+Generated at commit `3d6c63e22b6f914909b98ed448f0177a1b194423` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
 A drift test at the standard gate fails if this file's JSON twin stops matching the tree.
 
 ## Summary
@@ -184,7 +184,7 @@ Strings carrying `review_specs`, `data/` or `.yaml` outside docstrings, argparse
   Location: data/<review>/adjudication_categories.yaml
   Generate a starter template with: gen...` |
 | `engine/agents/extractor.py` | 850 | literal | `extraction_codebook.yaml` |
-| `engine/cloud/base.py` | 762 | literal | `extraction_codebook.yaml` |
+| `engine/cloud/base.py` | 800 | literal | `extraction_codebook.yaml` |
 | `engine/core/codebook.py` | 36 | literal | `extraction_codebook.yaml` |
 | `engine/core/review_paths.py` | 29 | literal | `review_specs` |
 | `engine/core/review_paths.py` | 60 | f-string | `f'{review_id}.yaml'` |

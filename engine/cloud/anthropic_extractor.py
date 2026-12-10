@@ -210,18 +210,12 @@ class AnthropicExtractor(CloudExtractorBase):
                         )
                         raise
                     except anthropic.RateLimitError as exc:
-                        # 429: use retry-after header or exponential backoff (30s, 60s, 120s)
-                        retry_after = None
-                        if hasattr(exc, "response") and exc.response is not None:
-                            retry_after = exc.response.headers.get("retry-after")
-                        if retry_after:
-                            wait = int(retry_after)
-                        else:
-                            wait = 30 * (2 ** attempt)
+                        # 429: a retry-after header of 1 to 60 whole seconds is used; otherwise 30 s, then 60 s (U34, R850(b))
+                        wait, source = self.rate_limit_wait(exc, attempt)
                         if attempt < 2:
                             logger.info(
-                                "Paper %d: rate limited (attempt %d/3) — waiting %ds",
-                                pid, attempt + 1, wait,
+                                "Paper %d: rate limited (attempt %d/3) — waiting %ds (%s)",
+                                pid, attempt + 1, wait, source,
                             )
                             time.sleep(wait)
                         else:

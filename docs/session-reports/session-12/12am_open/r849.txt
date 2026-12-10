@@ -1,0 +1,113 @@
+RULING [evidence-engine 12am-R849] — 12am-OPEN accepted; session 12am is open; the gate's
+  1053.46 s inside the band and, on the PI's words, a clean member of the series; the
+  architect's rule 8 adopted; the untracked directory in claude-config left as it lies; the
+  model loads a reading on the PI's statement; readings; the PI's words: "after its report,
+  U34's Phase A (12am-U34A)"; no standing rule
+STATUS: PI ruling, 2026-12-10 UTC, session 12am, on architect recommendation, on the PI's
+  words "Gate Clean", "1 adopt", "2 leave it" and "after its report, U34's Phase A
+  (12am-U34A)", and the 12am-OPEN final report (item 0
+  0b67dbd7d3a92a2fcf324225abddae99191fb78f; evidence
+  7a0b77ad5aad2b8eaa05fe225e6fe11900081c46). Transcribe at item 0 of the 12am-U34A brief
+  below, by transcribe_ruling.py, in the block after R848's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12am-OPEN final report, quoted; wrapped lines joined): "12am-OPEN is complete
+    with no stop: every blocking item held and all five acceptance gates are met."; "HEAD
+    dee75ee (V1 itself), parent 2d25a2c, grandparent 0103f8e; zero commits past it."; "The
+    pending rows were nine of hello-ai-v2's; this lane's rows 724, none missing."; "Light
+    check, 13 of 13 lane models present, no load, no FAIL"; "3667 passed / 17 deselected / 1
+    xfailed, exit 0 last, ids 0/0, journal 09:00–09:25 empty, ran on 1004e81 (tree =
+    43c1810's)"; "Blocks 244, 245, 246 appended in order: plan +274 / −0, "ends at" lines 200
+    → 203, INT- rows 217 / 217. Plan is now
+    43a904612f593431831452014afd3be433a9cc0b1346efba15ab93ddb151d35c, 3,895,673 B, 23,895
+    lines."; "Band file: 17 lines, 5,308 B, ce2f38a8…a1a5; its first fifteen lines alone
+    still hash to d592f751…c541"; "Ledger: 285d563, parent dee75ee, row
+    2026-12-10T20:06:31Z, carrying the nine hello-ai-v2 rows, named."; "Open check: exit 0,
+    RESULT: PASS, 0 mismatches, one SKIPPED line (health, D8: a light-check day)."; "Recount:
+    291 rows (95 / 59 / 137, 0 unclassed), 39 with 38 done, expected_holds true, JSON
+    byte-equal to the committed one."; "R510: 217 and 217, in 0, out 0, no class or package
+    move."; "Hold taken (R805(f)): the pre-launch snapshot named hello-ai-v2's full test
+    suite (pid 3839583). One wait by pid, 20:08:04 → 20:10:44 (160 s), ended by the job's own
+    exit; nothing signalled."; "Wall time: 1053.46 s, inside 908–1108 s."; "Window: no model
+    load; ten read-only request groups at 20:11, 20:13 and 20:17, a reading."; "27 files,
+    every copy sha256-equal to its source."; "D12's read over 27 files found no trigger; its
+    negative control found its path; no file held out."; "Ledger: d4c6fcf, parent 285d563,
+    row 2026-12-10T20:29:35Z, carrying three hello-ai-v2 rows, named."; "The 06:59–07:12
+    window on 2026-12-10 holds 113 requests, not three: the light check's three GETs at
+    07:00:01, plus GET /api/tags ×10 and POST /api/show ×100 in five bursts. All returned 200
+    with no load; sender not established."; "Two loads of qwen3.6:35b-a3b since the 12al
+    session's last entry, at 07:30:20 and 17:28:06 UTC on 2026-12-10, each with POST
+    /api/chat requests."; "A second, short pytest run of another lane began in the shared
+    temp root at 20:11:02, five seconds after launch, and ended by 20:15:30. Neither gate
+    snapshot shows it; temp_root_after.txt does."
+  READ (CC's): the step-0 section and its I1, I2, I5, I6 and I8 lines; findings 1–8.
+  READ (the architect's clone at origin main 7a0b77ad5aad2b8eaa05fe225e6fe11900081c46): the
+    two hashes in STATUS in a straight chain on 1004e81; 12am_open/brief_12am_OPEN.md,
+    12al_close/r846.txt, r847.txt and r848.txt equal to the architect's copies by cmp; the
+    plan's sha256 43a904612f593431831452014afd3be433a9cc0b1346efba15ab93ddb151d35c, 3895673
+    bytes, 23895 lines, last line "The decision log in this file ends at R848."; git diff
+    --numstat 1004e81 0b67dbd listing seven files, the plan "274 0" and
+    12al_close/band_computation.txt "2 0"; git diff --stat 0b67dbd 7a0b77a, "27 files
+    changed, 13540 insertions(+)"; 12am_open/gate_12am_open/gate_wall.txt, "wall:
+    1053.455751762 s"; that directory's temp_root_after.txt, an entry pytest-184 last
+    changed at 20:15:30 and the link pytest-current pointed to it at 20:11:02; git diff
+    --stat 43c1810 HEAD on engine tests scripts analysis review_specs, empty.
+  INFERRED: none that a clause below rests on.
+
+R849(a) — The 12am-OPEN final report is accepted as printed. Item 0 0b67dbd (Blocks 244 to 246
+  by the tool, each header one sentence in its model's order; r846.txt, r847.txt, r848.txt
+  and the brief file equal to the architect's copies; the 12al lane-line copy; the two
+  addendum lines on 12al_close/band_computation.txt, its fifteen earlier lines unchanged;
+  the plan +274 / −0; the rules files untouched), ledger 285d563 carrying nine rows of
+  another lane, named. The evidence commit 7a0b77a (the gate's nineteen files, the
+  launcher's stdout and the hold snapshot; the job reads of 2026-12-10; the between-session
+  read), ledger d4c6fcf carrying three rows of another lane, named. I1 to I8 held. E3 did
+  not hold for the light-check window of 2026-12-10, and E10 found two loads; both are
+  readings in (e). Session 12am is open on a verified base. The count so far in 12am: no
+  stop; no pause; no architect's error.
+R849(b) — The gate is accepted as green: the 12am block's counts line for line, ids 0 / 0, no
+  model load in its window, launched as a unit. Its wall time, 1053.46 s, is inside
+  908–1108 s (R847(b)). The PI's ruling on how it enters the series, in his words: "Gate
+  Clean". It enters as a standard gate with nothing beside it, and that is the PI's call
+  against the architect's recommendation to record it as confounded. The facts stay
+  recorded beside it: a hold of 160 s before the launch, on another lane's full test suite,
+  ended by that job's own exit; and another lane's short pytest run in the shared temp
+  root from 20:11:02 to 20:15:30 UTC, inside the gate's window. The series on this host
+  state is now six: 1134.03 and 1144.81, both confounded, then 999.15, 1000.13, 1025.09
+  and 1053.46. The 12am closeout cuts its figures as R847(b) orders, R677(f)'s from the
+  last four standard gates this host state then has, and its wrap ruling sets the band.
+R849(c) — The PI's ruling, in his words: "1 adopt". The architect's rule put to him as
+  section 8, rule 8 of the unified plan is adopted there: before a brief or a ruling says
+  what a standing rule orders, or where a passage sits in a file, the architect reads the
+  rule's own text or the file; a report's layout and a memory of the rule are neither. It
+  is an architect's rule and not a clause of STANDING_RULES.md.
+R849(d) — The PI's ruling, in his words: "2 leave it". The untracked directory skills/.trash/
+  in claude-config is left as it lies: not ignored, not removed, not listed by this lane or
+  on its account. R846(b)'s reading therefore continues for every brief of 12am and for the
+  next open's brief, each stating it itself: "clean" for claude-config means clean but for
+  other lanes' pending ledger rows and that one untracked directory, while it is the only
+  such entry. This is a reading for those briefs and not a standing rule. The open check's
+  config key that records it, added by CC at the 12am open, is accepted.
+R849(e) — Readings, no row. Asked about the model loads the record could not attribute,
+  with their times, the PI answered: "Im sure I was also working on other lanes at the
+  time". On that
+  statement the three loads of qwen3:32b on 2026-12-09 (R847(f)) and the two loads of
+  qwen3.6:35b-a3b on 2026-12-10 (finding 2) are read as the PI's own work in other lanes.
+  No sender is established from the box and no read-out is ordered. They stay among the
+  cross-lane readings for Run 7's confounder statement, which needs a quiet box whoever
+  the sender is (R693(c), R694(b)). Finding 1, 110 read-only requests beside the light
+  check's three in its window on 2026-12-10, no load, is a reading, its sender not
+  established.
+R849(f) — Readings, no row. Finding 3 is answered by (b). Finding 4, the nightly's basetemp
+  rotated out of the shared temp root by other lanes' runs, is a reading. Finding 5, three
+  top-level scratch entries the brief's list did not account for, counted and not named,
+  is a reading. Findings 6 and 7 are CC's and are readings: the rewritten file is
+  uncommitted scratch, and the commit message's count is the correct one. Finding 8, the
+  two primers read in part at startup, is accepted. claude-config held no commit past
+  dee75ee at step 0, so no dated note is owed. The lane-model list is unchanged since
+  b5af93d, which the PI carries to the workbench. The 2026-12-11 pair and each later one
+  is read by the first brief after it runs (R749(b)), against
+  12al_close/expected_nightly_20261210.md while the engine tree is 43c1810's.
+R849(g) — This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.
+  Next, on the PI's words: U34's Phase A (the brief below), read-only.

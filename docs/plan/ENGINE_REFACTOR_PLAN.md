@@ -662,7 +662,7 @@ Not rows, recorded here as ruled: Wave 2's other 19 rows extend existing rows an
 | INT-j12-28 | `_build_query` joins raw terms with AND without parenthesising each term | 2 | P3 | R599 | `12j_review_w2.md` row 42 (L10-C11; `engine/search/pubmed.py::_build_query`; evidence level: conditional (a term with a top-level OR and no parentheses; live's terms are wrapped); re-derived by lead: Y code); `12j_review_w2/readers/L10.md` |
 | INT-j12-29 | `python -m <module> --background` is relaunched as `python /abs/path/module.py`; for `ft_screener` the detached run dies on import while the launcher prints "Launched" and exits 0 | 2 | P4 | R599; R602 | `12j_review_w2.md` row 43 (L11-C2; `engine/utils/background.py::maybe_background`; evidence level: reproduced (synthetic package, tmux stubbed); code order for the `ft_screener` site; re-derived by lead: Y code+rerun); `12j_review_w2/readers/L11.md` *Note 2026-10-11 (12k item 0c, R602):* Wave 2 adjacent item 10 (seen by L11) is noted on this row — no class or package stated — R602: "10 → note on INT-j12-29 (row 43)." The read-out (`12j_review_w2.md`, "New adjacent items", quoted): item 10: where — "`engine/agents/ft_screener.py`, `scripts/run_cloud_extraction.py`"; what — "no `sys.path` insert, unlike the other `--background` entry points — the caller-side half of rows 43 and 44". |
 | INT-j12-30 | The detached session does not inherit the launching shell's environment when a tmux server is already running: `PYTHONPATH=.`, the restart opt-out and API keys set on the command line are dropped | 2 | P7 | R599 | `12j_review_w2.md` row 44 (L11-C3; `engine/utils/background.py::maybe_background`; evidence level: conditional (a tmux server already running; tmux's documented behaviour, not run); re-derived by lead: Y code); `12j_review_w2/readers/L11.md` |
-| INT-j12-31 | `--max-cost` counts only the final attempt of papers that were stored | 2 | P1 (the read-out's cell: "2 / P1 (cloud; not reachable on live while R71 keeps `enabled_arms` empty)") | R599 | `12j_review_w2.md` row 46 (L12-C7; `OpenAIExtractor.run` / `AnthropicExtractor.run`; `CloudExtractorBase.extract_with_completeness`; `get_progress`; evidence level: reproduced; re-derived by lead: Y code+rerun); `12j_review_w2/readers/L12.md` *Note 2026-12-09 (12al-U33B item 0, R843(c)):* The row's finding is true at HEAD on both transports and no commit since it was written has changed it (`12al_U33A/12al_U33A.md`, Q2): the figure tested against `--max-cost` holds one cost per stored paper, its final attempt's, and nothing for an incomplete attempt, a call that raised or a paper that was not stored. U33's design is ruled (R843(b)): each returned call's cost is added to a paid figure in the base class; no provider call is made once that figure is greater than the ceiling, a complete result in hand being stored first and an unfinished paper left pending; calls that raise are counted and not priced; a ceiling not above zero is refused; the figure is per arm and per invocation; `run()` returns and prints what was paid; nothing new is stored, and the `--progress` line names its figure as the stored extractions' cost. The entry's acceptance test is written for both transports, fail-first. This row closes at the item 0 after U33's engine commit lands. |
+| INT-j12-31 | `--max-cost` counts only the final attempt of papers that were stored | 2 | P1 (the read-out's cell: "2 / P1 (cloud; not reachable on live while R71 keeps `enabled_arms` empty)") | R599 | `12j_review_w2.md` row 46 (L12-C7; `OpenAIExtractor.run` / `AnthropicExtractor.run`; `CloudExtractorBase.extract_with_completeness`; `get_progress`; evidence level: reproduced; re-derived by lead: Y code+rerun); `12j_review_w2/readers/L12.md` *Note 2026-12-09 (12al-U33B item 0, R843(c)):* The row's finding is true at HEAD on both transports and no commit since it was written has changed it (`12al_U33A/12al_U33A.md`, Q2): the figure tested against `--max-cost` holds one cost per stored paper, its final attempt's, and nothing for an incomplete attempt, a call that raised or a paper that was not stored. U33's design is ruled (R843(b)): each returned call's cost is added to a paid figure in the base class; no provider call is made once that figure is greater than the ceiling, a complete result in hand being stored first and an unfinished paper left pending; calls that raise are counted and not priced; a ceiling not above zero is refused; the figure is per arm and per invocation; `run()` returns and prints what was paid; nothing new is stored, and the `--progress` line names its figure as the stored extractions' cost. The entry's acceptance test is written for both transports, fail-first. This row closes at the item 0 after U33's engine commit lands. *Note 2026-12-10 (12al-CLOSE item 0, R845(b)):* **CLOSED** on U33 (`43c18103f6e0f2cf36450194f8e389f3f5a18f72`), by R514: a cloud run keeps a paid figure, the cost of every provider call that returned whatever became of its response, added in `extract_with_completeness`; no provider call is made once that figure is greater than `--max-cost`, a complete result in hand being taken to the store first and an unfinished paper left pending with its attempt's telemetry row marked `incomplete_ceiling`; calls that raise, and a returned response `send` cannot read, are counted and not priced (R843(b), R844(d)); a ceiling not above zero is refused in `run()` and at the script's argument; the figure is per arm and per invocation; `run()` returns `paid_cost`, `calls_returned` and `calls_raised` and prints one report line on every exit; the `--progress` line names its figure as the cost of the stored extractions. The entry's acceptance test, `test_max_cost_counts_every_paid_attempt`, and the other fail-first cases of `tests/test_u33_cloud_max_cost.py` were red on the parent and are green in the gate; its two pins were green on both (`12al_U33B/b0_parent_acceptance.txt`, `12al_U33B/gate_u33b/`). Nothing new is stored: `cloud_extractions.cost_usd` remains the stored attempt's cost, and a per-call cost column is 023's question (R843(d)). Class and package unchanged. Counted until P1 closes (R607(d), R753(d)(ii)). |
 | INT-j12-32 | A non-integer `retry-after` header aborts the whole run | 2 | P1 (the read-out's cell: "2 / P1 (cloud; not reachable on live while R71 keeps `enabled_arms` empty)") | R599 | `12j_review_w2.md` row 47 (L12-C8; `OpenAIExtractor.run` (`wait = int(retry_after) if retry_after else 30 * (2 ** attempt)`), `AnthropicExtractor.run` (`wait = int(retry_after)`); evidence level: conditional (a provider sends a non-integer header); the path reproduced; re-derived by lead: Y code+rerun); `12j_review_w2/readers/L12.md` |
 | INT-j12-33 | Opt-in and the manifest are enforced by one caller, not by the classes | 2 | P1 (the read-out's cell: "2 / P1 (cloud; not reachable on live while R71 keeps `enabled_arms` empty)") | R599; R602 | `12j_review_w2.md` row 48 (L12-C12; `CloudExtractorBase.__init__` / `send` (`if self.run_id is not None:`), `OpenAIExtractor.run`; evidence level: conditional (a caller other than `run_arm`; none at HEAD); re-derived by lead: Y code); `12j_review_w2/readers/L12.md` *Note 2026-10-11 (12k item 0c, R602):* Wave 2 adjacent item 14 (seen by L12) is noted on this row — no class or package stated — R602: "14 → notes on C10 and INT-j12-33." The read-out (`12j_review_w2.md`, "New adjacent items", quoted): item 14: where — "`scripts/run_cloud_extraction.py::show_progress`, `dry_run`, `run_arm`"; what — "`init_cloud_tables` runs first on the "no API calls" paths (DDL, and row 29's rebuild), a mistyped `--db` creates a new database file, and `run_arm` constructs the extractor before `open_run` can refuse". |
 | INT-j12-34 | DOCX "Study" label is the first author's initials for PubMed-format names, and raises on an empty first author | 2 | P5 (the read-out's cell: "2 / P5 (the label alone could be 3 / P7)") R600: "every other "may weigh" alternative (rows 7, 9, 13, 16, 17(a), 23, 30, 31, 49) stands as the lead entered it; the owning package's Phase A may move the class." | R599; R600 | `12j_review_w2.md` row 49 (L13-C2; `engine/exporters/docx_export.py` · `export_evidence_docx`; evidence level: reproduced (the expression); code order (the path); re-derived by lead: Y code+rerun); `12j_review_w2/readers/L13.md` |
@@ -942,6 +942,8 @@ Not rows, recorded here as ruled (R612(p): "Every other side finding takes the d
 *Dated 2026-11-29 (12ak-U32A item 0, R837(a)):* U31 landed at `9cf683d`; INT-j12-18, INT-ak12-1 and INT-l12-2 CLOSED on it and counted until P1 closes (R514, R607(d), R837(b)). P1's fix units 39, done 36 (U01–U31, U37–U41). Rows 290 (95 / 59 / 136, 0 unclassed), measured on this plan by `recount_12ae_close.py`'s count, the method the 12ai-CLNA line names (run in a scratch clone, R673(b); it reads every section-L row after its table head, the 12ak table's row included, and exits 1 because its own expectation no longer holds); rows in 1 (INT-ak12-1, opened at 12ak-U31B item 0, R836(b)), rows out 0.
 
 *Dated 2026-11-30 (12ak-CLOSE item 0, R840(a)):* U32 landed at `911be78`; INT-j12-19 (Class 3) CLOSED on it and counted until P1 closes (R514, R607(d), R840(b)). P1's fix units 39, done 37 (U01–U32, U37–U41). Rows 291 (95 / 59 / 137, 0 unclassed), measured on this plan by `recount_12ae_close.py`'s count, the method the 12ak-U32A line names (run in a scratch clone, R673(b); it reads every section-L row after its table head, both 12ak tables' rows included, and exits 1 because its own expectation no longer holds); rows in 1 (INT-ak12-2, opened at 12ak-U32B item 0, R839(c)), rows out 0.
+
+*Dated 2026-12-10 (12al-CLOSE item 0, R845(b)):* U33 landed at `43c1810`; INT-j12-31 (Class 2) CLOSED on it and counted until P1 closes (R514, R607(d), R845(b)). P1's fix units 39, done 38 (U01–U33, U37–U41). Rows 291 (95 / 59 / 137, 0 unclassed), measured on this plan by `recount_12ae_close.py`'s count, the method the 12ak-CLOSE line names (run in a scratch clone, R673(b); it reads every section-L row after its table head, and exits 1 because its own expectation no longer holds); rows in 0, rows out 0.
 
 **L (12w additions, R707).** *Opened 2026-10-25 (12w-CLOSE item 0) under R509, R707(e) and R708(b).* One row from INT-v12-1's Phase A read-out (`12w_V1A_q4_stopped.md`, `8659035`): `INT-w12-1` for its §Q3 census finding that a change made at a stage's call site after its shared builder returns is invisible to that stage's prompt hash, placed in its own table so that the 12v recount's bounds are unchanged. The text cell is R708's sentence (a), quoted unchanged (its line wrap joined); class and package are R707(e)'s; the evidence cell is R708(b)'s and R708(c)'s. Its fix is B's equality test extended to every hashed stage on the local run path, in U39 (R707(e)).
 
@@ -23265,3 +23267,182 @@ R843(f) — This ruling states no standing rule: the id list, the glosses file a
 | 2026-12-09 | R843(a) — The 12al-U33A final report is accepted as printed. Item 0 7cb7065 (Block 240; the ruling file and the brief file equal to the architect's copies; the plan +113 / −0; the rules files untouched), ledger f86e085. The read-out 357dcaf, with its census and its probe on both transports, and the 2026-12-09 health read, ledger 2128c38. E1 to E3 held. The row's finding is true at HEAD on both transports and no commit since it was written has changed it. The count so far in 12al: no stop; no pause; one architect's error. R843(b) — The PI's ruling, in his words: "Agree with your recommendation on all", on the four questions the architect put and the four choices the architect had made beside them. U33's design, in eight parts. (1) The paid figure. A run keeps a paid figure, started at zero by each run() call, and a count of the calls that returned. Each time extract_paper returns inside extract_with_completeness, that attempt's cost_usd is added and the count goes up by one, whatever the response's finish and whatever becomes of it after: incomplete, truncated, refused, not JSON, or refused at the store (the read-out's §7.1(a)). One edit in the base class serves both transports. The run loops are not hoisted into the base class. (2) Raised calls. A provider call that raises adds nothing to the paid figure: no usage exists for it. The run counts such calls, an interrupted one included, and reports the count beside the paid figure. No price is declared for one. (3) When the ceiling is tested. No provider call is made once the paid figure is greater than the ceiling. A complete result in hand when the figure passes it is taken to the store as now, stored or refused, and the run then stops. An incomplete attempt whose paper has attempts left is not re-asked: the paper is left pending, nothing is stored for it, it is not counted failed, and the run stops. A paper whose attempts are exhausted on the call that passes the ceiling fails as now, and the run stops. The comparison stays "greater than". The line "Cost ceiling $… exceeded — stopping" is printed once on every such stop. The retry loops and their budgets are unchanged (INT-ae12-2's). (4) The telemetry row of the attempt that stops a run with attempts left carries a new outcome token, incomplete_ceiling, in place of incomplete_retry, since no retry follows it; the token joins the module's list of outcomes. This part is the architect's, at moderate-high confidence, and rests on the blocking item above. (5) A ceiling that is not greater than zero is refused: run() raises before any provider call for zero, a negative value or a NaN, and the script refuses the argument before it opens a database or a run. No ceiling is None, as now. (6) The figure is per arm and per invocation, as now, and the argument's help text says so. (7) Reporting. run() returns the paid figure, the count of returned calls and the count of raised calls beside its present keys; total_cost keeps its meaning, the stored extractions' cost. One line stating the three and the stored cost is printed when run() ends, on every exit, the ones that raise included. (8) Nothing new is stored: no schema change and no cost key in the telemetry row, whose token counts stand. cloud_extractions.cost_usd keeps its meaning. The --progress line no longer says "spent": it names its figure as the cost of the stored extractions and says it is not the total spend. docs/architecture/pipeline.md:253 is brought to the fact. R843(c) — The entry's acceptance test, test_max_cost_counts_every_paid_attempt, is written for both transports and is fail-first: with every response incomplete at a fixed cost, the run stops at the first call that takes the paid figure past the ceiling, the calls made are counted by the fake, and the returned paid figure equals the sum over every call made. One engine commit, confined to engine/cloud/base.py, the two transports' run() bodies, the telemetry module's outcome list, the script's argument, help and progress line, their tests and that text; the pins unmoved. INT-j12-31 gains a dated note at the item 0 that transcribes this ruling and closes, Class 2 unchanged, at the item 0 after the engine commit lands. R843(d) — Not taken, and whose each is. A token or cost column on run_calls: 023's, a question for that migration's design and no row now. The cost of a raised call, the cache figures the formula leaves out and the single price pair: the spec's shape, not this row's. One figure across the arms of an invocation, and a figure seeded from the database: not taken (6). The run's close status after a ceiling stop stays completed, a reading. R843(e) — Readings, no row. Finding 8, the Anthropic transport's reasoning tokens always zero on the pinned SDK, is row INT-j12-53's (Class 3, P7); no note is written on it. Finding 9, "--arm both" at docs/architecture/pipeline.md:257, is the HK-ARCH line's. Finding 6, nine sends for one paper, is INT-ae12-2's. Finding 7, an incomplete response a completed row in run_calls, is as R800 rules a call's record. Finding 3, the two generated inventory lines, and finding 10, CC's slip caught before its commit, are readings. Finding 11 is as R842(d) reads it. From the engine commit of U33 the nightly runs on a new tree: until the closeout writes that tree's expected file, a nightly on it is read against the U33 gate's own counts and its collected ids. R843(f) — This ruling states no standing rule: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next: U33's build, the brief below. | PI, 2026-12-09, during session 12al, on architect recommendation, on the PI's words "Agree with your recommendation on all" and the 12al-U33A final report (item 0 7cb7065; read-out 357dcaf) |
 
 The decision log in this file ends at R843.
+
+**Block 242.** *Transcribed 2026-12-10 (item 0 of the 12al-CLOSE brief), in its own commit with Block 243, the INT-j12-31 closing note, the dated units line and the brief file it orders, in the R597(e) form:* ruling R844, made by PI on architect recommendation on 2026-12-09 UTC, during session 12al, on the 12al-U33B stop report (item 0 `6729814313e3cec2828558a8eb2a9230576307e3`; stopped before the engine commit, nine files staged). The 12al-U33B-R1 resume that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12al-R844] — the 12al-U33B stop before the engine commit is correct
+  and CC's; the check is corrected in one line; two changes to the staged build before its
+  commit: the new exception is imported at the top of each transport, and a returned
+  response that send cannot read is counted with the raised calls; what the 09:00 nightly
+  may find; readings; no standing rule; the build resumes
+STATUS: PI ruling, 2026-12-09 UTC, session 12al, on architect recommendation, on the
+  12al-U33B stop report (item 0 6729814313e3cec2828558a8eb2a9230576307e3; stopped before
+  the engine commit, nine files staged). Transcribe at the next item 0, by
+  transcribe_ruling.py, in the block after R843's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "one assertion of 13, FAIL
+    pipeline.md: one line replaced (3 changed lines); RESULT: FAIL (1). Every other
+    assertion passed."; "the filter l[:1] in "+-" is true for an empty string, so the diff
+    output's trailing empty line was counted as a changed line."; "The file's numstat,
+    printed by the same run, is 1 1 docs/architecture/pipeline.md"; "Nine files are staged
+    and nothing of the build is committed."; "Plan now
+    d019ebeeb270853762deef8864147d24800c017baaa1df786fe082964b4622d8, 3,801,235 B, 23,267
+    lines."; "Ledger 1d9885c976e784c4c0cb8f2cfd5c58ea9b309151, parent 2128c38, row
+    2026-12-09T07:39:33Z, no foreign rows."; "37 ids, 34 failed, 3 passed. The green three
+    are case 8 (both transports) and case 9"; "in send, two added lines (self.calls_raised
+    += 1) and no changed line."; "New file: 37 passed."; "Pins: byte-identical to
+    12ak_close/pin_tuples_close.json; audit prompt_hash unchanged."; "Selected runs: 244
+    passed, 0 skipped"; "CostCeilingReached is imported inside run(), not at the top of
+    each transport, so that each transport's diff stays inside run() as the brief
+    requires."; "A response send cannot read (read_response raises) is counted neither as
+    returned nor as raised."; "The gate has not been launched."
+  READ (CC's): I2, I3 and I4 as the report gives them; the edit as staged; findings 1–6.
+  READ (the architect's clone at origin main 6729814313e3cec2828558a8eb2a9230576307e3,
+    parent 357dcaf): 12al_U33B/brief_12al_U33B.md and 12al_open/r843.txt equal to the
+    architect's copies by cmp; the plan's sha256
+    d019ebeeb270853762deef8864147d24800c017baaa1df786fe082964b4622d8, 3801235 bytes, 23267
+    lines, last line "The decision log in this file ends at R843."; git diff --numstat
+    357dcaf 6729814, three files, the plan "138 1"; engine/cloud/base.py:213–216, "try:",
+    "reading = self.read_response(response)", "except Exception as exc:", "record(None,
+    "error", f"{type(exc).__name__}: {exc}")"; tests/test_u29_cloud_call_record.py:314,
+    test_an_unreadable_response_is_an_error_row_and_raises.
+  INFERRED: none that a clause below rests on.
+
+R844(a) — The stop is correct and CC's: a fault in its own check, the tree as intended. Item 0
+  6729814 is accepted as reported (Block 241; the note on INT-j12-31; r843.txt and the
+  brief file equal to the architect's copies; the plan +138 / −1), ledger 1d9885c. I2, I3
+  and I4 held; E1 and E2 held. The count so far in 12al: one stop; no pause; three
+  architect's errors, the second and third in (c) and (d).
+R844(b) — The check is corrected in the one line the report proposes, the test for a changed
+  line made on the two characters "+" and "-", and in no other way but what (c) requires.
+  The failed dry run's output is kept unedited and committed with the evidence, beside the
+  check's diff against its failed version.
+R844(c) — Finding 3 is the architect's: the brief confined each transport's diff to run(),
+  and that bound made CC put an import inside a function. The bound's reason was that
+  extract_paper and the cost formula are not touched, and an import line does not touch
+  them. CostCeilingReached is imported at the top of each transport, with the module's
+  other imports from engine.cloud.base, and not inside run(). Each transport's diff is its
+  run() and that one import line.
+R844(d) — Finding 5 is the architect's: the read-out's exit table named "any other exception
+  from a call or from reading it" and R843(b) did not rule the reading half. A response
+  the provider returned and send cannot read is a call that may have been paid and whose
+  cost the run does not know: it is counted with the raised calls. One added line in
+  send's clause for that case, beside the two already added, no line of send changed and
+  its record of the call what it was. One test id for both transports, fail-first against
+  the staged tree, in the manner of
+  tests/test_u29_cloud_call_record.py::test_an_unreadable_response_is_an_error_row_and_raises.
+  The report line's words "call(s) raised, cost not known" stand for both kinds.
+R844(e) — Finding 2 is accepted as CC read it: a ceiling refused before the run begins is not
+  an exit of a run, and no report line is printed for it. Finding 4, the size of the run()
+  diffs under the try, and finding 6 are readings.
+R844(f) — The 09:00 UTC nightly. If the engine commit is made before it, the nightly runs on
+  that commit's tree and is read against the U33 gate's counts and collected ids
+  (R843(e)), gated or not yet. If the engine commit has not been made by 08:25 UTC, the
+  staged change is parked: written as one patch under ~/scratch/12al-u33b/ with its
+  sha256, shown to apply to HEAD in check mode, and the index and working tree restored to
+  HEAD, so the nightly runs on 911be78's tree and is read against
+  12ak_close/expected_nightly_20261130.md; the patch is applied again after 10:35 UTC and
+  the staged set shown equal to the parked one before anything else. A nightly never runs
+  on an uncommitted engine edit.
+R844(g) — This ruling states no standing rule. The build resumes under the resume below.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-09 | R844(a) — The stop is correct and CC's: a fault in its own check, the tree as intended. Item 0 6729814 is accepted as reported (Block 241; the note on INT-j12-31; r843.txt and the brief file equal to the architect's copies; the plan +138 / −1), ledger 1d9885c. I2, I3 and I4 held; E1 and E2 held. The count so far in 12al: one stop; no pause; three architect's errors, the second and third in (c) and (d). R844(b) — The check is corrected in the one line the report proposes, the test for a changed line made on the two characters "+" and "-", and in no other way but what (c) requires. The failed dry run's output is kept unedited and committed with the evidence, beside the check's diff against its failed version. R844(c) — Finding 3 is the architect's: the brief confined each transport's diff to run(), and that bound made CC put an import inside a function. The bound's reason was that extract_paper and the cost formula are not touched, and an import line does not touch them. CostCeilingReached is imported at the top of each transport, with the module's other imports from engine.cloud.base, and not inside run(). Each transport's diff is its run() and that one import line. R844(d) — Finding 5 is the architect's: the read-out's exit table named "any other exception from a call or from reading it" and R843(b) did not rule the reading half. A response the provider returned and send cannot read is a call that may have been paid and whose cost the run does not know: it is counted with the raised calls. One added line in send's clause for that case, beside the two already added, no line of send changed and its record of the call what it was. One test id for both transports, fail-first against the staged tree, in the manner of tests/test_u29_cloud_call_record.py::test_an_unreadable_response_is_an_error_row_and_raises. The report line's words "call(s) raised, cost not known" stand for both kinds. R844(e) — Finding 2 is accepted as CC read it: a ceiling refused before the run begins is not an exit of a run, and no report line is printed for it. Finding 4, the size of the run() diffs under the try, and finding 6 are readings. R844(f) — The 09:00 UTC nightly. If the engine commit is made before it, the nightly runs on that commit's tree and is read against the U33 gate's counts and collected ids (R843(e)), gated or not yet. If the engine commit has not been made by 08:25 UTC, the staged change is parked: written as one patch under ~/scratch/12al-u33b/ with its sha256, shown to apply to HEAD in check mode, and the index and working tree restored to HEAD, so the nightly runs on 911be78's tree and is read against 12ak_close/expected_nightly_20261130.md; the patch is applied again after 10:35 UTC and the staged set shown equal to the parked one before anything else. A nightly never runs on an uncommitted engine edit. R844(g) — This ruling states no standing rule. The build resumes under the resume below. | PI, 2026-12-09, during session 12al, on architect recommendation, on the 12al-U33B stop report (item 0 6729814; stopped before the engine commit, nine files staged) |
+
+The decision log in this file ends at R844.
+
+**Block 243.** *Transcribed 2026-12-10 (item 0 of the 12al-CLOSE brief), in its own commit with Block 242, the INT-j12-31 closing note, the dated units line and the brief file it orders, in the R597(e) form:* ruling R845, made by PI on architect recommendation on 2026-12-10 UTC, during session 12al, on the PI's words "close 12al" and the 12al-U33B-R1 final report (item 0 `6729814313e3cec2828558a8eb2a9230576307e3`; engine `43c18103f6e0f2cf36450194f8e389f3f5a18f72`; evidence `7b055d73b94144e01c7b30dafa24d8ff15475eba`). The 12al-CLOSE brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12al-R845] — 12al-U33B accepted as resumed; U33 landed; INT-j12-31
+  closes at the closeout's item 0; the gate's 1025.09 s the fifth member of the series; the
+  2026-12-09 nightly read at the closeout against the U33 gate; readings; the PI's words:
+  "close 12al"; no standing rule
+STATUS: PI ruling, 2026-12-10 UTC, session 12al, on architect recommendation, on the PI's
+  words "close 12al" and the 12al-U33B-R1 final report (item 0
+  6729814313e3cec2828558a8eb2a9230576307e3; engine
+  43c18103f6e0f2cf36450194f8e389f3f5a18f72; evidence
+  7b055d73b94144e01c7b30dafa24d8ff15475eba). Transcribe at item 0 of the 12al-CLOSE brief
+  below, by transcribe_ruling.py, in the block after R844's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12al-U33B-R1 final report, quoted; wrapped lines joined): "The 08:25 bound
+    was not reached, so the staged change was never parked."; "Red run on the staged tree:
+    2 failed, both on assert 0 == 1 (the raised count)."; "send's diff, whole: three added
+    lines, no changed line"; "After the edit: the new file 39 passed; selected runs 246
+    passed, 0 skipped; pins byte-identical."; "Dry run RESULT: PASS; chain run RESULT:
+    PASS, outputs equal."; "the engine commit was made at 07:57:59 UTC."; "On the parent,
+    34 of the first 37 were red and the two pins (cases 8 and 9) green; the 38th and 39th
+    were red before their edit. No coupled test was rewritten."; "Unit gate-12al_u33b,
+    started 07:58:18 UTC, finished 08:15:29; no hold needed"; "3667 passed, 17 deselected,
+    1 xfailed, 2 warnings in 1022.85s"; "Ids differ from the reference by the new file's
+    39 and by no other."; "No phase slower by more than 10 s; no model load in the
+    window"; "Wall time 1025.09 s, inside 900–1099 s. The four band values equal the close
+    record's."; "Ledger 165e419e237742d35dcd9fd5ffe2e7710c1cd736, parent 1d9885c, carrying
+    two rows of surgical-cv-sysref"; "30 new files, +13,915, all under 12al_U33B/. No file
+    held out; the scan's negative control found its path."; "Ledger
+    67fd48fe307c71dda818afed6499892b165ba758, parent 165e419, no foreign rows."; "It said
+    "one assertion of 13"; the check has 12"; "The 2026-12-09 nightly was not read."
+  READ (the architect's clone at origin main 7b055d73b94144e01c7b30dafa24d8ff15475eba): the
+    three hashes in STATUS in a straight chain on 357dcaf; 12al_U33B/brief_12al_U33B_R1.md
+    equal to the architect's copy by cmp; git diff --stat 911be78 HEAD on engine tests
+    scripts analysis review_specs, "6 files changed, 869 insertions(+), 232 deletions(-)";
+    the engine commit's diff of engine/cloud/base.py, of engine/core/extraction_telemetry.py
+    and of scripts/run_cloud_extraction.py read whole, and of both transports read with
+    whitespace ignored, the two equal line for line once the provider's name is set aside;
+    12al_U33B/gate_u33b/gate.log, "collected 3685 items / 17 deselected / 3668 selected"
+    and "3667 passed, 17 deselected, 1 xfailed, 2 warnings in 1022.85s"; its gate_wall.txt,
+    "wall: 1025.089589875 s"; its collected_ids.txt, 3,668 lines, sha256
+    f25f565c86519297f19acd34efb63a8371846a3d7679680c12b4c76e919b5255; the plan's sha256
+    d019ebeeb270853762deef8864147d24800c017baaa1df786fe082964b4622d8, 23267 lines, last line
+    "The decision log in this file ends at R843."; row INT-j12-31 at plan :665, six cells.
+  INFERRED: none that a clause below rests on.
+
+R845(a) — The 12al-U33B-R1 final report is accepted as printed. The engine commit 43c1810 was
+  read by the architect against R843(b) and R844(c) and (d), part by part: the paid figure
+  and the two counts start at zero in each run() and are added to in
+  extract_with_completeness before the telemetry row; the raised count has three added
+  lines in send and no changed one; an incomplete attempt with attempts left and the
+  figure past the ceiling writes incomplete_ceiling and raises CostCeilingReached, which
+  each run() catches in its own clause, leaving the paper pending; the ceiling is tested
+  after a failed paper, a store refusal and a stored paper; a ceiling not above zero is
+  refused in run() and at the script's argument; the report line is printed from a
+  finally; the import is at the top of each transport; the two run() diffs are equal. The
+  parent run, the gate and the evidence commit 7b055d7 are accepted, with ledgers 165e419
+  and 67fd48f. U33 has landed.
+R845(b) — INT-j12-31 closes at the closeout's item 0, CLOSED on 43c1810, Class 2 unchanged,
+  and is counted until P1 closes (R514, R607(d)). P1's fix units are 39, done 38 (U01–U33,
+  U37–U41). No row was opened in 12al and no other row closed.
+R845(c) — The gate is accepted as green at 3,667 / 1 xfailed / 17 on 3,685 / 3,668, with
+  nothing beside it. Its wall time, 1025.09 s, is inside 900–1099 s and is the fifth member
+  of the series on this host state: 1134.03 and 1144.81, both confounded, then 999.15,
+  1000.13 and 1025.09. The closeout computes its figure under R677(f) as written from the
+  five, with the three clean gates' figure beside it as a reading, and the wrap ruling
+  sets the band (R841(b)).
+R845(d) — The 2026-12-09 nightly, which ran after the engine commit, and each later one run
+  before the closeout's read, is read by the closeout against the U33 gate's counts and
+  its collected ids (R843(e), R844(f)). The closeout writes that tree's expected file, and
+  it governs each nightly after the closeout's read while the engine tree is 43c1810's.
+R845(e) — Readings, no row. Finding 1: the stop report's "one assertion of 13" was CC's
+  miscount, and R844 quoted it as printed; the check has twelve assertions, and the
+  closure says so. Finding 3, a ledger subject that names another lane's row's timestamp,
+  and finding 4, another lane's commit twelve seconds after the gate started with no job
+  of it beside the gate, are readings. Finding 5, the inventory regenerated twice, is as
+  R793(e) reads it. Finding 6, the check's stale docstring, is a reading: the check is
+  scratch and its assertions are what ran. The count for 12al: one stop, R844(a)'s, CC's;
+  no pause; three architect's errors, R842(d), R844(c) and R844(d), none reaching an
+  engine file as committed.
+R845(f) — The PI's words: "close 12al". Session 12al closes after this closeout and its wrap
+  ruling. This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-10 | R845(a) — The 12al-U33B-R1 final report is accepted as printed. The engine commit 43c1810 was read by the architect against R843(b) and R844(c) and (d), part by part: the paid figure and the two counts start at zero in each run() and are added to in extract_with_completeness before the telemetry row; the raised count has three added lines in send and no changed one; an incomplete attempt with attempts left and the figure past the ceiling writes incomplete_ceiling and raises CostCeilingReached, which each run() catches in its own clause, leaving the paper pending; the ceiling is tested after a failed paper, a store refusal and a stored paper; a ceiling not above zero is refused in run() and at the script's argument; the report line is printed from a finally; the import is at the top of each transport; the two run() diffs are equal. The parent run, the gate and the evidence commit 7b055d7 are accepted, with ledgers 165e419 and 67fd48f. U33 has landed. R845(b) — INT-j12-31 closes at the closeout's item 0, CLOSED on 43c1810, Class 2 unchanged, and is counted until P1 closes (R514, R607(d)). P1's fix units are 39, done 38 (U01–U33, U37–U41). No row was opened in 12al and no other row closed. R845(c) — The gate is accepted as green at 3,667 / 1 xfailed / 17 on 3,685 / 3,668, with nothing beside it. Its wall time, 1025.09 s, is inside 900–1099 s and is the fifth member of the series on this host state: 1134.03 and 1144.81, both confounded, then 999.15, 1000.13 and 1025.09. The closeout computes its figure under R677(f) as written from the five, with the three clean gates' figure beside it as a reading, and the wrap ruling sets the band (R841(b)). R845(d) — The 2026-12-09 nightly, which ran after the engine commit, and each later one run before the closeout's read, is read by the closeout against the U33 gate's counts and its collected ids (R843(e), R844(f)). The closeout writes that tree's expected file, and it governs each nightly after the closeout's read while the engine tree is 43c1810's. R845(e) — Readings, no row. Finding 1: the stop report's "one assertion of 13" was CC's miscount, and R844 quoted it as printed; the check has twelve assertions, and the closure says so. Finding 3, a ledger subject that names another lane's row's timestamp, and finding 4, another lane's commit twelve seconds after the gate started with no job of it beside the gate, are readings. Finding 5, the inventory regenerated twice, is as R793(e) reads it. Finding 6, the check's stale docstring, is a reading: the check is scratch and its assertions are what ran. The count for 12al: one stop, R844(a)'s, CC's; no pause; three architect's errors, R842(d), R844(c) and R844(d), none reaching an engine file as committed. R845(f) — The PI's words: "close 12al". Session 12al closes after this closeout and its wrap ruling. This ruling states no standing rule: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. | PI, 2026-12-10, during session 12al, on architect recommendation, on the PI's words "close 12al" and the 12al-U33B-R1 final report (item 0 6729814; engine 43c1810; evidence 7b055d7) |
+
+The decision log in this file ends at R845.

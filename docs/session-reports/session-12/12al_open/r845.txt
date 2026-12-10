@@ -1,0 +1,81 @@
+RULING [evidence-engine 12al-R845] — 12al-U33B accepted as resumed; U33 landed; INT-j12-31
+  closes at the closeout's item 0; the gate's 1025.09 s the fifth member of the series; the
+  2026-12-09 nightly read at the closeout against the U33 gate; readings; the PI's words:
+  "close 12al"; no standing rule
+STATUS: PI ruling, 2026-12-10 UTC, session 12al, on architect recommendation, on the PI's
+  words "close 12al" and the 12al-U33B-R1 final report (item 0
+  6729814313e3cec2828558a8eb2a9230576307e3; engine
+  43c18103f6e0f2cf36450194f8e389f3f5a18f72; evidence
+  7b055d73b94144e01c7b30dafa24d8ff15475eba). Transcribe at item 0 of the 12al-CLOSE brief
+  below, by transcribe_ruling.py, in the block after R844's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12al-U33B-R1 final report, quoted; wrapped lines joined): "The 08:25 bound
+    was not reached, so the staged change was never parked."; "Red run on the staged tree:
+    2 failed, both on assert 0 == 1 (the raised count)."; "send's diff, whole: three added
+    lines, no changed line"; "After the edit: the new file 39 passed; selected runs 246
+    passed, 0 skipped; pins byte-identical."; "Dry run RESULT: PASS; chain run RESULT:
+    PASS, outputs equal."; "the engine commit was made at 07:57:59 UTC."; "On the parent,
+    34 of the first 37 were red and the two pins (cases 8 and 9) green; the 38th and 39th
+    were red before their edit. No coupled test was rewritten."; "Unit gate-12al_u33b,
+    started 07:58:18 UTC, finished 08:15:29; no hold needed"; "3667 passed, 17 deselected,
+    1 xfailed, 2 warnings in 1022.85s"; "Ids differ from the reference by the new file's
+    39 and by no other."; "No phase slower by more than 10 s; no model load in the
+    window"; "Wall time 1025.09 s, inside 900–1099 s. The four band values equal the close
+    record's."; "Ledger 165e419e237742d35dcd9fd5ffe2e7710c1cd736, parent 1d9885c, carrying
+    two rows of surgical-cv-sysref"; "30 new files, +13,915, all under 12al_U33B/. No file
+    held out; the scan's negative control found its path."; "Ledger
+    67fd48fe307c71dda818afed6499892b165ba758, parent 165e419, no foreign rows."; "It said
+    "one assertion of 13"; the check has 12"; "The 2026-12-09 nightly was not read."
+  READ (the architect's clone at origin main 7b055d73b94144e01c7b30dafa24d8ff15475eba): the
+    three hashes in STATUS in a straight chain on 357dcaf; 12al_U33B/brief_12al_U33B_R1.md
+    equal to the architect's copy by cmp; git diff --stat 911be78 HEAD on engine tests
+    scripts analysis review_specs, "6 files changed, 869 insertions(+), 232 deletions(-)";
+    the engine commit's diff of engine/cloud/base.py, of engine/core/extraction_telemetry.py
+    and of scripts/run_cloud_extraction.py read whole, and of both transports read with
+    whitespace ignored, the two equal line for line once the provider's name is set aside;
+    12al_U33B/gate_u33b/gate.log, "collected 3685 items / 17 deselected / 3668 selected"
+    and "3667 passed, 17 deselected, 1 xfailed, 2 warnings in 1022.85s"; its gate_wall.txt,
+    "wall: 1025.089589875 s"; its collected_ids.txt, 3,668 lines, sha256
+    f25f565c86519297f19acd34efb63a8371846a3d7679680c12b4c76e919b5255; the plan's sha256
+    d019ebeeb270853762deef8864147d24800c017baaa1df786fe082964b4622d8, 23267 lines, last line
+    "The decision log in this file ends at R843."; row INT-j12-31 at plan :665, six cells.
+  INFERRED: none that a clause below rests on.
+
+R845(a) — The 12al-U33B-R1 final report is accepted as printed. The engine commit 43c1810 was
+  read by the architect against R843(b) and R844(c) and (d), part by part: the paid figure
+  and the two counts start at zero in each run() and are added to in
+  extract_with_completeness before the telemetry row; the raised count has three added
+  lines in send and no changed one; an incomplete attempt with attempts left and the
+  figure past the ceiling writes incomplete_ceiling and raises CostCeilingReached, which
+  each run() catches in its own clause, leaving the paper pending; the ceiling is tested
+  after a failed paper, a store refusal and a stored paper; a ceiling not above zero is
+  refused in run() and at the script's argument; the report line is printed from a
+  finally; the import is at the top of each transport; the two run() diffs are equal. The
+  parent run, the gate and the evidence commit 7b055d7 are accepted, with ledgers 165e419
+  and 67fd48f. U33 has landed.
+R845(b) — INT-j12-31 closes at the closeout's item 0, CLOSED on 43c1810, Class 2 unchanged,
+  and is counted until P1 closes (R514, R607(d)). P1's fix units are 39, done 38 (U01–U33,
+  U37–U41). No row was opened in 12al and no other row closed.
+R845(c) — The gate is accepted as green at 3,667 / 1 xfailed / 17 on 3,685 / 3,668, with
+  nothing beside it. Its wall time, 1025.09 s, is inside 900–1099 s and is the fifth member
+  of the series on this host state: 1134.03 and 1144.81, both confounded, then 999.15,
+  1000.13 and 1025.09. The closeout computes its figure under R677(f) as written from the
+  five, with the three clean gates' figure beside it as a reading, and the wrap ruling
+  sets the band (R841(b)).
+R845(d) — The 2026-12-09 nightly, which ran after the engine commit, and each later one run
+  before the closeout's read, is read by the closeout against the U33 gate's counts and
+  its collected ids (R843(e), R844(f)). The closeout writes that tree's expected file, and
+  it governs each nightly after the closeout's read while the engine tree is 43c1810's.
+R845(e) — Readings, no row. Finding 1: the stop report's "one assertion of 13" was CC's
+  miscount, and R844 quoted it as printed; the check has twelve assertions, and the
+  closure says so. Finding 3, a ledger subject that names another lane's row's timestamp,
+  and finding 4, another lane's commit twelve seconds after the gate started with no job
+  of it beside the gate, are readings. Finding 5, the inventory regenerated twice, is as
+  R793(e) reads it. Finding 6, the check's stale docstring, is a reading: the check is
+  scratch and its assertions are what ran. The count for 12al: one stop, R844(a)'s, CC's;
+  no pause; three architect's errors, R842(d), R844(c) and R844(d), none reaching an
+  engine file as committed.
+R845(f) — The PI's words: "close 12al". Session 12al closes after this closeout and its wrap
+  ruling. This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.

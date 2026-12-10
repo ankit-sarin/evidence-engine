@@ -1,0 +1,76 @@
+RULING [evidence-engine 12al-R844] — the 12al-U33B stop before the engine commit is correct
+  and CC's; the check is corrected in one line; two changes to the staged build before its
+  commit: the new exception is imported at the top of each transport, and a returned
+  response that send cannot read is counted with the raised calls; what the 09:00 nightly
+  may find; readings; no standing rule; the build resumes
+STATUS: PI ruling, 2026-12-09 UTC, session 12al, on architect recommendation, on the
+  12al-U33B stop report (item 0 6729814313e3cec2828558a8eb2a9230576307e3; stopped before
+  the engine commit, nine files staged). Transcribe at the next item 0, by
+  transcribe_ruling.py, in the block after R843's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "one assertion of 13, FAIL
+    pipeline.md: one line replaced (3 changed lines); RESULT: FAIL (1). Every other
+    assertion passed."; "the filter l[:1] in "+-" is true for an empty string, so the diff
+    output's trailing empty line was counted as a changed line."; "The file's numstat,
+    printed by the same run, is 1 1 docs/architecture/pipeline.md"; "Nine files are staged
+    and nothing of the build is committed."; "Plan now
+    d019ebeeb270853762deef8864147d24800c017baaa1df786fe082964b4622d8, 3,801,235 B, 23,267
+    lines."; "Ledger 1d9885c976e784c4c0cb8f2cfd5c58ea9b309151, parent 2128c38, row
+    2026-12-09T07:39:33Z, no foreign rows."; "37 ids, 34 failed, 3 passed. The green three
+    are case 8 (both transports) and case 9"; "in send, two added lines (self.calls_raised
+    += 1) and no changed line."; "New file: 37 passed."; "Pins: byte-identical to
+    12ak_close/pin_tuples_close.json; audit prompt_hash unchanged."; "Selected runs: 244
+    passed, 0 skipped"; "CostCeilingReached is imported inside run(), not at the top of
+    each transport, so that each transport's diff stays inside run() as the brief
+    requires."; "A response send cannot read (read_response raises) is counted neither as
+    returned nor as raised."; "The gate has not been launched."
+  READ (CC's): I2, I3 and I4 as the report gives them; the edit as staged; findings 1–6.
+  READ (the architect's clone at origin main 6729814313e3cec2828558a8eb2a9230576307e3,
+    parent 357dcaf): 12al_U33B/brief_12al_U33B.md and 12al_open/r843.txt equal to the
+    architect's copies by cmp; the plan's sha256
+    d019ebeeb270853762deef8864147d24800c017baaa1df786fe082964b4622d8, 3801235 bytes, 23267
+    lines, last line "The decision log in this file ends at R843."; git diff --numstat
+    357dcaf 6729814, three files, the plan "138 1"; engine/cloud/base.py:213–216, "try:",
+    "reading = self.read_response(response)", "except Exception as exc:", "record(None,
+    "error", f"{type(exc).__name__}: {exc}")"; tests/test_u29_cloud_call_record.py:314,
+    test_an_unreadable_response_is_an_error_row_and_raises.
+  INFERRED: none that a clause below rests on.
+
+R844(a) — The stop is correct and CC's: a fault in its own check, the tree as intended. Item 0
+  6729814 is accepted as reported (Block 241; the note on INT-j12-31; r843.txt and the
+  brief file equal to the architect's copies; the plan +138 / −1), ledger 1d9885c. I2, I3
+  and I4 held; E1 and E2 held. The count so far in 12al: one stop; no pause; three
+  architect's errors, the second and third in (c) and (d).
+R844(b) — The check is corrected in the one line the report proposes, the test for a changed
+  line made on the two characters "+" and "-", and in no other way but what (c) requires.
+  The failed dry run's output is kept unedited and committed with the evidence, beside the
+  check's diff against its failed version.
+R844(c) — Finding 3 is the architect's: the brief confined each transport's diff to run(),
+  and that bound made CC put an import inside a function. The bound's reason was that
+  extract_paper and the cost formula are not touched, and an import line does not touch
+  them. CostCeilingReached is imported at the top of each transport, with the module's
+  other imports from engine.cloud.base, and not inside run(). Each transport's diff is its
+  run() and that one import line.
+R844(d) — Finding 5 is the architect's: the read-out's exit table named "any other exception
+  from a call or from reading it" and R843(b) did not rule the reading half. A response
+  the provider returned and send cannot read is a call that may have been paid and whose
+  cost the run does not know: it is counted with the raised calls. One added line in
+  send's clause for that case, beside the two already added, no line of send changed and
+  its record of the call what it was. One test id for both transports, fail-first against
+  the staged tree, in the manner of
+  tests/test_u29_cloud_call_record.py::test_an_unreadable_response_is_an_error_row_and_raises.
+  The report line's words "call(s) raised, cost not known" stand for both kinds.
+R844(e) — Finding 2 is accepted as CC read it: a ceiling refused before the run begins is not
+  an exit of a run, and no report line is printed for it. Finding 4, the size of the run()
+  diffs under the try, and finding 6 are readings.
+R844(f) — The 09:00 UTC nightly. If the engine commit is made before it, the nightly runs on
+  that commit's tree and is read against the U33 gate's counts and collected ids
+  (R843(e)), gated or not yet. If the engine commit has not been made by 08:25 UTC, the
+  staged change is parked: written as one patch under ~/scratch/12al-u33b/ with its
+  sha256, shown to apply to HEAD in check mode, and the index and working tree restored to
+  HEAD, so the nightly runs on 911be78's tree and is read against
+  12ak_close/expected_nightly_20261130.md; the patch is applied again after 10:35 UTC and
+  the staged set shown equal to the parked one before anything else. A nightly never runs
+  on an uncommitted engine edit.
+R844(g) — This ruling states no standing rule. The build resumes under the resume below.

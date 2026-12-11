@@ -1,0 +1,19 @@
+# 12am-CLOSE 1d — what P1's total of fix units counts: a read of the plan at b2a477a (12am-CLOSE item 0), read-only, no edit; each place quoted with its plan line
+## where the total was first set
+:424 "R612(m): "D12: 35 units accepted.""
+:699 "P1's package plan — 35 fix units, U01–U12 and U14–U36, with the comparison rehearsal placed as U13"
+## each place it changed, from the dated units lines
+:896 "P1's fix units 35 (U37 and U38 are counted when they land)"
+:898 "U37 (INT-r12-1) landed at `62d5e7e`; P1's fix units 35 → 36 (U38 adds the 37th when it lands, R694(f))"
+:902 "INT-s12-1 CLOSED on U38 (`731ebf2`) and counted until P1 closes (R607(d)). P1's fix units 36, done 18 (U01–U16, U37, U38)"
+:894 "unit U39 (P1's fix units 36 → 37, by the dated lines)"
+:906 "U39 landed at `1ebb3ae`; INT-v12-1 CLOSED and counted until P1 closes (R607(d)); INT-w12-1 open (audit's variant set, R712(f); the Anthropic arm, F15). P1's fix units 37, done 20 (U01–U17, U37, U38, U39)"
+:928 "U40 entered by R794(b) ("The cloud path writes claim events"; B9, C28; after U28, before U29). P1's fix units 38, done 30 (U01–U27, U37, U38, U39)"
+:936 "U41 entered by R819(b) ("The Ollama restart paths are opt-in"; INT-ai12-1; before U30). P1's fix units 39, done 33 (U01–U29, U37–U40)"
+:948 "P1's fix units 39, done 39 (U01–U34, U37–U41)"
+## what the total counts, and what "done" counts
+The total: 35 (U01–U12 and U14–U36: thirty-five numbers, U13 being the comparison rehearsal and not a fix unit) + U37 (:898) + U39 (:894, :906) + U40 (:928) + U41 (:936) = 39.
+U38 never raised it: :898 says it "adds the 37th when it lands", and :902, the line that records its landing, keeps 36. So the total of 39 counts U01–U12, U14–U37 and U39–U41, and leaves out U13 (by R612(m)) and U38 (by the dated lines).
+"Done": every landed number in the dated lines' brackets. At :948 that is U01–U34 and U37–U41, thirty-nine numbers, U13 and U38 among them (U13 is inside every bracket from :900's "U01–U16" on; U38 from :902 on).
+So "39, done 39" sets a total that leaves out U13 and U38 against a count that includes both, while U35 and U36 are not landed. Counted one way throughout: forty-one numbers U01–U41, thirty-nine landed, two not (U35, U36); or, U13 left out as R612(m) has it, forty fix units, thirty-eight landed, two not.
+Nothing is edited: the earlier dated lines and the total they carry stand (the brief's OUT OF SCOPE); the question is the wrap ruling's.

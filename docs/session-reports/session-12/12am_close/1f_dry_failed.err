@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/ankitsarin/scratch/12am-close/helpers/check_item0_close.py", line 29, in <module>
+    ok(bool(m) and g == (m.group(1), int(m.group(2)), int(m.group(3))), f"{RF['R845']} = {g[0][:8]}…, {g[1]} B, {g[2]} lines, equal to Section 1's hash")
+                                                                           ~~^^^^^^^^
+KeyError: 'R845'

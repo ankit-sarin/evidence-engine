@@ -1,0 +1,4 @@
+# R510 for session 12am: six-cell INT- rows at 1004e81 (HEAD at the 12am open, the 12al closeout) and at b2a477a (12am-CLOSE item 0)
+1004e81: 217; b2a477a: 217; rows in 0 []; rows out 0 []
+no class or package move: True [] (leading digit of the Class cell and first token of the Owning-package cell compared, row by row)
+method: lines starting '| INT-' with six ' | '-separated cells, as 12al_close/r510_12al.txt's method line

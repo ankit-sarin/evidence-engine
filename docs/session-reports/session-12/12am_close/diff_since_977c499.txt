@@ -1,0 +1,31 @@
+# git diff --stat 977c499 HEAD -- engine tests scripts analysis review_specs, at 2026-12-11T04:07:40Z, HEAD b2a477a1f68ecb8d49f4b062a3bf1b3436c91b3e
+ analysis/eval/elicit01/runner.py         |   6 +-
+ analysis/eval/run_capture01.py           |   6 +-
+ engine/acquisition/pdf_quality_check.py  |  27 ++
+ engine/agents/extractor.py               |  12 +-
+ engine/cloud/anthropic_extractor.py      | 259 ++++++++--------
+ engine/cloud/base.py                     | 211 ++++++++++++-
+ engine/cloud/openai_extractor.py         | 239 +++++++-------
+ engine/core/extraction_telemetry.py      |   5 +-
+ engine/core/review_spec.py               |   6 +-
+ engine/core/run_manifest.py              |  32 +-
+ engine/utils/ollama_client.py            |  50 ++-
+ scripts/backfill_cloud_spans.py          | 120 -------
+ scripts/reparse_cloud_spans.py           | 119 -------
+ scripts/run_cloud_extraction.py          |  68 +++-
+ scripts/run_pipeline.py                  |  54 +++-
+ tests/test_cloud_extraction.py           |  10 +-
+ tests/test_failed_close_reason.py        |   8 +-
+ tests/test_ollama_client.py              | 144 +++++----
+ tests/test_restart_ollama_guard.py       |   4 +-
+ tests/test_restart_recovery_guard.py     |  27 +-
+ tests/test_review_paths.py               |   8 +-
+ tests/test_selection_bound.py            |   3 +-
+ tests/test_u21_no_overlap.py             |  58 +++-
+ tests/test_u30_cloud_interrupt.py        | 380 +++++++++++++++++++++++
+ tests/test_u31_cloud_response_repair.py  | 423 +++++++++++++++++++++++++
+ tests/test_u32_cloud_transports_agree.py | 294 ++++++++++++++++++
+ tests/test_u33_cloud_max_cost.py         | 495 +++++++++++++++++++++++++++++
+ tests/test_u34_cloud_retry_after.py      | 335 ++++++++++++++++++++
+ tests/test_u41_restart_opt_in.py         | 517 +++++++++++++++++++++++++++++++
+ 29 files changed, 3299 insertions(+), 621 deletions(-)

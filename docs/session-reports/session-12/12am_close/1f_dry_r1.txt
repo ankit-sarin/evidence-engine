@@ -1,0 +1,35 @@
+line filter self-test (a removed line is one that starts with '-' and is not the '---' header): [("''", False), ("'--- a/plan'", False), ("'+++ b/plan'", False), ("'@@ -1 +1 @@'", False), ("'-| INT-x |'", True), ("'+| INT-x |'", False)]
+PASS staged set is exactly the three paths, the plan, r851.txt and the brief file: [('A', 'docs/session-reports/session-12/12am_CLOSE/brief_12am_CLOSE.md'), ('A', 'docs/session-reports/session-12/12am_open/r851.txt'), ('M', 'docs/plan/ENGINE_REFACTOR_PLAN.md')]
+PASS nothing unstaged, nothing untracked
+numstat:
+107	1	docs/plan/ENGINE_REFACTOR_PLAN.md
+577	0	docs/session-reports/session-12/12am_CLOSE/brief_12am_CLOSE.md
+93	0	docs/session-reports/session-12/12am_open/r851.txt
+brief file: sha256 f655d8e05f9d249a67c2d10d0dc4f3be78c0911ae18a58b702ab902d10e85b29, 44318 B, 577 lines
+PASS brief file runs 'CLAUDE CODE' through the STOP-12AM-CLOSE line, one trailing newline
+PASS docs/session-reports/session-12/12am_open/r851.txt = 71ab1036…, 7650 B, 93 lines, equal to Section 1's hash
+PASS the brief's r851.txt section equal to the staged r851.txt
+PASS Block 249 (R851): byte-identical True; generated 12176 B, plan 12176 B
+PASS block249.json transcribed 2026-12-11 = today's UTC date; tag R851; prev_ends R850
+PASS one six-cell INT-j12-32 row at HEAD (line [666])
+PASS INT-j12-32 (HEAD line 666, staged line 666: 0 lines inserted above it): HEAD's row + the tagged CLOSED note in the model's form at the end of its last cell, the delivered text the brief's; six cells; first five cells unchanged
+PASS HEAD's last units line is line 946 ('*Dated 2026-12-10 (12al-CLOSE item 0, R845(b)):*…'), a blank after it and then the 12w head
+PASS the dated units line is the staged plan's last '*Dated ' line followed by a blank and the 12w head
+PASS the units line two lines above it is HEAD's last units line, unchanged, at HEAD's line number
+  staged :946 *Dated 2026-12-10 (12al-CLOSE item 0, R845(b)):* U33… | :948 *Dated 2026-12-11 (12am-CLOSE item 0, R851(b… | :950 **L (12w additions, R707).** *…
+  dated line: *Dated 2026-12-11 (12am-CLOSE item 0, R851(b)):* U34 landed at `c653598`; INT-j12-32 (Class 2) CLOSED on it and counted until P1 closes (R514, R607(d), R851(b)). P1's fix units 39, done 39 (U01–U34, U37–U41); the total is the one the earlier dated lines carry, and U35 and U36 are not landed, so the total and the count of landed units no longer agree; what the total counts is reported at the 12am closeout for the wrap ruling. Rows 291 (95 / 59 / 137, 0 unclassed), measured on this plan by `recount_12ae_close.py`'s count, the method the 12al-CLOSE line names (run in a scratch clone, R673(b); it reads every section-L row after its table head, and exits 1 because its own expectation no longer holds); rows in 0, rows out 0.
+PASS the staged plan's first 24156 lines = HEAD's with the one row replaced and the dated line and its blank added, nothing else
+PASS what follows is exactly the block as the tool renders it
+PASS the plan's '−' lines are one, HEAD's one row and nothing else (read: +107 / −1)
+PASS every earlier ends-at line kept, one added: 205 -> 206
+PASS plan lines 24154 + 107 − 1 = 24260
+plan staged: sha256 8dbb6a2e4f9914ae278ecfb1162814c369fc9b17544d151be39fcc15f710b0ec, 3942620 B, 24260 lines
+PASS last line '…ends at R851.', once
+PASS one Block 249, no Block 250
+PASS six-cell INT- rows 217 before, 217 after
+PASS the dated line carries the units figures followed by the brief's clause
+PASS the dated line's counts are the recount's on this plan: {'class_1': 95, 'class_2': 59, 'class_3': 137, 'rows': 291, 'without_class': 0}
+PASS docs/plan/STANDING_RULES.md byte-equal to HEAD's (blob abaea8d3f120), not staged
+PASS docs/plan/standing_rules_ids.txt byte-equal to HEAD's (blob 72e066d48e9d), not staged
+PASS docs/plan/standing_rules_glosses.json byte-equal to HEAD's (blob e15eb634c350), not staged
+RESULT: PASS

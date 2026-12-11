@@ -1,0 +1,6 @@
+# git diff --stat 1004e81 HEAD -- engine tests scripts analysis review_specs, at 2026-12-11T04:07:40Z, HEAD b2a477a1f68ecb8d49f4b062a3bf1b3436c91b3e
+ engine/cloud/anthropic_extractor.py |  14 +-
+ engine/cloud/base.py                |  38 ++++
+ engine/cloud/openai_extractor.py    |   9 +-
+ tests/test_u34_cloud_retry_after.py | 335 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 380 insertions(+), 16 deletions(-)

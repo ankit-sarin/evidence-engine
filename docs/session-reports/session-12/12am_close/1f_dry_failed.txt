@@ -1,0 +1,9 @@
+line filter self-test (a removed line is one that starts with '-' and is not the '---' header): [("''", False), ("'--- a/plan'", False), ("'+++ b/plan'", False), ("'@@ -1 +1 @@'", False), ("'-| INT-x |'", True), ("'+| INT-x |'", False)]
+PASS staged set is exactly the three paths, the plan, r851.txt and the brief file: [('A', 'docs/session-reports/session-12/12am_CLOSE/brief_12am_CLOSE.md'), ('A', 'docs/session-reports/session-12/12am_open/r851.txt'), ('M', 'docs/plan/ENGINE_REFACTOR_PLAN.md')]
+PASS nothing unstaged, nothing untracked
+numstat:
+107	1	docs/plan/ENGINE_REFACTOR_PLAN.md
+577	0	docs/session-reports/session-12/12am_CLOSE/brief_12am_CLOSE.md
+93	0	docs/session-reports/session-12/12am_open/r851.txt
+brief file: sha256 f655d8e05f9d249a67c2d10d0dc4f3be78c0911ae18a58b702ab902d10e85b29, 44318 B, 577 lines
+PASS brief file runs 'CLAUDE CODE' through the STOP-12AM-CLOSE line, one trailing newline

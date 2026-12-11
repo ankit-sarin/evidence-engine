@@ -1,0 +1,93 @@
+RULING [evidence-engine 12am-R851] — 12am-U34B accepted; U34 landed; INT-j12-32 closes at
+  this item 0; the PI's words: "U34B as recommended then wrap"; the helper accepted as
+  built; the gate green and its 1211.44 s a confounded member of the series; one file held
+  out; readings; no standing rule; the session closes after this closeout
+STATUS: PI ruling, 2026-12-11 UTC, session 12am, on architect recommendation, on the PI's
+  words "U34B as recommended then wrap" and the 12am-U34B final report (item 0
+  3d6c63e22b6f914909b98ed448f0177a1b194423; engine
+  c653598e2f25f2a1bbdaff6522d5317c7361dad1; evidence
+  b05bf441729b526909318a2625b36cb723703e92). Transcribe at item 0 of the 12am-CLOSE brief
+  below, by transcribe_ruling.py, in the block after R850's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12am-U34B final report, quoted; wrapped lines joined): "12am-U34B is complete
+    with no stop: U34 is landed, gated green and pushed."; "Plan: +136 / −1 (the one "−"
+    line is HEAD's INT-j12-32 row), "ends at" 204 → 205, INT- rows 217 / 217; now
+    869936a1f3145362f7d949b8d0ff74fe3615a436b2d1c9e2b5e7fd3c0710c5a1, 3,928,261 B, 24,154
+    lines."; "Ledger: 23ef99a, parent 0473c20, row 2026-12-10T23:33:29Z, carrying the two
+    surgical-cv-doc-1 rows, named."; "Names: the constant is RETRY_AFTER_MAX_SECONDS = 60;
+    the helper is CloudExtractorBase.rate_limit_wait(exc, attempt), returning (wait,
+    source)."; "b0_parent_acceptance.txt: 34 failed, 24 passed — E1 held"; "Pins:
+    byte-identical to 12al_close/pin_tuples_close.json; audit prompt_hash unchanged.";
+    "Inventory: regenerated and kept; two recorded line numbers in base.py moved (762 → 800,
+    119 → 124)."; "tests/test_cloud_extraction.py ran (36 passed; its fixture database is
+    present). No coupled test was rewritten."; "Ledger: 783dd88, parent 23ef99a, row
+    2026-12-10T23:42:29Z, carrying two rows of surgical-cv-doc-1, named."; "Result: collected
+    3743 / 17 deselected / 3726 selected; 3725 passed, 1 xfailed, 17 deselected, exit 0 — E3
+    with N = 58."; "Wall time: 1211.44 s, outside 908–1108 s (E6 missed). Not adapted to and
+    not re-run."; "Jobs beside it: surgical-cv's full test suite (pytest tests/) started at
+    23:49:50, seven minutes in, and was still running at the gate's end; a short pytest run
+    of another lane ran in the shared temp root around 23:50–23:52. No hold was needed at
+    launch: the pre-launch snapshot showed only surgical-cv's uvicorn."; "One file held out:
+    gate_u34b/host_snapshot_after_gate.txt
+    (f772636c791841099675a913b0a10b20b9d094f7ecb892ca89946b7a9a951c54, 2,907 B, 39 lines)
+    holds a path of another lane that the record does not hold."; "Ledger: e419641, parent
+    783dd88, row 2026-12-11T00:04:05Z, no foreign rows."; "Leading zeros: the helper reads
+    0045 as 45, usable".
+  READ (CC's): findings 1 to 6; the table of the five cases, 58 ids.
+  READ (the architect's clone at origin main b05bf441729b526909318a2625b36cb723703e92): the
+    three hashes in STATUS in a straight chain on 934c987; 12am_U34B/brief_12am_U34B.md and
+    12am_open/r850.txt equal to the architect's copies by cmp; the plan's sha256
+    869936a1f3145362f7d949b8d0ff74fe3615a436b2d1c9e2b5e7fd3c0710c5a1, 3928261 bytes, 24154
+    lines, last line "The decision log in this file ends at R850."; git diff --stat 3d6c63e
+    c653598, six files, "385 insertions(+), 21 deletions(-)", engine/cloud/base.py 38 lines
+    added and none removed; in that diff the helper's lines "if re.fullmatch(r"[0-9]+",
+    digits):" and "if 1 <= seconds <= RETRY_AFTER_MAX_SECONDS:", and its last line, which
+    returns the backoff with "{text[:40]!r}"; 12am_U34B/gate_u34b/gate_wall.txt, "wall:
+    1211.436667010 s"; that directory holds eighteen files, and its temp_root_after.txt an
+    entry pytest-192 to which the link pytest-current pointed at 23:49:57; git diff --stat
+    c653598 HEAD on engine tests scripts analysis review_specs, empty.
+  INFERRED: none that a clause below rests on.
+
+R851(a) — The 12am-U34B final report is accepted as printed. Item 0 3d6c63e (Block 248 by the
+  tool; r850.txt and the brief file equal to the architect's copies; the note on
+  INT-j12-32; the rules files untouched), ledger 23ef99a. The engine commit c653598, read
+  by the architect: one constant and one helper added to engine/cloud/base.py and no line
+  of it changed; each transport's rate-limit clause calling the helper and holding no
+  conversion; the new test file; the inventory. Ledger 783dd88. The evidence commit
+  b05bf44, ledger e419641. I1, I2 and I3 held. E1 to E5 held; E6 did not, and (c) reads
+  it. The count for 12am: no stop; no pause; no architect's error.
+R851(b) — U34 has landed. INT-j12-32 closes at the item 0 that transcribes this ruling, in
+  the record's CLOSED form, on c653598e2f25f2a1bbdaff6522d5317c7361dad1, Class 2
+  unchanged, counted until P1 closes (R607(d)). The PI's ruling on what the build chose,
+  in his words: "U34B as recommended". The helper is accepted as built: a header with
+  leading zeros is read at its value (0045 is 45, usable), within R850(b)(2)'s words; a
+  header value that is not text, which only a test fake can give, is made text before the
+  rule is applied; and the three test values CC added beyond the brief's list stand.
+R851(c) — The gate is accepted as green: 3,725 passed / 1 xfailed / 17 deselected on 3,743
+  collected / 3,726 selected, the ids differing from the reference by the new file's 58
+  and by no other, no model load in its window, launched as a unit with no hold. Its wall
+  time, 1211.44 s, is outside 908–1108 s. The PI's ruling on how it enters the series, on
+  the architect's recommendation: confounded. Another lane's full test suite ran beside it
+  from 23:49:50 UTC to its end, and another lane's short pytest run in the shared temp root
+  fell inside its window. The series on this host state is now seven: 1134.03 and 1144.81,
+  confounded; 999.15, 1000.13, 1025.09 and 1053.46, with nothing beside them as the
+  rulings read them; 1211.44, confounded. The closeout computes R677(f)'s figure from the
+  last four standard gates this host state has, with the clean gates' figure beside it as
+  a reading (R847(b)), and the wrap ruling sets the band.
+R851(d) — One file was held out of the evidence commit and stays in scratch unedited:
+  ~/scratch/12am-u34b/gate_u34b/host_snapshot_after_gate.txt. It joins the held list at
+  this closeout (R847(e)), and the committed gate directory holds eighteen files.
+R851(e) — Readings, no row. From c653598 the nightly runs on a new engine tree: the closeout
+  writes that tree's expected file from the U34 gate, and a nightly read before it exists
+  is set against that gate's counts and ids (R850(e)). The 46 read-only requests of another
+  sender in the gate's window, no load, are as R849(e) reads such requests. The commits'
+  one attribution line is as R850(e) reads it. The two docstrings of
+  tests/test_cloud_extraction.py that are true of their one value, and the two lines of
+  docs/architecture/models.md, are left as R850(d) leaves them. No scheduled job had run
+  between the 12am open's read and the end of 12am-U34B.
+R851(f) — The PI's words: "then wrap". Session 12am closes after this closeout. Its report
+  is followed by the wrap ruling, which sets the band, rules on the lane line and
+  authorizes /wrap. The next session is 12an: its open, then U35's Phase A, then U36.
+R851(g) — This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.

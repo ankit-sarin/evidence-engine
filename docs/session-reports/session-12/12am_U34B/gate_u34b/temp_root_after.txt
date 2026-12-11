@@ -1,0 +1,9 @@
+2026-12-11T00:02:51.179401667Z
+total 1208
+drwx------    5 ankitsarin ankitsarin   4096 2026-12-10 23:52:47.051057248 +0000 .
+drwxrwxrwt  140 root       root        81920 2026-12-11 00:02:50.981208317 +0000 ..
+drwx------ 3728 ankitsarin ankitsarin 409600 2026-12-11 00:02:50.060152557 +0000 pytest-190
+drwx------  311 ankitsarin ankitsarin  36864 2026-12-10 23:52:47.066522794 +0000 pytest-191
+drwx------ 6849 ankitsarin ankitsarin 688128 2026-12-11 00:02:50.989127186 +0000 pytest-192
+lrwxrwxrwx    1 ankitsarin ankitsarin     36 2026-12-10 23:49:57.946231967 +0000 pytest-current -> /tmp/pytest-of-ankitsarin/pytest-192
+1830474681	/tmp/pytest-of-ankitsarin

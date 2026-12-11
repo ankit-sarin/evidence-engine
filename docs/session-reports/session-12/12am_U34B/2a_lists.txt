@@ -1,0 +1,32 @@
+# 12am-U34B step 2a — the lists read before any edit (HEAD 3d6c63e22b6f914909b98ed448f0177a1b194423), each line marked.
+# The raw text search is 2a_lists_raw.txt's (not committed); what follows is its reading.
+
+## I2 — R4 and R5 at HEAD: held.
+engine/cloud/base.py: cost_ceiling_passed (:196), stop_at_cost_ceiling (:201), finish_cost_accounting (:210), request_payload (:221); no line holds "retry-after" or "retry_after".
+engine/cloud/openai_extractor.py: :208 except openai.RateLimitError as exc: / :209 retry_after = None / :210-211 the header read / :212 wait = int(retry_after) if retry_after else 30 * (2 ** attempt) / :213 if attempt < 2: / :215 "Paper %d: rate limited (attempt %d/3) — waiting %ds" / :218 time.sleep(wait) / :220-224 the third attempt's log and count / :225 except Exception as exc: (sibling; sleep :234).
+engine/cloud/anthropic_extractor.py: :212 except anthropic.RateLimitError as exc: / :213 the comment "# 429: use retry-after header or exponential backoff (30s, 60s, 120s)" / :214-216 the header read / :217-220 if retry_after: wait = int(retry_after) else: wait = 30 * (2 ** attempt) / :221 if attempt < 2: / :223 the same format / :226 time.sleep(wait) / :227-232 the third attempt / :233 except Exception as exc: (sibling; sleep :242).
+
+## I3 — every test that fakes a rate-limit error or a headers object, the header it sends and the wait it asserts: held.
+tests/test_cloud_extraction.py:756 TestSonnetRateLimitBackoff.test_429_triggers_30s_plus_backoff — headers {} (:766), two errors then success; asserts len 2, sleep[0] >= 30, sleep[1] >= 60 — unchanged by R850(b)
+tests/test_cloud_extraction.py:805 TestSonnetRateLimitBackoff.test_429_uses_retry_after_header — headers {"retry-after": "45"} (:814, a plain dict on a MagicMock response); asserts len 1, sleep[0] == 45 (:844) — unchanged (45 is usable)
+tests/test_cloud_extraction.py:998 TestOpenAIRateLimitBackoff.test_429_triggers_30s_plus_backoff — headers {} (:1005); asserts len 2, >= 30, >= 60 — unchanged
+tests/test_cloud_extraction.py:1049 TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header — headers {"retry-after": "45"} (:1056); asserts len 1, sleep[0] == 45 (:1093) — unchanged
+tests/test_cloud_extraction.py:934, :963 the two 401 tests — headers {} on an AuthenticationError; no wait asserted — not a rate-limit error
+tests/test_u33_cloud_max_cost.py:173 Seams._behave "ratelimit" — the SDK's RateLimitError on httpx.Response(429) with no retry-after header; test_a_raised_call_is_counted_and_not_priced asserts len(seams.sleeps) == 2 (:359), no value — unchanged
+tests/test_u27_cloud_run_faults.py:217, :219 — generic provider errors, the sibling clause's waits [2, 4, 2, 4]; no rate-limit error — not this clause
+No test sends a retry-after of zero or of an integer above 60. No caller outside the two rate-limit clauses reads the header (census (a), (b)).
+
+## every test that asserts the rate-limit log line's text
+none: "rate limited" appears in no file under tests/ at HEAD.
+
+## doc and docstring lines that state what a rate-limit wait is, each marked after R850(b)
+docs/architecture/models.md:102 "| Rate limit backoff | retry-after header or 30s × 2^attempt (30s/60s/120s) |" — FALSE in part: a header is used only from 1 to 60 whole seconds, and 120 s is never waited. Left: the HK-ARCH line's (R850(d)).
+docs/architecture/models.md:116 the same line for the other transport — FALSE in part, the same. Left: HK-ARCH's.
+docs/architecture/models.md:101, :115 "| Retry attempts | 3 per paper (exponential backoff) |" — true.
+docs/architecture/modules.md:274 "3-attempt retry with exponential backoff" — true of the attempts (its ARM name is stale for another reason, not this unit's).
+engine/cloud/anthropic_extractor.py:213 the comment — FALSE (120 s never waited): replaced in the engine commit (R850(c)).
+tests/test_cloud_extraction.py:752 "Verify 429 responses trigger longer backoff than generic errors." — true.
+tests/test_cloud_extraction.py:806 "If retry-after header is present, use that value." — true of its value, 45; as a general statement incomplete after R850(b) (only 1 to 60 whole seconds). Not edited: B14's file (R850(d)).
+tests/test_cloud_extraction.py:1050 "OpenAI rate limit respects retry-after header." — the same. Not edited.
+tests/test_cloud_extraction.py:796-800, :1043-1044 the comments "30s+ values (not 2/4)", "first retry: 30s", "second retry: 60s" — true.
+CLAUDE.md: no line states what a rate-limit wait is (searched for retry-after, rate limit, backoff, 30s). Nothing to report.

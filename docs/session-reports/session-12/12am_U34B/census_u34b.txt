@@ -1,0 +1,226 @@
+
+-- (a) attribute .headers: 8
+  engine/acquisition/download.py:187 <module>._download_via_pmc | read | receiver resp2 | content_length = int(resp2.headers.get("Content-Length", 0))
+  engine/cloud/anthropic_extractor.py:216 <module>.AnthropicExtractor.run | read | receiver exc.response | retry_after = exc.response.headers.get("retry-after")
+  engine/cloud/openai_extractor.py:211 <module>.OpenAIExtractor.run | read | receiver exc.response | retry_after = exc.response.headers.get("retry-after")
+  tests/test_cloud_extraction.py:766 <module>.TestSonnetRateLimitBackoff.test_429_triggers_30s_plus_backoff | WRITE | receiver mock_response | mock_response.headers = {}
+  tests/test_cloud_extraction.py:814 <module>.TestSonnetRateLimitBackoff.test_429_uses_retry_after_header | WRITE | receiver mock_response | mock_response.headers = {"retry-after": "45"}
+  tests/test_cloud_extraction.py:1005 <module>.TestOpenAIRateLimitBackoff.test_429_triggers_30s_plus_backoff | WRITE | receiver mock_response | mock_response.headers = {}
+  tests/test_cloud_extraction.py:1056 <module>.TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header | WRITE | receiver mock_response | mock_response.headers = {"retry-after": "45"}
+  tests/test_verify_downloads.py:551 <module>.TestPMCArchiveSizeCheck.test_oversized_archive_skipped | WRITE | receiver tar_resp | tar_resp.headers = {"Content-Length": str(200 * 1024 * 1024)}  # 200MB
+
+-- (a) keyword argument headers=: 21
+  engine/acquisition/download.py:72 <module>._download_direct | resp = requests.get(
+  engine/acquisition/download.py:108 <module>._download_via_doi_redirect | resp = requests.get(
+  engine/acquisition/download.py:122 <module>._download_via_doi_redirect | resp = requests.get(
+  engine/acquisition/download.py:183 <module>._download_via_pmc | resp2 = requests.get(pkg_url, timeout=60, headers={"User-Agent": USER_AGENT},
+  engine/acquisition/download.py:211 <module>._download_via_ieee | resp = requests.get(
+  engine/acquisition/download.py:228 <module>._download_via_ieee | resp2 = requests.get(
+  engine/acquisition/download.py:248 <module>._download_via_ieee | resp3 = requests.get(
+  engine/acquisition/download.py:264 <module>._download_via_mdpi | resp = requests.get(
+  engine/acquisition/download.py:285 <module>._download_via_mdpi | resp2 = requests.get(
+  engine/acquisition/download.py:133 <module>._download_via_doi_redirect | resp2 = requests.get(
+  scripts/pdf_acquisition/step3_download_oa_pdfs.py:47 <module>.download_pdf | resp = requests.get(
+  scripts/pdf_acquisition/step3b_retry_failed.py:105 <module>.download_via_pmc | resp = requests.get(
+  scripts/pdf_acquisition/step3b_retry_failed.py:128 <module>.download_via_ieee_stamp | resp = requests.get(
+  scripts/pdf_acquisition/step3b_retry_failed.py:147 <module>.download_via_ieee_stamp | resp2 = requests.get(
+  scripts/pdf_acquisition/step3b_retry_failed.py:171 <module>.download_via_ieee_stamp | resp3 = requests.get(
+  scripts/pdf_acquisition/step3b_retry_failed.py:192 <module>.download_via_doi_redirect | resp = requests.get(
+  scripts/pdf_acquisition/step3b_retry_failed.py:209 <module>.download_via_doi_redirect | resp = requests.get(
+  scripts/pdf_acquisition/step3b_retry_failed.py:220 <module>.download_via_doi_redirect | resp2 = requests.get(
+  scripts/screen_expanded.py:87 <module>.fetch_abstract_openalex | r = requests.get(
+  tests/test_cloud_extraction.py:941 <module>.TestAuthErrorAbort.test_openai_401_aborts_immediately | response=MagicMock(status_code=401, headers={}),
+  tests/test_cloud_extraction.py:970 <module>.TestAuthErrorAbort.test_anthropic_401_aborts_immediately | response=MagicMock(status_code=401, headers={}),
+
+-- (b) retry-after / retry_after: 17
+  engine/cloud/anthropic_extractor.py:214 <module>.AnthropicExtractor.run | name WRITE | retry_after = None
+  engine/cloud/anthropic_extractor.py:217 <module>.AnthropicExtractor.run | name read | if retry_after:
+  engine/cloud/anthropic_extractor.py:216 <module>.AnthropicExtractor.run | name WRITE | retry_after = exc.response.headers.get("retry-after")
+  engine/cloud/anthropic_extractor.py:216 <module>.AnthropicExtractor.run | string constant | retry_after = exc.response.headers.get("retry-after")
+  engine/cloud/anthropic_extractor.py:218 <module>.AnthropicExtractor.run | name read | wait = int(retry_after)
+  engine/cloud/anthropic_extractor.py:213 | PLAIN TEXT | # 429: use retry-after header or exponential backoff (30s, 60s, 120s)
+  engine/cloud/openai_extractor.py:209 <module>.OpenAIExtractor.run | name WRITE | retry_after = None
+  engine/cloud/openai_extractor.py:211 <module>.OpenAIExtractor.run | name WRITE | retry_after = exc.response.headers.get("retry-after")
+  engine/cloud/openai_extractor.py:212 <module>.OpenAIExtractor.run | name read | wait = int(retry_after) if retry_after else 30 * (2 ** attempt)
+  engine/cloud/openai_extractor.py:211 <module>.OpenAIExtractor.run | string constant | retry_after = exc.response.headers.get("retry-after")
+  tests/test_cloud_extraction.py:806 <module>.TestSonnetRateLimitBackoff.test_429_uses_retry_after_header | string constant | """If retry-after header is present, use that value."""
+  tests/test_cloud_extraction.py:1050 <module>.TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header | string constant | """OpenAI rate limit respects retry-after header."""
+  tests/test_cloud_extraction.py:814 <module>.TestSonnetRateLimitBackoff.test_429_uses_retry_after_header | string constant | mock_response.headers = {"retry-after": "45"}
+  tests/test_cloud_extraction.py:1056 <module>.TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header | string constant | mock_response.headers = {"retry-after": "45"}
+  tests/test_cloud_extraction.py:805 | PLAIN TEXT | def test_429_uses_retry_after_header(self, mock_anthropic_cls, mock_sleep, test_db, spec_path):
+  tests/test_cloud_extraction.py:844 | PLAIN TEXT | assert sleep_calls[0] == 45  # from retry-after header
+  tests/test_cloud_extraction.py:1049 | PLAIN TEXT | def test_429_uses_retry_after_header(self, mock_openai_cls, mock_sleep, test_db, spec_path):
+
+-- (c) calls of sleep: 37
+  engine/acquisition/check_oa.py:133 <module>.check_oa_status | receiver time | argument RATE_LIMIT_SECONDS
+  engine/acquisition/download.py:437 <module>.download_papers | receiver time | argument DOWNLOAD_DELAY
+  engine/acquisition/pdf_quality_check.py:148 <module>._classify_page | receiver time | argument 5
+  engine/agents/extractor.py:809 <module>.restart_ollama | receiver time | argument 2
+  engine/cloud/anthropic_extractor.py:226 <module>.AnthropicExtractor.run | receiver time | argument wait
+  engine/cloud/anthropic_extractor.py:242 <module>.AnthropicExtractor.run | receiver time | argument wait
+  engine/cloud/openai_extractor.py:218 <module>.OpenAIExtractor.run | receiver time | argument wait
+  engine/cloud/openai_extractor.py:234 <module>.OpenAIExtractor.run | receiver time | argument wait
+  engine/search/openalex.py:80 <module>._paginate_with_retry | receiver time | argument wait
+  engine/search/pubmed.py:52 <module>.search_pubmed | receiver time | argument _RATE_LIMIT_DELAY
+  engine/search/pubmed.py:75 <module>._entrez_call | receiver time | argument _RATE_LIMIT_DELAY
+  engine/search/pubmed.py:126 <module>._esearch | receiver time | argument _RATE_LIMIT_DELAY
+  engine/search/pubmed.py:89 <module>._entrez_call | receiver time | argument wait
+  engine/utils/ollama_client.py:974 <module>._restart_ollama_and_retry | receiver time | argument 10
+  engine/utils/ollama_client.py:847 <module>.ollama_chat | receiver time | argument retry_delay
+  engine/utils/ollama_client.py:860 <module>.ollama_chat | receiver time | argument retry_delay
+  scripts/backfill_authors.py:61 <module>._efetch_authors | receiver time | argument RATE_LIMIT
+  scripts/backfill_authors.py:180 <module>.main | receiver time | argument 0.1
+  scripts/pdf_acquisition/step2_unpaywall_check.py:107 <module>.check_all_dois | receiver time | argument RATE_LIMIT_SECS
+  scripts/pdf_acquisition/step3_download_oa_pdfs.py:122 <module>.main | receiver time | argument DOWNLOAD_DELAY
+  scripts/pdf_acquisition/step3b_retry_failed.py:284 <module>.main | receiver time | argument 0.3
+  scripts/pdf_acquisition/step3b_retry_failed.py:339 <module>.main | receiver time | argument DOWNLOAD_DELAY
+  scripts/screen_expanded.py:109 <module>.fetch_abstract_pubmed | receiver time | argument 0.35
+  tests/test_ollama_client.py:81 <module>.TestWatchdogTimeout.test_watchdog_fires_on_hang.hang_forever | receiver time | argument 2.2
+  tests/test_ollama_client.py:110 <module>.TestWatchdogTimeout.test_watchdog_retries_then_raises.hang | receiver time | argument 1.2
+  tests/test_ollama_client.py:180 <module>.TestTimeoutLogging.test_timeout_logs_warning.hang | receiver time | argument 1.2
+  tests/test_ollama_client.py:240 <module>.TestOllamaRestartRecovery.test_restart_attempted_after_retries_exhausted.hang | receiver time | argument 1.2
+  tests/test_ollama_client.py:289 <module>.TestOllamaRestartRecovery.test_restart_failure_raises_original_timeout.hang | receiver time | argument 1.2
+  tests/test_ollama_client.py:313 <module>.TestOllamaRestartRecovery.test_restart_logs_warning.hang | receiver time | argument 1.2
+  tests/test_ollama_client.py:355 <module>.TestOllamaRestartRecovery.test_restart_ollama_and_retry_raises_on_post_restart_failure.hang | receiver time | argument 1.2
+  tests/test_ollama_lock.py:61 <module>._spawn_holder | receiver time | argument 0.02
+  tests/test_ollama_lock.py:148 <module>.test_lock_auto_releases_when_holder_dies | receiver time | argument 0.05
+  tests/test_restart_ollama_guard.py:54 <module>._spawn_holder | receiver time | argument 0.02
+  tests/test_restart_recovery_guard.py:67 <module>._spawn_holder | receiver time | argument 0.02
+  tests/test_restart_recovery_guard.py:181 <module>.test_refusal_surfaces_as_timeout_from_ollama_chat.hang | receiver time | argument 1.2
+  tests/test_u21_no_overlap.py:104 <module>.Fake.chat | receiver time | argument 0.25
+  tests/test_u21_no_overlap.py:107 <module>.Fake.chat | receiver time | argument 0.15
+
+-- (d) except clauses inside run() in engine/cloud/: 14
+  engine/cloud/anthropic_extractor.py:181–185 <module>.AnthropicExtractor.run | except FileNotFoundError | raise statement in body: False | calls in body: ['logger.warning', 'progress.report', 'time.time']
+  engine/cloud/anthropic_extractor.py:270–280 <module>.AnthropicExtractor.run | except Exception | raise statement in body: True | calls in body: ['is_run_fault', 'logger.exception', 'progress.report', 'self.stop_at_cost_ceiling', 'time.time']
+  engine/cloud/anthropic_extractor.py:194–199 <module>.AnthropicExtractor.run | except IncompleteExtractionError | raise statement in body: False | calls in body: ['logger.error']
+  engine/cloud/anthropic_extractor.py:200–206 <module>.AnthropicExtractor.run | except CostCeilingReached | raise statement in body: False | calls in body: ['logger.warning']
+  engine/cloud/anthropic_extractor.py:207–211 <module>.AnthropicExtractor.run | except anthropic.AuthenticationError | raise statement in body: True | calls in body: ['logger.critical']
+  engine/cloud/anthropic_extractor.py:212–232 <module>.AnthropicExtractor.run | except anthropic.RateLimitError | raise statement in body: False | calls in body: ['exc.response.headers.get', 'hasattr', 'int', 'logger.error', 'logger.info', 'time.sleep']
+  engine/cloud/anthropic_extractor.py:233–247 <module>.AnthropicExtractor.run | except Exception | raise statement in body: True | calls in body: ['is_run_fault', 'logger.error', 'logger.warning', 'time.sleep']
+  engine/cloud/openai_extractor.py:176–180 <module>.OpenAIExtractor.run | except FileNotFoundError | raise statement in body: False | calls in body: ['logger.warning', 'progress.report', 'time.time']
+  engine/cloud/openai_extractor.py:260–270 <module>.OpenAIExtractor.run | except Exception | raise statement in body: True | calls in body: ['is_run_fault', 'logger.exception', 'progress.report', 'self.stop_at_cost_ceiling', 'time.time']
+  engine/cloud/openai_extractor.py:189–195 <module>.OpenAIExtractor.run | except IncompleteExtractionError | raise statement in body: False | calls in body: ['logger.error']
+  engine/cloud/openai_extractor.py:196–202 <module>.OpenAIExtractor.run | except CostCeilingReached | raise statement in body: False | calls in body: ['logger.warning']
+  engine/cloud/openai_extractor.py:203–207 <module>.OpenAIExtractor.run | except openai.AuthenticationError | raise statement in body: True | calls in body: ['logger.critical']
+  engine/cloud/openai_extractor.py:208–224 <module>.OpenAIExtractor.run | except openai.RateLimitError | raise statement in body: False | calls in body: ['exc.response.headers.get', 'hasattr', 'int', 'logger.error', 'logger.info', 'time.sleep']
+  engine/cloud/openai_extractor.py:225–237 <module>.OpenAIExtractor.run | except Exception | raise statement in body: True | calls in body: ['is_run_fault', 'logger.exception', 'logger.warning', 'time.sleep']
+
+-- (e) anthropic.<…Error> named: 5
+  engine/cloud/anthropic_extractor.py:207 <module>.AnthropicExtractor.run | anthropic.AuthenticationError | except anthropic.AuthenticationError as exc:
+  engine/cloud/anthropic_extractor.py:212 <module>.AnthropicExtractor.run | anthropic.RateLimitError | except anthropic.RateLimitError as exc:
+  tests/test_cloud_extraction.py:968 <module>.TestAuthErrorAbort.test_anthropic_401_aborts_immediately | anthropic.AuthenticationError | mock_client.messages.create.side_effect = anthropic.AuthenticationError(
+  tests/test_cloud_extraction.py:984 <module>.TestAuthErrorAbort.test_anthropic_401_aborts_immediately | anthropic.AuthenticationError | with pytest.raises(anthropic.AuthenticationError):
+  tests/test_u27_cloud_run_faults.py:67 <module> | anthropic.APIConnectionError | ("9-anthropic-provider-APIConnectionError", "anthropic", "provider", lambda: anthropic.APIConnectionError(request=_REQ)),
+
+-- (e) openai.<…Error> named: 7
+  engine/cloud/openai_extractor.py:203 <module>.OpenAIExtractor.run | openai.AuthenticationError | except openai.AuthenticationError as exc:
+  engine/cloud/openai_extractor.py:208 <module>.OpenAIExtractor.run | openai.RateLimitError | except openai.RateLimitError as exc:
+  tests/test_cloud_extraction.py:939 <module>.TestAuthErrorAbort.test_openai_401_aborts_immediately | openai.AuthenticationError | mock_client.chat.completions.create.side_effect = openai.AuthenticationError(
+  tests/test_cloud_extraction.py:1007 <module>.TestOpenAIRateLimitBackoff.test_429_triggers_30s_plus_backoff | openai.RateLimitError | rate_err = openai.RateLimitError(
+  tests/test_cloud_extraction.py:1058 <module>.TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header | openai.RateLimitError | rate_err = openai.RateLimitError(
+  tests/test_cloud_extraction.py:955 <module>.TestAuthErrorAbort.test_openai_401_aborts_immediately | openai.AuthenticationError | with pytest.raises(openai.AuthenticationError):
+  tests/test_u27_cloud_run_faults.py:63 <module> | openai.APIConnectionError | ("8-openai-provider-APIConnectionError", "openai", "provider", lambda: openai.APIConnectionError(request=_REQ)),
+
+-- (f) tests naming RateLimitError or headers: 22
+  tests/analysis/paper1/test_judge_cli.py:445 test_exit_zero_at_exactly_90pct
+      :457 headers = [
+      :464 w = csv.DictWriter(f, fieldnames=headers, extrasaction="ignore")
+  tests/analysis/paper1/test_pi_audit_sampler.py:396 test_strategy_column_present_in_both_workbooks
+      :413 f"Adjudication headers: {blinded_headers}"
+      :416 f"Key headers: {key_headers}"
+  tests/analysis/paper1/test_pi_audit_sampler.py:461 test_arm_span_window_rows_contain_span_text
+      :550 headers = [c.value for c in next(ws.iter_rows(max_row=1))]
+      :551 strat_idx = headers.index("source_window_strategy")
+      :552 text_idx = headers.index("source_text")
+  tests/test_cloud_extraction.py:756 test_429_triggers_30s_plus_backoff
+      :766 mock_response.headers = {}
+      :768 rate_err = anthropic_mod.RateLimitError(
+  tests/test_cloud_extraction.py:805 test_429_uses_retry_after_header
+      :814 mock_response.headers = {"retry-after": "45"}
+      :816 rate_err = anthropic_mod.RateLimitError(
+  tests/test_cloud_extraction.py:934 test_openai_401_aborts_immediately
+      :941 response=MagicMock(status_code=401, headers={}),
+  tests/test_cloud_extraction.py:963 test_anthropic_401_aborts_immediately
+      :970 response=MagicMock(status_code=401, headers={}),
+  tests/test_cloud_extraction.py:998 test_429_triggers_30s_plus_backoff
+      :1005 mock_response.headers = {}
+      :1007 rate_err = openai.RateLimitError(
+  tests/test_cloud_extraction.py:1049 test_429_uses_retry_after_header
+      :1056 mock_response.headers = {"retry-after": "45"}
+      :1058 rate_err = openai.RateLimitError(
+  tests/test_exporters.py:158 test_evidence_csv_columns
+      :167 headers = rows[0]
+      :169 assert "paper_id" in headers
+      :170 assert "pmid" in headers
+      :171 assert "title" in headers
+      :174 assert "study_design" in headers
+      :175 assert "study_design_snippet" in headers
+      :180 assert "study_design_confidence" not in headers
+      :181 assert "study_design_state" in headers
+      :182 assert "study_design_rule_row" in headers
+      :185 assert col in headers
+      :190 assert "study_design_audit" not in headers
+  tests/test_ft_screening.py:515 test_import_ft_decisions
+      :530 headers = {cell.value: cell.column - 1 for cell in ws[1] if cell.value}
+      :531 pid_col = next(i for h, i in headers.items() if "Paper ID" in h)
+      :532 dec_col = next(i for h, i in headers.items() if "PI_decision" in h)
+  tests/test_ft_screening.py:577 test_import_rejects_invalid_decision
+      :588 headers = {cell.value: cell.column - 1 for cell in ws[1] if cell.value}
+      :589 dec_col = next(i for h, i in headers.items() if "PI_decision" in h)
+  tests/test_ft_screening.py:603 test_import_advances_workflow
+      :613 headers = {cell.value: cell.column - 1 for cell in ws[1] if cell.value}
+      :614 pid_col = next(i for h, i in headers.items() if "Paper ID" in h)
+      :615 dec_col = next(i for h, i in headers.items() if "PI_decision" in h)
+  tests/test_ft_screening.py:631 test_ft_adjudication_records_in_table
+      :641 headers = {cell.value: cell.column - 1 for cell in ws[1] if cell.value}
+      :642 pid_col = next(i for h, i in headers.items() if "Paper ID" in h)
+      :643 dec_col = next(i for h, i in headers.items() if "PI_decision" in h)
+      :644 notes_col = next(i for h, i in headers.items() if "PI_notes" in h)
+  tests/test_ft_screening.py:660 test_a_refused_transition_aborts_the_import
+      :674 headers = {cell.value: cell.column - 1 for cell in ws[1] if cell.value}
+      :675 dec_col = next(i for h, i in headers.items() if "PI_decision" in h)
+  tests/test_human_import.py:132 test_missing_columns_raises
+      :133 """Workbook with incomplete headers raises ValueError."""
+  tests/test_human_import.py:148 test_blank_rows_skipped
+      :154 # Row 1: section headers
+      :156 # Row 2: column headers
+      :157 headers = ["Paper ID", "First Author", "Year", "Title"] + _EXTRACTION_FIELDS + [
+      :160 for j, h in enumerate(headers, 1):
+  tests/test_readers_on_the_reader.py:164 test_a_declined_field_reports_as_declined_in_the_evidence_table
+      :171 headers, rows = _build_evidence_rows(db, None, arm="local")
+      :172 row = dict(zip(headers, rows[0]))
+  tests/test_readers_on_the_reader.py:180 test_a_withdrawn_value_is_no_value_in_the_evidence_table
+      :192 headers, rows = _build_evidence_rows(db, None, arm="local")
+      :193 row = dict(zip(headers, rows[0]))
+  tests/test_readers_on_the_reader.py:199 test_the_evidence_table_carries_both_axes_and_no_confidence_column
+      :206 headers, rows = _build_evidence_rows(db, None, arm="local")
+      :208 assert not [h for h in headers if h.endswith("_confidence")]
+      :209 assert "study_type_state" in headers and "study_type_rule_row" in headers
+      :211 assert col in headers
+  tests/test_readers_on_the_reader.py:214 test_a_failed_paper_is_exported_with_its_reason_and_is_not_analysis_ready
+      :226 headers, rows = _build_evidence_rows(db, None, arm="local")
+      :227 by_pid = {r[0]: dict(zip(headers, r)) for r in rows}
+  tests/test_verify_downloads.py:533 test_oversized_archive_skipped
+      :551 tar_resp.headers = {"Content-Length": str(200 * 1024 * 1024)}  # 200MB
+
+-- (g) retry-after / retry_after outside the four trees: 2
+  docs/architecture/models.md:102 | | Rate limit backoff | retry-after header or 30s × 2^attempt (30s/60s/120s) |
+  docs/architecture/models.md:116 | | Rate limit backoff | retry-after header or 30s × 2^attempt (30s/60s/120s) |
+
+-- (g) the pins, requirements.txt: 3
+  requirements.txt:12 | openai==2.24.0  # R75
+  requirements.txt:13 | anthropic==0.84.0  # R75
+  requirements.txt:17 | httpx==0.28.1
+
+== counts
+(a) attribute .headers: 8
+(a) keyword argument headers=: 21
+(b) retry-after / retry_after: 17
+(c) calls of sleep: 37
+(d) except clauses inside run() in engine/cloud/: 14
+(e) anthropic.<…Error> named: 5
+(e) openai.<…Error> named: 7
+(f) tests naming RateLimitError or headers: 22
+(g) retry-after / retry_after outside the four trees: 2
+(g) the pins, requirements.txt: 3

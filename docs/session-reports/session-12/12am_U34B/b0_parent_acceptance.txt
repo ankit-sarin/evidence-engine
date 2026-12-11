@@ -1,0 +1,266 @@
+# b0: tests/test_u34_cloud_retry_after.py on the parent tree (HEAD 3d6c63e22b6f914909b98ed448f0177a1b194423, engine tree 43c1810's; the new file untracked), 2026-12-10T23:36:23Z
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        asked for are the backoff's [30, 60]; the first paper is counted failed with nothing stored; the second
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        asked for are the backoff's [30, 60]; the first paper is counted failed with nothing stored; the second
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        asked for are the backoff's [30, 60]; the first paper is counted failed with nothing stored; the second
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        asked for are the backoff's [30, 60]; the first paper is counted failed with nothing stored; the second
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        asked for are the backoff's [30, 60]; the first paper is counted failed with nothing stored; the second
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        asked for are the backoff's [30, 60]; the first paper is counted failed with nothing stored; the second
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        asked for are the backoff's [30, 60]; the first paper is counted failed with nothing stored; the second
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        asked for are the backoff's [30, 60]; the first paper is counted failed with nothing stored; the second
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+        stats = {"extracted": 0, "failed": 0, "total_cost": 0.0}
+                    stats["failed"] += 1
+                        stats["failed"] += 1
+                        # U33 (R843(b)(3)): the paid figure passed the ceiling on an
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 1/3 (33.3%) | Paper EE-001 FAILED | 0s | ETA ~0s | 1 failed
+[Cloud o4-mini] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 1 failed
+[Cloud o4-mini] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 1 failed
+ERROR    engine.cloud.openai_extractor:openai_extractor.py:220 Paper 1 failed after 3 rate-limited attempts: rate limited (fake)
+[Cloud Sonnet] 1/3 (33.3%) | Paper EE-001 FAILED | 0s | ETA ~0s | 1 failed
+[Cloud Sonnet] 2/3 (66.7%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 1 failed
+[Cloud Sonnet] 3/3 (100.0%) | Paper EE-003 EXTRACTED | 0s | ETA ~0s | 1 failed
+ERROR    engine.cloud.anthropic_extractor:anthropic_extractor.py:228 Paper 1 failed after 3 rate-limited attempts: rate limited (fake)
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-45]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-1]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-60]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-Retry-After-45]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-surrounding-white-space]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-leading-zeros]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-empty]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-no-header]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-retry-after-ms-only]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-response-None]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[openai-plain-dict-45]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-45]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-1]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-60]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-Retry-After-45]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-surrounding-white-space]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-leading-zeros]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-empty]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-no-header]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-retry-after-ms-only]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-response-None]
+PASSED tests/test_u34_cloud_retry_after.py::test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff[anthropic-plain-dict-45]
+PASSED tests/test_u34_cloud_retry_after.py::test_three_rate_limit_errors_with_no_header_fail_the_paper_after_30_and_60[openai]
+PASSED tests/test_u34_cloud_retry_after.py::test_three_rate_limit_errors_with_no_header_fail_the_paper_after_30_and_60[anthropic]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_falls_back_to_backoff[openai-1.5]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_falls_back_to_backoff[openai-Wed, 21 Oct 2026 07:28:00 GMT]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_falls_back_to_backoff[openai-Wednesday, 21-Oct-26 07:28:00 GMT]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_falls_back_to_backoff[openai-Wed Oct 21 07:28:00 2026]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_falls_back_to_backoff[anthropic-1.5]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_falls_back_to_backoff[anthropic-Wed, 21 Oct 2026 07:28:00 GMT]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_falls_back_to_backoff[anthropic-Wednesday, 21-Oct-26 07:28:00 GMT]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_falls_back_to_backoff[anthropic-Wed Oct 21 07:28:00 2026]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run[openai-1.5]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run[openai-Wed, 21 Oct 2026 07:28:00 GMT]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run[openai-Wednesday, 21-Oct-26 07:28:00 GMT]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run[openai-Wed Oct 21 07:28:00 2026]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run[anthropic-1.5]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run[anthropic-Wed, 21 Oct 2026 07:28:00 GMT]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run[anthropic-Wednesday, 21-Oct-26 07:28:00 GMT]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run[anthropic-Wed Oct 21 07:28:00 2026]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[openai-soon]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[openai--1]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[openai-0]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[openai-61]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[openai-9999999999]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[openai-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[anthropic-soon]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[anthropic--1]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[anthropic-0]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[anthropic-61]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[anthropic-9999999999]
+FAILED tests/test_u34_cloud_retry_after.py::test_a_retry_after_that_is_not_usable_falls_back_to_backoff[anthropic-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999]
+FAILED tests/test_u34_cloud_retry_after.py::test_the_rate_limit_log_line_says_where_the_wait_came_from[openai-header-45]
+FAILED tests/test_u34_cloud_retry_after.py::test_the_rate_limit_log_line_says_where_the_wait_came_from[openai-no-header]
+FAILED tests/test_u34_cloud_retry_after.py::test_the_rate_limit_log_line_says_where_the_wait_came_from[openai-soon]
+FAILED tests/test_u34_cloud_retry_after.py::test_the_rate_limit_log_line_says_where_the_wait_came_from[anthropic-header-45]
+FAILED tests/test_u34_cloud_retry_after.py::test_the_rate_limit_log_line_says_where_the_wait_came_from[anthropic-no-header]
+FAILED tests/test_u34_cloud_retry_after.py::test_the_rate_limit_log_line_says_where_the_wait_came_from[anthropic-soon]
+34 failed, 24 passed in 43.70s

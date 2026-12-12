@@ -1,0 +1,4 @@
+# NVRM this boot, read at 12an-OPEN 2026-12-12T19:19:29Z; boot 28c259b3-9066-4919-9662-d53ab21975ee
+NVRM lines 2; NV_ERR_NO_MEMORY 1; last 2026-12-06T07:03:15+00:00
+2026-11-30T00:59:42+00:00 spark-59e4 kernel: NVRM: loading NVIDIA UNIX Open Kernel Module for aarch64  580.173.02  Release Build  (dvs-builder@U22-A24-5-4)  Tue Jun 23 08:34:19 UTC 2026
+2026-12-06T07:03:15+00:00 spark-59e4 kernel: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1359

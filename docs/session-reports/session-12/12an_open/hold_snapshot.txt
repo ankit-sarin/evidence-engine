@@ -1,0 +1,4 @@
+Sat Dec 12 19:24:04 UTC 2026
+1261861 ppid 1 start 2026-12-11T17:42:46Z /home/ankitsarin/projects/surgical-cv/.venv/bin/python3 /home/ankitsarin/projects/surgical-cv/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 7865
+user processes scanned 38 (ancestry [2769, 2840231, 2840239, 2840248, 2840263, 2840281, 2840332, 2840336, 2840407, 2840533, 2841015, 2848520, 2848540] excluded); matching 1
+the hold (R805(f)): not needed — the snapshot above names no full test suite of another lane and no encode; the one job it names is surgical-cv's uvicorn service (pid 1261861), the host's usual state. The gate is launched on this snapshot.

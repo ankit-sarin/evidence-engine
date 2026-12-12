@@ -1,0 +1,530 @@
+installed (importlib.metadata): openai 2.24.0, anthropic 0.84.0, httpx 0.28.1
+the two provider key names in this process's environment: [False, False] (launched with both unset; a membership test, no value read)
+scratch root: every database below is under it; the scratch reviews' spec and codebook carry the tracked files' review id, 'surgical_autonomy', and each database is a new file under the scratch root
+a ReviewDatabase fresh from the engine's migrations holds the two cloud tables: ['cloud_evidence_spans', 'cloud_extractions']; tables in all 36; journal mode wal
+
+=== PART 1 — Q2(i): the classes, with no run opened (FAKE). The real transport class is constructed; its SDK class is the fake; its key is the probe's answer.
+
+--- [openai] arm openai_o4_mini_2025_04_16_high: declared and priced; in the spec's enabled_arms: False ([]); no run opened; then run()
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['OPENAI_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  run() raised RunLinkRefused: event refused: run_id is required (R68). Every event a run writes carries that run's manifest id; a reviewer's session is a run of kind 'review_session'. Only seeded rows carry no run, marked 'pre-manifest'. (a run fault by is_run_fault: True)
+  the fake client was called 1 time(s); the first with keys ['messages', 'model', 'reasoning_effort', 'response_format'], model o4-mini-2025-04-16, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s) printed: ["openai_o4_mini_2025_04_16_high: paid $0.00 over 1 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- [openai] arm openai_o4_mini_2025_04_16_high: declared and priced; in the spec's enabled_arms: False ([]); no run opened; then extract_paper, one paper
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['OPENAI_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  extract_paper, one paper returned {'keys': ['cost_usd', 'extracted_data', 'finish_reason', 'input_tokens', 'output_tokens', 'paper_id', 'prompt_text', 'raw_content', 'reasoning_tokens', 'reasoning_trace', 'spans'], 'spans': 20, 'cost_usd': 0.0015400000000000001}
+  the fake client was called 1 time(s); the first with keys ['messages', 'model', 'reasoning_effort', 'response_format'], model o4-mini-2025-04-16, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: []; report line(s) printed: []
+
+--- [openai] arm openai_o4_mini_2025_04_16_high: declared and priced; in the spec's enabled_arms: False ([]); no run opened; then extract_with_completeness, one paper
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['OPENAI_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  extract_with_completeness, one paper returned {'keys': ['cost_usd', 'extracted_data', 'finish_reason', 'input_tokens', 'output_tokens', 'paper_id', 'prompt_text', 'raw_content', 'reasoning_tokens', 'reasoning_trace', 'spans'], 'spans': 20, 'cost_usd': 0.0015400000000000001}
+  the fake client was called 1 time(s); the first with keys ['messages', 'model', 'reasoning_effort', 'response_format'], model o4-mini-2025-04-16, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s) printed: []
+
+--- [anthropic] arm anthropic_claude_sonnet_4_6: declared and priced; in the spec's enabled_arms: False ([]); no run opened; then run()
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['ANTHROPIC_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  run() raised RunLinkRefused: event refused: run_id is required (R68). Every event a run writes carries that run's manifest id; a reviewer's session is a run of kind 'review_session'. Only seeded rows carry no run, marked 'pre-manifest'. (a run fault by is_run_fault: True)
+  the fake client was called 1 time(s); the first with keys ['max_tokens', 'messages', 'model', 'system', 'thinking'], model claude-sonnet-4-6, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s) printed: ["anthropic_claude_sonnet_4_6: paid $0.00 over 1 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- [anthropic] arm anthropic_claude_sonnet_4_6: declared and priced; in the spec's enabled_arms: False ([]); no run opened; then extract_paper, one paper
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['ANTHROPIC_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  extract_paper, one paper returned {'keys': ['cost_usd', 'extracted_data', 'finish_reason', 'input_tokens', 'output_tokens', 'paper_id', 'prompt_text', 'raw_content', 'reasoning_tokens', 'reasoning_trace', 'spans'], 'spans': 20, 'cost_usd': 0.0045000000000000005}
+  the fake client was called 1 time(s); the first with keys ['max_tokens', 'messages', 'model', 'system', 'thinking'], model claude-sonnet-4-6, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: []; report line(s) printed: []
+
+--- [anthropic] arm anthropic_claude_sonnet_4_6: declared and priced; in the spec's enabled_arms: False ([]); no run opened; then extract_with_completeness, one paper
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['ANTHROPIC_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  extract_with_completeness, one paper returned {'keys': ['cost_usd', 'extracted_data', 'finish_reason', 'input_tokens', 'output_tokens', 'paper_id', 'prompt_text', 'raw_content', 'reasoning_tokens', 'reasoning_trace', 'spans'], 'spans': 20, 'cost_usd': 0.0045000000000000005}
+  the fake client was called 1 time(s); the first with keys ['max_tokens', 'messages', 'model', 'system', 'thinking'], model claude-sonnet-4-6, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s) printed: []
+
+--- [openai] arm openai_o4_mini_2025_04_16_high: declared and priced; in the spec's enabled_arms: True (['openai_o4_mini_2025_04_16_high']); no run opened; then run()
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['OPENAI_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  run() raised RunLinkRefused: event refused: run_id is required (R68). Every event a run writes carries that run's manifest id; a reviewer's session is a run of kind 'review_session'. Only seeded rows carry no run, marked 'pre-manifest'. (a run fault by is_run_fault: True)
+  the fake client was called 1 time(s); the first with keys ['messages', 'model', 'reasoning_effort', 'response_format'], model o4-mini-2025-04-16, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s) printed: ["openai_o4_mini_2025_04_16_high: paid $0.00 over 1 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- [openai] arm openai_o4_mini_2025_04_16_high: declared and priced; in the spec's enabled_arms: True (['openai_o4_mini_2025_04_16_high']); no run opened; then extract_paper, one paper
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['OPENAI_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  extract_paper, one paper returned {'keys': ['cost_usd', 'extracted_data', 'finish_reason', 'input_tokens', 'output_tokens', 'paper_id', 'prompt_text', 'raw_content', 'reasoning_tokens', 'reasoning_trace', 'spans'], 'spans': 20, 'cost_usd': 0.0015400000000000001}
+  the fake client was called 1 time(s); the first with keys ['messages', 'model', 'reasoning_effort', 'response_format'], model o4-mini-2025-04-16, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: []; report line(s) printed: []
+
+--- [openai] arm openai_o4_mini_2025_04_16_high: declared and priced; in the spec's enabled_arms: True (['openai_o4_mini_2025_04_16_high']); no run opened; then extract_with_completeness, one paper
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['OPENAI_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  extract_with_completeness, one paper returned {'keys': ['cost_usd', 'extracted_data', 'finish_reason', 'input_tokens', 'output_tokens', 'paper_id', 'prompt_text', 'raw_content', 'reasoning_tokens', 'reasoning_trace', 'spans'], 'spans': 20, 'cost_usd': 0.0015400000000000001}
+  the fake client was called 1 time(s); the first with keys ['messages', 'model', 'reasoning_effort', 'response_format'], model o4-mini-2025-04-16, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s) printed: []
+
+--- [anthropic] arm anthropic_claude_sonnet_4_6: declared and priced; in the spec's enabled_arms: True (['anthropic_claude_sonnet_4_6']); no run opened; then run()
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['ANTHROPIC_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  run() raised RunLinkRefused: event refused: run_id is required (R68). Every event a run writes carries that run's manifest id; a reviewer's session is a run of kind 'review_session'. Only seeded rows carry no run, marked 'pre-manifest'. (a run fault by is_run_fault: True)
+  the fake client was called 1 time(s); the first with keys ['max_tokens', 'messages', 'model', 'system', 'thinking'], model claude-sonnet-4-6, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s) printed: ["anthropic_claude_sonnet_4_6: paid $0.00 over 1 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00"]
+
+--- [anthropic] arm anthropic_claude_sonnet_4_6: declared and priced; in the spec's enabled_arms: True (['anthropic_claude_sonnet_4_6']); no run opened; then extract_paper, one paper
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['ANTHROPIC_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  extract_paper, one paper returned {'keys': ['cost_usd', 'extracted_data', 'finish_reason', 'input_tokens', 'output_tokens', 'paper_id', 'prompt_text', 'raw_content', 'reasoning_tokens', 'reasoning_trace', 'spans'], 'spans': 20, 'cost_usd': 0.0045000000000000005}
+  the fake client was called 1 time(s); the first with keys ['max_tokens', 'messages', 'model', 'system', 'thinking'], model claude-sonnet-4-6, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: []; report line(s) printed: []
+
+--- [anthropic] arm anthropic_claude_sonnet_4_6: declared and priced; in the spec's enabled_arms: True (['anthropic_claude_sonnet_4_6']); no run opened; then extract_with_completeness, one paper
+  constructor: did not refuse; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['ANTHROPIC_API_KEY']; connections opened ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']
+  the instance: run_id None; client is the fake: True (built with ['api_key', 'max_retries'])
+  extract_with_completeness, one paper returned {'keys': ['cost_usd', 'extracted_data', 'finish_reason', 'input_tokens', 'output_tokens', 'paper_id', 'prompt_text', 'raw_content', 'reasoning_tokens', 'reasoning_trace', 'spans'], 'spans': 20, 'cost_usd': 0.0045000000000000005}
+  the fake client was called 1 time(s); the first with keys ['max_tokens', 'messages', 'model', 'system', 'thinking'], model claude-sonnet-4-6, the paper's text in the user message: True (25991 characters)
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}; run_calls by outcome []; arms pinned []
+  files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s) printed: []
+
+--- the reference: the script's run_arm, the arm enabled (FAKE)
+  [openai] run_arm returned; fake SDK clients built 1; provider calls made (to the fake) 2; key asks ['OPENAI_API_KEY']
+  [openai] rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  [openai] rows after:  {'run_manifests': 2, 'run_calls': 2, 'arms': 1, 'cloud_extractions': 2, 'cloud_evidence_spans': 40, 'field_events': 40, 'paper_events': 2}; run_calls by outcome [('completed', 2)]; arms pinned ['openai_o4_mini_2025_04_16_high']; last manifest ('extraction', 'completed', '["openai_o4_mini_2025_04_16_high"]')
+  [openai] files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s): ["openai_o4_mini_2025_04_16_high: paid $0.00 over 2 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00"]
+  [anthropic] run_arm returned; fake SDK clients built 1; provider calls made (to the fake) 2; key asks ['ANTHROPIC_API_KEY']
+  [anthropic] rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  [anthropic] rows after:  {'run_manifests': 2, 'run_calls': 2, 'arms': 1, 'cloud_extractions': 2, 'cloud_evidence_spans': 40, 'field_events': 40, 'paper_events': 2}; run_calls by outcome [('completed', 2)]; arms pinned ['anthropic_claude_sonnet_4_6']; last manifest ('extraction', 'completed', '["anthropic_claude_sonnet_4_6"]')
+  [anthropic] files new beside the database: ['telemetry/extraction_calls.jsonl']; report line(s): ["anthropic_claude_sonnet_4_6: paid $0.01 over 2 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.01"]
+
+--- each constructor with no key to read (the probe answers None for the key name): what exists when it refuses (FAKE)
+  [openai] against a path that does not exist (codebook beside it): constructor raised ValueError: OpenAI API key required — pass api_key or set OPENAI_API_KEY; fake SDK clients built 0; provider calls made (to the fake) 0; key asks ['OPENAI_API_KEY']
+  [openai] connections opened before the refusal: ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file) — the file did not exist before this open', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']; the file exists after: True; its tables: ['cloud_evidence_spans', 'cloud_extractions']
+  [anthropic] against a path that does not exist (codebook beside it): constructor raised ValueError: Anthropic API key required — pass api_key or set ANTHROPIC_API_KEY; fake SDK clients built 0; provider calls made (to the fake) 0; key asks ['ANTHROPIC_API_KEY']
+  [anthropic] connections opened before the refusal: ['schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file) — the file did not exist before this open', 'base.py:167 __init__ — rw (plain path: read-write, creates the file)']; the file exists after: True; its tables: ['cloud_evidence_spans', 'cloud_extractions']
+
+--- a scratch review under its own review id (spec review_id and codebook review both 'u35aprobe'), arm enabled, no run, run() (FAKE)
+  [openai] extract_paper raised CodebookError: Codebook not found at <repo>/data/u35aprobe/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+  [openai] run() returned {'extracted': 0, 'failed': 2}; the fake client was called 0 time(s) — the prompt is not built, so nothing is sent (INT-i12-10's path, U36's)
+  [anthropic] extract_paper raised CodebookError: Codebook not found at <repo>/data/u35aprobe/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+  [anthropic] run() returned {'extracted': 0, 'failed': 2}; the fake client was called 0 time(s) — the prompt is not built, so nothing is sent (INT-i12-10's path, U36's)
+
+=== PART 2 — Q2(ii): the spec override (N52), main() in process (FAKE)
+  argv: --review surgical_autonomy --spec <scratch>/spec.yaml --db <scratch>/review.db --arm openai_o4_mini_2025_04_16_high; the override spec's review_id 'surgical_autonomy', enabled_arms ['openai_o4_mini_2025_04_16_high']
+  main() returned 0: nothing refused: True; fake SDK clients built 1; provider calls made (to the fake) 2; key asks ['OPENAI_API_KEY']
+  rows before: {'run_manifests': 1, 'run_calls': 0, 'arms': 0, 'cloud_extractions': 0, 'cloud_evidence_spans': 0, 'field_events': 0, 'paper_events': 2}
+  rows after:  {'run_manifests': 2, 'run_calls': 2, 'arms': 1, 'cloud_extractions': 2, 'cloud_evidence_spans': 40, 'field_events': 40, 'paper_events': 2}; last manifest ('extraction', 'completed', '["openai_o4_mini_2025_04_16_high"]')
+  run_manifests columns: ['run_id', 'run_uid', 'review_id', 'run_kind', 'git_commit', 'git_dirty', 'git_tag', 'engine_state', 'spec_hash', 'codebook_hash', 'codebook_sha256', 'library_versions_json', 'host', 'started_at', 'ended_at', 'end_status', 'end_reason', 'cloud_arms_json', 'payload_description', 'manifest_json', 'manifest_sha256']
+  the manifest's keys: ['cloud_arms', 'codebook', 'engine_state', 'git', 'host', 'libraries', 'ollama_host', 'payload_description', 'pins', 'review_id', 'run_kind', 'run_uid', 'spec_hash', 'stages', 'started_at']; a key or column that holds the spec file's PATH: none
+  the manifest's spec_hash 87fed67beb7b3fd4… = spec_hash of the override spec: True; spec_hash of the same spec with enabled_arms [] 9b18f36cec0a0014… (differs: True)
+  the review's own spec file, spec_path_for('surgical_autonomy') = review_specs/surgical_autonomy.yaml: its enabled_arms [], its spec_hash 9b18f36cec0a0014… — not the manifest's; main read the override and never this file
+  control — the same with an override whose review_id differs: main() raised ReviewIdMismatchError: Review spec at /home/ankitsarin/scratch/12an-u35a/probe_tmp/p2_other_spec.yaml declares review_id 'someotherreview', but the ru; database opens before the refusal: 0
+
+=== PART 3 — Q2(iii): the 'no API calls' paths (FAKE): show_progress(db, spec) and dry_run(db, spec, [arm])
+
+--- show_progress (a1) a path that does not exist, in an existing directory with no codebook
+  show_progress raised CodebookError: Codebook not found at /home/ankitsarin/scratch/12an-u35a/probe_tmp/p3_a1_show_progress/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.; printed []
+  the file existed before: False; exists after: True; created by this call: True; tables after: ['cloud_evidence_spans', 'cloud_extractions']
+  fingerprint (the instrument's overall hash) before no file after 656ba7ade5f8d875: CHANGED; the file's own sha256 before no file after a5426fd518b7a8fc: changed
+  files new beside it: ['review.db']
+  connections opened (1):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file) — the file did not exist before this open
+  statements traced 5; not reads (2):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field
+  the rebuild branch ran: False; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+
+--- show_progress (a2) a path that does not exist, the codebook beside it
+  show_progress raised OperationalError: no such table: paper_events; printed []
+  the file existed before: False; exists after: True; created by this call: True; tables after: ['cloud_evidence_spans', 'cloud_extractions']
+  fingerprint (the instrument's overall hash) before no file after 656ba7ade5f8d875: CHANGED; the file's own sha256 before no file after a5426fd518b7a8fc: changed
+  files new beside it: ['review.db']
+  connections opened (4):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file) — the file did not exist before this open
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)
+    base.py:167 __init__ — rw (plain path: read-write, creates the file)
+    run_cloud_extraction.py:62 _cloud_arm_names — ro (uri mode=ro)
+  statements traced 13; not reads (6):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin   (×2)
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field   (×2)
+    base.py:167 __init__ | PRAGMA busy_timeout=5000
+    base.py:167 __init__ | PRAGMA foreign_keys=ON
+  the rebuild branch ran: False; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+
+--- show_progress (b) a scratch database fresh from the migrations (two eligible papers)
+  show_progress returned; printed ['anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)']
+  the file existed before: True; exists after: True; created by this call: False; tables after: unchanged
+  fingerprint (the instrument's overall hash) before fa2a159010021275 after fa2a159010021275: UNCHANGED; the file's own sha256 before 389c9a9b23d3a780 after 389c9a9b23d3a780: unchanged
+  files new beside it: []
+  connections opened (4):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)   (×2)
+    base.py:167 __init__ — rw (plain path: read-write, creates the file)
+    run_cloud_extraction.py:62 _cloud_arm_names — ro (uri mode=ro)
+  statements traced 21; not reads (6):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin   (×2)
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field   (×2)
+    base.py:167 __init__ | PRAGMA busy_timeout=5000
+    base.py:167 __init__ | PRAGMA foreign_keys=ON
+  the rebuild branch ran: False; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+
+--- show_progress (c) that database with the two cloud tables dropped
+  show_progress returned; printed ['anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)']
+  the file existed before: True; exists after: True; created by this call: False; tables after: gained ['cloud_evidence_spans', 'cloud_extractions']
+  fingerprint (the instrument's overall hash) before 2a44252acd3c77b2 after c769938aaf238921: CHANGED; the file's own sha256 before b07c585582e04f1e after 4aadaf7ac16d85dd: changed
+  files new beside it: []
+  connections opened (4):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)   (×2)
+    base.py:167 __init__ — rw (plain path: read-write, creates the file)
+    run_cloud_extraction.py:62 _cloud_arm_names — ro (uri mode=ro)
+  statements traced 21; not reads (6):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin   (×2)
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field   (×2)
+    base.py:167 __init__ | PRAGMA busy_timeout=5000
+    base.py:167 __init__ | PRAGMA foreign_keys=ON
+  the rebuild branch ran: False; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+
+--- show_progress (d) that database with cloud_evidence_spans in the older shape (confidence, tier nullable; one row with both NULL)
+  show_progress returned; printed ['anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)', 'older_shape_arm: 1/2 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)']
+  the file existed before: True; exists after: True; created by this call: False; tables after: unchanged
+  fingerprint (the instrument's overall hash) before 6a68bfc7a663c995 after 96c9807b5174ed45: CHANGED; the file's own sha256 before ebbef88d5d634a7f after 4348a1b11191773b: changed
+  files new beside it: []
+  connections opened (4):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)   (×2)
+    base.py:167 __init__ — rw (plain path: read-write, creates the file)
+    run_cloud_extraction.py:62 _cloud_arm_names — ro (uri mode=ro)
+  statements traced 33; not reads (14):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin   (×2)
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field   (×2)
+    schema.py:46 init_cloud_tables | BEGIN
+    schema.py:46 init_cloud_tables | UPDATE cloud_evidence_spans SET confidence = 0.0 WHERE confidence IS NULL
+    schema.py:46 init_cloud_tables | UPDATE cloud_evidence_spans SET tier = 1 WHERE tier IS NULL
+    schema.py:46 init_cloud_tables | COMMIT
+    schema.py:46 init_cloud_tables | ALTER TABLE cloud_evidence_spans RENAME TO _cloud_evidence_spans_old;
+    schema.py:46 init_cloud_tables | CREATE TABLE cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field_name TEXT NOT
+    schema.py:46 init_cloud_tables | INSERT INTO cloud_evidence_spans SELECT id, cloud_extraction_id, field_name, value, source_snippet, confidence, tier, notes FROM _cloud_evidence_spans
+    schema.py:46 init_cloud_tables | DROP TABLE _cloud_evidence_spans_old;
+    base.py:167 __init__ | PRAGMA busy_timeout=5000
+    base.py:167 __init__ | PRAGMA foreign_keys=ON
+  the rebuild branch ran: True; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+  cloud_evidence_spans' confidence/tier declared NOT NULL before: False; after: True; its rows after: [('f1', 0.5, 2), ('f2', 0.0, 1)] (the NULLs were written 0.0 and 1)
+
+--- dry_run (a1) a path that does not exist, in an existing directory with no codebook
+  dry_run raised CodebookError: Codebook not found at /home/ankitsarin/scratch/12an-u35a/probe_tmp/p3_a1_dry_run/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.; printed []
+  the file existed before: False; exists after: True; created by this call: True; tables after: ['cloud_evidence_spans', 'cloud_extractions']
+  fingerprint (the instrument's overall hash) before no file after 656ba7ade5f8d875: CHANGED; the file's own sha256 before no file after a5426fd518b7a8fc: changed
+  files new beside it: ['review.db']
+  connections opened (1):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file) — the file did not exist before this open
+  statements traced 5; not reads (2):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field
+  the rebuild branch ran: False; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+
+--- dry_run (a2) a path that does not exist, the codebook beside it
+  dry_run raised OperationalError: no such table: paper_events; printed []
+  the file existed before: False; exists after: True; created by this call: True; tables after: ['cloud_evidence_spans', 'cloud_extractions']
+  fingerprint (the instrument's overall hash) before no file after 656ba7ade5f8d875: CHANGED; the file's own sha256 before no file after a5426fd518b7a8fc: changed
+  files new beside it: ['review.db']
+  connections opened (3):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file) — the file did not exist before this open
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)
+    base.py:167 __init__ — rw (plain path: read-write, creates the file)
+  statements traced 12; not reads (6):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin   (×2)
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field   (×2)
+    base.py:167 __init__ | PRAGMA busy_timeout=5000
+    base.py:167 __init__ | PRAGMA foreign_keys=ON
+  the rebuild branch ran: False; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+
+--- dry_run (b) a scratch database fresh from the migrations (two eligible papers)
+  dry_run returned; printed ['openai_o4_mini_2025_04_16_high: 2 papers pending', '  Paper 1: P1', '  Paper 2: P2']
+  the file existed before: True; exists after: True; created by this call: False; tables after: unchanged
+  fingerprint (the instrument's overall hash) before e985e82344a8a13e after e985e82344a8a13e: UNCHANGED; the file's own sha256 before 5d7d122a0e00efc9 after 5d7d122a0e00efc9: unchanged
+  files new beside it: []
+  connections opened (3):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)   (×2)
+    base.py:167 __init__ — rw (plain path: read-write, creates the file)
+  statements traced 14; not reads (6):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin   (×2)
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field   (×2)
+    base.py:167 __init__ | PRAGMA busy_timeout=5000
+    base.py:167 __init__ | PRAGMA foreign_keys=ON
+  the rebuild branch ran: False; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+
+--- dry_run (c) that database with the two cloud tables dropped
+  dry_run returned; printed ['openai_o4_mini_2025_04_16_high: 2 papers pending', '  Paper 1: P1', '  Paper 2: P2']
+  the file existed before: True; exists after: True; created by this call: False; tables after: gained ['cloud_evidence_spans', 'cloud_extractions']
+  fingerprint (the instrument's overall hash) before 4629b0b209cd4272 after abf867436a77844a: CHANGED; the file's own sha256 before 28637c741b2cf703 after 9937f4728e25f282: changed
+  files new beside it: []
+  connections opened (3):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)   (×2)
+    base.py:167 __init__ — rw (plain path: read-write, creates the file)
+  statements traced 14; not reads (6):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin   (×2)
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field   (×2)
+    base.py:167 __init__ | PRAGMA busy_timeout=5000
+    base.py:167 __init__ | PRAGMA foreign_keys=ON
+  the rebuild branch ran: False; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+
+--- dry_run (d) that database with cloud_evidence_spans in the older shape (confidence, tier nullable; one row with both NULL)
+  dry_run returned; printed ['openai_o4_mini_2025_04_16_high: 2 papers pending', '  Paper 1: P1', '  Paper 2: P2']
+  the file existed before: True; exists after: True; created by this call: False; tables after: unchanged
+  fingerprint (the instrument's overall hash) before ae294aa5967a8206 after 5f6b1c7f8cf9fb2f: CHANGED; the file's own sha256 before ecedcff7513b81e2 after f95831beafba307f: changed
+  files new beside it: []
+  connections opened (3):
+    schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)   (×2)
+    base.py:167 __init__ — rw (plain path: read-write, creates the file)
+  statements traced 22; not reads (14):
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers(id), arm TEXT NOT NULL, model_strin   (×2)
+    schema.py:46 init_cloud_tables | CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field   (×2)
+    schema.py:46 init_cloud_tables | BEGIN
+    schema.py:46 init_cloud_tables | UPDATE cloud_evidence_spans SET confidence = 0.0 WHERE confidence IS NULL
+    schema.py:46 init_cloud_tables | UPDATE cloud_evidence_spans SET tier = 1 WHERE tier IS NULL
+    schema.py:46 init_cloud_tables | COMMIT
+    schema.py:46 init_cloud_tables | ALTER TABLE cloud_evidence_spans RENAME TO _cloud_evidence_spans_old;
+    schema.py:46 init_cloud_tables | CREATE TABLE cloud_evidence_spans ( id INTEGER PRIMARY KEY, cloud_extraction_id INTEGER NOT NULL REFERENCES cloud_extractions(id), field_name TEXT NOT
+    schema.py:46 init_cloud_tables | INSERT INTO cloud_evidence_spans SELECT id, cloud_extraction_id, field_name, value, source_snippet, confidence, tier, notes FROM _cloud_evidence_spans
+    schema.py:46 init_cloud_tables | DROP TABLE _cloud_evidence_spans_old;
+    base.py:167 __init__ | PRAGMA busy_timeout=5000
+    base.py:167 __init__ | PRAGMA foreign_keys=ON
+  the rebuild branch ran: True; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+  cloud_evidence_spans' confidence/tier declared NOT NULL before: False; after: True; its rows after: [('f1', 0.5, 2), ('f2', 0.0, 1)] (the NULLs were written 0.0 and 1)
+
+--- main() with the 'no API calls' flags (FAKE), a fresh scratch database, enabled_arms []
+  main --progress: returned None; stdout ['anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)']; stderr []
+    database opens 4 ['ro (uri mode=ro)', 'rw (plain path: read-write, creates the file)']; non-read statements 6; fingerprint UNCHANGED; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+  main --progress --arm <not enabled>: returned None; stdout ['anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)']; stderr []
+    database opens 4 ['ro (uri mode=ro)', 'rw (plain path: read-write, creates the file)']; non-read statements 6; fingerprint UNCHANGED; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+  main --dry-run --arm <not enabled>: raised SystemExit: 2; stdout []; stderr ["--arm ['openai_o4_mini_2025_04_16_high'] not in the spec's cloud.enabled_arms []. A cloud arm runs only when the spec enables it for this run (S3g, R6); nothing was sent."]
+    database opens 0 []; non-read statements 0; fingerprint UNCHANGED; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+  main --dry-run (no --arm): returned None; stdout ['No cloud arm selected; nothing leaves the machine. The spec enables [].']; stderr []
+    database opens 0 []; non-read statements 0; fingerprint UNCHANGED; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+  main --progress --background: raised SystemExit: 2; stdout []; stderr ['..]] [--spec SPEC] [--db DB] [--max-papers MAX_PAPERS] [--max-cost MAX_COST] [--progress] [--dry-run] run_cloud_extraction.py: error: unrecognized arguments: --background']
+    database opens 0 []; non-read statements 0; fingerprint UNCHANGED; fake SDK clients built 0; provider calls made (to the fake) 0; key asks []
+
+=== PART 4 — Q2(iv): run_arm on a dirty tree (git_state faked dirty), and an arm the spec does not enable reaching run_arm (FAKE)
+
+--- [openai] dirty tree, arm enabled
+  run_arm raised DirtyTree: run refused: the working tree has uncommitted changes, so the commit bbbbbbbbbbbb is not the code that would run. Commit or stash, then retry.
+  when open_run refused, already done: the extractor constructed: True; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['OPENAI_API_KEY']; connections opened 2: ['base.py:167 __init__ — rw (plain path: read-write, creates the file)', 'schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)']
+  non-read statements before the refusal (4): ['CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PR', 'CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER', 'PRAGMA busy_timeout=5000', 'PRAGMA foreign_keys=ON']
+  after: the extractor's connection closed (run_arm's finally): True; manifests 1 -> 1; run_calls 0 -> 0; arms pinned []; fingerprint UNCHANGED; files new []
+
+--- [openai] clean tree, arm NOT enabled (run_arm called without select_cloud_arms)
+  run_arm raised CloudArmNotEnabled: run refused: cloud arm(s) ['openai_o4_mini_2025_04_16_high'] are not in the spec's cloud.enabled_arms [] — nothing leaves the machine that the spec does not enable (S3g, R6).
+  when open_run refused, already done: the extractor constructed: True; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['OPENAI_API_KEY']; connections opened 2: ['base.py:167 __init__ — rw (plain path: read-write, creates the file)', 'schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)']
+  non-read statements before the refusal (4): ['CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PR', 'CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER', 'PRAGMA busy_timeout=5000', 'PRAGMA foreign_keys=ON']
+  after: the extractor's connection closed (run_arm's finally): True; manifests 1 -> 1; run_calls 0 -> 0; arms pinned []; fingerprint UNCHANGED; files new []
+
+--- [anthropic] dirty tree, arm enabled
+  run_arm raised DirtyTree: run refused: the working tree has uncommitted changes, so the commit bbbbbbbbbbbb is not the code that would run. Commit or stash, then retry.
+  when open_run refused, already done: the extractor constructed: True; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['ANTHROPIC_API_KEY']; connections opened 2: ['base.py:167 __init__ — rw (plain path: read-write, creates the file)', 'schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)']
+  non-read statements before the refusal (4): ['CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PR', 'CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER', 'PRAGMA busy_timeout=5000', 'PRAGMA foreign_keys=ON']
+  after: the extractor's connection closed (run_arm's finally): True; manifests 1 -> 1; run_calls 0 -> 0; arms pinned []; fingerprint UNCHANGED; files new []
+
+--- [anthropic] clean tree, arm NOT enabled (run_arm called without select_cloud_arms)
+  run_arm raised CloudArmNotEnabled: run refused: cloud arm(s) ['anthropic_claude_sonnet_4_6'] are not in the spec's cloud.enabled_arms [] — nothing leaves the machine that the spec does not enable (S3g, R6).
+  when open_run refused, already done: the extractor constructed: True; fake SDK clients built 1; provider calls made (to the fake) 0; key asks ['ANTHROPIC_API_KEY']; connections opened 2: ['base.py:167 __init__ — rw (plain path: read-write, creates the file)', 'schema.py:46 init_cloud_tables — rw (plain path: read-write, creates the file)']
+  non-read statements before the refusal (4): ['CREATE TABLE IF NOT EXISTS cloud_extractions ( id INTEGER PR', 'CREATE TABLE IF NOT EXISTS cloud_evidence_spans ( id INTEGER', 'PRAGMA busy_timeout=5000', 'PRAGMA foreign_keys=ON']
+  after: the extractor's connection closed (run_arm's finally): True; manifests 1 -> 1; run_calls 0 -> 0; arms pinned []; fingerprint UNCHANGED; files new []
+
+--- main() --arm <enabled> on a dirty tree: main raised DirtyTree: run refused: the working tree has uncommitted changes, so the commit bbbbbbbbbbbb is not the code that would run. Commit or stash, then retry.; stdout []; main has no handler for it (it returns no status: the exception leaves main)
+
+=== Q2's table — path by condition
+path / condition | transport | sent | recorded | stored or database | files / other | outcome
+class.run(), no run, arm NOT enabled | openai | sent: 1 call(s) | recorded in run_calls: 0; manifests +0 | stored: cloud_extractions +0, field_events +0 | files new: ['telemetry/extraction_calls.jsonl'] | run() raised RunLinkRefused
+class.run(), no run, arm NOT enabled | anthropic | sent: 1 call(s) | recorded in run_calls: 0; manifests +0 | stored: cloud_extractions +0, field_events +0 | files new: ['telemetry/extraction_calls.jsonl'] | run() raised RunLinkRefused
+class.run(), no run, arm enabled | openai | sent: 1 call(s) | recorded in run_calls: 0; manifests +0 | stored: cloud_extractions +0, field_events +0 | files new: ['telemetry/extraction_calls.jsonl'] | run() raised RunLinkRefused
+class.run(), no run, arm enabled | anthropic | sent: 1 call(s) | recorded in run_calls: 0; manifests +0 | stored: cloud_extractions +0, field_events +0 | files new: ['telemetry/extraction_calls.jsonl'] | run() raised RunLinkRefused
+run_arm, arm enabled (reference) | openai | sent: 2 call(s) | recorded in run_calls: 2; manifests +1 | stored: cloud_extractions +2, field_events +40 | files new: ['telemetry/extraction_calls.jsonl'] | run_arm returned
+run_arm, arm enabled (reference) | anthropic | sent: 2 call(s) | recorded in run_calls: 2; manifests +1 | stored: cloud_extractions +2, field_events +40 | files new: ['telemetry/extraction_calls.jsonl'] | run_arm returned
+main --spec <override enabling the arm> --arm | openai | sent: 2 call(s) | recorded in run_calls: 2; manifests +1 | stored: cloud_extractions +2 | files new: (telemetry, as the reference) | main returned 0
+show_progress (a1) | — | sent: 0 | recorded: — | database: CREATED; rebuild ran: False | non-read statements: 2 | show_progress raised CodebookError
+show_progress (a2) | — | sent: 0 | recorded: — | database: CREATED; rebuild ran: False | non-read statements: 6 | show_progress raised OperationalError
+show_progress (b) | — | sent: 0 | recorded: — | database: fingerprint unchanged; rebuild ran: False | non-read statements: 6 | show_progress returned
+show_progress (c) | — | sent: 0 | recorded: — | database: fingerprint CHANGED; rebuild ran: False | non-read statements: 6 | show_progress returned
+show_progress (d) | — | sent: 0 | recorded: — | database: fingerprint CHANGED; rebuild ran: True | non-read statements: 14 | show_progress returned
+dry_run (a1) | — | sent: 0 | recorded: — | database: CREATED; rebuild ran: False | non-read statements: 2 | dry_run raised CodebookError
+dry_run (a2) | — | sent: 0 | recorded: — | database: CREATED; rebuild ran: False | non-read statements: 6 | dry_run raised OperationalError
+dry_run (b) | — | sent: 0 | recorded: — | database: fingerprint unchanged; rebuild ran: False | non-read statements: 6 | dry_run returned
+dry_run (c) | — | sent: 0 | recorded: — | database: fingerprint CHANGED; rebuild ran: False | non-read statements: 6 | dry_run returned
+dry_run (d) | — | sent: 0 | recorded: — | database: fingerprint CHANGED; rebuild ran: True | non-read statements: 14 | dry_run returned
+run_arm, dirty tree, arm enabled | openai | sent: 0 | recorded: manifests +0 | database: fingerprint unchanged | extractor and client built first: True | run_arm raised DirtyTree
+run_arm, clean tree, arm NOT enabled | openai | sent: 0 | recorded: manifests +0 | database: fingerprint unchanged | extractor and client built first: True | run_arm raised CloudArmNotEnabled
+run_arm, dirty tree, arm enabled | anthropic | sent: 0 | recorded: manifests +0 | database: fingerprint unchanged | extractor and client built first: True | run_arm raised DirtyTree
+run_arm, clean tree, arm NOT enabled | anthropic | sent: 0 | recorded: manifests +0 | database: fingerprint unchanged | extractor and client built first: True | run_arm raised CloudArmNotEnabled
+
+=== PART 5 — the acceptance test's three statements at HEAD
+  1. 'An extractor with no run raises before any send': FAILS — [openai, NOT enabled] sent: 1 call(s), run() raised RunLinkRefused; [anthropic, NOT enabled] sent: 1 call(s), run() raised RunLinkRefused; [openai, enabled] sent: 1 call(s), run() raised RunLinkRefused; [anthropic, enabled] sent: 1 call(s), run() raised RunLinkRefused
+  2a. '`--progress` and `--dry-run` against a missing path create no file': FAILS — show_progress (a1): database: CREATED; show_progress (a2): database: CREATED; dry_run (a1): database: CREATED; dry_run (a2): database: CREATED
+  2b. '… and against an existing database leave its fingerprint unchanged': show_progress (b): database: fingerprint unchanged; rebuild ran: False; show_progress (c): database: fingerprint CHANGED; rebuild ran: False; show_progress (d): database: fingerprint CHANGED; rebuild ran: True; dry_run (b): database: fingerprint unchanged; rebuild ran: False; dry_run (c): database: fingerprint CHANGED; rebuild ran: False; dry_run (d): database: fingerprint CHANGED; rebuild ran: True
+  3. '`run_arm` on a dirty tree refuses before an extractor exists': FAILS — [openai] extractor and client built first: True; run_arm raised DirtyTree; [anthropic] extractor and client built first: True; run_arm raised DirtyTree
+
+=== PART 6 — Q4: the existing tests that name the cloud path, run under an observer (TESTS RUN; nothing under tests/ is edited)
+  test files that hold one of ('OpenAIExtractor', 'AnthropicExtractor', 'CloudExtractorBase', 'run_cloud_extraction', 'engine.cloud') (text): 26
+    tests/analysis/paper1/test_judge_cli.py
+    tests/analysis/paper1/test_judge_loader.py
+    tests/test_arm_pinned_at_extract.py
+    tests/test_cloud_extraction.py
+    tests/test_cloud_package_init.py
+    tests/test_codebook_provenance.py
+    tests/test_codebook_review_at_open.py
+    tests/test_completeness_guard.py
+    tests/test_corpus_authority.py
+    tests/test_database.py
+    tests/test_effective_config.py
+    tests/test_failed_close_reason.py
+    tests/test_parsed_text_resolver.py
+    tests/test_request_capture.py
+    tests/test_review_paths.py
+    tests/test_run_manifest.py
+    tests/test_u19_env_recheck.py
+    tests/test_u27_cloud_run_faults.py
+    tests/test_u28_cloud_gate_and_boundary.py
+    tests/test_u29_cloud_call_record.py
+    tests/test_u30_cloud_interrupt.py
+    tests/test_u31_cloud_response_repair.py
+    tests/test_u32_cloud_transports_agree.py
+    tests/test_u33_cloud_max_cost.py
+    tests/test_u34_cloud_retry_after.py
+    tests/test_u40_cloud_claim_events.py
+  child pytest: -m 'not network and not ollama and not integration' -p u35a_observer -p no:cacheprovider --basetemp <scratch>/p6_basetemp; exit 0; last line: 549 passed in 226.82s (0:03:46)
+  in the child: real SDK client constructions (the real classes' __init__ counted) {'openai.OpenAI': 0, 'anthropic.Anthropic': 0}; the two provider key names in its environment [False, False]
+  test ids observed: 549 ({'passed': 549}); distinct test functions: 323
+  — what the tests do today
+  tests in which a transport class's constructor is entered: 195 test id(s), 78 test function(s), in 12 file(s)
+      tests/test_cloud_extraction.py: 23 function(s)
+      tests/test_request_capture.py: 2 function(s)
+      tests/test_run_manifest.py: 1 function(s)
+      tests/test_u27_cloud_run_faults.py: 1 function(s)
+      tests/test_u28_cloud_gate_and_boundary.py: 3 function(s)
+      tests/test_u29_cloud_call_record.py: 8 function(s)
+      tests/test_u30_cloud_interrupt.py: 9 function(s)
+      tests/test_u31_cloud_response_repair.py: 4 function(s)
+      tests/test_u32_cloud_transports_agree.py: 4 function(s)
+      tests/test_u33_cloud_max_cost.py: 12 function(s)
+      tests/test_u34_cloud_retry_after.py: 6 function(s)
+      tests/test_u40_cloud_claim_events.py: 5 function(s)
+    of those, the arm it names is NOT in its spec's enabled_arms: 24 test id(s), 24 test function(s), in 3 file(s)
+      tests/test_cloud_extraction.py: 21 function(s)
+      tests/test_request_capture.py: 2 function(s)
+      tests/test_run_manifest.py: 1 function(s)
+    of those, the arm it names IS in its spec's enabled_arms: 169 test id(s), 52 test function(s), in 9 file(s)
+      tests/test_u27_cloud_run_faults.py: 1 function(s)
+      tests/test_u28_cloud_gate_and_boundary.py: 3 function(s)
+      tests/test_u29_cloud_call_record.py: 8 function(s)
+      tests/test_u30_cloud_interrupt.py: 9 function(s)
+      tests/test_u31_cloud_response_repair.py: 4 function(s)
+      tests/test_u32_cloud_transports_agree.py: 4 function(s)
+      tests/test_u33_cloud_max_cost.py: 12 function(s)
+      tests/test_u34_cloud_retry_after.py: 6 function(s)
+      tests/test_u40_cloud_claim_events.py: 5 function(s)
+  tests in which the base class alone (PROVIDER '') is constructed: 26 test id(s), 23 test function(s), in 4 file(s)
+      tests/test_cloud_extraction.py: 10 function(s)
+      tests/test_u30_cloud_interrupt.py: 3 function(s)
+      tests/test_u31_cloud_response_repair.py: 9 function(s)
+      tests/test_u33_cloud_max_cost.py: 1 function(s)
+  tests in which a method is entered on an instance the constructor never built (object.__new__ or the like): 4 test id(s), 4 test function(s), in 1 file(s)
+      tests/test_completeness_guard.py: 4 function(s)
+  tests in which run() is entered with a run id set: 127 test id(s), 37 test function(s), in 7 file(s)
+      tests/test_cloud_extraction.py: 5 function(s)
+      tests/test_u27_cloud_run_faults.py: 1 function(s)
+      tests/test_u30_cloud_interrupt.py: 7 function(s)
+      tests/test_u31_cloud_response_repair.py: 4 function(s)
+      tests/test_u32_cloud_transports_agree.py: 3 function(s)
+      tests/test_u33_cloud_max_cost.py: 11 function(s)
+      tests/test_u34_cloud_retry_after.py: 6 function(s)
+  tests in which send is entered with a run id set: 155 test id(s), 51 test function(s), in 11 file(s)
+      tests/test_cloud_extraction.py: 7 function(s)
+      tests/test_run_manifest.py: 1 function(s)
+      tests/test_u27_cloud_run_faults.py: 1 function(s)
+      tests/test_u28_cloud_gate_and_boundary.py: 1 function(s)
+      tests/test_u29_cloud_call_record.py: 6 function(s)
+      tests/test_u30_cloud_interrupt.py: 7 function(s)
+      tests/test_u31_cloud_response_repair.py: 4 function(s)
+      tests/test_u32_cloud_transports_agree.py: 3 function(s)
+      tests/test_u33_cloud_max_cost.py: 11 function(s)
+      tests/test_u34_cloud_retry_after.py: 6 function(s)
+      tests/test_u40_cloud_claim_events.py: 4 function(s)
+  — the three readings of 'An extractor with no run raises before any send' (a test is counted when it enters the place with run_id None, so it would meet the refusal)
+  READING 1, a refusal in send without a run id: 17 test id(s), 16 test function(s), in 4 file(s)
+      tests/test_cloud_extraction.py: 12 function(s)
+      tests/test_request_capture.py: 2 function(s)
+      tests/test_u29_cloud_call_record.py: 1 function(s)
+      tests/test_u32_cloud_transports_agree.py: 1 function(s)
+  READING 2, a refusal in run() without a run id: 12 test id(s), 5 test function(s), in 2 file(s)
+      tests/test_cloud_extraction.py: 4 function(s)
+      tests/test_u33_cloud_max_cost.py: 1 function(s)
+  READING 3, a refusal in the constructor (no constructor is given a run today, so every test that enters a transport constructor): 195 test id(s), 78 test function(s), in 12 file(s)
+      tests/test_cloud_extraction.py: 23 function(s)
+      tests/test_request_capture.py: 2 function(s)
+      tests/test_run_manifest.py: 1 function(s)
+      tests/test_u27_cloud_run_faults.py: 1 function(s)
+      tests/test_u28_cloud_gate_and_boundary.py: 3 function(s)
+      tests/test_u29_cloud_call_record.py: 8 function(s)
+      tests/test_u30_cloud_interrupt.py: 9 function(s)
+      tests/test_u31_cloud_response_repair.py: 4 function(s)
+      tests/test_u32_cloud_transports_agree.py: 4 function(s)
+      tests/test_u33_cloud_max_cost.py: 12 function(s)
+      tests/test_u34_cloud_retry_after.py: 6 function(s)
+      tests/test_u40_cloud_claim_events.py: 5 function(s)
+    (beside reading 2: tests that enter extract_paper or extract_with_completeness with run_id None and never enter run() so): 17 test id(s), 16 test function(s), in 5 file(s)
+      tests/test_cloud_extraction.py: 8 function(s)
+      tests/test_completeness_guard.py: 4 function(s)
+      tests/test_request_capture.py: 2 function(s)
+      tests/test_u29_cloud_call_record.py: 1 function(s)
+      tests/test_u32_cloud_transports_agree.py: 1 function(s)
+    (beside reading 1: tests that enter run(), extract_paper or extract_with_completeness with run_id None and do not reach send so — send is replaced or the call fails first): 12 test id(s), 5 test function(s), in 2 file(s)
+      tests/test_completeness_guard.py: 4 function(s)
+      tests/test_u33_cloud_max_cost.py: 1 function(s)
+  the union of the three readings: 195 test id(s), 78 test function(s), in 12 file(s)
+      tests/test_cloud_extraction.py: 23 function(s)
+      tests/test_request_capture.py: 2 function(s)
+      tests/test_run_manifest.py: 1 function(s)
+      tests/test_u27_cloud_run_faults.py: 1 function(s)
+      tests/test_u28_cloud_gate_and_boundary.py: 3 function(s)
+      tests/test_u29_cloud_call_record.py: 8 function(s)
+      tests/test_u30_cloud_interrupt.py: 9 function(s)
+      tests/test_u31_cloud_response_repair.py: 4 function(s)
+      tests/test_u32_cloud_transports_agree.py: 4 function(s)
+      tests/test_u33_cloud_max_cost.py: 12 function(s)
+      tests/test_u34_cloud_retry_after.py: 6 function(s)
+      tests/test_u40_cloud_claim_events.py: 5 function(s)
+  — the tests whose stated purpose is the behaviour outside a run (name or docstring text 'outside a run' / 'outside_a_run' / 'no run on the instance'), with their record
+    tests/test_u29_cloud_call_record.py:299 test_outside_a_run_nothing_is_recorded_and_the_exception_passes — in reading 1: True; 2: False; 3: True; observed [('extract_paper', 'run_id None'), ('init', ''), ('send', 'run_id None')]
+
+=== the record
+fake SDK client constructions: {'openai': 12, 'anthropic': 10}; provider calls made to the fake: 18; httpx sends 0; socket connects 0
+the real SDK classes were never constructed by the probe: for its whole length openai.OpenAI and anthropic.Anthropic were the fakes (is the real class: False, False); every construction above was of a fake
+provider key names asked of the environment by the transports: 24 ask(s), every one answered by the probe's proxy ([('ANTHROPIC_API_KEY', 'answered by the probe: None'), ('ANTHROPIC_API_KEY', 'answered by the probe: a placeholder'), ('OPENAI_API_KEY', 'answered by the probe: None'), ('OPENAI_API_KEY', 'answered by the probe: a placeholder')]); the process's real environment held neither name: [False, False]
+sqlite3.connect was wrapped for the whole probe: 91 recorded open(s), every path under the scratch root; paths refused as outside it: 0
+
+=== the probe's window (UTC, date -u before and after): 2026-12-12 22:04:18 -> 2026-12-12 22:08:54
+=== the Ollama journal for that window (journalctl -u ollama --since/--until, UTC): 1 line(s); lines holding a model load ('loading model', 'llama_model_load', 'starting runner'): 0
+-- No entries --

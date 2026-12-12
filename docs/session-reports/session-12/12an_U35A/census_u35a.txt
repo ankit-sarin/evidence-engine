@@ -1,0 +1,449 @@
+
+-- (a) class definitions with one of the three among the bases: 7
+  engine/cloud/anthropic_extractor.py:28 <module>.AnthropicExtractor | bases ['CloudExtractorBase']
+  engine/cloud/openai_extractor.py:27 <module>.OpenAIExtractor | bases ['CloudExtractorBase']
+  tests/test_cloud_extraction.py:178 <module>._ProviderInstance | bases ['OpenAIExtractor']
+  tests/test_u28_cloud_gate_and_boundary.py:61 <module>._ProviderInstance | bases ['OpenAIExtractor']
+  tests/test_u30_cloud_interrupt.py:138 <module>.arm_case.make.Probe | bases ['oe.OpenAIExtractor']
+  tests/test_u31_cloud_response_repair.py:303 <module>.arm_case.make.Probe | bases ['oe.OpenAIExtractor']
+  tests/test_u40_cloud_claim_events.py:65 <module>._FakeTransport | bases ['OpenAIExtractor']
+
+-- (a) constructions: __new__ (no constructor): 1
+  tests/test_corpus_authority.py:145 <module>._detached_extractor | object.__new__(CloudExtractorBase) | ext = object.__new__(CloudExtractorBase)
+
+-- (a) constructions: call: 38
+  scripts/run_cloud_extraction.py:74 <module>.show_progress | CloudExtractorBase | base = CloudExtractorBase(db_path, spec_path)
+  scripts/run_cloud_extraction.py:89 <module>.dry_run | CloudExtractorBase | base = CloudExtractorBase(db_path, spec_path)
+  tests/test_cloud_extraction.py:260 <module>.TestCloudExtractorBase.test_get_pending_papers | CloudExtractorBase | base = CloudExtractorBase(test_db, spec_path)
+  tests/test_cloud_extraction.py:297 <module>.TestCloudExtractorBase.test_parse_response_valid_json | CloudExtractorBase | base = CloudExtractorBase(test_db, spec_path)
+  tests/test_cloud_extraction.py:307 <module>.TestCloudExtractorBase.test_parse_response_malformed_json | CloudExtractorBase | base = CloudExtractorBase(test_db, spec_path)
+  tests/test_cloud_extraction.py:320 <module>.TestCloudExtractorBase.test_parse_response_bare_list | CloudExtractorBase | base = CloudExtractorBase(test_db, spec_path)
+  tests/test_cloud_extraction.py:326 <module>.TestCloudExtractorBase.test_parse_response_data_extraction_key | CloudExtractorBase | base = CloudExtractorBase(test_db, spec_path)
+  tests/test_cloud_extraction.py:334 <module>.TestCloudExtractorBase.test_parse_response_recovers_from_raw | CloudExtractorBase | base = CloudExtractorBase(test_db, spec_path)
+  tests/test_cloud_extraction.py:341 <module>.TestCloudExtractorBase.test_store_result_rejects_empty_spans | CloudExtractorBase | base = CloudExtractorBase(test_db, spec_path)
+  tests/test_cloud_extraction.py:413 <module>.TestCloudExtractorBase.test_get_progress | CloudExtractorBase | base = CloudExtractorBase(test_db, spec_path)
+  tests/test_cloud_extraction.py:452 <module>.TestOpenAIExtractor.test_extract_paper | OpenAIExtractor | extractor = OpenAIExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:479 <module>.TestOpenAIExtractor.test_cost_calculation | OpenAIExtractor | extractor = OpenAIExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:523 <module>.TestAnthropicExtractor.test_extract_paper | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:546 <module>.TestAnthropicExtractor.test_reasoning_trace_from_thinking_blocks | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:567 <module>.TestAnthropicExtractor.test_json_extracted_from_text_blocks | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:593 <module>.TestAnthropicExtractor.test_cost_calculation | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:667 <module>.TestSonnetEmptyStringNormalization.test_an_empty_value_is_refused_at_the_write_boundary | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:703 <module>.TestSonnetEmptyStringNormalization.test_null_converted_to_nr | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:735 <module>.TestSonnetEmptyStringNormalization.test_nonempty_string_unchanged | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:782 <module>.TestSonnetRateLimitBackoff.test_429_triggers_30s_plus_backoff | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:829 <module>.TestSonnetRateLimitBackoff.test_429_uses_retry_after_header | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:874 <module>.TestStoreResultCrashProtection.test_openai_store_failure_continues_run | OpenAIExtractor | extractor = OpenAIExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:912 <module>.TestStoreResultCrashProtection.test_distribution_collapse_not_caught | OpenAIExtractor | extractor = OpenAIExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:945 <module>.TestAuthErrorAbort.test_openai_401_aborts_immediately | OpenAIExtractor | extractor = OpenAIExtractor(test_db, spec_path, api_key="bad-key")
+  tests/test_cloud_extraction.py:974 <module>.TestAuthErrorAbort.test_anthropic_401_aborts_immediately | AnthropicExtractor | extractor = AnthropicExtractor(test_db, spec_path, api_key="bad-key")
+  tests/test_cloud_extraction.py:1028 <module>.TestOpenAIRateLimitBackoff.test_429_triggers_30s_plus_backoff | OpenAIExtractor | extractor = OpenAIExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:1078 <module>.TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header | OpenAIExtractor | extractor = OpenAIExtractor(test_db, spec_path, api_key="test-key")
+  tests/test_cloud_extraction.py:1124 <module>.TestSpecDrivenConfig.test_openai_reads_from_spec | OpenAIExtractor | extractor = OpenAIExtractor(test_db, self._custom_spec(tmp_path, mutate), api_key="k")
+  tests/test_cloud_extraction.py:1139 <module>.TestSpecDrivenConfig.test_anthropic_reads_from_spec | AnthropicExtractor | extractor = AnthropicExtractor(test_db, self._custom_spec(tmp_path, mutate), api_key="k")
+  tests/test_cloud_extraction.py:1151 <module>.TestSpecDrivenConfig.test_no_default_price | OpenAIExtractor | OpenAIExtractor(test_db, path, api_key="k")
+  tests/test_cloud_extraction.py:1162 <module>.TestSpecDrivenConfig.test_no_default_arm | OpenAIExtractor | OpenAIExtractor(test_db, self._custom_spec(tmp_path, mutate), api_key="k")
+  tests/test_request_capture.py:364 <module>.test_openai_request_as_sent | OpenAIExtractor | ex = OpenAIExtractor(_cloud_db(tmp_path), str(REPO / "review_specs" / "surgical_autonomy.yaml"),
+  tests/test_request_capture.py:391 <module>.test_anthropic_request_as_sent | AnthropicExtractor | ex = AnthropicExtractor(_cloud_db(tmp_path),
+  tests/test_run_manifest.py:393 <module>.test_a_cloud_call_records_the_hash_of_its_complete_payload | OpenAIExtractor | ex = OpenAIExtractor(db.db_path, str(SPEC_PATH), api_key="k", arm_name=arm)
+  tests/test_u30_cloud_interrupt.py:197 <module>._pending | CloudExtractorBase | base = cli.CloudExtractorBase(str(db_path), str(spec_path))
+  tests/test_u31_cloud_response_repair.py:117 <module>.parser | CloudExtractorBase | base = CloudExtractorBase(str(db_path), str(SPEC_PATH))
+  tests/test_u31_cloud_response_repair.py:351 <module>._pending | CloudExtractorBase | base = CloudExtractorBase(str(db_path), str(spec_path))
+  tests/test_u32_cloud_transports_agree.py:284 <module>.test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it | AnthropicExtractor | ex = ae.AnthropicExtractor(str(db_path), str(spec_path), api_key="placeholder-not-a-credential", arm_name=arm)
+
+-- (a) constructions: call of a local subclass: 4
+  tests/test_cloud_extraction.py:270 <module>.TestCloudExtractorBase.test_get_pending_excludes_completed | _ProviderInstance | base = _ProviderInstance(test_db, spec_path)  # U29, R800(g)
+  tests/test_cloud_extraction.py:373 <module>.TestCloudExtractorBase.test_store_result_atomic | _ProviderInstance | base = _ProviderInstance(test_db, spec_path)  # U29, R800(g)
+  tests/test_u28_cloud_gate_and_boundary.py:109 <module>.cloud | _ProviderInstance | base = _ProviderInstance(str(db_path), str(spec_path), arm)  # U29, R800(g)
+  tests/test_u40_cloud_claim_events.py:114 <module>.cloud | _FakeTransport | inst = _FakeTransport(str(db_path), str(spec_path), arm)
+
+-- (a) constructions: call through EXTRACTORS[...]: 1
+  scripts/run_cloud_extraction.py:112 <module>.run_arm | EXTRACTORS | extractor = EXTRACTORS[provider](db_path, spec_path, arm_name=arm_name)
+
+-- (b) calls of .extract_paper( in files that name the cloud path: 22
+  engine/cloud/base.py:699 <module>.CloudExtractorBase.extract_with_completeness | receiver self | result = self.extract_paper(paper_id, parsed_text)
+  tests/test_cloud_extraction.py:461 <module>.TestOpenAIExtractor.test_extract_paper | receiver extractor | result = extractor.extract_paper(pid, "Test paper text about surgery.")
+  tests/test_cloud_extraction.py:485 <module>.TestOpenAIExtractor.test_cost_calculation | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:530 <module>.TestAnthropicExtractor.test_extract_paper | receiver extractor | result = extractor.extract_paper(pid, "Test paper text about surgery.")
+  tests/test_cloud_extraction.py:552 <module>.TestAnthropicExtractor.test_reasoning_trace_from_thinking_blocks | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:573 <module>.TestAnthropicExtractor.test_json_extracted_from_text_blocks | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:599 <module>.TestAnthropicExtractor.test_cost_calculation | receiver extractor | result = extractor.extract_paper(
+  tests/test_cloud_extraction.py:709 <module>.TestSonnetEmptyStringNormalization.test_null_converted_to_nr | receiver extractor | result = extractor.extract_paper(pending[0]["paper_id"], "Test text.")
+  tests/test_cloud_extraction.py:741 <module>.TestSonnetEmptyStringNormalization.test_nonempty_string_unchanged | receiver extractor | result = extractor.extract_paper(pending[0]["paper_id"], "Test text.")
+  tests/test_request_capture.py:366 <module>.test_openai_request_as_sent | receiver ex | ex.extract_paper(1, "Paper text.")
+  tests/test_request_capture.py:394 <module>.test_anthropic_request_as_sent | receiver ex | ex.extract_paper(1, "Paper text.")
+  tests/test_u29_cloud_call_record.py:207 <module>.test_a_truncated_or_refused_response_is_an_error_row_with_its_detail_and_a_digest | receiver i | i.extract_paper(pids[1], i.load_parsed_text(pids[1]))
+  tests/test_u29_cloud_call_record.py:226 <module>.test_a_complete_response_is_completed_with_a_content_digest | receiver i | i.extract_paper(pids[2], text)
+  tests/test_u29_cloud_call_record.py:228 <module>.test_a_complete_response_is_completed_with_a_content_digest | receiver i | i.extract_paper(pids[2], text)
+  tests/test_u29_cloud_call_record.py:247 <module>.test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | receiver i | r = i.extract_paper(pid, text)
+  tests/test_u29_cloud_call_record.py:174 <module>.test_a_cloud_send_that_raises_still_records_its_call | receiver i | i.extract_paper(pids[0], text)
+  tests/test_u29_cloud_call_record.py:245 <module>.test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row | receiver i | i.extract_paper(pid, text)
+  tests/test_u29_cloud_call_record.py:292 <module>.test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault | receiver i | i.extract_paper(pids[0], i.load_parsed_text(pids[0]))
+  tests/test_u29_cloud_call_record.py:307 <module>.test_outside_a_run_nothing_is_recorded_and_the_exception_passes | receiver i | i.extract_paper(pids[0], i.load_parsed_text(pids[0]))
+  tests/test_u32_cloud_transports_agree.py:286 <module>.test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it | receiver ex | result = ex.extract_paper(pid, "Paper text.")
+  tests/test_u40_cloud_claim_events.py:128 <module>._extract | receiver inst | result = inst.extract_paper(pid, text)
+  tests/test_u40_cloud_claim_events.py:223 <module>.test_a_refused_cloud_store_leaves_nothing_in_either_store | receiver inst | result = inst.extract_paper(pid, "Paper text the instance did not load.")
+
+-- (b) calls of .extract_with_completeness( in files that name the cloud path: 3
+  engine/cloud/anthropic_extractor.py:192 <module>.AnthropicExtractor.run | receiver self | result = self.extract_with_completeness(pid, parsed_text)
+  engine/cloud/openai_extractor.py:187 <module>.OpenAIExtractor.run | receiver self | result = self.extract_with_completeness(pid, parsed_text)
+  tests/test_completeness_guard.py:250 <module>._driver | receiver CloudExtractorBase | return CloudExtractorBase.extract_with_completeness(fake, 277, "text")
+
+-- (b) calls of .run( in files that name the cloud path: 20
+  scripts/run_cloud_extraction.py:121 <module>.run_arm | receiver extractor | extractor.run(max_papers=max_papers, max_cost_usd=max_cost)
+  tests/test_cloud_extraction.py:675 <module>.TestSonnetEmptyStringNormalization.test_an_empty_value_is_refused_at_the_write_boundary | receiver extractor | stats = extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:794 <module>.TestSonnetRateLimitBackoff.test_429_triggers_30s_plus_backoff | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:840 <module>.TestSonnetRateLimitBackoff.test_429_uses_retry_after_header | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:898 <module>.TestStoreResultCrashProtection.test_openai_store_failure_continues_run | receiver extractor | stats = extractor.run(max_papers=2)
+  tests/test_cloud_extraction.py:1039 <module>.TestOpenAIRateLimitBackoff.test_429_triggers_30s_plus_backoff | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:1089 <module>.TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header | receiver extractor | extractor.run(max_papers=1)
+  tests/test_cloud_extraction.py:923 <module>.TestStoreResultCrashProtection.test_distribution_collapse_not_caught | receiver extractor | extractor.run(max_papers=0)
+  tests/test_cloud_extraction.py:956 <module>.TestAuthErrorAbort.test_openai_401_aborts_immediately | receiver extractor | extractor.run(max_papers=2)
+  tests/test_cloud_extraction.py:985 <module>.TestAuthErrorAbort.test_anthropic_401_aborts_immediately | receiver extractor | extractor.run(max_papers=2)
+  tests/test_u27_cloud_run_faults.py:180 <module>.test_run_faults_leave_the_cloud_handlers_as_themselves.Probe.run | receiver super() | stash["stats"] = super().run(**kw)
+  tests/test_u33_cloud_max_cost.py:393 <module>.test_run_refuses_a_ceiling_that_is_not_above_zero | receiver ex | ex.run(max_cost_usd=ceiling)
+  tests/test_u33_cloud_max_cost.py:125 <module>.Seams.__init__.probe_of.Probe.run | receiver super() | stats = super().run(**kw)
+  tests/test_u34_cloud_retry_after.py:238 <module>.test_a_non_integer_retry_after_falls_back_to_backoff | receiver seams | stats, stored, pids = seams.run(provider, [{"retry-after": value}])
+  tests/test_u34_cloud_retry_after.py:254 <module>.test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run | receiver seams | stats, stored, pids = seams.run(provider, [{"retry-after": value}] * 3)
+  tests/test_u34_cloud_retry_after.py:271 <module>.test_a_retry_after_that_is_not_usable_falls_back_to_backoff | receiver seams | stats, stored, pids = seams.run(provider, [{"retry-after": value}])
+  tests/test_u34_cloud_retry_after.py:300 <module>.test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff | receiver seams | stats, stored, pids = seams.run(provider, [headers])
+  tests/test_u34_cloud_retry_after.py:310 <module>.test_three_rate_limit_errors_with_no_header_fail_the_paper_after_30_and_60 | receiver seams | stats, stored, pids = seams.run(provider, [{}] * 3)
+  tests/test_u34_cloud_retry_after.py:331 <module>.test_the_rate_limit_log_line_says_where_the_wait_came_from | receiver seams | stats, stored, pids = seams.run(provider, [headers])
+  tests/test_u34_cloud_retry_after.py:146 <module>.Seams.__init__.probe_of.Probe.run | receiver super() | stats = super().run(**kw)
+
+-- (b) calls of .send( in files that name the cloud path: 6
+  engine/cloud/anthropic_extractor.py:82 <module>.AnthropicExtractor.extract_paper | receiver self | response = self.send(paper_id, prompt)
+  engine/cloud/openai_extractor.py:84 <module>.OpenAIExtractor.extract_paper | receiver self | response = self.send(paper_id, prompt)
+  tests/test_cloud_extraction.py:200 <module>._give_reference_and_chain | receiver base | base.send(pid, "prompt text")
+  tests/test_run_manifest.py:395 <module>.test_a_cloud_call_records_the_hash_of_its_complete_payload | receiver ex | ex.send(None, "prompt text")
+  tests/test_u28_cloud_gate_and_boundary.py:118 <module>._store | receiver base | base.send(pid, "prompt text")  # U29, R800(g): the instance's own send keeps the chain
+  tests/test_u29_cloud_call_record.py:321 <module>.test_an_unreadable_response_is_an_error_row_and_raises | receiver i | i.send(pids[0], "prompt text")
+
+-- (c) run_id WRITE — elsewhere (writes only): 6
+  engine/agents/ft_screener.py:632 <module>.run_ft_invocation | receiver exc | exc.run_id = run_id
+  scripts/run_pipeline.py:241 <module>.run_pipeline | receiver exc | exc.run_id = run_id
+  tests/test_codebook_review_at_open.py:145 <module>.test_run_cloud_extractions_run_arm_refuses_before_any_row_or_send.Extractor.__init__ | receiver self | self.run_id = None
+  tests/test_extractor.py:646 <module>.TestProactiveRestart._setup_db | receiver self | self.run_id = open_extraction_run(db, spec)   # 9b-2b: run_id is required
+  tests/test_extractor.py:734 <module>.TestRestartOllamaGraceful._setup_db | receiver self | self.run_id = open_extraction_run(db, spec)   # 9b-2b: run_id is required
+  tests/test_failed_close_reason.py:110 <module>.cloud.run.Transport.__init__ | receiver self | self.run_id = None
+
+-- (c) run_id WRITE — tests that name the classes: 13
+  tests/test_cloud_extraction.py:271 <module>.TestCloudExtractorBase.test_get_pending_excludes_completed | receiver base | base.run_id = run_id
+  tests/test_cloud_extraction.py:374 <module>.TestCloudExtractorBase.test_store_result_atomic | receiver base | base.run_id = run_id
+  tests/test_cloud_extraction.py:783 <module>.TestSonnetRateLimitBackoff.test_429_triggers_30s_plus_backoff | receiver extractor | extractor.run_id, _ = _cloud_run(test_db, "anthropic")
+  tests/test_cloud_extraction.py:830 <module>.TestSonnetRateLimitBackoff.test_429_uses_retry_after_header | receiver extractor | extractor.run_id, _ = _cloud_run(test_db, "anthropic")
+  tests/test_cloud_extraction.py:875 <module>.TestStoreResultCrashProtection.test_openai_store_failure_continues_run | receiver extractor | extractor.run_id, _ = _cloud_run(test_db, "openai")
+  tests/test_cloud_extraction.py:1029 <module>.TestOpenAIRateLimitBackoff.test_429_triggers_30s_plus_backoff | receiver extractor | extractor.run_id, _ = _cloud_run(test_db, "openai")
+  tests/test_cloud_extraction.py:1079 <module>.TestOpenAIRateLimitBackoff.test_429_uses_retry_after_header | receiver extractor | extractor.run_id, _ = _cloud_run(test_db, "openai")
+  tests/test_run_manifest.py:394 <module>.test_a_cloud_call_records_the_hash_of_its_complete_payload | receiver ex | ex.run_id = h.run_id
+  tests/test_u28_cloud_gate_and_boundary.py:110 <module>.cloud | receiver base | base.run_id = handle.run_id
+  tests/test_u29_cloud_call_record.py:303 <module>.test_outside_a_run_nothing_is_recorded_and_the_exception_passes | receiver i | i.run_id = None
+  tests/test_u29_cloud_call_record.py:146 <module>.world | receiver i | i.run_id = handle.run_id
+  tests/test_u40_cloud_claim_events.py:115 <module>.cloud | receiver inst | inst.run_id = handle.run_id
+  tests/test_u40_cloud_claim_events.py:232 <module>.test_a_refused_cloud_store_leaves_nothing_in_either_store | receiver inst | inst.run_id = None
+
+-- (c) run_id WRITE — the cloud path's own files: 3
+  engine/cloud/base.py:140 <module>.CloudExtractorBase.__init__ | receiver self | self.run_id: int | None = None
+  scripts/run_cloud_extraction.py:118 <module>.run_arm | receiver extractor | extractor.run_id = handle.run_id
+  scripts/run_cloud_extraction.py:133 <module>.run_arm | receiver exc | exc.run_id = handle.run_id
+
+-- (c) run_id read — tests that name the classes: 28
+  tests/test_cloud_extraction.py:175 <module>._cloud_run | receiver handle | return handle.run_id, arm
+  tests/test_run_manifest.py:73 <module>._open_and_reach_extract | receiver h | rm.bind_extraction_arm(db._conn, h.run_id, arm=LOCAL_ARM)
+  tests/test_run_manifest.py:161 <module>.test_a_run_records_its_end_once | receiver h | rm.close_run(db._conn, h.run_id, "completed")
+  tests/test_run_manifest.py:213 <module>.test_a_declared_arm_is_registered_at_its_first_manifest_and_pinned_at_extract | receiver h | rm.bind_extraction_arm(db._conn, h.run_id, arm=LOCAL_ARM)
+  tests/test_run_manifest.py:234 <module>.test_the_same_configuration_opens_again_and_keeps_the_first_pin | receiver second | assert second.run_id != first.run_id
+  tests/test_run_manifest.py:234 <module>.test_the_same_configuration_opens_again_and_keeps_the_first_pin | receiver first | assert second.run_id != first.run_id
+  tests/test_run_manifest.py:236 <module>.test_the_same_configuration_opens_again_and_keeps_the_first_pin | receiver first | (LOCAL_ARM,)).fetchone()[0] == first.run_id
+  tests/test_run_manifest.py:394 <module>.test_a_cloud_call_records_the_hash_of_its_complete_payload | receiver h | ex.run_id = h.run_id
+  tests/test_run_manifest.py:131 <module>.test_the_manifest_exists_before_the_first_model_call_and_every_call_is_recorded | receiver h | with rm.active_run(db._conn, h.run_id):
+  tests/test_run_manifest.py:135 <module>.test_the_manifest_exists_before_the_first_model_call_and_every_call_is_recorded | receiver h | assert call["run_id"] == h.run_id and call["stage"] == "extract_pass1"
+  tests/test_run_manifest.py:147 <module>.test_run_id_is_on_every_event_row_a_run_writes | receiver h | run_id=h.run_id)
+  tests/test_run_manifest.py:151 <module>.test_run_id_is_on_every_event_row_a_run_writes | receiver h | payload=claim_identity(LOCAL_ARM, 1), run_id=h.run_id,
+  tests/test_run_manifest.py:163 <module>.test_a_run_records_its_end_once | receiver h | rm.close_run(db._conn, h.run_id, "failed")
+  tests/test_run_manifest.py:215 <module>.test_a_declared_arm_is_registered_at_its_first_manifest_and_pinned_at_extract | receiver h | assert row["configuration_marker"] == "pinned" and row["pinned_run_id"] == h.run_id
+  tests/test_run_manifest.py:227 <module>.test_an_unpinned_registered_arm_is_pinned_at_extract_too | receiver h | "WHERE arm_name = ?", (LOCAL_ARM,)).fetchone()) == ("pinned", h.run_id)
+  tests/test_run_manifest.py:85 <module>.test_a_run_writes_its_manifest_and_one_row_per_stage | receiver h | row = db._conn.execute("SELECT * FROM run_manifests WHERE run_id = ?", (h.run_id,)).fetchone()
+  tests/test_run_manifest.py:92 <module>.test_a_run_writes_its_manifest_and_one_row_per_stage | receiver h | "SELECT * FROM run_stage_configs WHERE run_id = ?", (h.run_id,))}
+  tests/test_run_manifest.py:182 <module>.test_an_untagged_head_is_allowed_with_engine_state_null | receiver h | (h.run_id,)).fetchone()
+  tests/test_run_manifest.py:335 <module>.test_an_enabled_cloud_run_records_its_arms_and_payload_description | receiver h | "WHERE run_id = ?", (h.run_id,)).fetchone()
+  tests/test_run_manifest.py:338 <module>.test_an_enabled_cloud_run_records_its_arms_and_payload_description | receiver h | "WHERE run_id = ?", (h.run_id,)).fetchone()
+  tests/test_run_manifest.py:305 <module>.test_a_review_session_is_a_run_with_zero_stage_rows | receiver h | (h.run_id,)).fetchone()[0] == "review_session"
+  tests/test_run_manifest.py:307 <module>.test_a_review_session_is_a_run_with_zero_stage_rows | receiver h | (h.run_id,)).fetchone()[0] == 0
+  tests/test_run_manifest.py:155 <module>.test_run_id_is_on_every_event_row_a_run_writes | receiver h | (h.run_id,)).fetchone()[0] == 0, table
+  tests/test_run_manifest.py:212 <module>.test_a_declared_arm_is_registered_at_its_first_manifest_and_pinned_at_extract | receiver h | (h.run_id,)).fetchone()[0])["pins"] == {}
+  tests/test_u28_cloud_gate_and_boundary.py:110 <module>.cloud | receiver handle | base.run_id = handle.run_id
+  tests/test_u29_cloud_call_record.py:146 <module>.world | receiver handle | i.run_id = handle.run_id
+  tests/test_u40_cloud_claim_events.py:115 <module>.cloud | receiver handle | inst.run_id = handle.run_id
+  tests/test_u40_cloud_claim_events.py:292 <module>.test_the_paper_event_keyword | receiver inst | failure = PaperFailure(pid, arm, inst.run_id, PS.REASON_MODEL_CALL_FAILED, f"cloud:{arm}")
+
+-- (c) run_id read — the cloud path's own files: 12
+  engine/cloud/base.py:315 <module>.CloudExtractorBase.send | receiver self | if self.run_id is None:
+  engine/cloud/base.py:299 <module>.CloudExtractorBase.send.record | receiver self | rm.record_call(self._conn, self.run_id, self.stage_cfg.stage, paper_id,
+  engine/cloud/base.py:307 <module>.CloudExtractorBase.send | receiver self | if self.run_id is not None:
+  engine/cloud/base.py:312 <module>.CloudExtractorBase.send | receiver self | if self.run_id is not None:
+  engine/cloud/base.py:653 <module>.CloudExtractorBase.store_result | receiver self | paper_id=paper_id, arm=arm, run_id=self.run_id,
+  scripts/run_cloud_extraction.py:118 <module>.run_arm | receiver handle | extractor.run_id = handle.run_id
+  scripts/run_cloud_extraction.py:122 <module>.run_arm | receiver handle | rm.close_run(conn, handle.run_id, "completed")
+  scripts/run_cloud_extraction.py:133 <module>.run_arm | receiver handle | exc.run_id = handle.run_id
+  scripts/run_cloud_extraction.py:131 <module>.run_arm | receiver handle | if not rm.is_closed(conn, handle.run_id):
+  scripts/run_cloud_extraction.py:132 <module>.run_arm | receiver handle | rm.close_run(conn, handle.run_id, "interrupted", reason=rm.interrupt_reason(exc))
+  scripts/run_cloud_extraction.py:140 <module>.run_arm | receiver handle | if not rm.is_closed(conn, handle.run_id):
+  scripts/run_cloud_extraction.py:141 <module>.run_arm | receiver handle | rm.close_run(conn, handle.run_id, "failed", reason=rm.failure_reason(exc))
+
+-- (d) enabled_arms: PLAIN TEXT (comment, docstring part, name): 5
+  engine/core/review_spec.py:665 | enabled_arms: list[str] = Field(default_factory=list)
+  tests/test_arm_pinned_at_extract.py:236 | enabled = spec.model_copy(update={"cloud": CloudConfig(enabled_arms=[cloud],
+  tests/test_run_manifest.py:312 | return spec.model_copy(update={"cloud": CloudConfig(enabled_arms=list(names),
+  tests/test_run_manifest.py:342 | def test_the_cli_refuses_an_arm_outside_enabled_arms_before_any_request(tmp_path, spec):
+  tests/test_u17_cross_lineage.py:214 | enabled = spec.model_copy(update={"cloud": CloudConfig(enabled_arms=[arm.name],
+
+-- (d) enabled_arms: attribute read: 5
+  engine/core/review_spec.py:896 <module>.ReviewSpec._arms_consistent | for name in self.cloud.enabled_arms:
+  engine/core/run_manifest.py:574 <module>.open_run | enabled = set(spec.cloud.enabled_arms)
+  engine/exporters/methods_section.py:138 <module>.generate_methods_section | for name in spec.cloud.enabled_arms
+  scripts/run_cloud_extraction.py:49 <module>.select_cloud_arms | enabled = list(spec.cloud.enabled_arms)
+  scripts/run_cloud_extraction.py:232 <module>.main | f"The spec enables {list(spec.cloud.enabled_arms)}.")
+
+-- (d) enabled_arms: string constant: 43
+  engine/core/review_spec.py:661 <module>.CloudConfig | `enabled_arms` empty means nothing leaves the machine. A run's `--arm` must
+  engine/core/review_spec.py:816 <module>.ReviewSpec | description="Cloud opt-in; empty `enabled_arms` = nothing leaves the machine.",
+  engine/core/review_spec.py:900 <module>.ReviewSpec._arms_consistent | f"cloud.enabled_arms names {name!r}, which is not a declared cloud arm")
+  engine/core/run_manifest.py:18 <module> | * `CloudArmNotEnabled` — a cloud arm is requested that `cloud.enabled_arms`
+  engine/core/run_manifest.py:579 <module>.open_run | f"cloud.enabled_arms {sorted(enabled)} — nothing leaves the machine "
+  scripts/run_cloud_extraction.py:5 <module> | of the spec's `cloud.enabled_arms`, or the run refuses before any request; with
+  scripts/run_cloud_extraction.py:173 <module>.main | help="Spec-declared cloud arm name(s); must be in cloud.enabled_arms",
+  scripts/run_cloud_extraction.py:53 <module>.select_cloud_arms | f"refused: --arm {outside} not in the spec's cloud.enabled_arms {enabled}. "
+  tests/test_cloud_extraction.py:153 <module>._cloud_run | on a spec copy beside the database whose `enabled_arms` names the spec's one arm of
+  tests/test_cloud_extraction.py:162 <module>._cloud_run | assert text.count("enabled_arms: []") == 1
+  tests/test_cloud_extraction.py:164 <module>._cloud_run | spec_copy.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+  tests/test_codebook_review_at_open.py:134 <module>.test_run_cloud_extractions_run_arm_refuses_before_any_row_or_send | assert text.count("enabled_arms: []") == 1
+  tests/test_codebook_review_at_open.py:136 <module>.test_run_cloud_extractions_run_arm_refuses_before_any_row_or_send | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+  tests/test_failed_close_reason.py:99 <module>.cloud | assert text.count("enabled_arms: []") == 1
+  tests/test_failed_close_reason.py:102 <module>.cloud | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+  tests/test_u19_env_recheck.py:245 <module>.test_u19_a_cloud_shaped_open_records_no_environment | fence here: it builds a provider client and needs a non-empty `cloud.enabled_arms`, which
+  tests/test_u27_cloud_run_faults.py:11 <module> | whose `enabled_arms: []` names the one arm under test; `rm.git_state` patched clean. The real transport is driven through
+  tests/test_u27_cloud_run_faults.py:120 <module>.test_run_faults_leave_the_cloud_handlers_as_themselves | assert text.count("enabled_arms: []") == 1
+  tests/test_u27_cloud_run_faults.py:122 <module>.test_run_faults_leave_the_cloud_handlers_as_themselves | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+  tests/test_u28_cloud_gate_and_boundary.py:5 <module> | (`seed_eligibility`) and, since U40, a recorded parsed text (`write_parsed`); the live codebook copied beside it (read, never written); a spec copy wh
+  tests/test_u28_cloud_gate_and_boundary.py:102 <module>.cloud | assert text.count("enabled_arms: []") == 1
+  tests/test_u28_cloud_gate_and_boundary.py:104 <module>.cloud | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+  tests/test_u29_cloud_call_record.py:5 <module> | `enabled_arms: []` names both cloud arms; `rm.git_state` patched clean; the cloud run opened by `rm.open_run(… cloud_arms=[both] …)` as
+  tests/test_u29_cloud_call_record.py:137 <module>.world | assert text.count("enabled_arms: []") == 1
+  tests/test_u29_cloud_call_record.py:139 <module>.world | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arms['openai']}, {arms['anthropic']}]"))
+  tests/test_u30_cloud_interrupt.py:13 <module> | `enabled_arms` names the openai arm), as `12af_U30A/fake_probe_u30a.py` and `12ag_N46A/fake_probe_n46a.py`
+  tests/test_u30_cloud_interrupt.py:118 <module>.arm_case.make | assert text.count("enabled_arms: []") == 1
+  tests/test_u30_cloud_interrupt.py:120 <module>.arm_case.make | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+  tests/test_u31_cloud_response_repair.py:16 <module> | whose `enabled_arms` names the openai arm), in `12aj_U31A/fake_probe_u31a.py`'s manner: the transport is
+  tests/test_u31_cloud_response_repair.py:284 <module>.arm_case.make | assert text.count("enabled_arms: []") == 1
+  tests/test_u31_cloud_response_repair.py:286 <module>.arm_case.make | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+  tests/test_u32_cloud_transports_agree.py:17 <module> | beside it; a spec copy whose `enabled_arms` names the arm under test), in the manner of
+  tests/test_u32_cloud_transports_agree.py:173 <module>._scratch | assert text.count("enabled_arms: []") == 1
+  tests/test_u32_cloud_transports_agree.py:175 <module>._scratch | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+  tests/test_u33_cloud_max_cost.py:14 <module> | whose `enabled_arms` names the arm(s) under test and whose two cloud price lines are rewritten to 1.00 /
+  tests/test_u33_cloud_max_cost.py:152 <module>.Seams.review | text = text.replace("enabled_arms: []", f"enabled_arms: [{', '.join(arms)}]")
+  tests/test_u33_cloud_max_cost.py:151 <module>.Seams.review | assert text.count("enabled_arms: []") == 1
+  tests/test_u34_cloud_retry_after.py:15 <module> | tracked codebook beside it; a spec copy whose `enabled_arms` names the arm under test. Each transport is
+  tests/test_u34_cloud_retry_after.py:169 <module>.Seams.review | assert text.count("enabled_arms: []") == 1
+  tests/test_u34_cloud_retry_after.py:171 <module>.Seams.review | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+  tests/test_u40_cloud_claim_events.py:5 <module> | the tracked codebook copied beside it (read, never written); a spec copy whose `enabled_arms: []` names the openai arm; `rm.git_state`
+  tests/test_u40_cloud_claim_events.py:107 <module>.cloud | assert text.count("enabled_arms: []") == 1
+  tests/test_u40_cloud_claim_events.py:109 <module>.cloud | spec_path.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{arm}]"))
+
+-- (e) calls of init_cloud_tables: 14
+  engine/cloud/base.py:164 <module>.CloudExtractorBase.__init__ | init_cloud_tables(db_path)
+  engine/migrations/014_cloud_tables.py:44 <module>.run_migration | init_cloud_tables(str(db_path))
+  scripts/run_cloud_extraction.py:72 <module>.show_progress | init_cloud_tables(db_path)
+  scripts/run_cloud_extraction.py:88 <module>.dry_run | init_cloud_tables(db_path)
+  tests/analysis/paper1/test_judge_cli.py:69 <module>.setup_review | init_cloud_tables(str(rdb.db_path))
+  tests/analysis/paper1/test_judge_loader.py:185 <module>.seeded_db | init_cloud_tables(str(rdb.db_path))
+  tests/test_cloud_extraction.py:208 <module>.TestInitCloudTables.test_creates_tables | init_cloud_tables(test_db)
+  tests/test_cloud_extraction.py:222 <module>.TestInitCloudTables.test_tables_have_expected_columns | init_cloud_tables(test_db)
+  tests/test_cloud_extraction.py:244 <module>.TestInitCloudTables.test_idempotent | init_cloud_tables(test_db)
+  tests/test_cloud_extraction.py:245 <module>.TestInitCloudTables.test_idempotent | init_cloud_tables(test_db)  # Should not raise
+  tests/test_codebook_provenance.py:186 <module>.test_cloud_tables_carry_the_columns_when_created_fresh | init_cloud_tables(str(p))
+  tests/test_codebook_provenance.py:209 <module>.test_cloud_tables_gain_the_columns_when_they_predate_them | init_cloud_tables(str(p))
+  tests/test_database.py:417 <module>.test_cloud_null_confidence_raises_integrity_error | init_cloud_tables(str(db.db_path))
+  tests/test_database.py:446 <module>.test_cloud_null_tier_raises_integrity_error | init_cloud_tables(str(db.db_path))
+
+-- (f) sqlite3.connect in the cloud path's files: 5
+  engine/cloud/base.py:167 <module>.CloudExtractorBase.__init__ | argument db_path | mode read-write, creates the file
+  engine/cloud/schema.py:46 <module>.init_cloud_tables | argument db_path | mode read-write, creates the file
+  engine/migrations/014_cloud_tables.py:40 <module>.run_migration | argument str(db_path) | mode read-write, creates the file
+  engine/migrations/014_cloud_tables.py:46 <module>.run_migration | argument str(db_path) | mode read-write, creates the file
+  scripts/run_cloud_extraction.py:62 <module>._cloud_arm_names | argument f'file:{db_path}?mode=ro' | mode ro (mode=ro)
+
+-- (g) calls of open_run, cloud_arms given: 5
+  scripts/run_cloud_extraction.py:115 <module>.run_arm | cloud_arms [arm_name]
+  tests/test_cloud_extraction.py:169 <module>._cloud_run | cloud_arms [arm]
+  tests/test_u28_cloud_gate_and_boundary.py:106 <module>.cloud | cloud_arms [arm]
+  tests/test_u29_cloud_call_record.py:140 <module>.world | cloud_arms list(arms.values())
+  tests/test_u40_cloud_claim_events.py:111 <module>.cloud | cloud_arms [arm]
+
+-- (g) calls of open_run, no cloud_arms argument: 42
+  engine/adjudication/ft_screening_adjudicator.py:526 <module>._apply_ft_decisions | cloud_arms (absent)
+  engine/adjudication/import_extraction_entry.py:283 <module>.import_extraction_entry | cloud_arms (absent)
+  engine/adjudication/import_screening_entry.py:159 <module>.import_screening_entry | cloud_arms (absent)
+  engine/agents/ft_screener.py:580 <module>.open_screening_manifest | cloud_arms (absent)
+  engine/core/run_manifest.py:887 <module>.open_review_session | cloud_arms (absent)
+  scripts/run_pipeline.py:580 <module>._open_run_manifest | cloud_arms (absent)
+  tests/_event_store_fixture.py:371 <module>.open_extraction_run | cloud_arms (absent)
+  tests/migrations/test_022_run_kinds_and_audit_tables.py:241 <module>.test_T4_open_run_with_kind_import_succeeds | cloud_arms (absent)
+  tests/test_arm_pinned_at_extract.py:171 <module>._open | cloud_arms (absent)
+  tests/test_citation_record.py:165 <module>._run | cloud_arms (absent)
+  tests/test_codebook_review_at_open.py:80 <module>._open | cloud_arms (absent)
+  tests/test_elicitation_sentinel.py:96 <module>.test_open_run_refuses_before_any_write | cloud_arms (absent)
+  tests/test_engine_state.py:50 <module>._open | cloud_arms (absent)
+  tests/test_extraction_run_link.py:198 <module>.test_t5_the_stored_digests_are_the_manifests | cloud_arms (absent)
+  tests/test_floor_and_stored_attempt.py:441 <module>.test_a_model_arms_claim_on_an_unpinned_arm_is_refused_by_name | cloud_arms (absent)
+  tests/test_ft_adjudication_import.py:328 <module>._open | cloud_arms (absent)
+  tests/test_ft_adjudication_import.py:354 <module>.test_14_a_primary_flag_adjudicated_eligible_is_not_selected_by_the_verifier | cloud_arms (absent)
+  tests/test_ft_screening.py:95 <module>._screening_run | cloud_arms (absent)
+  tests/test_pin_records.py:66 <module>._open | cloud_arms (absent)
+  tests/test_presented_context.py:75 <module>._open | cloud_arms (absent)
+  tests/test_run_manifest.py:66 <module>._open | cloud_arms (absent)
+  tests/test_run_scoped_field_names.py:60 <module>._open | cloud_arms (absent)
+  tests/test_u17_cross_lineage.py:60 <module>._open | cloud_arms (absent)
+  tests/test_u18_digest_per_call.py:121 <module>._open | cloud_arms (absent)
+  tests/test_u18_digest_per_call.py:271 <module>.test_u18_run_pipeline_closes_aborted_on_a_digest_change | cloud_arms (absent)
+  tests/test_u18_one_host.py:197 <module>.test_u18_the_manifest_records_the_ollama_host | cloud_arms (absent)
+  tests/test_u18_one_host.py:236 <module>.test_u18_a_rebound_client_at_a_fake_host_is_not_refused_at_open_run | cloud_arms (absent)
+  tests/test_u18_one_host.py:212 <module>.test_u18_a_non_loopback_host_is_refused_at_open_run | cloud_arms (absent)
+  tests/test_u19_env_recheck.py:132 <module>.test_u19_run_pipeline_closes_aborted_on_a_server_env_change | cloud_arms (absent)
+  tests/test_u19_env_recheck.py:191 <module>.test_u19_a_body_opened_without_the_environment_has_no_such_key | cloud_arms (absent)
+  tests/test_u19_env_recheck.py:250 <module>.test_u19_a_cloud_shaped_open_records_no_environment | cloud_arms (absent)
+  tests/test_u19_local_service.py:80 <module>.test_u19_the_local_service_host_is_not_refused | cloud_arms (absent)
+  tests/test_u19_local_service.py:67 <module>.test_u19_a_loopback_host_on_another_port_is_refused_at_open_run | cloud_arms (absent)
+  tests/test_u20_loaded_context.py:121 <module>._open | cloud_arms (absent)
+  tests/test_u20_loaded_context.py:227 <module>.test_f_run_pipeline_closes_aborted | cloud_arms (absent)
+  tests/test_u21_no_overlap.py:181 <module>._run | cloud_arms (absent)
+  tests/test_u41_restart_opt_in.py:110 <module>._open | cloud_arms (absent)
+  tests/test_undeclared_call.py:102 <module>._open | cloud_arms (absent)
+  tests/test_undeclared_override.py:65 <module>._open_vision_run | cloud_arms (absent)
+  tests/test_undeclared_override.py:148 <module>.test_T4_ft_config_under_a_declared_run_agrees_with_its_row | cloud_arms (absent)
+  tests/test_units_as_source_slices.py:235 <module>.test_an_elicited_run_opens_pins_verifies_and_writes_real_events | cloud_arms (absent)
+  tests/test_unknown_field_name.py:56 <module>._open | cloud_arms (absent)
+
+-- (h) caught (except clause): 1
+  scripts/run_cloud_extraction.py:227 <module>.main | except CloudArmNotEnabled as exc:
+
+-- (h) expected (pytest.raises): 6
+  tests/test_engine_state.py:102 <module>.test_t5_a_dirty_tree_is_refused_before_the_state_tags_matter | with pytest.raises(rm.DirtyTree):
+  tests/test_ft_adjudication_import.py:272 <module>.test_9_a_dirty_tree_refuses_before_any_write | with pytest.raises(rm.DirtyTree):
+  tests/test_ft_bridge.py:380 <module>.test_7_dirty_tree_refuses_before_any_model_call_and_writes_nothing | with pytest.raises(rm.DirtyTree):
+  tests/test_run_manifest.py:173 <module>.test_a_dirty_tree_is_refused | with pytest.raises(rm.DirtyTree, match="uncommitted"):
+  tests/test_run_manifest.py:322 <module>.test_a_cloud_arm_the_spec_does_not_enable_is_refused | with pytest.raises(rm.CloudArmNotEnabled):
+  tests/test_run_manifest.py:345 <module>.test_the_cli_refuses_an_arm_outside_enabled_arms_before_any_request | with pytest.raises(rm.CloudArmNotEnabled, match="nothing was sent"):
+
+-- (h) other lines naming CloudArmNotEnabled or DirtyTree (PLAIN TEXT): 10
+  engine/adjudication/ft_screening_adjudicator.py:525 | # DirtyTree and every other open_run refusal raise here, before any write.
+  engine/adjudication/import_extraction_entry.py:282 | # DirtyTree and every other open_run refusal raise here, before any write.
+  engine/adjudication/import_screening_entry.py:158 | # DirtyTree and every other open_run refusal raise here, before any write.
+  engine/core/run_manifest.py:11 | * `DirtyTree` — the working tree has uncommitted changes. An untagged HEAD is
+  engine/core/run_manifest.py:18 | * `CloudArmNotEnabled` — a cloud arm is requested that `cloud.enabled_arms`
+  engine/core/run_manifest.py:146 | class DirtyTree(RunRefused):
+  engine/core/run_manifest.py:166 | class CloudArmNotEnabled(RunRefused):
+  scripts/run_cloud_extraction.py:30 | from engine.core.run_manifest import CloudArmNotEnabled
+  tests/test_run_fault_predicate.py:75 | rm.DirtyTree, rm.AmbiguousEngineState, rm.PreManifestArm, rm.RetiredArm,
+  tests/test_run_fault_predicate.py:76 | rm.ArmPinMismatch, rm.CloudArmNotEnabled, rm.StageNotInRun,
+
+-- (h) raised: 3
+  engine/core/run_manifest.py:564 <module>.open_run | raise DirtyTree(
+  engine/core/run_manifest.py:577 <module>.open_run | raise CloudArmNotEnabled(
+  scripts/run_cloud_extraction.py:52 <module>.select_cloud_arms | raise CloudArmNotEnabled(
+
+-- (i) Q4 lexical: test functions that build one of the classes (own body or a same-file helper or fixture): 55
+  tests/test_cloud_extraction.py:259 test_get_pending_papers | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:268 test_get_pending_excludes_completed | builds: own body ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['send']
+  tests/test_cloud_extraction.py:296 test_parse_response_valid_json | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:306 test_parse_response_malformed_json | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:319 test_parse_response_bare_list | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:325 test_parse_response_data_extraction_key | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:332 test_parse_response_recovers_from_raw | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:340 test_store_result_rejects_empty_spans | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:371 test_store_result_atomic | builds: own body ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['send']
+  tests/test_cloud_extraction.py:412 test_get_progress | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:516 test_extract_paper | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['extract_paper']
+  tests/test_cloud_extraction.py:539 test_reasoning_trace_from_thinking_blocks | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['extract_paper']
+  tests/test_cloud_extraction.py:560 test_json_extracted_from_text_blocks | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['extract_paper']
+  tests/test_cloud_extraction.py:582 test_cost_calculation | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['extract_paper']
+  tests/test_cloud_extraction.py:650 test_an_empty_value_is_refused_at_the_write_boundary | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['run']
+  tests/test_cloud_extraction.py:687 test_null_converted_to_nr | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['extract_paper']
+  tests/test_cloud_extraction.py:725 test_nonempty_string_unchanged | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['extract_paper']
+  tests/test_cloud_extraction.py:855 test_openai_store_failure_continues_run | builds: own body ['call'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['run']
+  tests/test_cloud_extraction.py:905 test_distribution_collapse_not_caught | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['run']
+  tests/test_cloud_extraction.py:934 test_openai_401_aborts_immediately | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['run']
+  tests/test_cloud_extraction.py:963 test_anthropic_401_aborts_immediately | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['run']
+  tests/test_cloud_extraction.py:998 test_429_triggers_30s_plus_backoff | builds: own body ['call'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['run']
+  tests/test_cloud_extraction.py:1049 test_429_uses_retry_after_header | builds: own body ['call'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['run']
+  tests/test_cloud_extraction.py:1116 test_openai_reads_from_spec | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:1131 test_anthropic_reads_from_spec | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:1146 test_no_default_price | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_cloud_extraction.py:1154 test_no_default_arm | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_corpus_authority.py:151 test_cloud_get_pending_papers_now_reads_the_eligibility_axis | builds: via ['_detached_extractor'] ['__new__ (no constructor)'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_corpus_authority.py:185 test_a_failed_paper_is_in_the_corpus_and_carries_its_reason | builds: via ['_detached_extractor'] ['__new__ (no constructor)'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_corpus_authority.py:201 test_cloud_get_progress_counts_the_corpus_from_the_axis | builds: via ['_detached_extractor'] ['__new__ (no constructor)'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_corpus_authority.py:218 test_cloud_pending_excludes_papers_already_extracted_for_the_arm | builds: via ['_detached_extractor'] ['__new__ (no constructor)'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_request_capture.py:350 test_openai_request_as_sent | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['extract_paper']
+  tests/test_request_capture.py:378 test_anthropic_request_as_sent | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['extract_paper']
+  tests/test_run_manifest.py:373 test_a_cloud_call_records_the_hash_of_its_complete_payload | builds: own body ['call'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['send']
+  tests/test_u28_cloud_gate_and_boundary.py:134 test_a_cloud_run_with_no_claims_is_reported_skipped_not_ok | builds: via ['cloud'] ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: none
+  tests/test_u28_cloud_gate_and_boundary.py:146 test_an_arm_holding_no_non_null_values_is_reported_skipped | builds: via ['cloud'] ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: none
+  tests/test_u28_cloud_gate_and_boundary.py:164 test_store_result_refuses_an_uncited_or_empty_value | builds: via ['cloud'] ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['send']
+  tests/test_u30_cloud_interrupt.py:210 test_1_an_interrupt_between_the_extraction_and_span_inserts_leaves_nothing | builds: via ['_pending'] ['call'] | calls open_run/run_arm/main: ['run_arm'] | assigns run_id: False | calls by name: ['run']
+  tests/test_u30_cloud_interrupt.py:223 test_2_an_interrupt_inside_the_event_writers_savepoint_leaves_nothing | builds: via ['_pending'] ['call'] | calls open_run/run_arm/main: ['run_arm'] | assigns run_id: False | calls by name: ['run']
+  tests/test_u30_cloud_interrupt.py:235 test_3_an_interrupt_inside_the_provider_call_is_recorded | builds: via ['_pending'] ['call'] | calls open_run/run_arm/main: ['run_arm'] | assigns run_id: False | calls by name: ['run']
+  tests/test_u31_cloud_response_repair.py:159 test_a_span_with_no_value_key_or_a_non_scalar_value_is_not_repaired | builds: via ['parser'] ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_u31_cloud_response_repair.py:168 test_1_a_span_with_no_value_key_is_dropped_and_its_field_reads_missing | builds: via ['parser'] ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_u31_cloud_response_repair.py:174 test_2_a_list_a_dict_or_a_bool_is_dropped_not_stored_as_its_repr | builds: via ['parser'] ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_u31_cloud_response_repair.py:180 test_3_an_explicit_null_yields_the_canonical_sentinel_with_the_snippet_cleared | builds: via ['parser'] ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_u31_cloud_response_repair.py:187 test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet | builds: via ['parser'] ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_u31_cloud_response_repair.py:197 test_5_a_non_finite_float_is_dropped | builds: via ['parser'] ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_u31_cloud_response_repair.py:205 test_6_a_string_value_with_no_snippet_key_comes_back_with_an_empty_snippet | builds: via ['parser'] ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_u31_cloud_response_repair.py:230 test_7_the_object_given_to_the_parser_is_unchanged_by_it | builds: via ['parser'] ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: none
+  tests/test_u31_cloud_response_repair.py:358 test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored | builds: via ['_pending'] ['call'] | calls open_run/run_arm/main: ['run_arm'] | assigns run_id: False | calls by name: none
+  tests/test_u32_cloud_transports_agree.py:276 test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it | builds: own body ['call'] | calls open_run/run_arm/main: no | assigns run_id: False | calls by name: ['extract_paper']
+  tests/test_u40_cloud_claim_events.py:164 test_cloud_gate_sees_what_store_result_wrote | builds: via ['cloud'] ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['extract_paper']
+  tests/test_u40_cloud_claim_events.py:198 test_the_processing_axis_is_untouched_by_cloud_stores | builds: via ['cloud'] ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['extract_paper']
+  tests/test_u40_cloud_claim_events.py:217 test_a_refused_cloud_store_leaves_nothing_in_either_store | builds: via ['cloud'] ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['extract_paper']
+  tests/test_u40_cloud_claim_events.py:246 test_the_legacy_rows_and_the_claims_agree | builds: via ['cloud'] ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: ['extract_paper']
+  tests/test_u40_cloud_claim_events.py:273 test_the_paper_event_keyword | builds: via ['cloud'] ['call of a local subclass'] | calls open_run/run_arm/main: ['open_run'] | assigns run_id: True | calls by name: none
+
+== counts
+(a) class definitions with one of the three among the bases: 7
+(a) constructions: __new__ (no constructor): 1
+(a) constructions: call: 38
+(a) constructions: call of a local subclass: 4
+(a) constructions: call through EXTRACTORS[...]: 1
+(b) calls of .extract_paper( in files that name the cloud path: 22
+(b) calls of .extract_with_completeness( in files that name the cloud path: 3
+(b) calls of .run( in files that name the cloud path: 20
+(b) calls of .send( in files that name the cloud path: 6
+(c) run_id WRITE — elsewhere (writes only): 6
+(c) run_id WRITE — tests that name the classes: 13
+(c) run_id WRITE — the cloud path's own files: 3
+(c) run_id read — tests that name the classes: 28
+(c) run_id read — the cloud path's own files: 12
+(d) enabled_arms: PLAIN TEXT (comment, docstring part, name): 5
+(d) enabled_arms: attribute read: 5
+(d) enabled_arms: string constant: 43
+(e) calls of init_cloud_tables: 14
+(f) sqlite3.connect in the cloud path's files: 5
+(g) calls of open_run, cloud_arms given: 5
+(g) calls of open_run, no cloud_arms argument: 42
+(h) caught (except clause): 1
+(h) expected (pytest.raises): 6
+(h) other lines naming CloudArmNotEnabled or DirtyTree (PLAIN TEXT): 10
+(h) raised: 3
+(i) Q4 lexical: test functions that build one of the classes (own body or a same-file helper or fixture): 55
+
+== (i) Q4, lexical tallies (the run-time counts are the probe's PART 6)
+test functions that build one of the classes (lexical): 55
+  of those, with an open_run / run_arm / main call in the body or a helper: 18
+  of those, assigning run_id in the body or a helper: 14
+  of those, with neither (no run opened and no run_id assigned, lexically): 37
+  of those, calling .extract_with_completeness( by name: 0
+  of those, calling .run( by name: 10
+  of those, calling .send( by name: 4
+  of those, calling .extract_paper( by name: 13
+  of those, with neither and calling run/extract_paper/extract_with_completeness/send by name: 13

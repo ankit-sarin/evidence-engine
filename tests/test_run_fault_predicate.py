@@ -81,6 +81,7 @@ RUN_REFUSED_MEMBERS = {
     rm.ModelDigestChanged,  # U18, R721(b)
     rm.ServerEnvChanged,  # U19, R734(c)(ii)
     rm.LoadedContextMismatch,  # U20, R744(c)
+    rm.CloudSendOutsideRun,  # U35, R855(b)(1)
     ElicitationSentinelUnsatisfiable,
 }
 FAULTS = [pytest.param(make, id=cls.__name__) for cls, make in RUN_FAULTS.items()] + [

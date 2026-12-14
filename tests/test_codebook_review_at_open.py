@@ -155,7 +155,7 @@ def test_run_cloud_extractions_run_arm_refuses_before_any_row_or_send(review, sp
     with pytest.raises(rm.CodebookReviewMismatch) as exc:
         cli.run_arm(arm, review.db_path, str(spec_path), None, None)
     assert OURS in str(exc.value) and OTHER in str(exc.value)
-    assert events == ["close"]                     # never ran: nothing was sent
+    assert events == []    # run_arm refuses before an extractor exists (R855(b)(2)): never built, never ran
     assert _rows(review.db_path) == (0, 0, 0)
 
 

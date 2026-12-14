@@ -13,7 +13,6 @@ from typing import NamedTuple
 from engine.agents.extractor import build_extraction_prompt
 from engine.core.codebook import CODEBOOK_FILENAME, load_codebook
 from engine.agents.models import ExtractionOutput
-from engine.cloud.schema import init_cloud_tables
 from engine.core.citation_guard import LEGACY, enforce_citations
 from engine.core.completeness import (
     MAX_COMPLETENESS_ATTEMPTS,
@@ -52,6 +51,56 @@ PAYLOAD_DESCRIPTION = (
     "text, no identifiers beyond what the paper itself contains, and no PDF bytes "
     "leave the machine."
 )
+
+
+class CloudTablesMissing(RuntimeError):
+    """U35 (R855(b)(4)): the database an extractor was built on lacks a cloud table. The
+    constructor creates no table and no file; migration 014 creates the tables."""
+
+
+def pending_papers(conn, arm: str) -> list[dict]:
+    """The corpus papers with no cloud extraction for `arm`, read on `conn` (U35,
+    R855(b)(3)): the one body of `CloudExtractorBase.get_pending_papers` and of the cloud
+    script's `--dry-run`. Reads only."""
+    corpus_sql, corpus_params = corpus_id_sql(conn, "p.id")
+    cur = conn.execute(
+        f"""SELECT p.id AS paper_id, p.title, p.authors, p.year
+           FROM papers p
+           WHERE {corpus_sql}
+           AND p.id NOT IN (
+               SELECT ce.paper_id FROM cloud_extractions ce WHERE ce.arm = ?
+           )
+           ORDER BY p.id""",
+        (*corpus_params, arm),
+    )
+    names = [d[0] for d in cur.description]
+    return [dict(zip(names, r)) for r in cur.fetchall()]
+
+
+def arm_progress(conn, arm: str) -> dict:
+    """Progress figures for `arm`, read on `conn` (U35, R855(b)(3)): the one body of
+    `CloudExtractorBase.get_progress` and of the cloud script's `--progress`. Reads only."""
+    corpus_sql, corpus_params = corpus_id_sql(conn, "id")
+    total = conn.execute(
+        f"SELECT COUNT(*) FROM papers WHERE {corpus_sql}", corpus_params
+    ).fetchone()[0]
+
+    completed = conn.execute(
+        "SELECT COUNT(*) FROM cloud_extractions WHERE arm = ?",
+        (arm,),
+    ).fetchone()[0]
+
+    total_cost = conn.execute(
+        "SELECT COALESCE(SUM(cost_usd), 0) FROM cloud_extractions WHERE arm = ?",
+        (arm,),
+    ).fetchone()[0]
+
+    return {
+        "total_papers": total,
+        "completed": completed,
+        "remaining": total - completed,
+        "total_cost_usd": round(total_cost, 4),
+    }
 
 
 #: U29 (R800(c), (e)): how a transport classifies a returned response's finish.
@@ -160,14 +209,21 @@ class CloudExtractorBase:
         # guard and the telemetry can both say which repair was attempted.
         self._last_salvage: str | None = None
 
-        # Initialize cloud tables
-        init_cloud_tables(db_path)
-
-        # DB connection (read-write for storing results)
-        self._conn = sqlite3.connect(db_path)
+        # DB connection (read-write for storing results). U35 (R855(b)(4)): opened so
+        # that it cannot create a file, and a database without both cloud tables is
+        # refused here — the constructor creates no table.
+        self._conn = sqlite3.connect(f"{Path(db_path).resolve().as_uri()}?mode=rw", uri=True)
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA busy_timeout=5000")
         self._conn.execute("PRAGMA foreign_keys=ON")
+        have = {r[0] for r in self._conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table' "
+            "AND name IN ('cloud_extractions', 'cloud_evidence_spans')")}
+        if len(have) != 2:
+            self._conn.close()
+            raise CloudTablesMissing(
+                f"{db_path} does not hold both cloud tables (cloud_extractions, "
+                "cloud_evidence_spans); migration 014 creates them. Nothing was changed.")
 
     def close(self):
         self._conn.close()
@@ -267,7 +323,15 @@ class CloudExtractorBase:
         raise NotImplementedError
 
     def send(self, paper_id: int, prompt: str):
-        """Build the payload, hash it, make the call, record it if in a run.
+        """Check the run, build the payload, hash it, make the call, record it.
+
+        U35 (R855(b)(1), (d), amending R800(b)): a call is made only inside an open run
+        that names this arm. Before the payload is built, `rm.check_cloud_send` reads the
+        instance's run on the instance's own connection and raises
+        `rm.CloudSendOutsideRun` — a run fault — unless the run id is set, names a row
+        of `run_manifests`, that row is not closed and its cloud arms hold the arm. A
+        refused call builds no payload, sets no request hash, extends no chain, changes
+        no count and writes nothing.
 
         U29 (R800(b)–(e)): inside a run every call has exactly one `run_calls` row.
         A call that raises is recorded `error` with `Class: message` and the
@@ -277,7 +341,7 @@ class CloudExtractorBase:
         `completed`; truncated or refused → `error` with `truncated: <field>=<value>`
         / `refused: <field>=<value>`; its digest is `rm.response_digest` of its
         text and thinking. A response the accessor cannot read is recorded
-        `error` and raised. Outside a run nothing is read or recorded.
+        `error` and raised.
 
         U30 (R805(d)(3), amending R800(b) for interrupts): a provider call that an
         interrupt ends (KeyboardInterrupt, `rm.RunInterrupted`) is recorded `error`
@@ -285,6 +349,7 @@ class CloudExtractorBase:
         provider call: an interrupt in the reading or recording of a returned
         response is not recorded a second time."""
         from engine.core import run_manifest as rm
+        rm.check_cloud_send(self._conn, self.run_id, self.arm_name)
         payload = self.request_payload(prompt)
         self.last_request_hash = sha256_canonical(payload)
         # U40 (R798(d)(ii)): every hash computed is kept, in call order, with its
@@ -304,16 +369,12 @@ class CloudExtractorBase:
             response = self._create(**payload)
         except Exception as exc:
             self.calls_raised += 1  # U33 (R843(b)(2)): counted, not priced
-            if self.run_id is not None:
-                record(None, "error", f"{type(exc).__name__}: {exc}")
+            record(None, "error", f"{type(exc).__name__}: {exc}")
             raise
         except (KeyboardInterrupt, rm.RunInterrupted) as exc:
             self.calls_raised += 1  # U33 (R843(b)(2)): an interrupted call included
-            if self.run_id is not None:
-                record(None, "error", f"{type(exc).__name__}: {exc}")
+            record(None, "error", f"{type(exc).__name__}: {exc}")
             raise
-        if self.run_id is None:
-            return response
         try:
             reading = self.read_response(response)
         except Exception as exc:
@@ -336,18 +397,7 @@ class CloudExtractorBase:
         Includes FT_ELIGIBLE (parsed, not yet locally extracted) so cloud arms
         can run concurrently with local extraction.
         """
-        corpus_sql, corpus_params = corpus_id_sql(self._conn, "p.id")
-        rows = self._conn.execute(
-            f"""SELECT p.id AS paper_id, p.title, p.authors, p.year
-               FROM papers p
-               WHERE {corpus_sql}
-               AND p.id NOT IN (
-                   SELECT ce.paper_id FROM cloud_extractions ce WHERE ce.arm = ?
-               )
-               ORDER BY p.id""",
-            (*corpus_params, arm),
-        ).fetchall()
-        return [dict(r) for r in rows]
+        return pending_papers(self._conn, arm)
 
     def load_parsed_text(self, paper_id: int) -> str:
         """The paper's current parsed text through the one resolver (S3e, R95).
@@ -767,27 +817,7 @@ class CloudExtractorBase:
 
     def get_progress(self, arm: str) -> dict:
         """Return progress stats for the given arm."""
-        corpus_sql, corpus_params = corpus_id_sql(self._conn, "id")
-        total = self._conn.execute(
-            f"SELECT COUNT(*) FROM papers WHERE {corpus_sql}", corpus_params
-        ).fetchone()[0]
-
-        completed = self._conn.execute(
-            "SELECT COUNT(*) FROM cloud_extractions WHERE arm = ?",
-            (arm,),
-        ).fetchone()[0]
-
-        total_cost = self._conn.execute(
-            "SELECT COALESCE(SUM(cost_usd), 0) FROM cloud_extractions WHERE arm = ?",
-            (arm,),
-        ).fetchone()[0]
-
-        return {
-            "total_papers": total,
-            "completed": completed,
-            "remaining": total - completed,
-            "total_cost_usd": round(total_cost, 4),
-        }
+        return arm_progress(self._conn, arm)
 
     def run_distribution_check(self, stats: dict) -> dict:
         """Run post-extraction distribution monitor for this arm.

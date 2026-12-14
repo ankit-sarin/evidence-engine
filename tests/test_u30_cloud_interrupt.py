@@ -33,6 +33,7 @@ import pytest
 from openai.types.chat import ChatCompletion
 
 from engine.cloud import openai_extractor as oe
+from engine.cloud.base import CloudExtractorBase
 from engine.core import run_manifest as rm
 from engine.core.codebook import load_codebook
 from engine.core.database import ReviewDatabase
@@ -194,7 +195,7 @@ def _cloud_end(db_path):
 
 def _pending(db_path, spec_path, arm, monkeypatch):
     monkeypatch.setattr(oe.openai, "OpenAI", lambda **k: None)
-    base = cli.CloudExtractorBase(str(db_path), str(spec_path))
+    base = CloudExtractorBase(str(db_path), str(spec_path))
     try:
         return [p["paper_id"] for p in base.get_pending_papers(arm)]
     finally:

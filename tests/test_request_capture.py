@@ -340,11 +340,34 @@ SYSTEM_LITERAL = (
 
 def _cloud_db(tmp_path):
     from engine.core.database import ReviewDatabase
+    from engine.search.models import Citation
     db = ReviewDatabase("capture_cloud", data_root=tmp_path)
+    # U35 (R855(c)): the send is recorded in its run, and a `run_calls` row names its paper.
+    db.add_papers([Citation(title="P1", source="pubmed", pmid="1")])
     shutil.copy2(LIVE_CODEBOOK, Path(db.db_path).parent / "extraction_codebook.yaml")
     path = db.db_path
     db.close()
     return str(path)
+
+
+def _cloud_run(ex, db_path) -> int:
+    """U35 (R855(b)(1), (c)): a cloud send is made only inside an open run that names the
+    arm. The run is opened as `scripts/run_cloud_extraction.run_arm` opens it — on the
+    extractor's own connection, for a spec copy whose `enabled_arms` names its arm, the
+    tree patched clean. Returns the run id."""
+    from engine.core import run_manifest as rm
+    from engine.core.codebook import load_codebook
+    from engine.core.review_spec import load_review_spec
+    text = (REPO / "review_specs" / "surgical_autonomy.yaml").read_text()
+    assert text.count("enabled_arms: []") == 1
+    spec_copy = Path(db_path).parent / "spec_cloud_run.yaml"
+    spec_copy.write_text(text.replace("enabled_arms: []", f"enabled_arms: [{ex.arm_name}]"))
+    with patch.object(rm, "git_state",
+                      lambda *a, **k: rm.GitState(commit="b" * 40, dirty=False, tag=None)):
+        handle = rm.open_run(ex._conn, load_review_spec(spec_copy), kind="extraction", stages=(),
+                             codebook=load_codebook(Path(db_path).parent / "extraction_codebook.yaml"),
+                             cloud_arms=[ex.arm_name], payload_description="test")
+    return handle.run_id
 
 
 def test_openai_request_as_sent(tmp_path, spec):
@@ -361,8 +384,10 @@ def test_openai_request_as_sent(tmp_path, spec):
                                       completion_tokens_details=None))
     with patch("engine.cloud.openai_extractor.openai.OpenAI") as cls:
         cls.return_value = SimpleNamespace(chat=SimpleNamespace(completions=Completions()))
-        ex = OpenAIExtractor(_cloud_db(tmp_path), str(REPO / "review_specs" / "surgical_autonomy.yaml"),
+        db_path = _cloud_db(tmp_path)
+        ex = OpenAIExtractor(db_path, str(REPO / "review_specs" / "surgical_autonomy.yaml"),
                              api_key="k")
+        ex.run_id = _cloud_run(ex, db_path)
         ex.extract_paper(1, "Paper text.")
         ex.close()
     user = seen.pop("messages")
@@ -388,9 +413,11 @@ def test_anthropic_request_as_sent(tmp_path, spec):
                 usage=SimpleNamespace(input_tokens=1, output_tokens=1))
     with patch("engine.cloud.anthropic_extractor.anthropic.Anthropic") as cls:
         cls.return_value = SimpleNamespace(messages=Messages())
-        ex = AnthropicExtractor(_cloud_db(tmp_path),
+        db_path = _cloud_db(tmp_path)
+        ex = AnthropicExtractor(db_path,
                                 str(REPO / "review_specs" / "surgical_autonomy.yaml"),
                                 api_key="k")
+        ex.run_id = _cloud_run(ex, db_path)
         ex.extract_paper(1, "Paper text.")
         ex.close()
     system, messages = seen.pop("system"), seen.pop("messages")

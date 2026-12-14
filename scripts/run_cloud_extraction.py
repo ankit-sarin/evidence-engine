@@ -4,9 +4,15 @@
 An arm is a spec-declared arm name (R64). `--arm` must name a non-empty subset
 of the spec's `cloud.enabled_arms`, or the run refuses before any request; with
 no `--arm`, nothing runs and nothing leaves the machine. Each run writes its
-manifest — enabled arms, payload description, per-arm configuration — before
-the first request (S3a), and every request's full payload is hashed into
-`run_calls` (C16).
+manifest — enabled arms, payload description, per-arm configuration, the spec
+file it read — before the first request (S3a), and every request's full payload
+is hashed into `run_calls` (C16). `run_arm` refuses, by `open_run`'s own first
+refusals, before an extractor or a client exists (U35, R855(b)(2)).
+
+`--progress` and `--dry-run` read only (U35, R855(b)(3)): each opens the database
+once, read-only, creates no file and no table, and builds no extractor. Against
+a path that does not exist, or a database without the cloud tables, each prints
+one line to stderr and exits 2.
 
 Usage:
     python scripts/run_cloud_extraction.py --review surgical_autonomy --arm <arm_name>
@@ -24,9 +30,8 @@ from pathlib import Path
 
 from engine.core.review_paths import data_root_for, load_spec_for, spec_path_for
 from engine.cloud.anthropic_extractor import AnthropicExtractor
-from engine.cloud.base import PAYLOAD_DESCRIPTION, CloudExtractorBase
+from engine.cloud.base import PAYLOAD_DESCRIPTION, arm_progress, pending_papers
 from engine.cloud.openai_extractor import OpenAIExtractor
-from engine.cloud.schema import init_cloud_tables
 from engine.core.run_manifest import CloudArmNotEnabled
 
 logging.basicConfig(
@@ -56,43 +61,74 @@ def select_cloud_arms(spec, cli_arms) -> list[str]:
     return requested
 
 
-def _cloud_arm_names(spec, db_path: str) -> list[str]:
-    """Every cloud arm with a spec declaration or a stored extraction."""
+def _cloud_arm_names(spec, conn) -> list[str]:
+    """Every cloud arm with a spec declaration or a stored extraction, read on `conn`,
+    the read path's one read-only connection."""
     names = {a.name for a in spec.arms if a.provider in EXTRACTORS}
-    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-    try:
-        names |= {r[0] for r in conn.execute("SELECT DISTINCT arm FROM cloud_extractions")}
-    finally:
-        conn.close()
+    names |= {r[0] for r in conn.execute("SELECT DISTINCT arm FROM cloud_extractions")}
     return sorted(names)
 
 
+def _open_read_only(db_path: str):
+    """U35 (R855(b)(3)): the one connection of a read path — read-only, so it creates no
+    file and runs no DDL — or None after one line on stderr, when the path does not
+    exist or the database lacks a cloud table."""
+    if not Path(db_path).is_file():
+        print(f"refused: no database at {db_path}. Nothing was created.", file=sys.stderr)
+        return None
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    have = {r[0] for r in conn.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table' "
+        "AND name IN ('cloud_extractions', 'cloud_evidence_spans')")}
+    if len(have) != 2:
+        conn.close()
+        print(f"refused: {db_path} holds no cloud tables (cloud_extractions, cloud_evidence_spans); "
+              "migration 014 creates them. Nothing was changed.", file=sys.stderr)
+        return None
+    return conn
+
+
 def show_progress(db_path: str, spec_path: str):
-    """Show extraction progress for all arms without calling APIs."""
-    init_cloud_tables(db_path)
-    # Use base class just for progress queries
-    base = CloudExtractorBase(db_path, spec_path)
-    for arm in _cloud_arm_names(base.spec, db_path):
-        progress = base.get_progress(arm)
-        print(
-            f"{arm}: "
-            f"{progress['completed']}/{progress['total_papers']} papers "
-            f"({progress['remaining']} remaining) — "
-            f"${progress['total_cost_usd']:.2f} cost of stored extractions (not total spend)"
-        )
-    base.close()
+    """Show extraction progress for all arms without calling APIs.
+
+    Opens the database once, read-only; creates no table and builds no extractor
+    (U35, R855(b)(3)). Returns 2 after its one stderr line when there is no database
+    at the path or it holds no cloud tables; otherwise None."""
+    from engine.core.review_spec import load_review_spec
+    conn = _open_read_only(db_path)
+    if conn is None:
+        return 2
+    try:
+        spec = load_review_spec(spec_path)
+        for arm in _cloud_arm_names(spec, conn):
+            progress = arm_progress(conn, arm)
+            print(
+                f"{arm}: "
+                f"{progress['completed']}/{progress['total_papers']} papers "
+                f"({progress['remaining']} remaining) — "
+                f"${progress['total_cost_usd']:.2f} cost of stored extractions (not total spend)"
+            )
+    finally:
+        conn.close()
 
 
 def dry_run(db_path: str, spec_path: str, arms: list[str]):
-    """Show what would be extracted without calling APIs."""
-    init_cloud_tables(db_path)
-    base = CloudExtractorBase(db_path, spec_path)
-    for arm_name in arms:
-        pending = base.get_pending_papers(arm_name)
-        print(f"\n{arm_name}: {len(pending)} papers pending")
-        for p in pending:
-            print(f"  Paper {p['paper_id']}: {p['title'][:70]}")
-    base.close()
+    """Show what would be extracted without calling APIs.
+
+    Opens the database once, read-only; creates no table and builds no extractor
+    (U35, R855(b)(3)). Returns 2 after its one stderr line when there is no database
+    at the path or it holds no cloud tables; otherwise None."""
+    conn = _open_read_only(db_path)
+    if conn is None:
+        return 2
+    try:
+        for arm_name in arms:
+            pending = pending_papers(conn, arm_name)
+            print(f"\n{arm_name}: {len(pending)} papers pending")
+            for p in pending:
+                print(f"  Paper {p['paper_id']}: {p['title'][:70]}")
+    finally:
+        conn.close()
 
 
 def run_arm(
@@ -102,19 +138,30 @@ def run_arm(
     max_papers: int | None,
     max_cost: float | None,
 ):
-    """Run one spec-declared cloud arm under its own run manifest."""
+    """Run one spec-declared cloud arm under its own run manifest.
+
+    U35 (R855(b)(2)): `open_run`'s first refusals — the host, the codebook's review, a
+    dirty tree, an ambiguous engine state, an arm the spec does not enable — are asked
+    here, through `rm.opening_refusals`, before the extractor is constructed: a run that
+    cannot open builds no extractor, reads no key and builds no client. The manifest
+    records the spec file the run read (`spec_source`, R855(b)(5))."""
     from engine.core.codebook import CODEBOOK_FILENAME, load_codebook
     from engine.core import run_manifest as rm
 
     from engine.core.review_spec import load_review_spec
     spec = load_review_spec(spec_path)
     provider = spec.arm(arm_name).provider
+    codebook = load_codebook(Path(db_path).parent / CODEBOOK_FILENAME)
+    rm.opening_refusals(spec, codebook, [arm_name])
+    resolved = Path(spec_path).resolve()
+    spec_source = {"path": str(resolved),
+                   "override": resolved != Path(spec_path_for(spec.review_id)).resolve()}
     extractor = EXTRACTORS[provider](db_path, spec_path, arm_name=arm_name)
     try:
-        codebook = load_codebook(Path(db_path).parent / CODEBOOK_FILENAME)
         handle = rm.open_run(
             extractor._conn, spec, kind="extraction", stages=(), codebook=codebook,
-            cloud_arms=[arm_name], payload_description=PAYLOAD_DESCRIPTION)
+            cloud_arms=[arm_name], payload_description=PAYLOAD_DESCRIPTION,
+            spec_source=spec_source)
         extractor.run_id = handle.run_id
         conn = extractor._conn
         try:
@@ -219,8 +266,7 @@ def main():
     maybe_background("cloud_extraction", review_name=review)
 
     if args.progress:
-        show_progress(db_path, spec_path)
-        return
+        return show_progress(db_path, spec_path)
 
     try:
         arms = select_cloud_arms(spec, args.arm)
@@ -233,8 +279,7 @@ def main():
         return
 
     if args.dry_run:
-        dry_run(db_path, spec_path, arms)
-        return
+        return dry_run(db_path, spec_path, arms)
 
     # U30 (R805(d)(4)): SIGTERM and SIGHUP raise RunInterrupted while the arms run, as
     # in run_pipeline's and the FT CLI's mains (C47); the run closes 'interrupted' in

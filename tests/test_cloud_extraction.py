@@ -73,6 +73,9 @@ def test_db(tmp_path):
     # statuses — which is what migration 017 did on live.
     _seed_corpus_events(db_copy)
     write_parsed(db_copy, first_pid, _first_text, version=1)
+    # The backup's cloud tables are in an older shape, and the constructor no longer
+    # changes them (U35, R855(b)(4)): brought to the current shape here.
+    init_cloud_tables(str(db_copy))
     return str(db_copy)
 
 
@@ -438,7 +441,7 @@ class TestOpenAIExtractor:
             content=json.dumps(content_json),
             reasoning_content="This is the reasoning trace about the paper.",
         )
-        choice = SimpleNamespace(message=message)
+        choice = SimpleNamespace(message=message, finish_reason="stop")  # U35: inside a run the response is read (R800(e))
         return SimpleNamespace(choices=[choice], usage=usage)
 
     @patch("engine.cloud.openai_extractor.openai.OpenAI")
@@ -450,6 +453,7 @@ class TestOpenAIExtractor:
         )
 
         extractor = OpenAIExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "openai")  # U35, R855(c)
 
         # Get a real paper ID
         pending = extractor.get_pending_papers(extractor.arm_name)
@@ -477,6 +481,7 @@ class TestOpenAIExtractor:
         )
 
         extractor = OpenAIExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "openai")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()
@@ -521,6 +526,7 @@ class TestAnthropicExtractor:
         )
 
         extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "anthropic")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()
@@ -544,6 +550,7 @@ class TestAnthropicExtractor:
         )
 
         extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "anthropic")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()
@@ -565,6 +572,7 @@ class TestAnthropicExtractor:
         )
 
         extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "anthropic")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()
@@ -591,6 +599,7 @@ class TestAnthropicExtractor:
         )
 
         extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "anthropic")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()
@@ -665,6 +674,7 @@ class TestSonnetEmptyStringNormalization:
         mock_client.messages.create.return_value = self._make_mock_response(fields_with_empty)
 
         extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "anthropic")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()
@@ -701,6 +711,7 @@ class TestSonnetEmptyStringNormalization:
         mock_client.messages.create.return_value = self._make_mock_response(fields_with_null)
 
         extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "anthropic")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()
@@ -733,6 +744,7 @@ class TestSonnetEmptyStringNormalization:
         mock_client.messages.create.return_value = self._make_mock_response(fields_normal)
 
         extractor = AnthropicExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "anthropic")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()
@@ -910,6 +922,7 @@ class TestStoreResultCrashProtection:
         mock_openai_cls.return_value = mock_client
 
         extractor = OpenAIExtractor(test_db, spec_path, api_key="test-key")
+        extractor.run_id, _ = _cloud_run(test_db, "openai")  # U35, R855(c)
 
         # Mock run_distribution_check to raise
         def _raise_collapse(stats):
@@ -943,6 +956,7 @@ class TestAuthErrorAbort:
         )
 
         extractor = OpenAIExtractor(test_db, spec_path, api_key="bad-key")
+        extractor.run_id, _ = _cloud_run(test_db, "openai")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()
@@ -972,6 +986,7 @@ class TestAuthErrorAbort:
         )
 
         extractor = AnthropicExtractor(test_db, spec_path, api_key="bad-key")
+        extractor.run_id, _ = _cloud_run(test_db, "anthropic")  # U35, R855(c)
         pending = extractor.get_pending_papers(extractor.arm_name)
         if not pending:
             extractor.close()

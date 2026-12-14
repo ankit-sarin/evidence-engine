@@ -283,6 +283,10 @@ def test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_
     _patch_sdk(monkeypatch, "anthropic", _fake_sdk("anthropic", json.dumps(response), sent, made))
     ex = ae.AnthropicExtractor(str(db_path), str(spec_path), api_key="placeholder-not-a-credential", arm_name=arm)
     try:
+        # U35 (R855(b)(1), (c)): a send is made only inside an open run that names the arm — opened as run_arm opens it.
+        ex.run_id = rm.open_run(ex._conn, load_review_spec(spec_path), kind="extraction", stages=(),
+                                codebook=load_codebook(db_path.parent / "extraction_codebook.yaml"),
+                                cloud_arms=[arm], payload_description="test").run_id
         result = ex.extract_paper(pid, "Paper text.")
         parsed = ex.parse_response_to_spans(copy.deepcopy(response))
     finally:

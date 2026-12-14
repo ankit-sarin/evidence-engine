@@ -167,6 +167,13 @@ class CloudArmNotEnabled(RunRefused):
     pass
 
 
+class CloudSendOutsideRun(RunRefused):
+    """U35 (R855(b)(1)): a cloud extractor was asked to send, and its instance's run is
+    not an open run that names its arm — no run id, no manifest row, a closed run, or a
+    run whose cloud arms do not hold the arm. Raised by `check_cloud_send` before the
+    request is built: nothing was sent, hashed or recorded."""
+
+
 class CodebookReviewMismatch(RunRefused):
     """INT-i12-9: the codebook handed to `open_run` declares a review other than
     the spec's, or none. A run's prompts are built from that codebook; one that
@@ -484,46 +491,16 @@ class RunHandle:
     stages: Mapping[str, ResolvedStage]
 
 
-def open_run(conn, spec, *, kind: str, stages: Iterable[str], codebook,
-             cloud_arms: Iterable[str] = (), preflight_models: Iterable[str] = (),
-             arms: Iterable[str] = (),
-             digest_fn: Callable[[str], str] | None = None,
-             git: GitState | None = None, host: str | None = None,
-             payload_description: str | None = None,
-             selection_bound: Mapping[str, Any] | None = None,
-             inputs: Mapping[str, str] | None = None,
-             ollama_environment: str | None = None,
-             ollama_restarts: Mapping[str, Any] | None = None) -> RunHandle:
-    """Write the manifest and pin its arms, or refuse. Before the first call.
-
-    The local extraction arm is the exception (R569(b)): it is registered and,
-    if already pinned, compared here, but pinned only by the run that reaches
-    the extract stage — `bind_extraction_arm`, with the tuple resolved here.
-
-    `stages` are resolver stage names; each cloud arm in `cloud_arms` adds
-    `cloud:<arm>`. `arms` names extra arms to pin (a human arm, say). `codebook`
-    is the loaded `Codebook` the run's prompts are built from.
-
-    `selection_bound` (10b-C2), when given, is recorded verbatim under the
-    manifest's `selection_bound` key — declared before the first call and, like
-    the rest of the body, never edited. Absent, the manifest carries no such key.
-
-    `inputs` (11b-ADJ D1, amending R203's wording) maps each input file a run
-    reads — an import's decision file — to the sha256 of its bytes, recorded
-    under the manifest's `inputs` key. `pins` stays the arm pins. Absent, the
-    manifest carries no such key.
-
-    `ollama_environment` (U19, R734(c)(i)) is the Ollama unit's `Environment=` value
-    as `systemctl show` printed it, read by the caller before this open, recorded
-    verbatim under the manifest's `ollama_environment` key. Absent, no such key.
-
-    `ollama_restarts` (U41, R819(d)), when given, is the run's request for the Ollama
-    restarts, `{"proactive_every": <int>, "on_read_timeout": <bool>}`, recorded verbatim
-    under the manifest's `ollama_restarts` key, as `selection_bound` is. Absent, no such
-    key, and neither restart is enabled for the run.
-    """
-    if kind not in RUN_KINDS:
-        raise ValueError(f"run kind {kind!r} is not one of {RUN_KINDS}")
+def opening_refusals(spec, codebook, cloud_arms: Iterable[str] = (),
+                      git: GitState | None = None) -> tuple[GitState, str | None, list[str]]:
+    """`open_run`'s first six refusals, for a caller that must refuse before it builds
+    anything (U35, R855(b)(2), R857(b)): `OllamaHostNotLoopback`, `OllamaHostNotLocalService`,
+    `CodebookReviewMismatch`, `DirtyTree`, `AmbiguousEngineState`, `CloudArmNotEnabled`, in
+    that order. It takes what they read — the spec, the codebook, the cloud arms and an
+    optional `GitState` — and no connection: it reads no database and writes nothing.
+    Returns the three values `open_run` goes on to use, each made where it was made
+    before: the git state, the engine state, and the cloud arms as a list.
+    `scripts/run_cloud_extraction.run_arm` calls it before an extractor exists."""
     # U18, R721(c): the one Ollama host, resolved at import, must be loopback. First
     # among the refusals (R722(e)): it reads nothing and writes nothing.
     from engine.utils.ollama_client import is_loopback_host, ollama_host
@@ -578,6 +555,59 @@ def open_run(conn, spec, *, kind: str, stages: Iterable[str], codebook,
             f"run refused: cloud arm(s) {not_enabled} are not in the spec's "
             f"cloud.enabled_arms {sorted(enabled)} — nothing leaves the machine "
             "that the spec does not enable (S3g, R6).")
+    return g, engine_state, cloud_arms
+
+
+def open_run(conn, spec, *, kind: str, stages: Iterable[str], codebook,
+             cloud_arms: Iterable[str] = (), preflight_models: Iterable[str] = (),
+             arms: Iterable[str] = (),
+             digest_fn: Callable[[str], str] | None = None,
+             git: GitState | None = None, host: str | None = None,
+             payload_description: str | None = None,
+             selection_bound: Mapping[str, Any] | None = None,
+             inputs: Mapping[str, str] | None = None,
+             ollama_environment: str | None = None,
+             ollama_restarts: Mapping[str, Any] | None = None,
+             spec_source: Mapping[str, Any] | None = None) -> RunHandle:
+    """Write the manifest and pin its arms, or refuse. Before the first call.
+
+    The local extraction arm is the exception (R569(b)): it is registered and,
+    if already pinned, compared here, but pinned only by the run that reaches
+    the extract stage — `bind_extraction_arm`, with the tuple resolved here.
+
+    `stages` are resolver stage names; each cloud arm in `cloud_arms` adds
+    `cloud:<arm>`. `arms` names extra arms to pin (a human arm, say). `codebook`
+    is the loaded `Codebook` the run's prompts are built from.
+
+    `selection_bound` (10b-C2), when given, is recorded verbatim under the
+    manifest's `selection_bound` key — declared before the first call and, like
+    the rest of the body, never edited. Absent, the manifest carries no such key.
+
+    `inputs` (11b-ADJ D1, amending R203's wording) maps each input file a run
+    reads — an import's decision file — to the sha256 of its bytes, recorded
+    under the manifest's `inputs` key. `pins` stays the arm pins. Absent, the
+    manifest carries no such key.
+
+    `ollama_environment` (U19, R734(c)(i)) is the Ollama unit's `Environment=` value
+    as `systemctl show` printed it, read by the caller before this open, recorded
+    verbatim under the manifest's `ollama_environment` key. Absent, no such key.
+
+    `ollama_restarts` (U41, R819(d)), when given, is the run's request for the Ollama
+    restarts, `{"proactive_every": <int>, "on_read_timeout": <bool>}`, recorded verbatim
+    under the manifest's `ollama_restarts` key, as `selection_bound` is. Absent, no such
+    key, and neither restart is enabled for the run.
+
+    `spec_source` (U35, R855(b)(5)), when given, is where the run's spec was read from,
+    `{"path": <str>, "override": <bool>}` — the spec file's resolved path, and whether it
+    is a file other than the review's own — recorded under the manifest's `spec_source`
+    key, as `ollama_restarts` is. Absent, no such key.
+    """
+    if kind not in RUN_KINDS:
+        raise ValueError(f"run kind {kind!r} is not one of {RUN_KINDS}")
+    # U35 (R855(b)(2), R857(b)): the first six refusals are `opening_refusals`. The import
+    # stays here for the manifest's `ollama_host` below.
+    from engine.utils.ollama_client import ollama_host
+    g, engine_state, cloud_arms = opening_refusals(spec, codebook, cloud_arms, git)
 
     stage_list = list(stages) + [f"{CLOUD_STAGE_PREFIX}{a}" for a in cloud_arms]
     arms_by_stage = {s: a for s in stage_list if (a := _stage_arm(spec, s))}
@@ -665,6 +695,11 @@ def open_run(conn, spec, *, kind: str, stages: Iterable[str], codebook,
         manifest["ollama_environment"] = ollama_environment
     if ollama_restarts is not None:
         manifest["ollama_restarts"] = dict(ollama_restarts)
+    if spec_source is not None:
+        if (set(spec_source) != {"path", "override"} or not isinstance(spec_source["path"], str)
+                or not isinstance(spec_source["override"], bool)):
+            raise ValueError("spec_source is {'path': <str>, 'override': <bool>} and nothing else (R855(b)(5))")
+        manifest["spec_source"] = {"path": spec_source["path"], "override": spec_source["override"]}
     if cloud_list and not payload_description:
         raise ValueError("a run with cloud arms records a payload description (S3g)")
 
@@ -933,6 +968,38 @@ def close_run(conn, run_id: int, status: str = "completed",
         "WHERE run_id = ?",
         (_now(), status, reason, run_id))
     conn.commit()
+
+
+def check_cloud_send(conn, run_id: int | None, arm_name: str) -> None:
+    """U35 (R855(b)(1)): refuse a cloud send unless `run_id` is an open run that names
+    `arm_name`. Read on `conn`, the extractor's own connection, in one query: the run id
+    is not None; a row of `run_manifests` has it; that row is not closed (`ended_at`, the
+    fact `is_closed` reads); its cloud arms hold the arm. Any of the four false raises
+    `CloudSendOutsideRun`, naming the arm, the run id or its absence, and the condition.
+    Reads only; a run opened on another connection and not committed is no row here."""
+    if run_id is None:
+        raise CloudSendOutsideRun(
+            f"send refused: cloud arm {arm_name!r} has no run on its extractor (run_id is None). "
+            "A cloud call is made only inside an open run whose manifest names the arm "
+            "(R855(b)(1)). Nothing was sent.")
+    row = conn.execute("SELECT ended_at, cloud_arms_json FROM run_manifests WHERE run_id = ?",
+                       (run_id,)).fetchone()
+    if row is None:
+        raise CloudSendOutsideRun(
+            f"send refused: cloud arm {arm_name!r}: run_id {run_id} names no row of run_manifests "
+            "on this extractor's connection. A cloud call is made only inside an open run "
+            "whose manifest names the arm (R855(b)(1)). Nothing was sent.")
+    if row[0] is not None:
+        raise CloudSendOutsideRun(
+            f"send refused: cloud arm {arm_name!r}: run_id {run_id} is closed (ended_at {row[0]}). "
+            "A cloud call is made only inside an open run whose manifest names the arm "
+            "(R855(b)(1)). Nothing was sent.")
+    named = json.loads(row[1])
+    if arm_name not in named:
+        raise CloudSendOutsideRun(
+            f"send refused: cloud arm {arm_name!r}: run_id {run_id} is open for cloud arms {named}, "
+            "which do not hold this arm. A cloud call is made only inside an open run whose "
+            "manifest names the arm (R855(b)(1)). Nothing was sent.")
 
 
 def is_closed(conn, run_id: int) -> bool:

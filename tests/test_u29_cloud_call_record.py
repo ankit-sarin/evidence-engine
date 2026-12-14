@@ -18,7 +18,7 @@ Cases, by R800(h)'s numbering:
   (4) after a raise, then a success and a store, every hash in the stored claims' chain has a run_calls row.
   (5) each client is constructed with max_retries=0.
   (6) a recorder fault while a provider exception is in flight surfaces as the run fault, the provider's exception its context.
-  (7) outside a run no row is written and the exception passes (preservation: green on the parent).
+  (7) outside a run the send is refused as a run fault, the provider seam is not called and no row is written (R855(d), amending R800(b)).
   (8) an unreadable response is an error row and raises.
 """
 
@@ -297,15 +297,23 @@ def test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault(
 
 @pytest.mark.parametrize("provider", PROVIDERS)
 def test_outside_a_run_nothing_is_recorded_and_the_exception_passes(world, provider):
-    """(7), R800(b), preservation: with no run on the instance, a raising provider call writes no row and its exception passes."""
+    """(7), R855(d), amending R800(b): with no run on the instance the send is refused — `rm.CloudSendOutsideRun`, a run fault —
+    before the provider seam is reached: the seam is not called, the exception it would have raised is never raised, and no row is
+    written. (The test keeps its name; before U35 it pinned that the provider's exception passed and nothing was recorded.)"""
     inst, db_path, pids, sdk, _ = world
     i = inst[provider]
     i.run_id = None
     exc = (openai if provider == "openai" else anthropic).APIConnectionError(request=REQ)
     i.next = exc
-    with pytest.raises(type(exc)) as got:
+    reached = []
+    create = i._create
+    i._create = lambda **payload: reached.append(payload) or create(**payload)
+    with pytest.raises(rm.CloudSendOutsideRun) as got:
         i.extract_paper(pids[0], i.load_parsed_text(pids[0]))
-    assert got.value is exc
+    assert got.value is not exc and got.value.__cause__ is None and got.value.__context__ is None
+    assert is_run_fault(got.value)
+    assert reached == []
+    assert i.last_request_hash is None
     assert _rows(db_path) == []
     _no_client(sdk)
 

@@ -1,0 +1,29 @@
+# R1 after the edit (12an-U35B-R2, R857(c)), computed by syntax tree on engine/core/run_manifest.py as edited (working tree)
+module top-level imports that name engine.utils.ollama_client: none
+
+== opening_refusals (lines 494-558); parameters: ['cloud_arms', 'codebook', 'git', 'spec']
+   names bound in it: {'a': 552, 'cloud_arms': 550, 'declared': 529, 'enabled': 551, 'engine_state': 548, 'g': 539, 'is_local_service_host': 517, 'is_loopback_host': 506, 'not_enabled': 552, 'ollama_host': 506, 'said': 532, 'where': 531}
+   read, parameter: ['codebook', 'git', 'spec']
+   read, bound in it: ['a', 'cloud_arms', 'declared', 'enabled', 'engine_state', 'g', 'is_local_service_host', 'is_loopback_host', 'not_enabled', 'ollama_host', 'said', 'where']
+   read, module global: ['AmbiguousEngineState', 'CloudArmNotEnabled', 'CodebookReviewMismatch', 'DirtyTree', 'GitState', 'Iterable', 'OllamaHostNotLocalService', 'OllamaHostNotLoopback', 'git_state']
+   read, builtin: ['getattr', 'len', 'list', 'set', 'sorted', 'str', 'tuple']
+   read, NONE OF THESE: []
+   its imports: ['506: from engine.utils.ollama_client import is_loopback_host, ollama_host', '517: from engine.utils.ollama_client import is_local_service_host']
+   its return: ['558: return (g, engine_state, cloud_arms)']
+
+== open_run (lines 561-767); parameters: ['arms', 'cloud_arms', 'codebook', 'conn', 'digest_fn', 'git', 'host', 'inputs', 'kind', 'ollama_environment', 'ollama_restarts', 'payload_description', 'preflight_models', 'selection_bound', 'spec', 'spec_source', 'stages']
+   names bound in it: {'a': 612, 'arm': 730, 'arms_by_stage': 613, 'carried': 653, 'cfg_json': 631, 'cloud_arms': 610, 'cloud_list': 670, 'cur': 710, 'deferred': 619, 'diff': 661, 'engine_state': 610, 'existing': 623, 'g': 610, 'k': 684, 'key': 743, 'libs': 650, 'lineage_check': 644, 'manifest': 673, 'marker': 631, 'name': 624, 'named_arms': 614, 'ollama_host': 609, 'pinned_sha': 631, 'pins': 652, 'preflight_models': 643, 'r': 684, 'resolved': 647, 'retired': 631, 'row': 626, 'run_id': 719, 'run_uid': 671, 's': 613, 'sha': 656, 'stage_list': 612, 'started': 672, 'tup': 655, 'v': 685}
+   !! k read at 683 before its first binding at 684
+   !! r read at 683 before its first binding at 684
+   read, parameter: ['arms', 'codebook', 'conn', 'digest_fn', 'git', 'host', 'inputs', 'kind', 'ollama_environment', 'ollama_restarts', 'payload_description', 'selection_bound', 'spec', 'spec_source', 'stages']
+   read, bound in it: ['a', 'arm', 'arms_by_stage', 'carried', 'cfg_json', 'cloud_arms', 'cloud_list', 'cur', 'deferred', 'diff', 'engine_state', 'existing', 'g', 'k', 'key', 'libs', 'lineage_check', 'manifest', 'marker', 'name', 'named_arms', 'ollama_host', 'pinned_sha', 'pins', 'preflight_models', 'r', 'resolved', 'retired', 'row', 'run_id', 'run_uid', 's', 'sha', 'stage_list', 'started', 'tup', 'v']
+   read, module global: ['ARM_PINNED', 'Any', 'ArmPinMismatch', 'CLOUD_STAGE_PREFIX', 'Callable', 'GitState', 'Iterable', 'Mapping', 'PRE_MANIFEST', 'PreManifestArm', 'RUN_KINDS', 'RetiredArm', 'RunHandle', '_LOCAL_EXTRACTION_STAGES', '_REGISTRY_KIND', '_RUN_ARM_TUPLES', '_RUN_DIGEST_FNS', '_RUN_FIELD_NAMES', '_database_file', '_declared_models', '_diff_keys', '_lineage_check', '_now', '_stage_arm', '_stage_row', 'canonical_json', 'json', 'library_versions', 'opening_refusals', 'pin_tuple', 'resolve_run', 'sha256_canonical', 'socket', 'spec_hash', 'uuid']
+   read, builtin: ['BaseException', 'ValueError', 'bool', 'dict', 'frozenset', 'int', 'isinstance', 'list', 'set', 'sorted', 'str', 'tuple']
+   read, NONE OF THESE: []
+   607:     # U35 (R855(b)(2), R857(b)): the first six refusals are `opening_refusals`. The import
+   608:     # stays here for the manifest's `ollama_host` below.
+   609:     from engine.utils.ollama_client import ollama_host
+   610:     g, engine_state, cloud_arms = opening_refusals(spec, codebook, cloud_arms, git)
+   680:         "ollama_host": ollama_host(),
+
+RESULT: A NAME IS NONE OF THESE

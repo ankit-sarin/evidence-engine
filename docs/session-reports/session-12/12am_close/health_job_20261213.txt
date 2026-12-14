@@ -1,0 +1,45 @@
+# health job reads, 2026-12-13, read at 12an-U35B-R1 0j (2026-12-14T17:19:37Z). FORM: full sweep ('Mode: full (Sunday (UTC) full sweep)'). From the dated log /home/ankitsarin/logs/ollama_health_20261213.log (mtime 2026-12-13 07:05:07.585535936 +0000), its 29 lines quoted below as they stand; the requests are the Ollama journal's for 06:59–07:12 by method and path.
+FAIL/TIMEOUT/ALERT lines in the dated log: 0
+models tested: 20 (beside the twenty of 2026-12-06); OK 20/20
+lines of the dated log that name the lock: 0
+-- journal 06:59–07:12 (health_journal_20261213.txt)
+lines 2709
+GIN 69
+GIN non-200 0
+GIN by method and path: GET /api/ps x47; GET /api/tags x1; HEAD / x1; POST /api/generate x20
+model loads (starting runner --model) 20
+-- kernel NV_ERR_NO_MEMORY lines inside 06:59–07:12: 2
+2026-12-13T07:03:15+00:00 spark-59e4 kernel: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1359
+2026-12-13T07:03:15+00:00 spark-59e4 kernel: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1359
+   load beside it (last 'starting runner' line at or before it): 2026-12-13T07:02:53+00:00 spark-59e4 ollama[2743]: time=2026-12-13T07:02:53.271Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/local/bin/ollama runner --model /usr/share/ollama/.ollama/models/blobs/sha256-eabc98a9bcbfce7fd70f3e07de599f8fda98120fefed5881934161ede8bd1a41 --port 40289"
+   load beside it (last 'starting runner' line at or before it): 2026-12-13T07:02:53+00:00 spark-59e4 ollama[2743]: time=2026-12-13T07:02:53.271Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/local/bin/ollama runner --model /usr/share/ollama/.ollama/models/blobs/sha256-eabc98a9bcbfce7fd70f3e07de599f8fda98120fefed5881934161ede8bd1a41 --port 40289"
+-- the dated log, as it stands
+Ollama Health Check — Sun Dec 13 07:00:01 AM UTC 2026
+Mode: full (Sunday (UTC) full sweep)
+========================================
+Ollama systemd Environment:
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin OLLAMA_KV_CACHE_TYPE=f16 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 OLLAMA_FLASH_ATTENTION=true OLLAMA_KEEP_ALIVE=30m
+========================================
+Resident at start: none
+qwen3.6:35b-a3b                OK                                            6.5s
+qwen3.6:27b                    OK                                           20.5s
+gpt-oss:20b                    OK                                            6.0s
+gemma4:26b                     OK                                            7.4s
+qwen3:30b-instruct             OK                                            4.7s
+gemma4:31b                     OK                                            9.8s
+qwen3.5:27b                    OK                                           21.0s
+gemma3:27b                     OK                                            5.5s
+qwen2.5vl:7b                   OK                                            4.3s
+qwen3:8b                       OK                                            5.6s
+qwen3:32b                      OK                                           18.1s
+minicpm-v:latest               OK                                            6.0s
+qwen3-vl:8b                    OK                                           19.9s
+qwen2.5:7b-instruct            OK                                            4.7s
+deepseek-r1:32b                OK                                           14.6s
+mistral:7b                     OK                                            4.3s
+gemma2:27b                     OK                                           12.1s
+qwen2.5:32b                    OK                                           24.5s
+llama3.3:70b                   OK                                          106.8s
+llama3.2:3b                    OK                                            3.8s
+========================================
+Done: Sun Dec 13 07:05:07 AM UTC 2026

@@ -1,0 +1,217 @@
+# 12an-U35B 2b, measured at HEAD 7abb9208941d87e477dd6e5c9d7d1843166e6e86 (tree clean: True)
+the files, from 12an_U35A/fake_probe_u35a.txt's PART 6 list: 26; each exists: True
+child pytest: pytest tests/analysis/paper1/test_judge_cli.py <26 files> -p u35b_observer -p no:cacheprovider --basetemp <tmp>/basetemp -m not network and not ollama and not integration; exit 0; last line: 549 passed in 226.67s (0:03:46)
+in the child: real SDK client constructions {'openai.OpenAI': 0, 'anthropic.Anthropic': 0}; the two provider key names in its environment [False, False]
+test ids observed: 549; distinct test functions: 323; failed: []
+
+=== (m1) test functions that enter send without an open run that names the instance's arm: 25 test id(s), 20 test function(s), in 6 file(s)
+  tests/test_cloud_extraction.py: 12 function(s)
+    TestAnthropicExtractor::test_cost_calculation — run_id None ×1
+    TestAnthropicExtractor::test_extract_paper — run_id None ×1
+    TestAnthropicExtractor::test_json_extracted_from_text_blocks — run_id None ×1
+    TestAnthropicExtractor::test_reasoning_trace_from_thinking_blocks — run_id None ×1
+    TestAuthErrorAbort::test_anthropic_401_aborts_immediately — run_id None ×1
+    TestAuthErrorAbort::test_openai_401_aborts_immediately — run_id None ×1
+    TestOpenAIExtractor::test_cost_calculation — run_id None ×1
+    TestOpenAIExtractor::test_extract_paper — run_id None ×1
+    TestSonnetEmptyStringNormalization::test_an_empty_value_is_refused_at_the_write_boundary — run_id None ×1
+    TestSonnetEmptyStringNormalization::test_nonempty_string_unchanged — run_id None ×1
+    TestSonnetEmptyStringNormalization::test_null_converted_to_nr — run_id None ×1
+    TestStoreResultCrashProtection::test_distribution_collapse_not_caught — run_id None ×3
+  tests/test_request_capture.py: 2 function(s)
+    test_anthropic_request_as_sent — run_id None ×1
+    test_openai_request_as_sent — run_id None ×1
+  tests/test_u27_cloud_run_faults.py: 1 function(s)
+    test_run_faults_leave_the_cloud_handlers_as_themselves — run id set; no sqlite connection on the instance (_FailingConn) ×6
+  tests/test_u29_cloud_call_record.py: 1 function(s)
+    test_outside_a_run_nothing_is_recorded_and_the_exception_passes — run_id None ×2
+  tests/test_u30_cloud_interrupt.py: 3 function(s)
+    test_1_an_interrupt_between_the_extraction_and_span_inserts_leaves_nothing — run id set; no sqlite connection on the instance (SeamConn) ×1
+    test_2_an_interrupt_inside_the_event_writers_savepoint_leaves_nothing — run id set; no sqlite connection on the instance (SeamConn) ×1
+    test_4_a_signal_interrupt_closes_interrupted_with_its_reason — run id set; no sqlite connection on the instance (SeamConn) ×2
+  tests/test_u32_cloud_transports_agree.py: 1 function(s)
+    test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it — run_id None ×1
+
+=== (m1, beside it) test functions that enter send inside an open run naming the arm: 147 test id(s), 48 test function(s), in 11 file(s)
+  tests/test_cloud_extraction.py: 7 function(s)
+    TestCloudExtractorBase::test_get_pending_excludes_completed — sends 1
+    TestCloudExtractorBase::test_store_result_atomic — sends 1
+    TestOpenAIRateLimitBackoff::test_429_triggers_30s_plus_backoff — sends 3
+    TestOpenAIRateLimitBackoff::test_429_uses_retry_after_header — sends 2
+    TestSonnetRateLimitBackoff::test_429_triggers_30s_plus_backoff — sends 3
+    TestSonnetRateLimitBackoff::test_429_uses_retry_after_header — sends 2
+    TestStoreResultCrashProtection::test_openai_store_failure_continues_run — sends 2
+  tests/test_run_manifest.py: 1 function(s)
+    test_a_cloud_call_records_the_hash_of_its_complete_payload — sends 1
+  tests/test_u27_cloud_run_faults.py: 1 function(s)
+    test_run_faults_leave_the_cloud_handlers_as_themselves — sends 28
+  tests/test_u28_cloud_gate_and_boundary.py: 1 function(s)
+    test_store_result_refuses_an_uncited_or_empty_value — sends 3
+  tests/test_u29_cloud_call_record.py: 6 function(s)
+    test_a_cloud_send_that_raises_still_records_its_call — sends 2
+    test_a_complete_response_is_completed_with_a_content_digest — sends 4
+    test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault — sends 2
+    test_a_truncated_or_refused_response_is_an_error_row_with_its_detail_and_a_digest — sends 5
+    test_an_unreadable_response_is_an_error_row_and_raises — sends 2
+    test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row — sends 4
+  tests/test_u30_cloud_interrupt.py: 4 function(s)
+    test_10_an_uncited_field_outside_the_codebook_no_longer_costs_the_paper — sends 2
+    test_3_an_interrupt_inside_the_provider_call_is_recorded — sends 1
+    test_8_a_run_that_returns_closes_completed_with_no_reason — sends 2
+    test_9_a_cited_field_outside_the_codebook_is_dropped_before_any_write — sends 2
+  tests/test_u31_cloud_response_repair.py: 4 function(s)
+    test_10_the_stored_extracted_data_is_the_response_as_received — sends 1
+    test_11_a_whole_response_the_provider_calls_truncated_is_stored_as_now — sends 1
+    test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored — sends 3
+    test_9_a_second_complete_response_is_the_one_stored — sends 2
+  tests/test_u32_cloud_transports_agree.py: 3 function(s)
+    test_2_the_neighbouring_bodies_are_stored_identically_too — sends 6
+    test_3_both_transports_hand_the_store_equal_spans — sends 12
+    test_both_transports_store_the_same_response_identically — sends 6
+  tests/test_u33_cloud_max_cost.py: 11 function(s)
+    test_a_complete_result_that_passes_the_ceiling_is_stored_and_the_run_then_stops — sends 4
+    test_a_raised_call_is_counted_and_not_priced — sends 16
+    test_a_response_the_store_refuses_is_paid_for_and_stops_the_run — sends 4
+    test_a_returned_response_the_transport_cannot_read_is_counted_with_the_raised_calls — sends 4
+    test_a_truncated_refused_or_unparsed_response_counts_as_an_incomplete_one_does — sends 12
+    test_max_cost_counts_every_paid_attempt — sends 4
+    test_the_ceiling_is_per_arm_of_one_invocation — sends 4
+    test_the_progress_line_names_its_figure_as_the_stored_extractions_cost — sends 2
+    test_the_report_line_is_printed_when_run_does_not_return — sends 8
+    test_the_report_line_is_printed_when_run_returns — sends 4
+    test_with_no_ceiling_every_paper_is_reached_and_stored_as_before — sends 6
+  tests/test_u34_cloud_retry_after.py: 6 function(s)
+    test_a_non_integer_retry_after_falls_back_to_backoff — sends 32
+    test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run — sends 40
+    test_a_retry_after_that_is_not_usable_falls_back_to_backoff — sends 48
+    test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff — sends 88
+    test_the_rate_limit_log_line_says_where_the_wait_came_from — sends 24
+    test_three_rate_limit_errors_with_no_header_fail_the_paper_after_30_and_60 — sends 10
+  tests/test_u40_cloud_claim_events.py: 4 function(s)
+    test_a_refused_cloud_store_leaves_nothing_in_either_store — sends 5
+    test_cloud_gate_sees_what_store_result_wrote — sends 18
+    test_the_legacy_rows_and_the_claims_agree — sends 1
+    test_the_processing_axis_is_untouched_by_cloud_stores — sends 12
+
+=== (m2) test functions in which a constructor of the three classes is entered on a database that lacks either cloud table: 0 test id(s), 0 test function(s), in 0 file(s)
+
+=== (m2) by constructor call site (file and function of the innermost tests/ or script frame) and database state: 0 site(s)
+
+=== (m2, beside it) test functions in which a constructor is entered on a database that holds both cloud tables: 216 test id(s), 96 test function(s), in 12 file(s)
+  tests/test_cloud_extraction.py: 33 function(s)
+    TestAnthropicExtractor::test_cost_calculation — constructions 1
+    TestAnthropicExtractor::test_extract_paper — constructions 1
+    TestAnthropicExtractor::test_json_extracted_from_text_blocks — constructions 1
+    TestAnthropicExtractor::test_reasoning_trace_from_thinking_blocks — constructions 1
+    TestAuthErrorAbort::test_anthropic_401_aborts_immediately — constructions 1
+    TestAuthErrorAbort::test_openai_401_aborts_immediately — constructions 1
+    TestCLI::test_dry_run_no_api_calls — constructions 1
+    TestCLI::test_progress_no_api_calls — constructions 1
+    TestCloudExtractorBase::test_get_pending_excludes_completed — constructions 1
+    TestCloudExtractorBase::test_get_pending_papers — constructions 1
+    TestCloudExtractorBase::test_get_progress — constructions 1
+    TestCloudExtractorBase::test_parse_response_bare_list — constructions 1
+    TestCloudExtractorBase::test_parse_response_data_extraction_key — constructions 1
+    TestCloudExtractorBase::test_parse_response_malformed_json — constructions 1
+    TestCloudExtractorBase::test_parse_response_recovers_from_raw — constructions 1
+    TestCloudExtractorBase::test_parse_response_valid_json — constructions 1
+    TestCloudExtractorBase::test_store_result_atomic — constructions 1
+    TestCloudExtractorBase::test_store_result_rejects_empty_spans — constructions 1
+    TestOpenAIExtractor::test_cost_calculation — constructions 1
+    TestOpenAIExtractor::test_extract_paper — constructions 1
+    TestOpenAIRateLimitBackoff::test_429_triggers_30s_plus_backoff — constructions 1
+    TestOpenAIRateLimitBackoff::test_429_uses_retry_after_header — constructions 1
+    TestSonnetEmptyStringNormalization::test_an_empty_value_is_refused_at_the_write_boundary — constructions 1
+    TestSonnetEmptyStringNormalization::test_nonempty_string_unchanged — constructions 1
+    TestSonnetEmptyStringNormalization::test_null_converted_to_nr — constructions 1
+    TestSonnetRateLimitBackoff::test_429_triggers_30s_plus_backoff — constructions 1
+    TestSonnetRateLimitBackoff::test_429_uses_retry_after_header — constructions 1
+    TestSpecDrivenConfig::test_anthropic_reads_from_spec — constructions 1
+    TestSpecDrivenConfig::test_no_default_arm — constructions 1
+    TestSpecDrivenConfig::test_no_default_price — constructions 1
+    TestSpecDrivenConfig::test_openai_reads_from_spec — constructions 1
+    TestStoreResultCrashProtection::test_distribution_collapse_not_caught — constructions 1
+    TestStoreResultCrashProtection::test_openai_store_failure_continues_run — constructions 1
+  tests/test_request_capture.py: 2 function(s)
+    test_anthropic_request_as_sent — constructions 1
+    test_openai_request_as_sent — constructions 1
+  tests/test_run_manifest.py: 1 function(s)
+    test_a_cloud_call_records_the_hash_of_its_complete_payload — constructions 1
+  tests/test_u27_cloud_run_faults.py: 1 function(s)
+    test_run_faults_leave_the_cloud_handlers_as_themselves — constructions 12
+  tests/test_u28_cloud_gate_and_boundary.py: 3 function(s)
+    test_a_cloud_run_with_no_claims_is_reported_skipped_not_ok — constructions 2
+    test_an_arm_holding_no_non_null_values_is_reported_skipped — constructions 2
+    test_store_result_refuses_an_uncited_or_empty_value — constructions 3
+  tests/test_u29_cloud_call_record.py: 8 function(s)
+    test_a_cloud_send_that_raises_still_records_its_call — constructions 4
+    test_a_complete_response_is_completed_with_a_content_digest — constructions 4
+    test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault — constructions 4
+    test_a_truncated_or_refused_response_is_an_error_row_with_its_detail_and_a_digest — constructions 10
+    test_an_unreadable_response_is_an_error_row_and_raises — constructions 4
+    test_each_sdk_client_is_constructed_with_max_retries_zero — constructions 6
+    test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row — constructions 4
+    test_outside_a_run_nothing_is_recorded_and_the_exception_passes — constructions 4
+  tests/test_u30_cloud_interrupt.py: 9 function(s)
+    test_10_an_uncited_field_outside_the_codebook_no_longer_costs_the_paper — constructions 1
+    test_1_an_interrupt_between_the_extraction_and_span_inserts_leaves_nothing — constructions 2
+    test_2_an_interrupt_inside_the_event_writers_savepoint_leaves_nothing — constructions 2
+    test_3_an_interrupt_inside_the_provider_call_is_recorded — constructions 2
+    test_4_a_signal_interrupt_closes_interrupted_with_its_reason — constructions 2
+    test_6_an_interrupt_between_the_closes_update_and_its_commit_does_not_leave_the_run_open — constructions 1
+    test_7_an_exception_from_the_store_closes_failed_and_commits_nothing_of_the_paper — constructions 1
+    test_8_a_run_that_returns_closes_completed_with_no_reason — constructions 1
+    test_9_a_cited_field_outside_the_codebook_is_dropped_before_any_write — constructions 1
+  tests/test_u31_cloud_response_repair.py: 12 function(s)
+    test_10_the_stored_extracted_data_is_the_response_as_received — constructions 1
+    test_11_a_whole_response_the_provider_calls_truncated_is_stored_as_now — constructions 1
+    test_1_a_span_with_no_value_key_is_dropped_and_its_field_reads_missing — constructions 1
+    test_2_a_list_a_dict_or_a_bool_is_dropped_not_stored_as_its_repr — constructions 1
+    test_3_an_explicit_null_yields_the_canonical_sentinel_with_the_snippet_cleared — constructions 1
+    test_4_an_int_or_a_finite_float_keeps_its_str_and_its_snippet — constructions 2
+    test_5_a_non_finite_float_is_dropped — constructions 3
+    test_6_a_string_value_with_no_snippet_key_comes_back_with_an_empty_snippet — constructions 1
+    test_7_the_object_given_to_the_parser_is_unchanged_by_it — constructions 1
+    test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored — constructions 2
+    test_9_a_second_complete_response_is_the_one_stored — constructions 1
+    test_a_span_with_no_value_key_or_a_non_scalar_value_is_not_repaired — constructions 1
+  tests/test_u32_cloud_transports_agree.py: 4 function(s)
+    test_2_the_neighbouring_bodies_are_stored_identically_too — constructions 6
+    test_3_both_transports_hand_the_store_equal_spans — constructions 12
+    test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it — constructions 1
+    test_both_transports_store_the_same_response_identically — constructions 6
+  tests/test_u33_cloud_max_cost.py: 12 function(s)
+    test_a_complete_result_that_passes_the_ceiling_is_stored_and_the_run_then_stops — constructions 2
+    test_a_raised_call_is_counted_and_not_priced — constructions 4
+    test_a_response_the_store_refuses_is_paid_for_and_stops_the_run — constructions 2
+    test_a_returned_response_the_transport_cannot_read_is_counted_with_the_raised_calls — constructions 2
+    test_a_truncated_refused_or_unparsed_response_counts_as_an_incomplete_one_does — constructions 6
+    test_max_cost_counts_every_paid_attempt — constructions 4
+    test_run_refuses_a_ceiling_that_is_not_above_zero — constructions 8
+    test_the_ceiling_is_per_arm_of_one_invocation — constructions 2
+    test_the_progress_line_names_its_figure_as_the_stored_extractions_cost — constructions 2
+    test_the_report_line_is_printed_when_run_does_not_return — constructions 4
+    test_the_report_line_is_printed_when_run_returns — constructions 2
+    test_with_no_ceiling_every_paper_is_reached_and_stored_as_before — constructions 2
+  tests/test_u34_cloud_retry_after.py: 6 function(s)
+    test_a_non_integer_retry_after_falls_back_to_backoff — constructions 8
+    test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run — constructions 8
+    test_a_retry_after_that_is_not_usable_falls_back_to_backoff — constructions 12
+    test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff — constructions 22
+    test_the_rate_limit_log_line_says_where_the_wait_came_from — constructions 6
+    test_three_rate_limit_errors_with_no_header_fail_the_paper_after_30_and_60 — constructions 2
+  tests/test_u40_cloud_claim_events.py: 5 function(s)
+    test_a_refused_cloud_store_leaves_nothing_in_either_store — constructions 5
+    test_cloud_gate_sees_what_store_result_wrote — constructions 1
+    test_the_legacy_rows_and_the_claims_agree — constructions 1
+    test_the_paper_event_keyword — constructions 2
+    test_the_processing_axis_is_untouched_by_cloud_stores — constructions 1
+
+=== (m3) test functions in which show_progress or dry_run is entered: 3 test id(s), 3 test function(s), in 2 file(s)
+  tests/test_cloud_extraction.py: 2 function(s)
+    TestCLI::test_dry_run_no_api_calls — dry_run on [both cloud tables] ×1
+    TestCLI::test_progress_no_api_calls — show_progress on [both cloud tables] ×1
+  tests/test_u33_cloud_max_cost.py: 1 function(s)
+    test_the_progress_line_names_its_figure_as_the_stored_extractions_cost — show_progress on [both cloud tables] ×1
+
+I4's two figures: (m1) 20 test function(s) against the bound 40; (m2) 0 constructor call site(s) on a database without both cloud tables (the fixtures or setup sites that built those databases are read from these, by hand) against the bound 8

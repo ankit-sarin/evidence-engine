@@ -1,0 +1,84 @@
+gate ids 3789 ref 3726
+only-gate: 66; only-ref: 3
+  only-gate tests/test_api_parity.py::test_engine_import_resolves[run_cloud_extraction.py::engine.cloud.base.arm_progress]
+  only-gate tests/test_api_parity.py::test_engine_import_resolves[run_cloud_extraction.py::engine.cloud.base.pending_papers]
+  only-gate tests/test_api_parity.py::test_engine_import_resolves[run_cloud_extraction.py::engine.core.review_spec.load_review_spec0]
+  only-gate tests/test_api_parity.py::test_engine_import_resolves[run_cloud_extraction.py::engine.core.review_spec.load_review_spec1]
+  only-gate tests/test_run_fault_predicate.py::test_run_faults_leave_the_extract_path_as_themselves[CloudSendOutsideRun]
+  only-gate tests/test_run_fault_predicate.py::test_run_faults_leave_the_snippet_retry_as_themselves[CloudSendOutsideRun]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_cloud_runs_manifest_records_its_spec_file[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_cloud_runs_manifest_records_its_spec_file[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_database_without_the_cloud_tables_refuses_and_changes_nothing[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_database_without_the_cloud_tables_refuses_and_changes_nothing[base]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_database_without_the_cloud_tables_refuses_and_changes_nothing[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_path_that_does_not_exist_creates_no_file[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_path_that_does_not_exist_creates_no_file[base]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_path_that_does_not_exist_creates_no_file[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_database_without_the_cloud_tables_changes_nothing[dry_run]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_database_without_the_cloud_tables_changes_nothing[main --dry-run]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_database_without_the_cloud_tables_changes_nothing[main --progress]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_database_without_the_cloud_tables_changes_nothing[show_progress]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_path_that_does_not_exist_creates_nothing[dry_run]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_path_that_does_not_exist_creates_nothing[main --dry-run]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_path_that_does_not_exist_creates_nothing[main --progress]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_path_that_does_not_exist_creates_nothing[show_progress]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_the_older_shape_rebuilds_nothing[dry_run]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_the_older_shape_rebuilds_nothing[main --dry-run]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_the_older_shape_rebuilds_nothing[main --progress]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_on_the_older_shape_rebuilds_nothing[show_progress]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_opens_one_read_only_connection_and_builds_no_class[dry_run]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_read_path_opens_one_read_only_connection_and_builds_no_class[show_progress]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[closed-anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[closed-openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[no_cloud_arm-anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[no_cloud_arm-openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[no_row-anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[no_row-openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[other_arm-anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[other_arm-openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_transport_with_no_key_on_a_path_that_does_not_exist_creates_no_file[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_a_transport_with_no_key_on_a_path_that_does_not_exist_creates_no_file[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_an_extractor_for_an_enabled_arm_refuses_to_send_with_no_run[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_an_extractor_for_an_enabled_arm_refuses_to_send_with_no_run[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_an_extractor_refuses_to_send_outside_an_open_run_of_an_enabled_arm[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_an_extractor_refuses_to_send_outside_an_open_run_of_an_enabled_arm[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_main_with_a_spec_override_runs_as_before_and_records_the_override
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_a_constructor_on_a_fresh_database_succeeds_and_leaves_it_unchanged[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_a_constructor_on_a_fresh_database_succeeds_and_leaves_it_unchanged[base]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_a_constructor_on_a_fresh_database_succeeds_and_leaves_it_unchanged[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_a_read_path_on_a_fresh_database_prints_what_it_printed[dry_run]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_a_read_path_on_a_fresh_database_prints_what_it_printed[main --dry-run]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_a_read_path_on_a_fresh_database_prints_what_it_printed[main --progress]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_a_read_path_on_a_fresh_database_prints_what_it_printed[show_progress]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_open_run_calls_ollama_host_as_often_as_before[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_open_run_calls_ollama_host_as_often_as_before[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_open_run_refuses_a_dirty_tree_and_an_arm_not_enabled_as_before[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_open_run_refuses_a_dirty_tree_and_an_arm_not_enabled_as_before[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_open_run_takes_its_cloud_arms_as_a_one_shot_iterable[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_open_run_takes_its_cloud_arms_as_a_one_shot_iterable[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_open_run_without_the_parameter_writes_the_parents_manifest_keys[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_open_run_without_the_parameter_writes_the_parents_manifest_keys[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_run_arm_with_the_arm_enabled_sends_records_and_stores[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_pin_run_arm_with_the_arm_enabled_sends_records_and_stores[openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_run_arm_refuses_before_an_extractor_exists[arm_not_enabled-anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_run_arm_refuses_before_an_extractor_exists[arm_not_enabled-openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_run_arm_refuses_before_an_extractor_exists[dirty_tree-anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_run_arm_refuses_before_an_extractor_exists[dirty_tree-openai]
+  only-gate tests/test_u35_cloud_opt_in.py::test_the_refusal_ends_run_at_once[anthropic]
+  only-gate tests/test_u35_cloud_opt_in.py::test_the_refusal_ends_run_at_once[openai]
+  only-ref tests/test_api_parity.py::test_engine_import_resolves[run_cloud_extraction.py::engine.cloud.base.CloudExtractorBase]
+  only-ref tests/test_api_parity.py::test_engine_import_resolves[run_cloud_extraction.py::engine.cloud.schema.init_cloud_tables]
+  only-ref tests/test_api_parity.py::test_engine_import_resolves[run_cloud_extraction.py::engine.core.review_spec.load_review_spec]
+phases ref 2913 gate 2909
+slower by >10 s: 0
+-- summary line
+=== 3788 passed, 17 deselected, 1 xfailed, 2 warnings in 1111.71s (0:18:31) ====
+-- warnings
+===============================
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+    k = xp.sum(w_mat * confusion) / xp.sum(w_mat * expected)

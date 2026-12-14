@@ -1,0 +1,11 @@
+# the six refusals: HEAD's open_run against the edited opening_refusals — class order and the raise statement's source text, byte for byte
+order before: ['OllamaHostNotLoopback', 'OllamaHostNotLocalService', 'CodebookReviewMismatch', 'DirtyTree', 'AmbiguousEngineState', 'CloudArmNotEnabled']
+order after:  ['OllamaHostNotLoopback', 'OllamaHostNotLocalService', 'CodebookReviewMismatch', 'DirtyTree', 'AmbiguousEngineState', 'CloudArmNotEnabled']
+  OllamaHostNotLoopback: before line 531, after line 508; raise statement text equal: True; sha256 bda04e1fcebfcae2 / bda04e1fcebfcae2
+  OllamaHostNotLocalService: before line 542, after line 519; raise statement text equal: True; sha256 9083eb2d2fcbb78d / 9083eb2d2fcbb78d
+  CodebookReviewMismatch: before line 556, after line 533; raise statement text equal: True; sha256 ca4d13fb45bba507 / ca4d13fb45bba507
+  DirtyTree: before line 564, after line 541; raise statement text equal: True; sha256 84f5a397c2880027 / 84f5a397c2880027
+  AmbiguousEngineState: before line 568, after line 545; raise statement text equal: True; sha256 4162dadc69b70691 / 4162dadc69b70691
+  CloudArmNotEnabled: before line 577, after line 554; raise statement text equal: True; sha256 0ad6ad4a411cc728 / 0ad6ad4a411cc728
+HEAD lines 527-580 (54 lines) against the edited file's 504-557: byte-equal True; sha256 29c9897e4a96554045024222b7702e1cd8329757e5c65039417497bd46e16850 / 29c9897e4a96554045024222b7702e1cd8329757e5c65039417497bd46e16850
+raises of the six left in the edited open_run: 0

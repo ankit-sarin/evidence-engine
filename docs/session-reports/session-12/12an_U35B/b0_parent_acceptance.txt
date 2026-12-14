@@ -1,0 +1,122 @@
+# b0 — tests/test_u35_cloud_opt_in.py on the parent (HEAD 7abb9208941d87e477dd6e5c9d7d1843166e6e86; the only change in the tree is this new file: ?? tests/test_u35_cloud_opt_in.py ); 2026-12-14T19:03:20Z; sha256 of the test file 7c9dd850343825223924e852af754d0c36759a2dc937b989d82f19fec7ae3870
+# command: env -u OPENAI_API_KEY -u ANTHROPIC_API_KEY PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest tests/test_u35_cloud_opt_in.py -p no:cacheprovider --basetemp <scratch>/bt_parent -q -rA --tb=line
+E   sqlite3.IntegrityError: FOREIGN KEY constraint failed
+engine/core/run_manifest.py:1064: sqlite3.IntegrityError: FOREIGN KEY constraint failed
+E   sqlite3.IntegrityError: FOREIGN KEY constraint failed
+engine/core/run_manifest.py:1064: sqlite3.IntegrityError: FOREIGN KEY constraint failed
+tests/test_u35_cloud_opt_in.py:373: Failed: DID NOT RAISE <class 'test_u35_cloud_opt_in._NotThere'>
+tests/test_u35_cloud_opt_in.py:373: Failed: DID NOT RAISE <class 'test_u35_cloud_opt_in._NotThere'>
+E   sqlite3.IntegrityError: FOREIGN KEY constraint failed
+engine/core/run_manifest.py:1064: sqlite3.IntegrityError: FOREIGN KEY constraint failed
+E   sqlite3.IntegrityError: FOREIGN KEY constraint failed
+engine/core/run_manifest.py:1064: sqlite3.IntegrityError: FOREIGN KEY constraint failed
+E   sqlite3.IntegrityError: FOREIGN KEY constraint failed
+engine/core/run_manifest.py:1064: sqlite3.IntegrityError: FOREIGN KEY constraint failed
+E   sqlite3.IntegrityError: FOREIGN KEY constraint failed
+engine/core/run_manifest.py:1064: sqlite3.IntegrityError: FOREIGN KEY constraint failed
+[Cloud o4-mini] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+tests/test_u35_cloud_opt_in.py:405: Failed: DID NOT RAISE <class 'test_u35_cloud_opt_in._NotThere'>
+[Cloud Sonnet] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+tests/test_u35_cloud_opt_in.py:405: Failed: DID NOT RAISE <class 'test_u35_cloud_opt_in._NotThere'>
+tests/test_u35_cloud_opt_in.py:449: AssertionError: a constructor of the cloud classes was entered before the refusal
+tests/test_u35_cloud_opt_in.py:449: AssertionError: a constructor of the cloud classes was entered before the refusal
+tests/test_u35_cloud_opt_in.py:449: AssertionError: a constructor of the cloud classes was entered before the refusal
+tests/test_u35_cloud_opt_in.py:449: AssertionError: a constructor of the cloud classes was entered before the refusal
+engine/core/codebook.py:469: engine.core.codebook.CodebookError: Codebook not found at /home/ankitsarin/scratch/12an-u35b/bt_parent/test_a_read_path_on_a_path_tha0/case1/surgical_autonomy/absent/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+engine/core/codebook.py:469: engine.core.codebook.CodebookError: Codebook not found at /home/ankitsarin/scratch/12an-u35b/bt_parent/test_a_read_path_on_a_path_tha1/case1/surgical_autonomy/absent/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+engine/core/codebook.py:469: engine.core.codebook.CodebookError: Codebook not found at /home/ankitsarin/scratch/12an-u35b/bt_parent/test_a_read_path_on_a_path_tha2/case1/surgical_autonomy/absent/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+engine/core/codebook.py:469: engine.core.codebook.CodebookError: Codebook not found at /home/ankitsarin/scratch/12an-u35b/bt_parent/test_a_read_path_on_a_path_tha3/case1/surgical_autonomy/absent/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+tests/test_u35_cloud_opt_in.py:545: AssertionError: assert ('7106557157be...7339ffb81b969' == 'e741cd5f7a93...2813fcbfb7768'
+tests/test_u35_cloud_opt_in.py:545: AssertionError: assert ('8ab809519719...6fc4030d6ca22' == '03b6a69c4c1c...b91a8c4c5c0c9'
+tests/test_u35_cloud_opt_in.py:545: AssertionError: assert ('aec21650bd48...6ddf9b3bd9bfe' == '83a93acb7174...11840909ecf1b'
+tests/test_u35_cloud_opt_in.py:545: AssertionError: assert ('7c5d6a6edd21...5626e0c4966a7' == 'b3f8fda44fbf...a60a742088639'
+tests/test_u35_cloud_opt_in.py:561: AssertionError: assert '0cc9d3fb4379...6f17127163cce' == 'f04f1b6aa02d...a4acd95e2e947'
+tests/test_u35_cloud_opt_in.py:561: AssertionError: assert '0927af8eaba7...553921d56f313' == 'dbdccd562c9c...f6aa61076e750'
+tests/test_u35_cloud_opt_in.py:561: AssertionError: assert '84c4f4fbde22...513c7f3dc8b9d' == '3291edb93fae...3eb30664b3ede'
+tests/test_u35_cloud_opt_in.py:561: AssertionError: assert '12c47fb240e2...d49e5e0b501fe' == '6665d9cbc5e5...6a5ce4dce0004'
+tests/test_u35_cloud_opt_in.py:605: AssertionError: [('/home/ankitsarin/scratch/12an-u35b/bt_parent/test_a_read_path_opens_one_rea0/case1/surgical_autonomy/review.db', Fa...kitsarin/scratch/12an-u35b/bt_parent/test_a_read_path_opens_one_rea0/case1/surgical_autonomy/review.db?mode=ro', True)]
+tests/test_u35_cloud_opt_in.py:605: AssertionError: [('/home/ankitsarin/scratch/12an-u35b/bt_parent/test_a_read_path_opens_one_rea1/case1/surgical_autonomy/review.db', Fa...home/ankitsarin/scratch/12an-u35b/bt_parent/test_a_read_path_opens_one_rea1/case1/surgical_autonomy/review.db', False)]
+tests/test_u35_cloud_opt_in.py:629: Failed: DID NOT RAISE <class 'Exception'>
+tests/test_u35_cloud_opt_in.py:629: Failed: DID NOT RAISE <class 'Exception'>
+tests/test_u35_cloud_opt_in.py:629: Failed: DID NOT RAISE <class 'Exception'>
+tests/test_u35_cloud_opt_in.py:642: Failed: DID NOT RAISE <class 'test_u35_cloud_opt_in._NotThere'>
+tests/test_u35_cloud_opt_in.py:642: Failed: DID NOT RAISE <class 'test_u35_cloud_opt_in._NotThere'>
+tests/test_u35_cloud_opt_in.py:642: Failed: DID NOT RAISE <class 'test_u35_cloud_opt_in._NotThere'>
+tests/test_u35_cloud_opt_in.py:660: AssertionError: assert not True
+tests/test_u35_cloud_opt_in.py:660: AssertionError: assert not True
+[Cloud o4-mini] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+tests/test_u35_cloud_opt_in.py:685: AssertionError: assert None == {'override': False, 'path': '/home/ankitsarin/scratch/12an-u35b/bt_parent/test_a_cloud_runs_manifest_rec0/case1/spec.yaml'}
+[Cloud Sonnet] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+tests/test_u35_cloud_opt_in.py:685: AssertionError: assert None == {'override': False, 'path': '/home/ankitsarin/scratch/12an-u35b/bt_parent/test_a_cloud_runs_manifest_rec1/case1/spec.yaml'}
+[Cloud o4-mini] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+tests/test_u35_cloud_opt_in.py:707: AssertionError: assert None == {'override': True, 'path': '/home/ankitsarin/scratch/12an-u35b/bt_parent/test_main_with_a_spec_override0/case1/spec.yaml'}
+[Cloud o4-mini] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_run_arm_with_the_arm_enabled_sends_records_and_stores[openai]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_run_arm_with_the_arm_enabled_sends_records_and_stores[anthropic]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_open_run_refuses_a_dirty_tree_and_an_arm_not_enabled_as_before[openai]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_open_run_refuses_a_dirty_tree_and_an_arm_not_enabled_as_before[anthropic]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_a_read_path_on_a_fresh_database_prints_what_it_printed[show_progress]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_a_read_path_on_a_fresh_database_prints_what_it_printed[dry_run]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_a_read_path_on_a_fresh_database_prints_what_it_printed[main --progress]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_a_read_path_on_a_fresh_database_prints_what_it_printed[main --dry-run]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_a_constructor_on_a_fresh_database_succeeds_and_leaves_it_unchanged[base]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_a_constructor_on_a_fresh_database_succeeds_and_leaves_it_unchanged[openai]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_a_constructor_on_a_fresh_database_succeeds_and_leaves_it_unchanged[anthropic]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_open_run_without_the_parameter_writes_the_parents_manifest_keys[openai]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_open_run_without_the_parameter_writes_the_parents_manifest_keys[anthropic]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_open_run_takes_its_cloud_arms_as_a_one_shot_iterable[openai]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_open_run_takes_its_cloud_arms_as_a_one_shot_iterable[anthropic]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_open_run_calls_ollama_host_as_often_as_before[openai]
+PASSED tests/test_u35_cloud_opt_in.py::test_pin_open_run_calls_ollama_host_as_often_as_before[anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_an_extractor_refuses_to_send_outside_an_open_run_of_an_enabled_arm[openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_an_extractor_refuses_to_send_outside_an_open_run_of_an_enabled_arm[anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_an_extractor_for_an_enabled_arm_refuses_to_send_with_no_run[openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_an_extractor_for_an_enabled_arm_refuses_to_send_with_no_run[anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[no_row-openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[no_row-anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[closed-openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[closed-anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[other_arm-openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[other_arm-anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[no_cloud_arm-openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition[no_cloud_arm-anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_the_refusal_ends_run_at_once[openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_the_refusal_ends_run_at_once[anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_run_arm_refuses_before_an_extractor_exists[dirty_tree-openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_run_arm_refuses_before_an_extractor_exists[dirty_tree-anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_run_arm_refuses_before_an_extractor_exists[arm_not_enabled-openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_run_arm_refuses_before_an_extractor_exists[arm_not_enabled-anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_path_that_does_not_exist_creates_nothing[show_progress]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_path_that_does_not_exist_creates_nothing[dry_run]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_path_that_does_not_exist_creates_nothing[main --progress]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_path_that_does_not_exist_creates_nothing[main --dry-run]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_database_without_the_cloud_tables_changes_nothing[show_progress]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_database_without_the_cloud_tables_changes_nothing[dry_run]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_database_without_the_cloud_tables_changes_nothing[main --progress]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_a_database_without_the_cloud_tables_changes_nothing[main --dry-run]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_the_older_shape_rebuilds_nothing[show_progress]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_the_older_shape_rebuilds_nothing[dry_run]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_the_older_shape_rebuilds_nothing[main --progress]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_on_the_older_shape_rebuilds_nothing[main --dry-run]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_opens_one_read_only_connection_and_builds_no_class[show_progress]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_read_path_opens_one_read_only_connection_and_builds_no_class[dry_run]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_path_that_does_not_exist_creates_no_file[base]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_path_that_does_not_exist_creates_no_file[openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_path_that_does_not_exist_creates_no_file[anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_database_without_the_cloud_tables_refuses_and_changes_nothing[base]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_database_without_the_cloud_tables_refuses_and_changes_nothing[openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_database_without_the_cloud_tables_refuses_and_changes_nothing[anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_transport_with_no_key_on_a_path_that_does_not_exist_creates_no_file[openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_transport_with_no_key_on_a_path_that_does_not_exist_creates_no_file[anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_cloud_runs_manifest_records_its_spec_file[openai]
+FAILED tests/test_u35_cloud_opt_in.py::test_a_cloud_runs_manifest_records_its_spec_file[anthropic]
+FAILED tests/test_u35_cloud_opt_in.py::test_main_with_a_spec_override_runs_as_before_and_records_the_override
+43 failed, 17 passed in 42.93s

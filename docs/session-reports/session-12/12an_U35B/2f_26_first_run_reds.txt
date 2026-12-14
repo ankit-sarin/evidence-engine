@@ -1,0 +1,59 @@
+engine/cloud/base.py:658: sqlite3.OperationalError: table cloud_extractions has no column named codebook_hash
+engine/cloud/base.py:658: sqlite3.OperationalError: table cloud_extractions has no column named codebook_hash
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'openai_o4_mini_2025_04_16_high' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'openai_o4_mini_2025_04_16_high' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/cloud/base.py:658: sqlite3.OperationalError: table cloud_extractions has no column named codebook_hash
+engine/cloud/base.py:658: sqlite3.OperationalError: table cloud_extractions has no column named codebook_hash
+[Cloud o4-mini] 1/2 (50.0%) | Paper EE-004 FAILED | 0s | ETA ~0s | 1 failed
+ERROR    engine.cloud.openai_extractor:openai_extractor.py:260 Paper 4: store_result failed: simulated 0-span refusal
+engine/cloud/base.py:658: sqlite3.OperationalError: table cloud_extractions has no column named codebook_hash
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'openai_o4_mini_2025_04_16_high' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'openai_o4_mini_2025_04_16_high' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/cloud/base.py:658: sqlite3.OperationalError: table cloud_extractions has no column named codebook_hash
+engine/cloud/base.py:658: sqlite3.OperationalError: table cloud_extractions has no column named codebook_hash
+tests/test_codebook_review_at_open.py:158: AssertionError: assert [] == ['close']
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'openai_o4_mini_2025_04_16_high' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'openai_o4_mini_2025_04_16_high' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+tests/test_u30_cloud_interrupt.py:197: AttributeError: module 'scripts.run_cloud_extraction' has no attribute 'CloudExtractorBase'
+tests/test_u30_cloud_interrupt.py:197: AttributeError: module 'scripts.run_cloud_extraction' has no attribute 'CloudExtractorBase'
+tests/test_u30_cloud_interrupt.py:197: AttributeError: module 'scripts.run_cloud_extraction' has no attribute 'CloudExtractorBase'
+engine/core/run_manifest.py:981: engine.core.run_manifest.CloudSendOutsideRun: send refused: cloud arm 'anthropic_claude_sonnet_4_6' has no run on its extractor (run_id is None). A cloud call is made only inside an open run whose manifest names the arm (R855(b)(1)). Nothing was sent.
+FAILED tests/test_cloud_extraction.py::TestCloudExtractorBase::test_get_pending_excludes_completed
+FAILED tests/test_cloud_extraction.py::TestCloudExtractorBase::test_store_result_atomic
+FAILED tests/test_cloud_extraction.py::TestOpenAIExtractor::test_extract_paper
+FAILED tests/test_cloud_extraction.py::TestOpenAIExtractor::test_cost_calculation
+FAILED tests/test_cloud_extraction.py::TestAnthropicExtractor::test_extract_paper
+FAILED tests/test_cloud_extraction.py::TestAnthropicExtractor::test_reasoning_trace_from_thinking_blocks
+FAILED tests/test_cloud_extraction.py::TestAnthropicExtractor::test_json_extracted_from_text_blocks
+FAILED tests/test_cloud_extraction.py::TestAnthropicExtractor::test_cost_calculation
+FAILED tests/test_cloud_extraction.py::TestSonnetEmptyStringNormalization::test_an_empty_value_is_refused_at_the_write_boundary
+FAILED tests/test_cloud_extraction.py::TestSonnetEmptyStringNormalization::test_null_converted_to_nr
+FAILED tests/test_cloud_extraction.py::TestSonnetEmptyStringNormalization::test_nonempty_string_unchanged
+FAILED tests/test_cloud_extraction.py::TestSonnetRateLimitBackoff::test_429_triggers_30s_plus_backoff
+FAILED tests/test_cloud_extraction.py::TestSonnetRateLimitBackoff::test_429_uses_retry_after_header
+FAILED tests/test_cloud_extraction.py::TestStoreResultCrashProtection::test_openai_store_failure_continues_run
+FAILED tests/test_cloud_extraction.py::TestStoreResultCrashProtection::test_distribution_collapse_not_caught
+FAILED tests/test_cloud_extraction.py::TestAuthErrorAbort::test_openai_401_aborts_immediately
+FAILED tests/test_cloud_extraction.py::TestAuthErrorAbort::test_anthropic_401_aborts_immediately
+FAILED tests/test_cloud_extraction.py::TestOpenAIRateLimitBackoff::test_429_triggers_30s_plus_backoff
+FAILED tests/test_cloud_extraction.py::TestOpenAIRateLimitBackoff::test_429_uses_retry_after_header
+FAILED tests/test_codebook_review_at_open.py::test_run_cloud_extractions_run_arm_refuses_before_any_row_or_send
+FAILED tests/test_request_capture.py::test_openai_request_as_sent - engine.co...
+FAILED tests/test_request_capture.py::test_anthropic_request_as_sent - engine...
+FAILED tests/test_u29_cloud_call_record.py::test_outside_a_run_nothing_is_recorded_and_the_exception_passes[openai]
+FAILED tests/test_u29_cloud_call_record.py::test_outside_a_run_nothing_is_recorded_and_the_exception_passes[anthropic]
+FAILED tests/test_u30_cloud_interrupt.py::test_1_an_interrupt_between_the_extraction_and_span_inserts_leaves_nothing
+FAILED tests/test_u30_cloud_interrupt.py::test_2_an_interrupt_inside_the_event_writers_savepoint_leaves_nothing
+FAILED tests/test_u30_cloud_interrupt.py::test_3_an_interrupt_inside_the_provider_call_is_recorded
+FAILED tests/test_u32_cloud_transports_agree.py::test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it
+28 failed, 521 passed in 224.42s (0:03:44)

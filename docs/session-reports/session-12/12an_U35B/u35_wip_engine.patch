@@ -1,0 +1,564 @@
+diff --git a/engine/cloud/base.py b/engine/cloud/base.py
+index c59aa02..4b20aad 100644
+--- a/engine/cloud/base.py
++++ b/engine/cloud/base.py
+@@ -13,7 +13,6 @@ from typing import NamedTuple
+ from engine.agents.extractor import build_extraction_prompt
+ from engine.core.codebook import CODEBOOK_FILENAME, load_codebook
+ from engine.agents.models import ExtractionOutput
+-from engine.cloud.schema import init_cloud_tables
+ from engine.core.citation_guard import LEGACY, enforce_citations
+ from engine.core.completeness import (
+     MAX_COMPLETENESS_ATTEMPTS,
+@@ -54,6 +53,56 @@ PAYLOAD_DESCRIPTION = (
+ )
+ 
+ 
++class CloudTablesMissing(RuntimeError):
++    """U35 (R855(b)(4)): the database an extractor was built on lacks a cloud table. The
++    constructor creates no table and no file; migration 014 creates the tables."""
++
++
++def pending_papers(conn, arm: str) -> list[dict]:
++    """The corpus papers with no cloud extraction for `arm`, read on `conn` (U35,
++    R855(b)(3)): the one body of `CloudExtractorBase.get_pending_papers` and of the cloud
++    script's `--dry-run`. Reads only."""
++    corpus_sql, corpus_params = corpus_id_sql(conn, "p.id")
++    cur = conn.execute(
++        f"""SELECT p.id AS paper_id, p.title, p.authors, p.year
++           FROM papers p
++           WHERE {corpus_sql}
++           AND p.id NOT IN (
++               SELECT ce.paper_id FROM cloud_extractions ce WHERE ce.arm = ?
++           )
++           ORDER BY p.id""",
++        (*corpus_params, arm),
++    )
++    names = [d[0] for d in cur.description]
++    return [dict(zip(names, r)) for r in cur.fetchall()]
++
++
++def arm_progress(conn, arm: str) -> dict:
++    """Progress figures for `arm`, read on `conn` (U35, R855(b)(3)): the one body of
++    `CloudExtractorBase.get_progress` and of the cloud script's `--progress`. Reads only."""
++    corpus_sql, corpus_params = corpus_id_sql(conn, "id")
++    total = conn.execute(
++        f"SELECT COUNT(*) FROM papers WHERE {corpus_sql}", corpus_params
++    ).fetchone()[0]
++
++    completed = conn.execute(
++        "SELECT COUNT(*) FROM cloud_extractions WHERE arm = ?",
++        (arm,),
++    ).fetchone()[0]
++
++    total_cost = conn.execute(
++        "SELECT COALESCE(SUM(cost_usd), 0) FROM cloud_extractions WHERE arm = ?",
++        (arm,),
++    ).fetchone()[0]
++
++    return {
++        "total_papers": total,
++        "completed": completed,
++        "remaining": total - completed,
++        "total_cost_usd": round(total_cost, 4),
++    }
++
++
+ #: U29 (R800(c), (e)): how a transport classifies a returned response's finish.
+ FINISH_COMPLETE, FINISH_TRUNCATED, FINISH_REFUSED = "complete", "truncated", "refused"
+ 
+@@ -160,14 +209,21 @@ class CloudExtractorBase:
+         # guard and the telemetry can both say which repair was attempted.
+         self._last_salvage: str | None = None
+ 
+-        # Initialize cloud tables
+-        init_cloud_tables(db_path)
+-
+-        # DB connection (read-write for storing results)
+-        self._conn = sqlite3.connect(db_path)
++        # DB connection (read-write for storing results). U35 (R855(b)(4)): opened so
++        # that it cannot create a file, and a database without both cloud tables is
++        # refused here — the constructor creates no table.
++        self._conn = sqlite3.connect(f"{Path(db_path).resolve().as_uri()}?mode=rw", uri=True)
+         self._conn.row_factory = sqlite3.Row
+         self._conn.execute("PRAGMA busy_timeout=5000")
+         self._conn.execute("PRAGMA foreign_keys=ON")
++        have = {r[0] for r in self._conn.execute(
++            "SELECT name FROM sqlite_master WHERE type = 'table' "
++            "AND name IN ('cloud_extractions', 'cloud_evidence_spans')")}
++        if len(have) != 2:
++            self._conn.close()
++            raise CloudTablesMissing(
++                f"{db_path} does not hold both cloud tables (cloud_extractions, "
++                "cloud_evidence_spans); migration 014 creates them. Nothing was changed.")
+ 
+     def close(self):
+         self._conn.close()
+@@ -267,7 +323,15 @@ class CloudExtractorBase:
+         raise NotImplementedError
+ 
+     def send(self, paper_id: int, prompt: str):
+-        """Build the payload, hash it, make the call, record it if in a run.
++        """Check the run, build the payload, hash it, make the call, record it.
++
++        U35 (R855(b)(1), (d), amending R800(b)): a call is made only inside an open run
++        that names this arm. Before the payload is built, `rm.check_cloud_send` reads the
++        instance's run on the instance's own connection and raises
++        `rm.CloudSendOutsideRun` — a run fault — unless the run id is set, names a row
++        of `run_manifests`, that row is not closed and its cloud arms hold the arm. A
++        refused call builds no payload, sets no request hash, extends no chain, changes
++        no count and writes nothing.
+ 
+         U29 (R800(b)–(e)): inside a run every call has exactly one `run_calls` row.
+         A call that raises is recorded `error` with `Class: message` and the
+@@ -277,7 +341,7 @@ class CloudExtractorBase:
+         `completed`; truncated or refused → `error` with `truncated: <field>=<value>`
+         / `refused: <field>=<value>`; its digest is `rm.response_digest` of its
+         text and thinking. A response the accessor cannot read is recorded
+-        `error` and raised. Outside a run nothing is read or recorded.
++        `error` and raised.
+ 
+         U30 (R805(d)(3), amending R800(b) for interrupts): a provider call that an
+         interrupt ends (KeyboardInterrupt, `rm.RunInterrupted`) is recorded `error`
+@@ -285,6 +349,7 @@ class CloudExtractorBase:
+         provider call: an interrupt in the reading or recording of a returned
+         response is not recorded a second time."""
+         from engine.core import run_manifest as rm
++        rm.check_cloud_send(self._conn, self.run_id, self.arm_name)
+         payload = self.request_payload(prompt)
+         self.last_request_hash = sha256_canonical(payload)
+         # U40 (R798(d)(ii)): every hash computed is kept, in call order, with its
+@@ -304,16 +369,12 @@ class CloudExtractorBase:
+             response = self._create(**payload)
+         except Exception as exc:
+             self.calls_raised += 1  # U33 (R843(b)(2)): counted, not priced
+-            if self.run_id is not None:
+-                record(None, "error", f"{type(exc).__name__}: {exc}")
++            record(None, "error", f"{type(exc).__name__}: {exc}")
+             raise
+         except (KeyboardInterrupt, rm.RunInterrupted) as exc:
+             self.calls_raised += 1  # U33 (R843(b)(2)): an interrupted call included
+-            if self.run_id is not None:
+-                record(None, "error", f"{type(exc).__name__}: {exc}")
++            record(None, "error", f"{type(exc).__name__}: {exc}")
+             raise
+-        if self.run_id is None:
+-            return response
+         try:
+             reading = self.read_response(response)
+         except Exception as exc:
+@@ -336,18 +397,7 @@ class CloudExtractorBase:
+         Includes FT_ELIGIBLE (parsed, not yet locally extracted) so cloud arms
+         can run concurrently with local extraction.
+         """
+-        corpus_sql, corpus_params = corpus_id_sql(self._conn, "p.id")
+-        rows = self._conn.execute(
+-            f"""SELECT p.id AS paper_id, p.title, p.authors, p.year
+-               FROM papers p
+-               WHERE {corpus_sql}
+-               AND p.id NOT IN (
+-                   SELECT ce.paper_id FROM cloud_extractions ce WHERE ce.arm = ?
+-               )
+-               ORDER BY p.id""",
+-            (*corpus_params, arm),
+-        ).fetchall()
+-        return [dict(r) for r in rows]
++        return pending_papers(self._conn, arm)
+ 
+     def load_parsed_text(self, paper_id: int) -> str:
+         """The paper's current parsed text through the one resolver (S3e, R95).
+@@ -767,27 +817,7 @@ class CloudExtractorBase:
+ 
+     def get_progress(self, arm: str) -> dict:
+         """Return progress stats for the given arm."""
+-        corpus_sql, corpus_params = corpus_id_sql(self._conn, "id")
+-        total = self._conn.execute(
+-            f"SELECT COUNT(*) FROM papers WHERE {corpus_sql}", corpus_params
+-        ).fetchone()[0]
+-
+-        completed = self._conn.execute(
+-            "SELECT COUNT(*) FROM cloud_extractions WHERE arm = ?",
+-            (arm,),
+-        ).fetchone()[0]
+-
+-        total_cost = self._conn.execute(
+-            "SELECT COALESCE(SUM(cost_usd), 0) FROM cloud_extractions WHERE arm = ?",
+-            (arm,),
+-        ).fetchone()[0]
+-
+-        return {
+-            "total_papers": total,
+-            "completed": completed,
+-            "remaining": total - completed,
+-            "total_cost_usd": round(total_cost, 4),
+-        }
++        return arm_progress(self._conn, arm)
+ 
+     def run_distribution_check(self, stats: dict) -> dict:
+         """Run post-extraction distribution monitor for this arm.
+diff --git a/engine/core/run_manifest.py b/engine/core/run_manifest.py
+index ece53ee..ef44d5f 100644
+--- a/engine/core/run_manifest.py
++++ b/engine/core/run_manifest.py
+@@ -167,6 +167,13 @@ class CloudArmNotEnabled(RunRefused):
+     pass
+ 
+ 
++class CloudSendOutsideRun(RunRefused):
++    """U35 (R855(b)(1)): a cloud extractor was asked to send, and its instance's run is
++    not an open run that names its arm — no run id, no manifest row, a closed run, or a
++    run whose cloud arms do not hold the arm. Raised by `check_cloud_send` before the
++    request is built: nothing was sent, hashed or recorded."""
++
++
+ class CodebookReviewMismatch(RunRefused):
+     """INT-i12-9: the codebook handed to `open_run` declares a review other than
+     the spec's, or none. A run's prompts are built from that codebook; one that
+@@ -484,46 +491,16 @@ class RunHandle:
+     stages: Mapping[str, ResolvedStage]
+ 
+ 
+-def open_run(conn, spec, *, kind: str, stages: Iterable[str], codebook,
+-             cloud_arms: Iterable[str] = (), preflight_models: Iterable[str] = (),
+-             arms: Iterable[str] = (),
+-             digest_fn: Callable[[str], str] | None = None,
+-             git: GitState | None = None, host: str | None = None,
+-             payload_description: str | None = None,
+-             selection_bound: Mapping[str, Any] | None = None,
+-             inputs: Mapping[str, str] | None = None,
+-             ollama_environment: str | None = None,
+-             ollama_restarts: Mapping[str, Any] | None = None) -> RunHandle:
+-    """Write the manifest and pin its arms, or refuse. Before the first call.
+-
+-    The local extraction arm is the exception (R569(b)): it is registered and,
+-    if already pinned, compared here, but pinned only by the run that reaches
+-    the extract stage — `bind_extraction_arm`, with the tuple resolved here.
+-
+-    `stages` are resolver stage names; each cloud arm in `cloud_arms` adds
+-    `cloud:<arm>`. `arms` names extra arms to pin (a human arm, say). `codebook`
+-    is the loaded `Codebook` the run's prompts are built from.
+-
+-    `selection_bound` (10b-C2), when given, is recorded verbatim under the
+-    manifest's `selection_bound` key — declared before the first call and, like
+-    the rest of the body, never edited. Absent, the manifest carries no such key.
+-
+-    `inputs` (11b-ADJ D1, amending R203's wording) maps each input file a run
+-    reads — an import's decision file — to the sha256 of its bytes, recorded
+-    under the manifest's `inputs` key. `pins` stays the arm pins. Absent, the
+-    manifest carries no such key.
+-
+-    `ollama_environment` (U19, R734(c)(i)) is the Ollama unit's `Environment=` value
+-    as `systemctl show` printed it, read by the caller before this open, recorded
+-    verbatim under the manifest's `ollama_environment` key. Absent, no such key.
+-
+-    `ollama_restarts` (U41, R819(d)), when given, is the run's request for the Ollama
+-    restarts, `{"proactive_every": <int>, "on_read_timeout": <bool>}`, recorded verbatim
+-    under the manifest's `ollama_restarts` key, as `selection_bound` is. Absent, no such
+-    key, and neither restart is enabled for the run.
+-    """
+-    if kind not in RUN_KINDS:
+-        raise ValueError(f"run kind {kind!r} is not one of {RUN_KINDS}")
++def opening_refusals(spec, codebook, cloud_arms: Iterable[str] = (),
++                      git: GitState | None = None) -> tuple[GitState, str | None, list[str]]:
++    """`open_run`'s first six refusals, for a caller that must refuse before it builds
++    anything (U35, R855(b)(2), R857(b)): `OllamaHostNotLoopback`, `OllamaHostNotLocalService`,
++    `CodebookReviewMismatch`, `DirtyTree`, `AmbiguousEngineState`, `CloudArmNotEnabled`, in
++    that order. It takes what they read — the spec, the codebook, the cloud arms and an
++    optional `GitState` — and no connection: it reads no database and writes nothing.
++    Returns the three values `open_run` goes on to use, each made where it was made
++    before: the git state, the engine state, and the cloud arms as a list.
++    `scripts/run_cloud_extraction.run_arm` calls it before an extractor exists."""
+     # U18, R721(c): the one Ollama host, resolved at import, must be loopback. First
+     # among the refusals (R722(e)): it reads nothing and writes nothing.
+     from engine.utils.ollama_client import is_loopback_host, ollama_host
+@@ -578,6 +555,59 @@ def open_run(conn, spec, *, kind: str, stages: Iterable[str], codebook,
+             f"run refused: cloud arm(s) {not_enabled} are not in the spec's "
+             f"cloud.enabled_arms {sorted(enabled)} — nothing leaves the machine "
+             "that the spec does not enable (S3g, R6).")
++    return g, engine_state, cloud_arms
++
++
++def open_run(conn, spec, *, kind: str, stages: Iterable[str], codebook,
++             cloud_arms: Iterable[str] = (), preflight_models: Iterable[str] = (),
++             arms: Iterable[str] = (),
++             digest_fn: Callable[[str], str] | None = None,
++             git: GitState | None = None, host: str | None = None,
++             payload_description: str | None = None,
++             selection_bound: Mapping[str, Any] | None = None,
++             inputs: Mapping[str, str] | None = None,
++             ollama_environment: str | None = None,
++             ollama_restarts: Mapping[str, Any] | None = None,
++             spec_source: Mapping[str, Any] | None = None) -> RunHandle:
++    """Write the manifest and pin its arms, or refuse. Before the first call.
++
++    The local extraction arm is the exception (R569(b)): it is registered and,
++    if already pinned, compared here, but pinned only by the run that reaches
++    the extract stage — `bind_extraction_arm`, with the tuple resolved here.
++
++    `stages` are resolver stage names; each cloud arm in `cloud_arms` adds
++    `cloud:<arm>`. `arms` names extra arms to pin (a human arm, say). `codebook`
++    is the loaded `Codebook` the run's prompts are built from.
++
++    `selection_bound` (10b-C2), when given, is recorded verbatim under the
++    manifest's `selection_bound` key — declared before the first call and, like
++    the rest of the body, never edited. Absent, the manifest carries no such key.
++
++    `inputs` (11b-ADJ D1, amending R203's wording) maps each input file a run
++    reads — an import's decision file — to the sha256 of its bytes, recorded
++    under the manifest's `inputs` key. `pins` stays the arm pins. Absent, the
++    manifest carries no such key.
++
++    `ollama_environment` (U19, R734(c)(i)) is the Ollama unit's `Environment=` value
++    as `systemctl show` printed it, read by the caller before this open, recorded
++    verbatim under the manifest's `ollama_environment` key. Absent, no such key.
++
++    `ollama_restarts` (U41, R819(d)), when given, is the run's request for the Ollama
++    restarts, `{"proactive_every": <int>, "on_read_timeout": <bool>}`, recorded verbatim
++    under the manifest's `ollama_restarts` key, as `selection_bound` is. Absent, no such
++    key, and neither restart is enabled for the run.
++
++    `spec_source` (U35, R855(b)(5)), when given, is where the run's spec was read from,
++    `{"path": <str>, "override": <bool>}` — the spec file's resolved path, and whether it
++    is a file other than the review's own — recorded under the manifest's `spec_source`
++    key, as `ollama_restarts` is. Absent, no such key.
++    """
++    if kind not in RUN_KINDS:
++        raise ValueError(f"run kind {kind!r} is not one of {RUN_KINDS}")
++    # U35 (R855(b)(2), R857(b)): the first six refusals are `opening_refusals`. The import
++    # stays here for the manifest's `ollama_host` below.
++    from engine.utils.ollama_client import ollama_host
++    g, engine_state, cloud_arms = opening_refusals(spec, codebook, cloud_arms, git)
+ 
+     stage_list = list(stages) + [f"{CLOUD_STAGE_PREFIX}{a}" for a in cloud_arms]
+     arms_by_stage = {s: a for s in stage_list if (a := _stage_arm(spec, s))}
+@@ -665,6 +695,11 @@ def open_run(conn, spec, *, kind: str, stages: Iterable[str], codebook,
+         manifest["ollama_environment"] = ollama_environment
+     if ollama_restarts is not None:
+         manifest["ollama_restarts"] = dict(ollama_restarts)
++    if spec_source is not None:
++        if (set(spec_source) != {"path", "override"} or not isinstance(spec_source["path"], str)
++                or not isinstance(spec_source["override"], bool)):
++            raise ValueError("spec_source is {'path': <str>, 'override': <bool>} and nothing else (R855(b)(5))")
++        manifest["spec_source"] = {"path": spec_source["path"], "override": spec_source["override"]}
+     if cloud_list and not payload_description:
+         raise ValueError("a run with cloud arms records a payload description (S3g)")
+ 
+@@ -935,6 +970,38 @@ def close_run(conn, run_id: int, status: str = "completed",
+     conn.commit()
+ 
+ 
++def check_cloud_send(conn, run_id: int | None, arm_name: str) -> None:
++    """U35 (R855(b)(1)): refuse a cloud send unless `run_id` is an open run that names
++    `arm_name`. Read on `conn`, the extractor's own connection, in one query: the run id
++    is not None; a row of `run_manifests` has it; that row is not closed (`ended_at`, the
++    fact `is_closed` reads); its cloud arms hold the arm. Any of the four false raises
++    `CloudSendOutsideRun`, naming the arm, the run id or its absence, and the condition.
++    Reads only; a run opened on another connection and not committed is no row here."""
++    if run_id is None:
++        raise CloudSendOutsideRun(
++            f"send refused: cloud arm {arm_name!r} has no run on its extractor (run_id is None). "
++            "A cloud call is made only inside an open run whose manifest names the arm "
++            "(R855(b)(1)). Nothing was sent.")
++    row = conn.execute("SELECT ended_at, cloud_arms_json FROM run_manifests WHERE run_id = ?",
++                       (run_id,)).fetchone()
++    if row is None:
++        raise CloudSendOutsideRun(
++            f"send refused: cloud arm {arm_name!r}: run_id {run_id} names no row of run_manifests "
++            "on this extractor's connection. A cloud call is made only inside an open run "
++            "whose manifest names the arm (R855(b)(1)). Nothing was sent.")
++    if row[0] is not None:
++        raise CloudSendOutsideRun(
++            f"send refused: cloud arm {arm_name!r}: run_id {run_id} is closed (ended_at {row[0]}). "
++            "A cloud call is made only inside an open run whose manifest names the arm "
++            "(R855(b)(1)). Nothing was sent.")
++    named = json.loads(row[1])
++    if arm_name not in named:
++        raise CloudSendOutsideRun(
++            f"send refused: cloud arm {arm_name!r}: run_id {run_id} is open for cloud arms {named}, "
++            "which do not hold this arm. A cloud call is made only inside an open run whose "
++            "manifest names the arm (R855(b)(1)). Nothing was sent.")
++
++
+ def is_closed(conn, run_id: int) -> bool:
+     """True once the run's end is recorded (`ended_at` set). An interrupt
+     handler checks this first, so a run already closed keeps its first close
+diff --git a/scripts/run_cloud_extraction.py b/scripts/run_cloud_extraction.py
+index 971749f..60942dd 100644
+--- a/scripts/run_cloud_extraction.py
++++ b/scripts/run_cloud_extraction.py
+@@ -4,9 +4,15 @@
+ An arm is a spec-declared arm name (R64). `--arm` must name a non-empty subset
+ of the spec's `cloud.enabled_arms`, or the run refuses before any request; with
+ no `--arm`, nothing runs and nothing leaves the machine. Each run writes its
+-manifest — enabled arms, payload description, per-arm configuration — before
+-the first request (S3a), and every request's full payload is hashed into
+-`run_calls` (C16).
++manifest — enabled arms, payload description, per-arm configuration, the spec
++file it read — before the first request (S3a), and every request's full payload
++is hashed into `run_calls` (C16). `run_arm` refuses, by `open_run`'s own first
++refusals, before an extractor or a client exists (U35, R855(b)(2)).
++
++`--progress` and `--dry-run` read only (U35, R855(b)(3)): each opens the database
++once, read-only, creates no file and no table, and builds no extractor. Against
++a path that does not exist, or a database without the cloud tables, each prints
++one line to stderr and exits 2.
+ 
+ Usage:
+     python scripts/run_cloud_extraction.py --review surgical_autonomy --arm <arm_name>
+@@ -24,9 +30,8 @@ from pathlib import Path
+ 
+ from engine.core.review_paths import data_root_for, load_spec_for, spec_path_for
+ from engine.cloud.anthropic_extractor import AnthropicExtractor
+-from engine.cloud.base import PAYLOAD_DESCRIPTION, CloudExtractorBase
++from engine.cloud.base import PAYLOAD_DESCRIPTION, arm_progress, pending_papers
+ from engine.cloud.openai_extractor import OpenAIExtractor
+-from engine.cloud.schema import init_cloud_tables
+ from engine.core.run_manifest import CloudArmNotEnabled
+ 
+ logging.basicConfig(
+@@ -67,32 +72,69 @@ def _cloud_arm_names(spec, db_path: str) -> list[str]:
+     return sorted(names)
+ 
+ 
++def _open_read_only(db_path: str):
++    """U35 (R855(b)(3)): the one connection of a read path — read-only, so it creates no
++    file and runs no DDL — or None after one line on stderr, when the path does not
++    exist or the database lacks a cloud table."""
++    if not Path(db_path).is_file():
++        print(f"refused: no database at {db_path}. Nothing was created.", file=sys.stderr)
++        return None
++    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
++    have = {r[0] for r in conn.execute(
++        "SELECT name FROM sqlite_master WHERE type = 'table' "
++        "AND name IN ('cloud_extractions', 'cloud_evidence_spans')")}
++    if len(have) != 2:
++        conn.close()
++        print(f"refused: {db_path} holds no cloud tables (cloud_extractions, cloud_evidence_spans); "
++              "migration 014 creates them. Nothing was changed.", file=sys.stderr)
++        return None
++    return conn
++
++
+ def show_progress(db_path: str, spec_path: str):
+-    """Show extraction progress for all arms without calling APIs."""
+-    init_cloud_tables(db_path)
+-    # Use base class just for progress queries
+-    base = CloudExtractorBase(db_path, spec_path)
+-    for arm in _cloud_arm_names(base.spec, db_path):
+-        progress = base.get_progress(arm)
+-        print(
+-            f"{arm}: "
+-            f"{progress['completed']}/{progress['total_papers']} papers "
+-            f"({progress['remaining']} remaining) — "
+-            f"${progress['total_cost_usd']:.2f} cost of stored extractions (not total spend)"
+-        )
+-    base.close()
++    """Show extraction progress for all arms without calling APIs.
++
++    Opens the database once, read-only; creates no table and builds no extractor
++    (U35, R855(b)(3)). Returns 2 after its one stderr line when there is no database
++    at the path or it holds no cloud tables; otherwise None."""
++    from engine.core.review_spec import load_review_spec
++    conn = _open_read_only(db_path)
++    if conn is None:
++        return 2
++    try:
++        spec = load_review_spec(spec_path)
++        # Every cloud arm with a spec declaration or a stored extraction.
++        names = {a.name for a in spec.arms if a.provider in EXTRACTORS}
++        names |= {r[0] for r in conn.execute("SELECT DISTINCT arm FROM cloud_extractions")}
++        for arm in sorted(names):
++            progress = arm_progress(conn, arm)
++            print(
++                f"{arm}: "
++                f"{progress['completed']}/{progress['total_papers']} papers "
++                f"({progress['remaining']} remaining) — "
++                f"${progress['total_cost_usd']:.2f} cost of stored extractions (not total spend)"
++            )
++    finally:
++        conn.close()
+ 
+ 
+ def dry_run(db_path: str, spec_path: str, arms: list[str]):
+-    """Show what would be extracted without calling APIs."""
+-    init_cloud_tables(db_path)
+-    base = CloudExtractorBase(db_path, spec_path)
+-    for arm_name in arms:
+-        pending = base.get_pending_papers(arm_name)
+-        print(f"\n{arm_name}: {len(pending)} papers pending")
+-        for p in pending:
+-            print(f"  Paper {p['paper_id']}: {p['title'][:70]}")
+-    base.close()
++    """Show what would be extracted without calling APIs.
++
++    Opens the database once, read-only; creates no table and builds no extractor
++    (U35, R855(b)(3)). Returns 2 after its one stderr line when there is no database
++    at the path or it holds no cloud tables; otherwise None."""
++    conn = _open_read_only(db_path)
++    if conn is None:
++        return 2
++    try:
++        for arm_name in arms:
++            pending = pending_papers(conn, arm_name)
++            print(f"\n{arm_name}: {len(pending)} papers pending")
++            for p in pending:
++                print(f"  Paper {p['paper_id']}: {p['title'][:70]}")
++    finally:
++        conn.close()
+ 
+ 
+ def run_arm(
+@@ -102,19 +144,30 @@ def run_arm(
+     max_papers: int | None,
+     max_cost: float | None,
+ ):
+-    """Run one spec-declared cloud arm under its own run manifest."""
++    """Run one spec-declared cloud arm under its own run manifest.
++
++    U35 (R855(b)(2)): `open_run`'s first refusals — the host, the codebook's review, a
++    dirty tree, an ambiguous engine state, an arm the spec does not enable — are asked
++    here, through `rm.opening_refusals`, before the extractor is constructed: a run that
++    cannot open builds no extractor, reads no key and builds no client. The manifest
++    records the spec file the run read (`spec_source`, R855(b)(5))."""
+     from engine.core.codebook import CODEBOOK_FILENAME, load_codebook
+     from engine.core import run_manifest as rm
+ 
+     from engine.core.review_spec import load_review_spec
+     spec = load_review_spec(spec_path)
+     provider = spec.arm(arm_name).provider
++    codebook = load_codebook(Path(db_path).parent / CODEBOOK_FILENAME)
++    rm.opening_refusals(spec, codebook, [arm_name])
++    resolved = Path(spec_path).resolve()
++    spec_source = {"path": str(resolved),
++                   "override": resolved != Path(spec_path_for(spec.review_id)).resolve()}
+     extractor = EXTRACTORS[provider](db_path, spec_path, arm_name=arm_name)
+     try:
+-        codebook = load_codebook(Path(db_path).parent / CODEBOOK_FILENAME)
+         handle = rm.open_run(
+             extractor._conn, spec, kind="extraction", stages=(), codebook=codebook,
+-            cloud_arms=[arm_name], payload_description=PAYLOAD_DESCRIPTION)
++            cloud_arms=[arm_name], payload_description=PAYLOAD_DESCRIPTION,
++            spec_source=spec_source)
+         extractor.run_id = handle.run_id
+         conn = extractor._conn
+         try:
+@@ -219,8 +272,7 @@ def main():
+     maybe_background("cloud_extraction", review_name=review)
+ 
+     if args.progress:
+-        show_progress(db_path, spec_path)
+-        return
++        return show_progress(db_path, spec_path)
+ 
+     try:
+         arms = select_cloud_arms(spec, args.arm)
+@@ -233,8 +285,7 @@ def main():
+         return
+ 
+     if args.dry_run:
+-        dry_run(db_path, spec_path, arms)
+-        return
++        return dry_run(db_path, spec_path, arms)
+ 
+     # U30 (R805(d)(4)): SIGTERM and SIGHUP raise RunInterrupted while the arms run, as
+     # in run_pipeline's and the FT CLI's mains (C47); the run closes 'interrupted' in

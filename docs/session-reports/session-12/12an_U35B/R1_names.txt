@@ -1,0 +1,41 @@
+# R1 (12an-U35B-R1), computed on engine/core/run_manifest.py at HEAD; open_run is lines 487 - 732
+raises in open_run, in line order: [(526, 526, 'ValueError'), (531, 537, 'OllamaHostNotLoopback'), (542, 548, 'OllamaHostNotLocalService'), (556, 561, 'CodebookReviewMismatch'), (564, 566, 'DirtyTree'), (568, 570, 'AmbiguousEngineState'), (577, 580, 'CloudArmNotEnabled'), (603, 606, 'PreManifestArm'), (608, 608, 'RetiredArm'), (632, 635, 'ArmPinMismatch'), (669, 669, 'ValueError')]
+stretch: statements from line 529 (the first refusal, with the import above it) to line 580 (the end of the sixth)
+  529-529 ImportFrom: from engine.utils.ollama_client import is_loopback_host, ollama_host
+  530-537 If: if not is_loopback_host(ollama_host()):
+  540-540 ImportFrom: from engine.utils.ollama_client import is_local_service_host
+  541-548 If: if not is_local_service_host(ollama_host()):
+  552-552 Assign: declared = str(getattr(codebook, "review", "") or "").strip()
+  553-561 If: if declared != spec.review_id:
+  562-562 Assign: g = git or git_state()
+  563-566 If: if g.dirty:
+  567-570 If: if len(g.state_tags) > 1:
+  571-571 Assign: engine_state = g.state_tags[0] if g.state_tags else None
+  573-573 Assign: cloud_arms = list(cloud_arms)
+  574-574 Assign: enabled = set(spec.cloud.enabled_arms)
+  575-575 Assign: not_enabled = [a for a in cloud_arms if a not in enabled]
+  576-580 If: if not_enabled:
+names bound in the stretch (comprehension targets included): {'is_loopback_host': [529], 'ollama_host': [529], 'is_local_service_host': [540], 'declared': [552], 'where': [554], 'said': [555], 'g': [562], 'engine_state': [571], 'cloud_arms': [573], 'enabled': [574], 'not_enabled': [575], 'a': [575]}
+each, read after line 580 :
+  is_loopback_host: not read
+  ollama_host: [650]
+  is_local_service_host: not read
+  declared: not read
+  where: not read
+  said: not read
+  g: [645, 680]
+  engine_state: [646, 680]
+  cloud_arms: [582, 640]
+  enabled: not read
+  not_enabled: not read
+  a: [582, 583, 589]
+the later lines:
+582:     stage_list = list(stages) + [f"{CLOUD_STAGE_PREFIX}{a}" for a in cloud_arms]
+583:     arms_by_stage = {s: a for s in stage_list if (a := _stage_arm(spec, s))}
+589:     deferred = ({a for s, a in arms_by_stage.items() if s in _LOCAL_EXTRACTION_STAGES}
+640:     cloud_list = sorted(cloud_arms)
+645:         "git": {"commit": g.commit, "dirty": g.dirty, "tag": g.tag},
+646:         "engine_state": engine_state,
+650:         "ollama_host": ollama_host(),
+680:             (run_uid, spec.review_id, kind, g.commit, int(g.dirty), g.tag, engine_state,
+module-level bindings of run_manifest.py that carry one of those names: none

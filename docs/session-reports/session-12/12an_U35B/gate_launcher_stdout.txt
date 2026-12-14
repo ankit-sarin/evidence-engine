@@ -1,0 +1,16 @@
+Running as unit: gate-12an_u35b.service; invocation ID: dc2763898b0b4e3abf8c8264ccc9fd09
+2026-12-14T20:14:02.736302201Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12an_u35b --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12an-u35b/gate_u35b/run_gate.sh /home/ankitsarin/scratch/12an-u35b/gate_u35b 12an_u35b docs/session-reports/session-12/12am_close/collected_ids_12am_close.txt docs/session-reports/session-12/12am_close/durations_12am_u34b.txt 
+● gate-12an_u35b.service - /usr/bin/bash /home/ankitsarin/scratch/12an-u35b/gate_u35b/run_gate.sh /home/ankitsarin/scratch/12an-u35b/gate_u35b 12an_u35b docs/session-reports/session-12/12am_close/collected_ids_12am_close.txt docs/session-reports/session-12/12am_close/durations_12am_u34b.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12an_u35b.service; transient)
+  Transient: yes
+     Active: active (running) since Mon 2026-12-14 20:14:02 UTC; 7ms ago
+   Main PID: 1681151 (bash)
+      Tasks: 3 (limit: 153552)
+     Memory: 1.1M (peak: 1.5M)
+        CPU: 4ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12an_u35b.service
+             └─1681151 /usr/bin/bash /home/ankitsarin/scratch/12an-u35b/gate_u35b/run_gate.sh /home/ankitsarin/scratch/12an-u35b/gate_u35b 12an_u35b docs/session-reports/session-12/12am_close/collected_ids_12am_close.txt docs/session-reports/session-12/12am_close/durations_12am_u34b.txt
+
+Dec 14 20:14:02 spark-59e4 systemd[2837]: Started gate-12an_u35b.service - /usr/bin/bash /home/ankitsarin/scratch/12an-u35b/gate_u35b/run_gate.sh /home/ankitsarin/scratch/12an-u35b/gate_u35b 12an_u35b docs/session-reports/session-12/12am_close/collected_ids_12am_close.txt docs/session-reports/session-12/12am_close/durations_12am_u34b.txt.
+Linger=yes

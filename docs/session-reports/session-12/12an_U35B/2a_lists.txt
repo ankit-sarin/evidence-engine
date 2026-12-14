@@ -1,0 +1,36 @@
+# 12an-U35B step 2a — read at HEAD 7abb920 (engine tree = c653598's), before any edit. STOPPED at I3; 2b not run; no edit made.
+
+## I2 — HELD
+R4 (B): send :269; ":288 payload = self.request_payload(prompt)"; ":304 response = self._create(**payload)"; constructor ":164 init_cloud_tables(db_path)", ":167 self._conn = sqlite3.connect(db_path)"; get_pending_papers :333 and get_progress :768 read through self._conn with corpus_id_sql and nothing else of the instance. As quoted.
+R5 (M): as quoted (see I3 for the one thing R5 does not say).
+R6 (C): show_progress :70, dry_run :86, run_arm :98; ":112 extractor = EXTRACTORS[provider](db_path, spec_path, arm_name=arm_name)" before ":114 codebook = load_codebook(...)" and ":115 handle = rm.open_run("; main ":221 if args.progress:" / ":222 show_progress(db_path, spec_path)" / ":223 return"; ":235 if args.dry_run:" … ":237 return"; ":227 except CloudArmNotEnabled as exc:" … ":229 sys.exit(2)". As quoted.
+R7: openai_extractor.py ":222 except Exception as exc:" / ":223 if is_run_fault(exc):" / ":224 raise"; anthropic_extractor.py ":227 except Exception as exc:" / ":228 if is_run_fault(exc):" / ":229 raise".
+The path of a run fault raised by send: send <- extract_paper (O:84 / A:82, no try around it) <- extract_with_completeness (B:699 "result = self.extract_paper(paper_id, parsed_text)", no try around it) <- run()'s "for attempt in range(3): try:". The clauses before the last are IncompleteExtractionError, CostCeilingReached, <sdk>.AuthenticationError, <sdk>.RateLimitError; a RunRefused is none of them, so it reaches "except Exception as exc:" whose first statement is "if is_run_fault(exc): raise" — before "if attempt < 2:", the wait, the retry and "stats["failed"] += 1". extraction_events.py:464 "from engine.core.run_manifest import RunRefused, UndeclaredCall", :471 "UndeclaredCall, UndeclaredOverride, RunRefused,".
+
+## I3 — first half HELD, second half FALSE AS WORDED
+First half: the six refusals (:530 OllamaHostNotLoopback, :541 OllamaHostNotLocalService, :553 CodebookReviewMismatch, :563 DirtyTree, :567 AmbiguousEngineState, :576 CloudArmNotEnabled) read nothing from conn and write nothing; conn is first read at :596 "row = conn.execute(". HELD.
+Second half ("nothing between :527 and :580 but the six, "g" and "engine_state" is needed by the lines after them"): THREE names set among them are used by a later line, not two:
+  g             — ":562 g = git or git_state()"; used at :645 "git": {"commit": g.commit, ...} and :680.
+  engine_state  — ":571 engine_state = g.state_tags[0] if g.state_tags else None"; used at :646 and :680.
+  cloud_arms    — ":573 cloud_arms = list(cloud_arms)": the parameter (an Iterable[str]) is REBOUND to a list here, among the refusals, and the list is used twice after them: ":582 stage_list = list(stages) + [f"{CLOUD_STAGE_PREFIX}{a}" for a in cloud_arms]" and ":640 cloud_list = sorted(cloud_arms)". The refusal at :575 iterates it once before that. With a one-shot iterable the rebind is what makes the later two uses see the arms.
+Names set among them and NOT used after :580: declared, where, said (:552–555), enabled, not_enabled (:574–575) (the only later hit of "declared" is the comment at :595).
+Every caller in the tree passes a list (C:117 "cloud_arms=[arm_name]"; tests: list literals or "list(arms.values())"), so for every existing caller the rebind changes nothing observable. The signature is "cloud_arms: Iterable[str] = ()".
+
+## fixtures (R8) — as quoted
+tests/test_u29_cloud_call_record.py:108 world; ":140 handle = rm.open_run(db._conn, load_review_spec(spec_path), kind="extraction", stages=()," … ":142 cloud_arms=list(arms.values()), payload_description="test")"; :124 git_state patched clean; :299 test_outside_a_run_nothing_is_recorded_and_the_exception_passes (":303 i.run_id = None").
+tests/test_cloud_extraction.py:150 _cloud_run (the docstring at :151–155: "opened as `scripts/run_cloud_extraction.run_arm` opens it"); the brief gives :151.
+
+## doc lines, found by text, marked against R855(b) (true/false AFTER the build; none edited)
+docs/architecture/modules.md:282 "`init_cloud_tables(db_path)` — Creates cloud_extractions + cloud_evidence_spans with migrations for notes column and NOT NULL constraints" — TRUE (the function is unchanged).
+docs/architecture/modules.md:438 "| `run_cloud_extraction.py` | Cloud concordance arms | `--arm`, `--max-cost`, `--progress`, `--dry-run` |" — TRUE.
+docs/architecture/pipeline.md:259–260 "PYTHONPATH=. python scripts/run_cloud_extraction.py --progress" / "… --dry-run" — already false at HEAD (no --review); not made false by U35.
+CLAUDE.md:391 "…must name a non-empty subset of it or the run refuses **before any extractor or client exists**…" — TRUE of main at HEAD; after R855(b)(2) also true of run_arm. The bullet says nothing of send's refusal: incomplete after U35, not false.
+CLAUDE.md (cloud bullets) "`send()` hashes it into `last_request_hash` and, inside a run, into `run_calls.request_hash` (C16)" — after R855(b)(1) every send that is made is inside a run; "inside a run" becomes redundant, not false.
+CLAUDE.md "CloudExtractorBase … Cloud schema (engine/cloud/schema.py): creates cloud_extractions + cloud_evidence_spans tables." — TRUE.
+CLAUDE.md:605–607 the two command lines — TRUE.
+scripts/run_cloud_extraction.py:71 "Show extraction progress for all arms without calling APIs." and :87 — true at HEAD and silent on the write-capable open; 2d rewrites them.
+engine/cloud/base.py:280 (send's docstring) "Outside a run nothing is read or recorded." — FALSE after R855(b)(1); 2d rewrites it.
+engine/cloud/base.py:166 "# DB connection (read-write for storing results)" and :163 "# Initialize cloud tables" — the second FALSE after R855(b)(4); in the constructor, 2d's.
+tests/test_u29_cloud_call_record.py:21 "(7) outside a run no row is written and the exception passes (preservation: green on the parent)." and :300 the test's docstring — FALSE after R855(d); the test is the one R855(d) rewrites.
+tests/test_u33_cloud_max_cost.py:485 "Case 10 (R843(b)(8)): show_progress prints the stored figure…" — TRUE (what it prints is unchanged).
+tests/test_cloud_extraction.py:614–622 call show_progress and dry_run on the B14 fixture — to be measured at 2b (m3).

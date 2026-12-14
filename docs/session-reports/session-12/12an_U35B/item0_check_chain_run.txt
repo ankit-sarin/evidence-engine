@@ -1,0 +1,27 @@
+PASS staged set is exactly the plan, r855.txt and the brief file: [('A', 'docs/session-reports/session-12/12an_U35B/brief_12an_U35B.md'), ('A', 'docs/session-reports/session-12/12an_open/r855.txt'), ('M', 'docs/plan/ENGINE_REFACTOR_PLAN.md')]
+PASS nothing unstaged, nothing untracked
+numstat:
+170	1	docs/plan/ENGINE_REFACTOR_PLAN.md
+729	0	docs/session-reports/session-12/12an_U35B/brief_12an_U35B.md
+158	0	docs/session-reports/session-12/12an_open/r855.txt
+brief file: sha256 4d53385d503da34e158fafbfee25c1eab78e956026ad2208a09a199f8a17a631, 55741 B, 729 lines
+PASS brief file runs 'CLAUDE CODE' through the STOP-12AN-U35B line, one trailing newline
+PASS docs/session-reports/session-12/12an_open/r855.txt = f5c59a7e…, 12738 B, 158 lines, equal to Section 1's hash
+PASS the brief's r855.txt section equal to the staged file
+PASS Block 253 (R855): byte-identical True; generated 20713 B, plan 20713 B
+PASS block253.json transcribed 2026-12-13 = today's UTC date; tag R855; prev_ends R854
+PASS one six-cell INT-j12-33 row at HEAD (line [667])
+PASS INT-j12-33 (line 667): HEAD's row + the tagged note at the end of its last cell, the note the brief's text; six cells; first five cells unchanged (class and package unchanged)
+PASS the staged plan's first 24772 lines = HEAD's with that one row replaced, nothing else
+PASS what follows is exactly the block as the tool renders it
+PASS the plan's one '−' line is HEAD's INT-j12-33 row (read: +170 / −1)
+PASS every earlier ends-at line kept, one added: 209 -> 210
+PASS plan lines 24772 + 170 − 1 = 24941
+plan staged: sha256 0f45bdea08519f18958a77b7baff9ecdfd7913c737dc3b89bbbf4acd9518f943, 4045597 B, 24941 lines
+PASS last line 'The decision log in this file ends at R855.', once
+PASS one Block 253, no Block 254
+PASS six-cell INT- rows 217 before, 217 after (E5)
+PASS docs/plan/STANDING_RULES.md byte-equal to HEAD's (blob abaea8d3f120), not staged
+PASS docs/plan/standing_rules_ids.txt byte-equal to HEAD's (blob 72e066d48e9d), not staged
+PASS docs/plan/standing_rules_glosses.json byte-equal to HEAD's (blob e15eb634c350), not staged
+RESULT: PASS

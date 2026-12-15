@@ -1,0 +1,16 @@
+# Expected values for the 09:00 UTC nightlies after the 12an closeout's read
+
+This file is written under R749(b) and R859(f): the engine tree's five paths changed once during session 12an, at `43c0fa3` (U35: `engine/cloud/base.py`, `engine/core/run_manifest.py` and `scripts/run_cloud_extraction.py` edited, the new test file `tests/test_u35_cloud_opt_in.py`, and seven coupled test files), so no earlier file governs a nightly on that tree; `12am_close/expected_nightly_20261211.md` governed only while the tree stayed `c653598`'s, and is not edited. The nightlies of 2026-12-11, 2026-12-12, 2026-12-13 and 2026-12-14 ran on `90e4f98`, `90e4f98`, `7abb920` and `7abb920`, whose engine trees are `c653598`'s, and each matched that file (`12am_close/nightly_20261211.txt` and `nightly_20261212.txt`, read at 12an-OPEN; `nightly_20261213.txt` and `nightly_20261214.txt`, read at the first resume of 12an-U35B). No nightly had run on `43c0fa3`'s tree when this closeout read (2026-12-15 04:55 UTC, before that day's 09:00 run). This file governs each nightly after this closeout's read on a tree equal to `43c0fa3`'s, the first being 2026-12-15's, with that date in the log and durations file names (R749(b)). Its name carries the date of the read that wrote it, 2026-12-15.
+
+The tree at this writing: HEAD the 12an closeout commit or its item-0 parent `2fa8c13`, whose engine tree equals `43c0fa3`'s; every commit after `43c0fa3` touches `docs/` only (`git diff --stat 43c0fa3 HEAD -- engine tests scripts analysis review_specs` is empty). The values are therefore the U35B gate's on the same code (3,788 passed / 1 xfailed / 17 deselected, collected 3,806, selected 3,789, exit 0; `12an_U35B/gate_u35b/durations_12an_u35b.txt`). Written at 12an-CLOSE step 2, before the 2026-12-15 nightly ran; the next open or brief after it runs checks the log against this table.
+
+| Value | Expected | Where to read it |
+| --- | --- | --- |
+| Collection line | `collected 3806 items / 17 deselected / 3789 selected` | `logs/nightly_test_<date>.log` |
+| Summary line | `3788 passed, 17 deselected, 1 xfailed, 2 warnings` | the same log |
+| Exit-code line | `pytest exit code: 0`, the log's last line | the same log |
+| Durations file | present, one line per test phase | `logs/nightly_durations_<date>.txt` |
+| Ollama journal, 09:00–09:25 UTC | no entries (a read-only request is a reading, R696(b); a model load is not) | `journalctl -u ollama --utc` |
+| The real lock file's mtime | unchanged (2026-07-27 23:22:08 UTC) | `stat` only |
+
+The collected set is `12an_close/collected_ids_12an_close.txt` (3,789 ids, a copy of `12an_U35B/gate_u35b/collected_ids.txt`, cmp equal). Against the set before it, `12am_close/collected_ids_12am_close.txt`, it holds 66 ids more and 3 fewer (`12an_close/ids_vs_12am_close.txt`): the new file's 60, 2 in `tests/test_run_fault_predicate.py`, and the parameters of `tests/test_api_parity.py::test_engine_import_resolves`, which follow the cloud script's imports, 4 new and 3 gone (R859(c)). The two warnings are sklearn's, from `tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one` (R641(c)). The HEAD each nightly ran on is found by the reflog method and read with the lock line (R779(c)); a nightly on a tree that is not `43c0fa3`'s is read against that tree's own gate.

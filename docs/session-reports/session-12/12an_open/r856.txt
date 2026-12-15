@@ -1,0 +1,70 @@
+RULING [evidence-engine 12an-R856] — the stop at step 2a is correct and its cause the
+  architect's: I3 counted two names where open_run's first refusals set three; R855(b)(2)
+  stands and the function carries the third, the list of cloud arms, made where it is made
+  now; three doc lines; readings; no standing rule; resume the build
+STATUS: PI ruling, 2026-12-13 UTC, session 12an, on architect recommendation, on the
+  12an-U35B stop report (stopped at step 2a, after item 0
+  7abb9208941d87e477dd6e5c9d7d1843166e6e86; no edit, no test written, the tree clean).
+  Transcribe at the next item 0 after this build's, by transcribe_ruling.py, in the block
+  after R855's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "Item 0 is committed and pushed.
+    The build has not started: no edit, no test written, 2b not run."; "Commit:
+    7abb9208941d87e477dd6e5c9d7d1843166e6e86, parent c3b5640…; three paths, +1,057 / −1.";
+    "Plan now: 0f45bdea08519f18958a77b7baff9ecdfd7913c737dc3b89bbbf4acd9518f943, 4,045,597
+    B, 24,941 lines; "ends at" 209 → 210; INT- rows 217 / 217."; "I2 — held."; "The six
+    refusals read nothing from conn and write nothing; conn is first read at :596, row =
+    conn.execute(."; "Three names set among them are used after :580, not two"; "cloud_arms
+    — :573 cloud_arms = list(cloud_arms) rebinds the Iterable[str] parameter to a list, and
+    the list is used at :582 (… for a in cloud_arms]) and :640 (cloud_list =
+    sorted(cloud_arms))."; "Every caller in the tree passes a list"; "Evidence-engine is at
+    7abb920, clean and level; claude-config at 60fbf0e, level."
+  READ (CC's): the item-0 section and its check, quoted whole; findings 1 to 6.
+  READ (the architect's clone at origin main 7abb9208941d87e477dd6e5c9d7d1843166e6e86):
+    12an_U35B/brief_12an_U35B.md and 12an_open/r855.txt equal to the architect's copies by
+    cmp; the plan's sha256
+    0f45bdea08519f18958a77b7baff9ecdfd7913c737dc3b89bbbf4acd9518f943, last line "The
+    decision log in this file ends at R855."; git diff --stat c653598 HEAD on engine tests
+    scripts analysis review_specs, empty; engine/core/run_manifest.py:562, "g = git or
+    git_state()"; :571, "engine_state = g.state_tags[0] if g.state_tags else None"; :573,
+    "cloud_arms = list(cloud_arms)", after the AmbiguousEngineState refusal and before
+    "enabled = set(spec.cloud.enabled_arms)"; :575, "not_enabled = [a for a in cloud_arms
+    if a not in enabled]"; :582, "stage_list = list(stages) + [f"{CLOUD_STAGE_PREFIX}{a}"
+    for a in cloud_arms]"; :640, "cloud_list = sorted(cloud_arms)".
+  INFERRED — BLOCKING (verified at the resume's R1, before any edit; false = STOP): between
+    open_run's first refusal and the end of its sixth, nothing but the six refusals and
+    the three names g, engine_state and the list bound to cloud_arms is needed by the
+    lines after them.
+
+R856(a) — The stop is correct, the first of 12an, and its cause is the architect's. The
+  brief's R5 and I3 said that two names set among open_run's first six refusals are used
+  after them; there are three, the third the list that :573 binds to cloud_arms. A
+  blocking item that reads false is a stop, whatever the brief's last sentence on
+  premises says, and it was right to stop with the tree clean. The count for 12an: one
+  stop; no pause; one architect's error.
+R856(b) — R855(b)(2) stands as ruled. The one function that holds open_run's first six
+  refusals carries three names, not two: it makes the list of the cloud arms where
+  open_run makes it now, after the AmbiguousEngineState refusal and before the enabled
+  test, and returns that list with g and engine_state; open_run binds the three from it
+  and uses the list at its two later places as now. So the order of every evaluation in
+  open_run is what it is at HEAD, for a caller that passes a one-shot iterable as for one
+  that passes a list. Where the 12an-U35B brief's 2d and I3 say "the two names", read
+  "the three names". Nothing else of the design or of the brief changes by this clause.
+R856(c) — Three lines the stop report marks false after R855(b) are made true in the engine
+  commit, each with the thing it describes and no further: send's docstring, which 2d
+  already orders rewritten; the comment above the constructor's call of init_cloud_tables,
+  which goes with the call; and the line of tests/test_u29_cloud_call_record.py's module
+  docstring that states what the rewritten test used to pin, reworded to the fact R855(d)
+  states and naming that clause. docs/architecture/pipeline.md's two command lines,
+  already false at HEAD, are the HK-ARCH line's. CLAUDE.md's sentence on the cloud
+  script's refusal stays true and says nothing of send: the PI's, named at the closeout.
+R856(d) — Readings, no row. Finding 3, the scratch files read as models, each named before
+  its use, is accepted as reported. Finding 5: the brief's R8 gave the helper's docstring
+  line for its def line, one line off; the architect's, and nothing rests on it. Finding
+  6: the brief's own line count was given to the PI beside the brief and not inside it;
+  that is the form. The item-0 check, made by replacement and quoted whole, is accepted
+  as run.
+R856(e) — The numbering. This ruling is R856 and is transcribed at the next item 0 after this
+  build's, with the row's close. The plan after this build still ends at R855. This
+  ruling states no standing rule.

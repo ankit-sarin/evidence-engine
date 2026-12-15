@@ -664,7 +664,7 @@ Not rows, recorded here as ruled: Wave 2's other 19 rows extend existing rows an
 | INT-j12-30 | The detached session does not inherit the launching shell's environment when a tmux server is already running: `PYTHONPATH=.`, the restart opt-out and API keys set on the command line are dropped | 2 | P7 | R599 | `12j_review_w2.md` row 44 (L11-C3; `engine/utils/background.py::maybe_background`; evidence level: conditional (a tmux server already running; tmux's documented behaviour, not run); re-derived by lead: Y code); `12j_review_w2/readers/L11.md` |
 | INT-j12-31 | `--max-cost` counts only the final attempt of papers that were stored | 2 | P1 (the read-out's cell: "2 / P1 (cloud; not reachable on live while R71 keeps `enabled_arms` empty)") | R599 | `12j_review_w2.md` row 46 (L12-C7; `OpenAIExtractor.run` / `AnthropicExtractor.run`; `CloudExtractorBase.extract_with_completeness`; `get_progress`; evidence level: reproduced; re-derived by lead: Y code+rerun); `12j_review_w2/readers/L12.md` *Note 2026-12-09 (12al-U33B item 0, R843(c)):* The row's finding is true at HEAD on both transports and no commit since it was written has changed it (`12al_U33A/12al_U33A.md`, Q2): the figure tested against `--max-cost` holds one cost per stored paper, its final attempt's, and nothing for an incomplete attempt, a call that raised or a paper that was not stored. U33's design is ruled (R843(b)): each returned call's cost is added to a paid figure in the base class; no provider call is made once that figure is greater than the ceiling, a complete result in hand being stored first and an unfinished paper left pending; calls that raise are counted and not priced; a ceiling not above zero is refused; the figure is per arm and per invocation; `run()` returns and prints what was paid; nothing new is stored, and the `--progress` line names its figure as the stored extractions' cost. The entry's acceptance test is written for both transports, fail-first. This row closes at the item 0 after U33's engine commit lands. *Note 2026-12-10 (12al-CLOSE item 0, R845(b)):* **CLOSED** on U33 (`43c18103f6e0f2cf36450194f8e389f3f5a18f72`), by R514: a cloud run keeps a paid figure, the cost of every provider call that returned whatever became of its response, added in `extract_with_completeness`; no provider call is made once that figure is greater than `--max-cost`, a complete result in hand being taken to the store first and an unfinished paper left pending with its attempt's telemetry row marked `incomplete_ceiling`; calls that raise, and a returned response `send` cannot read, are counted and not priced (R843(b), R844(d)); a ceiling not above zero is refused in `run()` and at the script's argument; the figure is per arm and per invocation; `run()` returns `paid_cost`, `calls_returned` and `calls_raised` and prints one report line on every exit; the `--progress` line names its figure as the cost of the stored extractions. The entry's acceptance test, `test_max_cost_counts_every_paid_attempt`, and the other fail-first cases of `tests/test_u33_cloud_max_cost.py` were red on the parent and are green in the gate; its two pins were green on both (`12al_U33B/b0_parent_acceptance.txt`, `12al_U33B/gate_u33b/`). Nothing new is stored: `cloud_extractions.cost_usd` remains the stored attempt's cost, and a per-call cost column is 023's question (R843(d)). Class and package unchanged. Counted until P1 closes (R607(d), R753(d)(ii)). |
 | INT-j12-32 | A non-integer `retry-after` header aborts the whole run | 2 | P1 (the read-out's cell: "2 / P1 (cloud; not reachable on live while R71 keeps `enabled_arms` empty)") | R599 | `12j_review_w2.md` row 47 (L12-C8; `OpenAIExtractor.run` (`wait = int(retry_after) if retry_after else 30 * (2 ** attempt)`), `AnthropicExtractor.run` (`wait = int(retry_after)`); evidence level: conditional (a provider sends a non-integer header); the path reproduced; re-derived by lead: Y code+rerun); `12j_review_w2/readers/L12.md` *Note 2026-12-10 (12am-U34B item 0, R850(c)):* The row's finding is true at HEAD on both transports and no commit since it was written has changed it (`12am_U34A/12am_U34A.md`, Q2): a rate-limit error whose `retry-after` is `1.5` or an HTTP date raises `ValueError` out of `run()`, on the first attempt and on the third, and `run_arm` closes the run `failed`. It is wider than the row states: any value `int()` refuses does the same, a negative integer reaches the same end through `time.sleep`, nothing bounds the wait, and since both clients are built with `max_retries=0` (U29) no retry of the SDK's own stands before the handler. U34's design is ruled (R850(b)): a `retry-after` is used only when it is a whole number of seconds from 1 to 60, and anything else falls back to the handler's backoff; the rule lives once, in a helper of the base class that never raises on a header's text; it is applied on every attempt; the log line says where the wait came from. The entry's acceptance test is written for both transports, fail-first. This row closes at the item 0 after U34's engine commit lands. *Note 2026-12-11 (12am-CLOSE item 0, R851(b)):* **CLOSED** on U34 (`c653598e2f25f2a1bbdaff6522d5317c7361dad1`), by R514: a rate-limit error's `retry-after` header cannot abort a cloud run or hold it past a minute: the wait is decided once, by `CloudExtractorBase.rate_limit_wait` in `engine/cloud/base.py`, which both transports' rate-limit clauses call on every attempt and which raises for no header text; the header is used only when its text, with surrounding white space removed, is ASCII digits with a value from 1 to `RETRY_AFTER_MAX_SECONDS` (60, the pinned SDKs' own bound), and every other value — a fraction, a date, a word, zero, a negative value, a value above the bound, an empty value, no header — falls back to the handler's backoff, 30 s then 60 s (R850(b)); the rate-limit log line says where the wait came from. The entry's acceptance test, `test_a_non_integer_retry_after_falls_back_to_backoff`, and the other fail-first cases of `tests/test_u34_cloud_retry_after.py` were red on the parent and are green in the gate; its pins were green on both (`12am_U34B/b0_parent_acceptance.txt`, `12am_U34B/gate_u34b/`). Not taken: parsing a fraction, a date or `retry-after-ms`; `x-should-retry`; a `retry-after` on any other error, which is INT-ae12-2's with the retry budget (R850(d)). Whether a provider sends a non-integer value remains not established. Class and package unchanged. Counted until P1 closes (R607(d), R753(d)(ii)). |
-| INT-j12-33 | Opt-in and the manifest are enforced by one caller, not by the classes | 2 | P1 (the read-out's cell: "2 / P1 (cloud; not reachable on live while R71 keeps `enabled_arms` empty)") | R599; R602 | `12j_review_w2.md` row 48 (L12-C12; `CloudExtractorBase.__init__` / `send` (`if self.run_id is not None:`), `OpenAIExtractor.run`; evidence level: conditional (a caller other than `run_arm`; none at HEAD); re-derived by lead: Y code); `12j_review_w2/readers/L12.md` *Note 2026-10-11 (12k item 0c, R602):* Wave 2 adjacent item 14 (seen by L12) is noted on this row — no class or package stated — R602: "14 → notes on C10 and INT-j12-33." The read-out (`12j_review_w2.md`, "New adjacent items", quoted): item 14: where — "`scripts/run_cloud_extraction.py::show_progress`, `dry_run`, `run_arm`"; what — "`init_cloud_tables` runs first on the "no API calls" paths (DDL, and row 29's rebuild), a mistyped `--db` creates a new database file, and `run_arm` constructs the extractor before `open_run` can refuse". *Note 2026-12-13 (12an-U35B item 0, R855(c)):* The row's finding and the three parts of its note are true at HEAD on both transports and no commit since it was written has changed them (`12an_U35A/12an_U35A.md`, Q2): an extractor built for an arm the spec does not enable, with no run, makes its provider call with the paper's text and no `run_calls` row or manifest is written; `--progress` and `--dry-run` open the database read-write and run `init_cloud_tables`, and a path that does not exist becomes a new file; `run_arm` builds the extractor, reads the key and builds the client before `open_run` can refuse. Since U40 a `run()` with no run ends at the first paper that reaches the store, with nothing stored. U35's design is ruled (R855(b)): `send` refuses unless the instance's run is open and names its arm, read from the run's manifest row; `run_arm` refuses before an extractor exists, by the refusals `open_run` itself uses; the two read paths open read-only, run no DDL and build no class; the constructor creates no table and no file; a cloud run's manifest records its spec file. R800(b)'s sentence on calls outside a run is amended (R855(d)). The entry's acceptance test is written for both transports, fail-first. This row closes at the item 0 after U35's engine commit lands. |
+| INT-j12-33 | Opt-in and the manifest are enforced by one caller, not by the classes | 2 | P1 (the read-out's cell: "2 / P1 (cloud; not reachable on live while R71 keeps `enabled_arms` empty)") | R599; R602 | `12j_review_w2.md` row 48 (L12-C12; `CloudExtractorBase.__init__` / `send` (`if self.run_id is not None:`), `OpenAIExtractor.run`; evidence level: conditional (a caller other than `run_arm`; none at HEAD); re-derived by lead: Y code); `12j_review_w2/readers/L12.md` *Note 2026-10-11 (12k item 0c, R602):* Wave 2 adjacent item 14 (seen by L12) is noted on this row — no class or package stated — R602: "14 → notes on C10 and INT-j12-33." The read-out (`12j_review_w2.md`, "New adjacent items", quoted): item 14: where — "`scripts/run_cloud_extraction.py::show_progress`, `dry_run`, `run_arm`"; what — "`init_cloud_tables` runs first on the "no API calls" paths (DDL, and row 29's rebuild), a mistyped `--db` creates a new database file, and `run_arm` constructs the extractor before `open_run` can refuse". *Note 2026-12-13 (12an-U35B item 0, R855(c)):* The row's finding and the three parts of its note are true at HEAD on both transports and no commit since it was written has changed them (`12an_U35A/12an_U35A.md`, Q2): an extractor built for an arm the spec does not enable, with no run, makes its provider call with the paper's text and no `run_calls` row or manifest is written; `--progress` and `--dry-run` open the database read-write and run `init_cloud_tables`, and a path that does not exist becomes a new file; `run_arm` builds the extractor, reads the key and builds the client before `open_run` can refuse. Since U40 a `run()` with no run ends at the first paper that reaches the store, with nothing stored. U35's design is ruled (R855(b)): `send` refuses unless the instance's run is open and names its arm, read from the run's manifest row; `run_arm` refuses before an extractor exists, by the refusals `open_run` itself uses; the two read paths open read-only, run no DDL and build no class; the constructor creates no table and no file; a cloud run's manifest records its spec file. R800(b)'s sentence on calls outside a run is amended (R855(d)). The entry's acceptance test is written for both transports, fail-first. This row closes at the item 0 after U35's engine commit lands. *Note 2026-12-15 (12an-CLOSE item 0, R859(b)):* **CLOSED** on U35 (`43c0fa356f40d366baade26046c59b03f70b52ed`), by R514: a cloud extractor sends only inside an open run that names its arm: before the request is built, on every call, `send` has `rm.check_cloud_send` read the instance's run on the instance's own connection, and `rm.CloudSendOutsideRun`, a run fault, is raised unless the run id is set, names a row of `run_manifests`, that row is not closed and its cloud arms hold the arm; a refused call builds no payload, keeps no request hash, writes no row and is not counted (R855(b)(1), amending R800(b), R855(d)). `run_arm` refuses before an extractor, a key read or a client exists: `open_run`'s first six refusals live once, in `rm.opening_refusals`, which `open_run` calls where they stood, in their order and with their words, and which `run_arm` calls first (R855(b)(2), R857(b)). `--progress` and `--dry-run` open the database once, read-only, run no DDL and build no extractor; a path that does not exist, and a database without the two cloud tables, each end in one line on stderr and exit status 2 (R855(b)(3)). The base constructor no longer calls `init_cloud_tables`, opens its connection so that it cannot create a file, and refuses a database that lacks either cloud table (`CloudTablesMissing`, R855(b)(4)). A cloud run's manifest records its spec file under the optional key `spec_source`, its resolved path and whether it is other than the review's own (R855(b)(5)). The entry's acceptance test, `test_an_extractor_refuses_to_send_outside_an_open_run_of_an_enabled_arm`, and the other fail-first cases of `tests/test_u35_cloud_opt_in.py` were red on the parent and are green in the gate; its pins were green on both (`12an_U35B/b0_parent_acceptance.txt`, `12an_U35B/gate_u35b/`). Not taken: a refused spec override, so R71 stays held for the live review by the content of its one spec file; a constructor that judges the shape of a cloud table that is there (R858(e)); the experiment lock and the day's window for the cloud script (R855(e)); the codebook path of the cloud prompt, which is INT-i12-10's. Class and package unchanged. Counted until P1 closes (R607(d), R753(d)(ii)). |
 | INT-j12-34 | DOCX "Study" label is the first author's initials for PubMed-format names, and raises on an empty first author | 2 | P5 (the read-out's cell: "2 / P5 (the label alone could be 3 / P7)") R600: "every other "may weigh" alternative (rows 7, 9, 13, 16, 17(a), 23, 30, 31, 49) stands as the lead entered it; the owning package's Phase A may move the class." | R599; R600 | `12j_review_w2.md` row 49 (L13-C2; `engine/exporters/docx_export.py` · `export_evidence_docx`; evidence level: reproduced (the expression); code order (the path); re-derived by lead: Y code+rerun); `12j_review_w2/readers/L13.md` |
 | INT-j12-35 | `ptd.mkdir` sits between `open_run` and the `try`: a failure there leaves the manifest open | 3 | P7 | R599 | `12j_review_w2.md` row 51 (L08-C5; `import_extraction_entry.py::import_extraction_entry`; evidence level: code order; re-derived by lead: N); `12j_review_w2/readers/L08.md` |
 | INT-j12-36 | The import JSON is read twice: parsed from one read, pinned in `inputs` from another | 3 | P7 | R599 | `12j_review_w2.md` row 52 (L08-C6; `import_extraction_entry.py::_load_document` and `import_extraction_entry`; `import_screening_entry.py::import_screening_entry`; evidence level: conditional (the file changes between two reads); re-derived by lead: N); `12j_review_w2/readers/L08.md` |
@@ -948,6 +948,8 @@ Not rows, recorded here as ruled (R612(p): "Every other side finding takes the d
 *Dated 2026-12-11 (12am-CLOSE item 0, R851(b)):* U34 landed at `c653598`; INT-j12-32 (Class 2) CLOSED on it and counted until P1 closes (R514, R607(d), R851(b)). P1's fix units 39, done 39 (U01–U34, U37–U41); the total is the one the earlier dated lines carry, and U35 and U36 are not landed, so the total and the count of landed units no longer agree; what the total counts is reported at the 12am closeout for the wrap ruling. Rows 291 (95 / 59 / 137, 0 unclassed), measured on this plan by `recount_12ae_close.py`'s count, the method the 12al-CLOSE line names (run in a scratch clone, R673(b); it reads every section-L row after its table head, and exits 1 because its own expectation no longer holds); rows in 0, rows out 0.
 
 *Dated 2026-12-12 (12an-OPEN item 0, R853(c)):* a correction to the count the dated lines carry, with no landing: no unit and no row moves by this line. P1's fix units 40, done 38 (counted on one basis, every unit number but U13, the comparison rehearsal, which R612(m) set outside the count: the forty are U01–U12 and U14–U41; the thirty-eight landed are U01–U12, U14–U34 and U37–U41; U35 and U36 are not landed). The total the earlier dated lines carry, 39, left out U38, which was never added when it landed, while their "done" figures counted U13 and U38; the evidence is `12am_close/units_total_read.txt`. The earlier dated lines stand unedited. Rows 291 (95 / 59 / 137, 0 unclassed), as the 2026-12-11 line has them; rows in 0, rows out 0.
+
+*Dated 2026-12-15 (12an-CLOSE item 0, R859(b)):* U35 landed at `43c0fa3`; INT-j12-33 (Class 2, P1) CLOSED on it and counted until P1 closes. P1's fix units 40, done 39 (by R853(c)'s count, every unit number but U13: the thirty-nine landed are U01–U12, U14–U35 and U37–U41; U36 is not landed). Rows 291 (95 / 59 / 137, 0 unclassed), measured on this plan by `recount_12ae_close.py`'s count, the method the 12am-CLOSE line names (run in a scratch clone, R673(b); it reads every section-L row after its table head, and exits 1 because its own expectation no longer holds); rows in 0, rows out 0.
 
 **L (12w additions, R707).** *Opened 2026-10-25 (12w-CLOSE item 0) under R509, R707(e) and R708(b).* One row from INT-v12-1's Phase A read-out (`12w_V1A_q4_stopped.md`, `8659035`): `INT-w12-1` for its §Q3 census finding that a change made at a stage's call site after its shared builder returns is invisible to that stage's prompt hash, placed in its own table so that the 12v recount's bounds are unchanged. The text cell is R708's sentence (a), quoted unchanged (its line wrap joined); class and package are R707(e)'s; the evidence cell is R708(b)'s and R708(c)'s. Its fix is B's equality test extended to every hashed stage on the local run path, in U39 (R707(e)).
 
@@ -24939,3 +24941,400 @@ R855(g) — This ruling states no standing rule: the id list, the glosses file a
 | 2026-12-13 | R855(a) — The 12an-U35A final report is accepted as printed. Item 0 8d632cf (Block 252 by the tool; r854.txt and the brief file equal to the architect's copies; the plan +116 / −0; the rules files untouched), ledger 4f47afd. The read-out c3b5640 (the read-out, the census and the probe, each with its output; no job-read file, none being due), ledger adf8acc, no foreign rows. Row INT-j12-33 and the three parts of its note are true at HEAD on both transports. Its departures are accepted as reported: the three counts of tests measured by running the existing tests under an observer; and the script driven under the tracked review id with a scratch spec and a scratch database, which no check of this session shows to have touched live, and which is U36's row seen from the test bench. The count so far in 12an: no stop; no pause; no architect's error. R855(b) — The PI's ruling, in his words: "1 A 2 A 3 A 4 A5 A", the first option of each of the five decisions the architect put with the read-out's §7. U35's design: (1) [§7.1(a); §7.3(b); §7.2(a)] send refuses before anything else it does, on every call, unless the instance holds a run id whose row in run_manifests exists, is not closed, and names the instance's arm among its cloud arms. The run id is still set by the caller, as now. The refusal is one new class beside CloudArmNotEnabled, a RunRefused and so a run fault; its message says which of the conditions failed and that nothing was sent. A refused call makes no provider call, builds no payload, keeps no request hash, writes no run_calls row, and is not among the calls U33 counts. Nothing else of send changes. (2) [§7.2, its last paragraph] run_arm refuses before an extractor exists. The refusals of open_run that precede its first read of the connection, the six the read-out names, live once, in one function of engine/core/run_manifest.py that open_run calls where they stand, in their order, with their words; run_arm calls the same function before it constructs the extractor. open_run refuses exactly what it refuses now, in the same order. (3) [§7.4] --progress and --dry-run open the database read-only, run no DDL, and build no extractor class. A path that does not exist, and a database without the two cloud tables, each end in one line on stderr and exit status 2, with nothing created and nothing changed. The two queries each path needs have one body each, shared with the class's own methods. (4) [§7.5] The base constructor no longer calls init_cloud_tables, and opens its connection so that it cannot create a file. A database without the two cloud tables is refused by the constructor in words that name them and migration 014. init_cloud_tables itself is unchanged; migration 014 is its one caller under engine/. (5) [§7.6(b)] A cloud run's manifest records the spec file it ran on: one optional manifest key, written only when open_run is given it, as ollama_restarts is, holding the file's resolved path and whether it is other than the review's own spec file. run_arm gives it. Nothing is refused by it. A run that is not given it carries no such key. R855(c) — The entry's acceptance test, test_an_extractor_refuses_to_send_outside_an_open_run_of_an_enabled_arm, is written for both transports and is fail-first, with the cases the build brief lists, under the tracked review id as the read-out's §7.8 found it must be. One engine commit: the three files of the entry less engine/cloud/schema.py, which is not edited, and engine/core/run_manifest.py; its tests; the inventory; the pins unmoved. Tests the change reaches are rewritten under R725(b), every assertion kept: a test that reaches send without such a run is given one, opened as run_arm opens it; a fixture that relied on the constructor to create the cloud tables creates them itself. Two bounds, task-only, measured before any edit: more than 40 test functions of the first kind, or more than 8 fixtures or setup sites of the second, is a STOP with the list. INT-j12-33 gains a dated note at the item 0 that transcribes this ruling and closes, Class 2 unchanged, at the item 0 after the engine commit lands. R855(d) — R800(b) is amended, on the PI's words "amend R800(b)". Its sentence "Outside a run nothing is recorded, as today." is replaced, from the engine commit of U35, by: outside an open run that names the arm, no provider call is made, so there is nothing to record; send refuses before the call (R855(b)(1)). The rest of R800(b) stands. The test that pinned the old sentence, tests/test_u29_cloud_call_record.py's test_outside_a_run_nothing_is_recorded_and_the_exception_passes, is rewritten to assert the refusal, the fake not called and no row written, its docstring naming this clause. R800 is not a standing rule; no rules file changes. R855(e) — Not taken, and whose each is. A refusal in run() or in a constructor, a run handed to the constructor or opened by the class, a class that reads enabled_arms itself, a refused spec override: not taken. R71 stays held, for the live review, by the content of its one spec file; (b)(5) makes a departure from it readable afterwards and prevents none. The codebook path of the cloud prompt: INT-i12-10, U36's. The rebuild branch of init_cloud_tables and row C10, whose text at plan :238 is behind the record: C10's, a correction for the closeout to carry. The key read after the constructor's opens, and the connection a refusing transport constructor leaves open: with (b)(4) neither creates a file or runs DDL, and neither is changed. The telemetry row written beside the database, and its outcome token written before the store: no row names them, and none is written here; with (b)(1) no telemetry row is written for a refused call. That the cloud script takes no experiment lock and reads no clock against the day's window: the architect's search of the plan's rows found none that names it for this script; it is carried to the closeout as a candidate under R509, the PI's to class. The dead maybe_background call: the tools items. The stale lines of docs/architecture/ and of CLAUDE.md's cloud bullets: the HK-ARCH line's and the PI's. tests/test_cloud_extraction.py's fixture: B14's. R855(f) — Readings, no row. Finding 1, the form read-out read in outline and said after the work, is CC's. Finding 2, the check's text not pasted, and finding 3, five scratch files read as models where the brief named one, are readings. Finding 8, both provider key names set in the session's shell, is a reading the PI has: no value was read, and every test and probe of this lane runs with both names removed from its environment. The read-out's §9 stands as what was not established. From the engine commit of U35 the nightly runs on a new tree: until the closeout writes that tree's expected file, a nightly on it is read against the U35 gate's own counts and its collected ids. R855(g) — This ruling states no standing rule: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next: U35's build, the brief below. | PI, 2026-12-13, during session 12an, on architect recommendation, on the PI's words "1 A 2 A 3 A 4 A5 A" and "amend R800(b)" and the 12an-U35A final report (item 0 8d632cf; read-out c3b5640) |
 
 The decision log in this file ends at R855.
+
+**Block 254.** *Transcribed 2026-12-15 (item 0 of the 12an-CLOSE brief), in its own commit with Blocks 255 to 257, the INT-j12-33 closing note, the dated units line and the brief file it orders, in the R597(e) form:* ruling R856, made by PI on architect recommendation on 2026-12-13 UTC, during session 12an, on the 12an-U35B stop report (stopped at step 2a, after item 0 `7abb9208941d87e477dd6e5c9d7d1843166e6e86`; no edit, no test written, the tree clean). The 12an-U35B-R1 resume that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12an-R856] — the stop at step 2a is correct and its cause the
+  architect's: I3 counted two names where open_run's first refusals set three; R855(b)(2)
+  stands and the function carries the third, the list of cloud arms, made where it is made
+  now; three doc lines; readings; no standing rule; resume the build
+STATUS: PI ruling, 2026-12-13 UTC, session 12an, on architect recommendation, on the
+  12an-U35B stop report (stopped at step 2a, after item 0
+  7abb9208941d87e477dd6e5c9d7d1843166e6e86; no edit, no test written, the tree clean).
+  Transcribe at the next item 0 after this build's, by transcribe_ruling.py, in the block
+  after R855's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "Item 0 is committed and pushed.
+    The build has not started: no edit, no test written, 2b not run."; "Commit:
+    7abb9208941d87e477dd6e5c9d7d1843166e6e86, parent c3b5640…; three paths, +1,057 / −1.";
+    "Plan now: 0f45bdea08519f18958a77b7baff9ecdfd7913c737dc3b89bbbf4acd9518f943, 4,045,597
+    B, 24,941 lines; "ends at" 209 → 210; INT- rows 217 / 217."; "I2 — held."; "The six
+    refusals read nothing from conn and write nothing; conn is first read at :596, row =
+    conn.execute(."; "Three names set among them are used after :580, not two"; "cloud_arms
+    — :573 cloud_arms = list(cloud_arms) rebinds the Iterable[str] parameter to a list, and
+    the list is used at :582 (… for a in cloud_arms]) and :640 (cloud_list =
+    sorted(cloud_arms))."; "Every caller in the tree passes a list"; "Evidence-engine is at
+    7abb920, clean and level; claude-config at 60fbf0e, level."
+  READ (CC's): the item-0 section and its check, quoted whole; findings 1 to 6.
+  READ (the architect's clone at origin main 7abb9208941d87e477dd6e5c9d7d1843166e6e86):
+    12an_U35B/brief_12an_U35B.md and 12an_open/r855.txt equal to the architect's copies by
+    cmp; the plan's sha256
+    0f45bdea08519f18958a77b7baff9ecdfd7913c737dc3b89bbbf4acd9518f943, last line "The
+    decision log in this file ends at R855."; git diff --stat c653598 HEAD on engine tests
+    scripts analysis review_specs, empty; engine/core/run_manifest.py:562, "g = git or
+    git_state()"; :571, "engine_state = g.state_tags[0] if g.state_tags else None"; :573,
+    "cloud_arms = list(cloud_arms)", after the AmbiguousEngineState refusal and before
+    "enabled = set(spec.cloud.enabled_arms)"; :575, "not_enabled = [a for a in cloud_arms
+    if a not in enabled]"; :582, "stage_list = list(stages) + [f"{CLOUD_STAGE_PREFIX}{a}"
+    for a in cloud_arms]"; :640, "cloud_list = sorted(cloud_arms)".
+  INFERRED — BLOCKING (verified at the resume's R1, before any edit; false = STOP): between
+    open_run's first refusal and the end of its sixth, nothing but the six refusals and
+    the three names g, engine_state and the list bound to cloud_arms is needed by the
+    lines after them.
+
+R856(a) — The stop is correct, the first of 12an, and its cause is the architect's. The
+  brief's R5 and I3 said that two names set among open_run's first six refusals are used
+  after them; there are three, the third the list that :573 binds to cloud_arms. A
+  blocking item that reads false is a stop, whatever the brief's last sentence on
+  premises says, and it was right to stop with the tree clean. The count for 12an: one
+  stop; no pause; one architect's error.
+R856(b) — R855(b)(2) stands as ruled. The one function that holds open_run's first six
+  refusals carries three names, not two: it makes the list of the cloud arms where
+  open_run makes it now, after the AmbiguousEngineState refusal and before the enabled
+  test, and returns that list with g and engine_state; open_run binds the three from it
+  and uses the list at its two later places as now. So the order of every evaluation in
+  open_run is what it is at HEAD, for a caller that passes a one-shot iterable as for one
+  that passes a list. Where the 12an-U35B brief's 2d and I3 say "the two names", read
+  "the three names". Nothing else of the design or of the brief changes by this clause.
+R856(c) — Three lines the stop report marks false after R855(b) are made true in the engine
+  commit, each with the thing it describes and no further: send's docstring, which 2d
+  already orders rewritten; the comment above the constructor's call of init_cloud_tables,
+  which goes with the call; and the line of tests/test_u29_cloud_call_record.py's module
+  docstring that states what the rewritten test used to pin, reworded to the fact R855(d)
+  states and naming that clause. docs/architecture/pipeline.md's two command lines,
+  already false at HEAD, are the HK-ARCH line's. CLAUDE.md's sentence on the cloud
+  script's refusal stays true and says nothing of send: the PI's, named at the closeout.
+R856(d) — Readings, no row. Finding 3, the scratch files read as models, each named before
+  its use, is accepted as reported. Finding 5: the brief's R8 gave the helper's docstring
+  line for its def line, one line off; the architect's, and nothing rests on it. Finding
+  6: the brief's own line count was given to the PI beside the brief and not inside it;
+  that is the form. The item-0 check, made by replacement and quoted whole, is accepted
+  as run.
+R856(e) — The numbering. This ruling is R856 and is transcribed at the next item 0 after this
+  build's, with the row's close. The plan after this build still ends at R855. This
+  ruling states no standing rule.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-13 | R856(a) — The stop is correct, the first of 12an, and its cause is the architect's. The brief's R5 and I3 said that two names set among open_run's first six refusals are used after them; there are three, the third the list that :573 binds to cloud_arms. A blocking item that reads false is a stop, whatever the brief's last sentence on premises says, and it was right to stop with the tree clean. The count for 12an: one stop; no pause; one architect's error. R856(b) — R855(b)(2) stands as ruled. The one function that holds open_run's first six refusals carries three names, not two: it makes the list of the cloud arms where open_run makes it now, after the AmbiguousEngineState refusal and before the enabled test, and returns that list with g and engine_state; open_run binds the three from it and uses the list at its two later places as now. So the order of every evaluation in open_run is what it is at HEAD, for a caller that passes a one-shot iterable as for one that passes a list. Where the 12an-U35B brief's 2d and I3 say "the two names", read "the three names". Nothing else of the design or of the brief changes by this clause. R856(c) — Three lines the stop report marks false after R855(b) are made true in the engine commit, each with the thing it describes and no further: send's docstring, which 2d already orders rewritten; the comment above the constructor's call of init_cloud_tables, which goes with the call; and the line of tests/test_u29_cloud_call_record.py's module docstring that states what the rewritten test used to pin, reworded to the fact R855(d) states and naming that clause. docs/architecture/pipeline.md's two command lines, already false at HEAD, are the HK-ARCH line's. CLAUDE.md's sentence on the cloud script's refusal stays true and says nothing of send: the PI's, named at the closeout. R856(d) — Readings, no row. Finding 3, the scratch files read as models, each named before its use, is accepted as reported. Finding 5: the brief's R8 gave the helper's docstring line for its def line, one line off; the architect's, and nothing rests on it. Finding 6: the brief's own line count was given to the PI beside the brief and not inside it; that is the form. The item-0 check, made by replacement and quoted whole, is accepted as run. R856(e) — The numbering. This ruling is R856 and is transcribed at the next item 0 after this build's, with the row's close. The plan after this build still ends at R855. This ruling states no standing rule. | PI, 2026-12-13, during session 12an, on architect recommendation, on the 12an-U35B stop report (stopped at step 2a, after item 0 7abb920; no edit, no test written, the tree clean) |
+
+The decision log in this file ends at R856.
+
+**Block 255.** *Transcribed 2026-12-15 (item 0 of the 12an-CLOSE brief), in its own commit with Blocks 254, 256 and 257, the INT-j12-33 closing note, the dated units line and the brief file it orders, in the R597(e) form:* ruling R857, made by PI on architect recommendation on 2026-12-14 UTC, during session 12an, on the 12an-U35B-R1 stop report (stopped at R1, on `7abb9208941d87e477dd6e5c9d7d1843166e6e86`; no edit, 2b not run, the tree clean). The 12an-U35B-R2 resume that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12an-R857] — the stop at the resume's R1 is correct; a fourth name,
+  ollama_host, bound by the first refusal's own import and read at the manifest; R856(b)
+  corrected: three values are returned and open_run keeps its own import of the fourth;
+  the names are now computed, not counted; the jobs of 2026-12-13 and 2026-12-14 read;
+  readings; no standing rule; resume the build
+STATUS: PI ruling, 2026-12-14 UTC, session 12an, on architect recommendation, on the
+  12an-U35B-R1 stop report (stopped at R1, on 7abb9208941d87e477dd6e5c9d7d1843166e6e86;
+  no edit, 2b not run, the tree clean). Transcribe at the next item 0 after this build's,
+  by transcribe_ruling.py, in the block after R856's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "R1's expectation fails: the
+    six-refusal stretch of open_run binds four names a later line reads, not three. The
+    fourth is ollama_host, and it is my miss, since my 2a reading and stop report said
+    three. Nothing in the tree was edited; 2b was not run."; "Read at 17:17:47 UTC, Monday
+    2026-12-14, outside the window."; "sha256
+    9ae6c0110e698b580e99a5e5414e5c938f8ef4ecc4b67a85bc995fcf1ab49af4, 11,012 B, 152 lines";
+    "Nightlies, both days: match line for line against
+    12am_close/expected_nightly_20261211.md."; "Each ran on 7abb920, whose engine tree
+    equals c653598's. Wall times 1064.95 s and 1057.25 s."; "Health, 2026-12-13 (sweep
+    day): "Mode: full (Sunday (UTC) full sweep)", 20 models tested, 20 OK, 20 loads, no
+    non-200 request."; "Reading: the kernel logged two NV_ERR_NO_MEMORY lines at
+    2026-12-13T07:03:15, where the 2026-12-06 sweep logged one. This boot now holds three;
+    host_state_close.txt records one."; "No model load since 2026-12-12 19:19 UTC outside
+    the Sunday sweep."; "ollama_host is bound only by the function-local import at :529,
+    the first refusal's own import line. run_manifest.py has no module-level binding of
+    it."; "If that import moves into the new function with the refusal, :650 raises
+    NameError at every run open."; "Evidence-engine is at 7abb920, clean and level;
+    claude-config at 60fbf0e, level."
+  READ (CC's): the R0 table; R1's two lists of lines, computed by syntax tree and kept as
+    R1_names.txt; findings 1 to 4.
+  READ (the architect's clone at origin main 7abb9208941d87e477dd6e5c9d7d1843166e6e86,
+    computed by syntax tree over engine/core/run_manifest.py's open_run, its top-level
+    statements from line 529 to line 580 against those after line 580, a comprehension's
+    own targets left out): the stretch binds eleven names — is_loopback_host and
+    ollama_host (:529), is_local_service_host (:540), declared, where, said, g,
+    engine_state, cloud_arms, enabled and not_enabled; four of them are read by a
+    statement after :580 — ollama_host (:650), g (:645, :680), engine_state (:646, :680)
+    and cloud_arms (:582, :640) — and none of the four is bound again after :580; the
+    stretch reads the parameters spec, codebook, git and cloud_arms and no other name
+    that is not a module global or a builtin; open_run's body binds nothing before :529;
+    :529 reads "from engine.utils.ollama_client import is_loopback_host, ollama_host",
+    :540 "from engine.utils.ollama_client import is_local_service_host", and :650
+    ""ollama_host": ollama_host(),"; the module's own top-level imports hold no line that
+    names engine.utils.ollama_client.
+  INFERRED: none that a clause below rests on. The resume's R1 re-runs CC's instrument on
+    the file after the edit, as a check and not as a premise.
+
+R857(a) — The stop is correct, the second of 12an. R856's blocking item said three names and
+  there are four: the fourth, ollama_host, is bound by the import line that stands above
+  the first refusal and is called again where the manifest is built. Its cause is a count
+  made by eye at step 2a and carried into R856 by the architect, who read the lines the
+  report named and not the whole function; the blocking item caught it before an edit.
+  The count for 12an: two stops; no pause; two architect's errors.
+R857(b) — R855(b)(2) stands as ruled, and R856(b) is corrected in one respect. The function
+  that holds open_run's first six refusals takes the spec, the codebook, the cloud arms
+  and the optional GitState, keeps the two import lines of the refusals inside itself as
+  function-local imports, and returns three values: g, engine_state and the list of the
+  cloud arms, each made where it is made now. open_run keeps a function-local import of
+  ollama_host, alone, at the place where the first refusal's import stands now, above its
+  call of the function, and calls ollama_host() where the manifest is built exactly as
+  now. No import of engine.utils.ollama_client is added at the module's top level. No
+  value is computed earlier or later than it is at HEAD, and a test that replaces
+  ollama_host or either host test in engine.utils.ollama_client meets the same lookups it
+  meets now. Where the 12an-U35B brief and its first resume say "the two names" or "the
+  three names", read: the three values the function returns, and the one name open_run
+  imports for itself.
+R857(c) — From here the names are computed. The claim the build rests on is not a count but
+  this: after the edit, every name that open_run or the new function reads is bound in
+  it, is one of its parameters, or is a module global or a builtin. The resume's R1
+  computes that on the edited file with the instrument that found the fourth name, and
+  the run of every test file that names open_run stands behind it.
+R857(d) — The jobs of 2026-12-13 and 2026-12-14 are accepted as read: both nightlies match
+  on a tree equal to c653598's, ids 0 / 0; the Sunday sweep tested twenty models with no
+  failure; the Monday check was a light check. The two new NV_ERR_NO_MEMORY lines fall
+  inside the sweep's window and are a reading for dgx-infra: three this boot, where the
+  12am closeout's host file records one, which the 12an closeout's host file corrects.
+  Their files are committed at the build's step 3 as its brief states.
+R857(e) — Readings, no row. Finding 3, a reader's pattern that matched a test id and was
+  corrected, with the first outputs kept, and finding 4, a fingerprint command re-run on
+  the right path, are CC's. The first resume file stands in scratch at the hash the
+  report gives and is committed at step 3 with the second.
+R857(f) — The numbering. This ruling is R857 and is transcribed, after R856, at the next item
+  0 after this build's. The plan after this build still ends at R855. This ruling states
+  no standing rule.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-14 | R857(a) — The stop is correct, the second of 12an. R856's blocking item said three names and there are four: the fourth, ollama_host, is bound by the import line that stands above the first refusal and is called again where the manifest is built. Its cause is a count made by eye at step 2a and carried into R856 by the architect, who read the lines the report named and not the whole function; the blocking item caught it before an edit. The count for 12an: two stops; no pause; two architect's errors. R857(b) — R855(b)(2) stands as ruled, and R856(b) is corrected in one respect. The function that holds open_run's first six refusals takes the spec, the codebook, the cloud arms and the optional GitState, keeps the two import lines of the refusals inside itself as function-local imports, and returns three values: g, engine_state and the list of the cloud arms, each made where it is made now. open_run keeps a function-local import of ollama_host, alone, at the place where the first refusal's import stands now, above its call of the function, and calls ollama_host() where the manifest is built exactly as now. No import of engine.utils.ollama_client is added at the module's top level. No value is computed earlier or later than it is at HEAD, and a test that replaces ollama_host or either host test in engine.utils.ollama_client meets the same lookups it meets now. Where the 12an-U35B brief and its first resume say "the two names" or "the three names", read: the three values the function returns, and the one name open_run imports for itself. R857(c) — From here the names are computed. The claim the build rests on is not a count but this: after the edit, every name that open_run or the new function reads is bound in it, is one of its parameters, or is a module global or a builtin. The resume's R1 computes that on the edited file with the instrument that found the fourth name, and the run of every test file that names open_run stands behind it. R857(d) — The jobs of 2026-12-13 and 2026-12-14 are accepted as read: both nightlies match on a tree equal to c653598's, ids 0 / 0; the Sunday sweep tested twenty models with no failure; the Monday check was a light check. The two new NV_ERR_NO_MEMORY lines fall inside the sweep's window and are a reading for dgx-infra: three this boot, where the 12am closeout's host file records one, which the 12an closeout's host file corrects. Their files are committed at the build's step 3 as its brief states. R857(e) — Readings, no row. Finding 3, a reader's pattern that matched a test id and was corrected, with the first outputs kept, and finding 4, a fingerprint command re-run on the right path, are CC's. The first resume file stands in scratch at the hash the report gives and is committed at step 3 with the second. R857(f) — The numbering. This ruling is R857 and is transcribed, after R856, at the next item 0 after this build's. The plan after this build still ends at R855. This ruling states no standing rule. | PI, 2026-12-14, during session 12an, on architect recommendation, on the 12an-U35B-R1 stop report (stopped at R1, on 7abb920; no edit, 2b not run, the tree clean) |
+
+The decision log in this file ends at R857.
+
+**Block 256.** *Transcribed 2026-12-15 (item 0 of the 12an-CLOSE brief), in its own commit with Blocks 254, 255 and 257, the INT-j12-33 closing note, the dated units line and the brief file it orders, in the R597(e) form:* ruling R858, made by PI on architect recommendation on 2026-12-14 UTC, during session 12an, on the 12an-U35B-R2 stop report (stopped before the engine commit; the edit saved as a patch in scratch; the tree at `7abb9208941d87e477dd6e5c9d7d1843166e6e86`, clean). The 12an-U35B-R3 resume that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12an-R858] — the stop before the engine commit is correct; the edit
+  as written is accepted to go on; the two reds that fit both lists are coupled tests of
+  R855's own design and are rewritten; four points settled; an older-shape cloud table is
+  not taken into this unit; readings; no standing rule; resume the build
+STATUS: PI ruling, 2026-12-14 UTC, session 12an, on architect recommendation, on the
+  12an-U35B-R2 stop report (stopped before the engine commit; the edit saved as a patch in
+  scratch; the tree at 7abb9208941d87e477dd6e5c9d7d1843166e6e86, clean). Transcribe at the
+  next item 0 after this build's, by transcribe_ruling.py, in the block after R857's, not
+  now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the stop report, quoted; wrapped lines joined): "The edit is written and the new
+    acceptance file is 60/60 green on it. Two existing tests then went red that (c)'s three
+    kinds do not cover and (r)'s list does. The work is saved as a patch in scratch and the
+    tree is back at 7abb920, clean."; "(m1) 20 test functions against the bound 40. Sixteen
+    enter send with run_id None"; "(m2) 0 against the bound 8."; "On the parent 17 passed
+    and 43 failed. The 17 are exactly the pins (cases 5, 7, 9, 12, 14, 15, 16); no non-pin
+    case was green."; "HEAD's lines 527–580 are byte-equal to the function's body (sha256
+    29c9897e… both sides); all six raise statements are byte-equal and in the same order.";
+    "In both functions "read, NONE OF THESE" is []."; "After the edit, the 26 files gave 28
+    failed / 521 passed; the 33 other files that hold open_run or that the census lists
+    gave 1 failed / 593 passed."; "It pins that run_arm built its extractor and closed it
+    when open_run refused the codebook. Under R855(b)(2) the extractor is never built, so
+    events is []."; "The file holds a closed list of every RunRefused subclass ("no
+    RunRefused member exists that this file does not exercise"). 2d orders a new one.";
+    "Such a store now fails at its first INSERT with sqlite3.OperationalError (a run fault)
+    instead of being upgraded on construction. Live has the current shape.";
+    "wip_2d/u35_wip_engine.patch — 564 lines, sha256 9954182f…; checked to re-apply cleanly
+    to HEAD"; "wip_2d/test_u35_cloud_opt_in.py — sha256 3ba11807…".
+  READ (CC's): the table of names; the table of reds; "Other points" 1 to 5. The patch and
+    the new test file lie in scratch and the architect has not read them; what they hold
+    is known only from the report.
+  READ (the architect's clone at origin main 7abb9208941d87e477dd6e5c9d7d1843166e6e86):
+    tests/test_codebook_review_at_open.py:158, "assert events == ["close"]" with its
+    comment "# never ran: nothing was sent", in a test whose stand-in extractor appends
+    "close" from its close(); tests/test_run_fault_predicate.py:73, "# every RunRefused
+    member, by name, so a new one without a case fails here", :79, the line of
+    rm.OllamaHostNotLoopback with its comment "# U18, R721(c)", :87–88, each member built
+    as c("refused") into the file's FAULTS parameters, and :146, "assert
+    subclasses(rm.RunRefused) == RUN_REFUSED_MEMBERS";
+    tests/test_u30_cloud_interrupt.py:197, "base = cli.CloudExtractorBase(str(db_path),
+    str(spec_path))"; scripts/run_cloud_extraction.py:59, "def _cloud_arm_names(spec,
+    db_path: str) -> list[str]:", called at :75 and nowhere else under engine/, scripts/
+    or tests/; tests/test_cloud_extraction.py:47–50, the fixture test_db, which copies a
+    backup database; engine/cloud/schema.py, whose schema text declares codebook_hash and
+    codebook_sha256 on cloud_extractions and whose init_cloud_tables adds them to a table
+    that lacks them.
+  INFERRED — BLOCKING (verified at the resume's R0, before anything is applied; false =
+    STOP): the patch and the new test file in scratch are at the sha256 values the report
+    gives, and the patch applies to HEAD with no reject.
+
+R858(a) — The stop is correct, the third of 12an, and it is the stop the brief ordered: a
+  red that fits both the coupled list and the regression list is not classed by CC. No
+  fault of CC's and no error of the architect's is counted for it; the brief's regression
+  list was written without the two tests read, which the READ above now holds. I4 held
+  (sixteen functions and no fixture measured; the four more of (m1) an artifact of the
+  observer, as reported), and E1 held. The count for 12an: three stops; no pause; two
+  architect's errors.
+R858(b) — The edit as the report describes it is accepted to go on, with its names:
+  CloudSendOutsideRun, check_cloud_send, opening_refusals, spec_source, CloudTablesMissing,
+  pending_papers and arm_progress. send's three tests of the run id are gone with the
+  check that makes them unreachable. The read paths return nothing on success, as now,
+  and 2 on a refusal, and main returns that value.
+R858(c) — The two reds are coupled tests of R855's own design and are rewritten, each in the
+  one place named and no further. Red A: in tests/test_codebook_review_at_open.py's
+  test_run_cloud_extractions_run_arm_refuses_before_any_row_or_send, the assertion on the
+  stand-in's events becomes that the list is empty, its comment saying that run_arm
+  refuses before an extractor exists and naming R855(b)(2); the test's other assertions
+  stand. Red B: in tests/test_run_fault_predicate.py, the new refusal class joins
+  RUN_REFUSED_MEMBERS on a line of its own in the form of the U18 and U19 lines, naming
+  U35 and R855(b)(1); nothing else of that file changes. It must be constructible from
+  one message string, as every member there is.
+R858(d) — The four points. (1) The fixture test_db of tests/test_cloud_extraction.py gains
+  one call of init_cloud_tables on its copy, with a comment that the backup's cloud
+  tables are in an older shape and that the constructor no longer changes them (R855(b)(4));
+  nothing else of the fixture changes; (m2) is then one site. (2) The helper _pending of
+  tests/test_u30_cloud_interrupt.py builds the base class from engine.cloud.base, its own
+  import; the script holds no import it does not use. (3) No function of the script is
+  left uncalled: _cloud_arm_names keeps its name, takes the open read-only connection in
+  place of the path, and is the one place its query lives, called by the read path that
+  needs it; the small helper that opens the read-only connection for the two read paths
+  stands. (5) is (b)'s last sentence.
+R858(e) — Point 4 is not taken into this unit. R855(b)(4) stands as ruled: the constructor
+  refuses a database that lacks either cloud table, and does not judge the shape of a
+  table that is there. A database whose cloud tables are in an older shape therefore
+  fails, inside a recorded run of an enabled arm, at the first store after one provider
+  call, as a run fault, where before U35 the constructor altered it outside any
+  migration. Live has the current shape, and a database fresh from the migrations has it.
+  The case is carried to the closeout beside row C10 as a candidate under R509, the PI's
+  to class: a constructor that also refuses a cloud table lacking a column the schema
+  text declares, with what would bring such a database to the current shape.
+R858(f) — The gate's counts. E3 of the 12an-U35B brief reads: collected 3,743 + N + K,
+  selected 3,726 + N + K, passed 3,725 + N + K, where N is the new file's collected ids
+  and K the ids that the new member adds to tests/test_run_fault_predicate.py's
+  parameters, each read from the collection; no existing id is removed or renamed.
+R858(g) — The numbering. This ruling is R858 and is transcribed, after R856 and R857, at the
+  next item 0 after this build's. The plan after this build still ends at R855. This
+  ruling states no standing rule.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-14 | R858(a) — The stop is correct, the third of 12an, and it is the stop the brief ordered: a red that fits both the coupled list and the regression list is not classed by CC. No fault of CC's and no error of the architect's is counted for it; the brief's regression list was written without the two tests read, which the READ above now holds. I4 held (sixteen functions and no fixture measured; the four more of (m1) an artifact of the observer, as reported), and E1 held. The count for 12an: three stops; no pause; two architect's errors. R858(b) — The edit as the report describes it is accepted to go on, with its names: CloudSendOutsideRun, check_cloud_send, opening_refusals, spec_source, CloudTablesMissing, pending_papers and arm_progress. send's three tests of the run id are gone with the check that makes them unreachable. The read paths return nothing on success, as now, and 2 on a refusal, and main returns that value. R858(c) — The two reds are coupled tests of R855's own design and are rewritten, each in the one place named and no further. Red A: in tests/test_codebook_review_at_open.py's test_run_cloud_extractions_run_arm_refuses_before_any_row_or_send, the assertion on the stand-in's events becomes that the list is empty, its comment saying that run_arm refuses before an extractor exists and naming R855(b)(2); the test's other assertions stand. Red B: in tests/test_run_fault_predicate.py, the new refusal class joins RUN_REFUSED_MEMBERS on a line of its own in the form of the U18 and U19 lines, naming U35 and R855(b)(1); nothing else of that file changes. It must be constructible from one message string, as every member there is. R858(d) — The four points. (1) The fixture test_db of tests/test_cloud_extraction.py gains one call of init_cloud_tables on its copy, with a comment that the backup's cloud tables are in an older shape and that the constructor no longer changes them (R855(b)(4)); nothing else of the fixture changes; (m2) is then one site. (2) The helper _pending of tests/test_u30_cloud_interrupt.py builds the base class from engine.cloud.base, its own import; the script holds no import it does not use. (3) No function of the script is left uncalled: _cloud_arm_names keeps its name, takes the open read-only connection in place of the path, and is the one place its query lives, called by the read path that needs it; the small helper that opens the read-only connection for the two read paths stands. (5) is (b)'s last sentence. R858(e) — Point 4 is not taken into this unit. R855(b)(4) stands as ruled: the constructor refuses a database that lacks either cloud table, and does not judge the shape of a table that is there. A database whose cloud tables are in an older shape therefore fails, inside a recorded run of an enabled arm, at the first store after one provider call, as a run fault, where before U35 the constructor altered it outside any migration. Live has the current shape, and a database fresh from the migrations has it. The case is carried to the closeout beside row C10 as a candidate under R509, the PI's to class: a constructor that also refuses a cloud table lacking a column the schema text declares, with what would bring such a database to the current shape. R858(f) — The gate's counts. E3 of the 12an-U35B brief reads: collected 3,743 + N + K, selected 3,726 + N + K, passed 3,725 + N + K, where N is the new file's collected ids and K the ids that the new member adds to tests/test_run_fault_predicate.py's parameters, each read from the collection; no existing id is removed or renamed. R858(g) — The numbering. This ruling is R858 and is transcribed, after R856 and R857, at the next item 0 after this build's. The plan after this build still ends at R855. This ruling states no standing rule. | PI, 2026-12-14, during session 12an, on architect recommendation, on the 12an-U35B-R2 stop report (stopped before the engine commit; the edit saved as a patch in scratch; the tree at 7abb920, clean) |
+
+The decision log in this file ends at R858.
+
+**Block 257.** *Transcribed 2026-12-15 (item 0 of the 12an-CLOSE brief), in its own commit with Blocks 254 to 256, the INT-j12-33 closing note, the dated units line and the brief file it orders, in the R597(e) form:* ruling R859, made by PI on architect recommendation on 2026-12-15 UTC, during session 12an, on the PI's words "close 12an now, and open 12ao for U36" and the 12an-U35B final report (item 0 `7abb9208941d87e477dd6e5c9d7d1843166e6e86`; engine `43c0fa356f40d366baade26046c59b03f70b52ed`; evidence `5ba9e742e214e9ae95048b2b8b29c1ff5efbc354`). The 12an-CLOSE brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12an-R859] — 12an-U35B accepted; U35 landed; INT-j12-33 closes at
+  this item 0; the PI's words: "close 12an now, and open 12ao for U36"; the gate green and
+  its 1114.38 s a clean member of the series; two fakes changed with their tests accepted;
+  the gate's counts; readings; no standing rule; the session closes after this closeout
+STATUS: PI ruling, 2026-12-15 UTC, session 12an, on architect recommendation, on the PI's
+  words "close 12an now, and open 12ao for U36" and the 12an-U35B final report (item 0
+  7abb9208941d87e477dd6e5c9d7d1843166e6e86; engine
+  43c0fa356f40d366baade26046c59b03f70b52ed; evidence
+  5ba9e742e214e9ae95048b2b8b29c1ff5efbc354). Transcribe at item 0 of the 12an-CLOSE brief
+  below, by transcribe_ruling.py, in the block after R858's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12an-U35B final report, quoted; wrapped lines joined): "Engine commit
+    43c0fa3, gate green on it, evidence commit 5ba9e74."; "Engine commit:
+    43c0fa356f40d366baade26046c59b03f70b52ed, parent
+    7abb9208941d87e477dd6e5c9d7d1843166e6e86; 13 files, +1,129 / −155; its tree check
+    passed in one chain with the commit, output equal to the dry run's."; "The six
+    refusals: order equal, each raise statement byte-equal, HEAD's lines 527–580 byte-equal
+    to the function's 504–557 (29c9897e… both sides), none left in open_run."; "Pins:
+    pin_tuples_u35b.json byte-identical to 12am_close/pin_tuples_close.json (aea19354…).";
+    "Selected runs, all green: new file 60; the 26 files 549; the 33 others 596.
+    tests/test_cloud_extraction.py ran (36 passed, none skipped)."; "N = 60, K = 2, each
+    read from the collection. E3 then expects 3,805 / 3,788 / 3,787; the gate read 3,806 /
+    3,789 / 3,788 (finding 2)."; "Counts: collected 3,806 / 17 deselected / 3,789 selected;
+    3,788 passed, 1 xfailed, 2 warnings; exit 0."; "Wall 1114.38 s, inside 918–1121 s. No
+    phase slower than the reference by more than 10 s."; "Hold: not needed. The one job
+    beside the gate, before and after, was surgical-cv's uvicorn service (pid 1261861), the
+    host's usual state."; "Journal window: seven read-only requests (the launcher's own
+    reads), no model load."; "Nineteen files, none held out.";
+    "5ba9e742e214e9ae95048b2b8b29c1ff5efbc354, parent 43c0fa3; 46 new files, +18,751; its
+    check passed in one chain; nothing held out."; "Ledger: 33e4cea (the engine row) and
+    c3a3611 (the evidence row), each PROJECT_LEDGER.md only, pushed, level."; "Without them
+    four of the sixteen functions fail"; "Every assertion is kept. I did not stop for
+    these."
+  READ (CC's): R2's six changes; the diffs of the three engine files, whole; the table of
+    the new file's cases; findings 1 to 8.
+  READ (the architect's clone at origin main 5ba9e742e214e9ae95048b2b8b29c1ff5efbc354): the
+    three hashes in STATUS in a straight chain; the three resume files of 12an_U35B/ equal
+    to the architect's copies by cmp; git diff --stat 7abb920 43c0fa3, "13 files changed,
+    1129 insertions(+), 155 deletions(-)", its paths the three engine files, two inventory
+    files and eight test files; engine/cloud/schema.py and both transports at the sha256
+    values the build brief gave; tests/test_u35_cloud_opt_in.py, sha256
+    3ba1180704b1395b5317fc721e26763266b21a5366f457d6bb35e6f47a9ded6e, read by its test
+    functions and its fixture, which fails a test on a real client constructed, an httpx
+    send, a socket connect or a provider key name in the environment;
+    12an_U35B/gate_u35b/gate_wall.txt, "wall: 1114.383273863 s"; its gate.log, "3788
+    passed, 17 deselected, 1 xfailed, 2 warnings in 1111.71s"; its
+    host_snapshot_before_gate.txt, naming one concurrent job, the uvicorn process the
+    12an open's gate also named; its collected_ids.txt, 3,789 lines; git diff --stat
+    43c0fa3 HEAD on engine tests scripts analysis review_specs, empty; the plan's last
+    line "The decision log in this file ends at R855."
+  INFERRED: none that a clause below rests on.
+
+R859(a) — The 12an-U35B final report is accepted as printed, with its three resumes. U35 is
+  landed at 43c0fa3: a cloud extractor sends only inside an open run that names its arm;
+  run_arm refuses, by open_run's own first refusals, before an extractor exists; the two
+  read paths of the cloud script read only; the constructor creates no table and no file;
+  a cloud run's manifest records its spec file. The names are as R858(b) has them. P1 has
+  forty fix units by R853(c)'s count and thirty-nine have landed; U36 has not.
+R859(b) — INT-j12-33 closes at this item 0, on 43c0fa3, Class 2 and its package unchanged,
+  and is counted until P1 closes. Its acceptance test and the other fail-first cases of
+  tests/test_u35_cloud_opt_in.py were red on the parent and are green in the gate; its
+  pins were green on both.
+R859(c) — The gate is accepted as green on 43c0fa3: 3,788 passed, 1 xfailed, 17 deselected,
+  on 3,806 collected and 3,789 selected, no model load, launched as a unit, nineteen
+  files. Its counts are one above R858(f)'s, and three ids of the reference are gone and
+  four are new beside the sixty-two expected: all seven are parameters of one test that
+  follows the cloud script's imports, which the edit changed. That is accepted as read;
+  R858(f)'s "no existing id is removed" did not hold for that one test, an expectation
+  the architect wrote without reading it, and no error is counted for an expectation.
+  Its wall time, 1114.38 s, is inside 918–1121 s (R853(b)) and enters the series as a
+  standard gate with nothing beside it, on the same reading as R854(b): no hold, and one
+  job in its snapshots, the uvicorn service. It is the first gate on a tree with
+  sixty-three more tests. The series on this host state is now nine.
+R859(d) — Finding 1 is accepted: the two fakes changed beside the sixteen rewrites, a
+  response fake given the field a recorded call reads and a scratch database given the
+  paper a call record points at, are part of giving those tests a run, every assertion
+  kept. Finding 3, a negative control of CC's own making in place of one that would open
+  a held file, is accepted and is the right reading of the brief. Finding 4, the new
+  file not pasted, and findings 5 and 6 are readings. Finding 7: the docs lines made true
+  are as R856(c) ordered; docs/architecture/pipeline.md's two command lines stay the
+  HK-ARCH line's; CLAUDE.md's cloud bullets, true and silent on send's refusal, on
+  spec_source and on the read paths' exit status, are the PI's.
+R859(e) — Carried by the closeout, no row written or edited for any of them: the two
+  candidates under R509 for the PI to class, a cloud table in an older shape (R858(e))
+  and the cloud script's want of the experiment lock and of a check against the day's
+  window (R855(e)); row C10's text behind the committed record (R855(e)), as a reading;
+  U36's Phase A; and what the 12am closure carried that 12an did not touch.
+R859(f) — From 43c0fa3 the nightly runs on a new tree. The closeout writes that tree's
+  expected file from the U35B gate, and every nightly on a tree equal to 43c0fa3's is
+  read against it; one that ran on that tree before the file exists is read against the
+  gate's own counts and ids (R855(f)).
+R859(g) — The count for session 12an: one fix unit landed, U35; one Phase A read-out and one
+  design ruling; two gates; three stops (R856(a), R857(a), R858(a)); no pause; two
+  architect's errors (R856(a), R857(a)); no standing rule stated. The id list, the
+  glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes this
+  ruling, asserted by content.
+R859(h) — On the PI's words, session 12an closes after this closeout: the brief below, then
+  the wrap ruling, which sets the band for 12ao. Next: session 12ao, fresh, its open and
+  then U36's Phase A.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-15 | R859(a) — The 12an-U35B final report is accepted as printed, with its three resumes. U35 is landed at 43c0fa3: a cloud extractor sends only inside an open run that names its arm; run_arm refuses, by open_run's own first refusals, before an extractor exists; the two read paths of the cloud script read only; the constructor creates no table and no file; a cloud run's manifest records its spec file. The names are as R858(b) has them. P1 has forty fix units by R853(c)'s count and thirty-nine have landed; U36 has not. R859(b) — INT-j12-33 closes at this item 0, on 43c0fa3, Class 2 and its package unchanged, and is counted until P1 closes. Its acceptance test and the other fail-first cases of tests/test_u35_cloud_opt_in.py were red on the parent and are green in the gate; its pins were green on both. R859(c) — The gate is accepted as green on 43c0fa3: 3,788 passed, 1 xfailed, 17 deselected, on 3,806 collected and 3,789 selected, no model load, launched as a unit, nineteen files. Its counts are one above R858(f)'s, and three ids of the reference are gone and four are new beside the sixty-two expected: all seven are parameters of one test that follows the cloud script's imports, which the edit changed. That is accepted as read; R858(f)'s "no existing id is removed" did not hold for that one test, an expectation the architect wrote without reading it, and no error is counted for an expectation. Its wall time, 1114.38 s, is inside 918–1121 s (R853(b)) and enters the series as a standard gate with nothing beside it, on the same reading as R854(b): no hold, and one job in its snapshots, the uvicorn service. It is the first gate on a tree with sixty-three more tests. The series on this host state is now nine. R859(d) — Finding 1 is accepted: the two fakes changed beside the sixteen rewrites, a response fake given the field a recorded call reads and a scratch database given the paper a call record points at, are part of giving those tests a run, every assertion kept. Finding 3, a negative control of CC's own making in place of one that would open a held file, is accepted and is the right reading of the brief. Finding 4, the new file not pasted, and findings 5 and 6 are readings. Finding 7: the docs lines made true are as R856(c) ordered; docs/architecture/pipeline.md's two command lines stay the HK-ARCH line's; CLAUDE.md's cloud bullets, true and silent on send's refusal, on spec_source and on the read paths' exit status, are the PI's. R859(e) — Carried by the closeout, no row written or edited for any of them: the two candidates under R509 for the PI to class, a cloud table in an older shape (R858(e)) and the cloud script's want of the experiment lock and of a check against the day's window (R855(e)); row C10's text behind the committed record (R855(e)), as a reading; U36's Phase A; and what the 12am closure carried that 12an did not touch. R859(f) — From 43c0fa3 the nightly runs on a new tree. The closeout writes that tree's expected file from the U35B gate, and every nightly on a tree equal to 43c0fa3's is read against it; one that ran on that tree before the file exists is read against the gate's own counts and ids (R855(f)). R859(g) — The count for session 12an: one fix unit landed, U35; one Phase A read-out and one design ruling; two gates; three stops (R856(a), R857(a), R858(a)); no pause; two architect's errors (R856(a), R857(a)); no standing rule stated. The id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes this ruling, asserted by content. R859(h) — On the PI's words, session 12an closes after this closeout: the brief below, then the wrap ruling, which sets the band for 12ao. Next: session 12ao, fresh, its open and then U36's Phase A. | PI, 2026-12-15, during session 12an, on architect recommendation, on the PI's words "close 12an now, and open 12ao for U36" and the 12an-U35B final report (item 0 7abb920; engine 43c0fa3; evidence 5ba9e74) |
+
+The decision log in this file ends at R859.

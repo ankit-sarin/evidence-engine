@@ -1,0 +1,100 @@
+RULING [evidence-engine 12an-R859] — 12an-U35B accepted; U35 landed; INT-j12-33 closes at
+  this item 0; the PI's words: "close 12an now, and open 12ao for U36"; the gate green and
+  its 1114.38 s a clean member of the series; two fakes changed with their tests accepted;
+  the gate's counts; readings; no standing rule; the session closes after this closeout
+STATUS: PI ruling, 2026-12-15 UTC, session 12an, on architect recommendation, on the PI's
+  words "close 12an now, and open 12ao for U36" and the 12an-U35B final report (item 0
+  7abb9208941d87e477dd6e5c9d7d1843166e6e86; engine
+  43c0fa356f40d366baade26046c59b03f70b52ed; evidence
+  5ba9e742e214e9ae95048b2b8b29c1ff5efbc354). Transcribe at item 0 of the 12an-CLOSE brief
+  below, by transcribe_ruling.py, in the block after R858's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12an-U35B final report, quoted; wrapped lines joined): "Engine commit
+    43c0fa3, gate green on it, evidence commit 5ba9e74."; "Engine commit:
+    43c0fa356f40d366baade26046c59b03f70b52ed, parent
+    7abb9208941d87e477dd6e5c9d7d1843166e6e86; 13 files, +1,129 / −155; its tree check
+    passed in one chain with the commit, output equal to the dry run's."; "The six
+    refusals: order equal, each raise statement byte-equal, HEAD's lines 527–580 byte-equal
+    to the function's 504–557 (29c9897e… both sides), none left in open_run."; "Pins:
+    pin_tuples_u35b.json byte-identical to 12am_close/pin_tuples_close.json (aea19354…).";
+    "Selected runs, all green: new file 60; the 26 files 549; the 33 others 596.
+    tests/test_cloud_extraction.py ran (36 passed, none skipped)."; "N = 60, K = 2, each
+    read from the collection. E3 then expects 3,805 / 3,788 / 3,787; the gate read 3,806 /
+    3,789 / 3,788 (finding 2)."; "Counts: collected 3,806 / 17 deselected / 3,789 selected;
+    3,788 passed, 1 xfailed, 2 warnings; exit 0."; "Wall 1114.38 s, inside 918–1121 s. No
+    phase slower than the reference by more than 10 s."; "Hold: not needed. The one job
+    beside the gate, before and after, was surgical-cv's uvicorn service (pid 1261861), the
+    host's usual state."; "Journal window: seven read-only requests (the launcher's own
+    reads), no model load."; "Nineteen files, none held out.";
+    "5ba9e742e214e9ae95048b2b8b29c1ff5efbc354, parent 43c0fa3; 46 new files, +18,751; its
+    check passed in one chain; nothing held out."; "Ledger: 33e4cea (the engine row) and
+    c3a3611 (the evidence row), each PROJECT_LEDGER.md only, pushed, level."; "Without them
+    four of the sixteen functions fail"; "Every assertion is kept. I did not stop for
+    these."
+  READ (CC's): R2's six changes; the diffs of the three engine files, whole; the table of
+    the new file's cases; findings 1 to 8.
+  READ (the architect's clone at origin main 5ba9e742e214e9ae95048b2b8b29c1ff5efbc354): the
+    three hashes in STATUS in a straight chain; the three resume files of 12an_U35B/ equal
+    to the architect's copies by cmp; git diff --stat 7abb920 43c0fa3, "13 files changed,
+    1129 insertions(+), 155 deletions(-)", its paths the three engine files, two inventory
+    files and eight test files; engine/cloud/schema.py and both transports at the sha256
+    values the build brief gave; tests/test_u35_cloud_opt_in.py, sha256
+    3ba1180704b1395b5317fc721e26763266b21a5366f457d6bb35e6f47a9ded6e, read by its test
+    functions and its fixture, which fails a test on a real client constructed, an httpx
+    send, a socket connect or a provider key name in the environment;
+    12an_U35B/gate_u35b/gate_wall.txt, "wall: 1114.383273863 s"; its gate.log, "3788
+    passed, 17 deselected, 1 xfailed, 2 warnings in 1111.71s"; its
+    host_snapshot_before_gate.txt, naming one concurrent job, the uvicorn process the
+    12an open's gate also named; its collected_ids.txt, 3,789 lines; git diff --stat
+    43c0fa3 HEAD on engine tests scripts analysis review_specs, empty; the plan's last
+    line "The decision log in this file ends at R855."
+  INFERRED: none that a clause below rests on.
+
+R859(a) — The 12an-U35B final report is accepted as printed, with its three resumes. U35 is
+  landed at 43c0fa3: a cloud extractor sends only inside an open run that names its arm;
+  run_arm refuses, by open_run's own first refusals, before an extractor exists; the two
+  read paths of the cloud script read only; the constructor creates no table and no file;
+  a cloud run's manifest records its spec file. The names are as R858(b) has them. P1 has
+  forty fix units by R853(c)'s count and thirty-nine have landed; U36 has not.
+R859(b) — INT-j12-33 closes at this item 0, on 43c0fa3, Class 2 and its package unchanged,
+  and is counted until P1 closes. Its acceptance test and the other fail-first cases of
+  tests/test_u35_cloud_opt_in.py were red on the parent and are green in the gate; its
+  pins were green on both.
+R859(c) — The gate is accepted as green on 43c0fa3: 3,788 passed, 1 xfailed, 17 deselected,
+  on 3,806 collected and 3,789 selected, no model load, launched as a unit, nineteen
+  files. Its counts are one above R858(f)'s, and three ids of the reference are gone and
+  four are new beside the sixty-two expected: all seven are parameters of one test that
+  follows the cloud script's imports, which the edit changed. That is accepted as read;
+  R858(f)'s "no existing id is removed" did not hold for that one test, an expectation
+  the architect wrote without reading it, and no error is counted for an expectation.
+  Its wall time, 1114.38 s, is inside 918–1121 s (R853(b)) and enters the series as a
+  standard gate with nothing beside it, on the same reading as R854(b): no hold, and one
+  job in its snapshots, the uvicorn service. It is the first gate on a tree with
+  sixty-three more tests. The series on this host state is now nine.
+R859(d) — Finding 1 is accepted: the two fakes changed beside the sixteen rewrites, a
+  response fake given the field a recorded call reads and a scratch database given the
+  paper a call record points at, are part of giving those tests a run, every assertion
+  kept. Finding 3, a negative control of CC's own making in place of one that would open
+  a held file, is accepted and is the right reading of the brief. Finding 4, the new
+  file not pasted, and findings 5 and 6 are readings. Finding 7: the docs lines made true
+  are as R856(c) ordered; docs/architecture/pipeline.md's two command lines stay the
+  HK-ARCH line's; CLAUDE.md's cloud bullets, true and silent on send's refusal, on
+  spec_source and on the read paths' exit status, are the PI's.
+R859(e) — Carried by the closeout, no row written or edited for any of them: the two
+  candidates under R509 for the PI to class, a cloud table in an older shape (R858(e))
+  and the cloud script's want of the experiment lock and of a check against the day's
+  window (R855(e)); row C10's text behind the committed record (R855(e)), as a reading;
+  U36's Phase A; and what the 12am closure carried that 12an did not touch.
+R859(f) — From 43c0fa3 the nightly runs on a new tree. The closeout writes that tree's
+  expected file from the U35B gate, and every nightly on a tree equal to 43c0fa3's is
+  read against it; one that ran on that tree before the file exists is read against the
+  gate's own counts and ids (R855(f)).
+R859(g) — The count for session 12an: one fix unit landed, U35; one Phase A read-out and one
+  design ruling; two gates; three stops (R856(a), R857(a), R858(a)); no pause; two
+  architect's errors (R856(a), R857(a)); no standing rule stated. The id list, the
+  glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes this
+  ruling, asserted by content.
+R859(h) — On the PI's words, session 12an closes after this closeout: the brief below, then
+  the wrap ruling, which sets the band for 12ao. Next: session 12ao, fresh, its open and
+  then U36's Phase A.

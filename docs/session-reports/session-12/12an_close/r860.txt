@@ -1,0 +1,127 @@
+RULING [evidence-engine 12an-R860] — wrap ruling: closeout accepted; the PI's word on the
+  band: the last four clean gates, 960–1172 s, for 12ao only, R677(f) set aside once more;
+  no stop in the closeout; readings; no standing rule; the amendment of R677(f) carried to
+  the PI as its own item in 12ao; lane line approved on one replacement and applied; close
+  now
+STATUS: PI ruling, 2026-12-15 UTC, session 12an, on architect recommendation, on the PI's
+  word "A" and the 12an-CLOSE final report (item 0
+  2fa8c13bc26a6c832ba5a99cd53145d720e0f646; closeout
+  12f94372bbcda8f3700ff67397c455c28831961a). Transcribe at item 0 of 12ao-OPEN by
+  transcribe_ruling.py, in the block after R859's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12an-CLOSE final report, quoted; wrapped lines joined): "Item 0 is 2fa8c13,
+    the closeout is 12f9437, both pushed and level, with their ledger rows. No stop, no
+    hold; every expectation E1–E8 held. The lane line is drafted in scratch and not
+    applied."; "The plan after item 0: numstat +400 / −1"; ""ends at" 210 → 214; rows 217 /
+    217."; "Ledger ec77af8b4c6609001f9e5de59228350a72e76929, staged name PROJECT_LEDGER.md
+    only, no foreign row."; "23 files, +7,562: the plan (+183 / −0) and 12an_close/'s 22
+    files."; "The plan, final: sha256
+    22136ba9b11dcd9875bd47d3d1de5d27055a4933f7a936ffd4c6ea33e550b1fb, 4,136,116 B, 25,523
+    lines"; "291 rows, 95 / 59 / 137, 0 unclassed; dated lines 40 / 39; expected_holds
+    true."; "217 at 90e4f98, 217 at 2fa8c13; in 0, out 0"; "retention 23 MATCH / 0
+    MISMATCH"; "ten held files found, ten of ten at 12am's values, none added."; "No health
+    job or nightly had run after the 2026-12-14 pair when this closeout read"; "Ledger
+    8807b7b59723fcebf582935280b7d7996bf09dd7, staged name PROJECT_LEDGER.md only, no
+    foreign row."; the lane line "sha256
+    b4c2ccb5f23c12d5ae26dc8c6b53b09f328b49498db900788cc232aa41097458, 9,615 B, 10 lines";
+    "Its "+" lines are the file's lines 6–10".
+  READ (CC's): the report's findings 1 to 6; the lane line's five "+" lines as the report
+    prints them.
+  READ (the architect's clone at origin main 12f94372bbcda8f3700ff67397c455c28831961a): the
+    two hashes in STATUS in a straight chain on 5ba9e74; 12an_CLOSE/brief_12an_CLOSE.md and
+    12an_open/r856.txt, r857.txt, r858.txt and r859.txt equal to the architect's copies by
+    sha256; the plan's sha256
+    22136ba9b11dcd9875bd47d3d1de5d27055a4933f7a936ffd4c6ea33e550b1fb, 4136116 bytes, 25523
+    lines, last line "The decision log in this file ends at R859."; twenty-two files in
+    12an_close/; git diff --stat 43c0fa3 HEAD on engine tests scripts analysis
+    review_specs, empty; 12an_close/band_computation.txt, "mean 1112.265 s; x0.9 1001.039;
+    x1.1 1223.492", "rounded inward: 1002–1223 s" and "the last four gates with nothing
+    beside them as the rulings read them, 1025.09, 1053.46, 1069.78, 1114.38: mean 1065.678
+    s; x0.9 959.110; x1.1 1172.245; inward 960–1172 s"; R853(b), "This sets aside R677(f)
+    once more, for 12an only, and on the PI's word".
+  INFERRED — BLOCKING (verified before R860(f) is carried out; false = STOP, nothing
+    applied): the lane-line file's sha256 is the report's, and the passage R860(f) replaces
+    occurs once among the file's lines that begin "+". The architect has not read that
+    file; it lies in scratch.
+
+R860(a) — The 12an-CLOSE closeout is accepted as committed: item 0 2fa8c13 (Blocks 254 to
+  257; the four ruling files and the brief file equal to the architect's copies;
+  INT-j12-33 CLOSED on 43c0fa3; the dated units line, 40 and 39; the rules files
+  untouched), the closeout 12f9437 (the closure and the 12ao expected-values block;
+  12an_close/'s files; the new recount script at 291; the retention file and the new
+  expected-nightly file each read by its reader; the held files listed from disk, ten;
+  the band computation), ledgers ec77af8 and 8807b7b. E1 to E8 held as measured.
+R860(b) — The PI's ruling on the band, in his word: "A", the first of three options the
+  architect put. The band for session 12ao is 960–1172 s: ±10% of the last four standard
+  gates on this host state with nothing beside them as the rulings read them, 1025.09,
+  1053.46, 1069.78 and 1114.38 s (mean 1065.678 s), rounded inward. This sets aside
+  R677(f) once more, for 12ao only, and on the PI's word; its own figure at this closeout
+  is 1002–1223 s. R677(f) is not amended and stands for every later cut. One gate has run
+  on the tree that collects 3,806, at 1114.38 s. A 12ao gate outside the band is reported
+  with its concurrent jobs, not adapted to. The 12ao closeout computes its figure under
+  R677(f) as written, from the last four standard gates this host state then has, with
+  the clean gates' figure beside it as a reading, and its wrap ruling sets the band.
+R860(c) — The count for session 12an stands as R859(g) has it; the closeout added no stop,
+  no pause and no architect's error. The session's measured point for the estimate is as
+  the closure states it from the record: one CC session; one fix unit landed, U35; one
+  Phase A read-out and one design ruling; two gates; three stops; no standing rule.
+R860(d) — Readings, no row. Finding 1, the forms the form names in turn not read whole and
+  said before step 0, the work done from the 12am closeout as the worked example, is
+  accepted. Finding 2, the unpaired emphasis mark that ends the lane line's last line as
+  it ends the primer's, is kept. Finding 3 is the record's own gap. Finding 4, the
+  keep-alive line's "(among 5 OLLAMA_ values of its environment)" beside the 12am file's
+  "(no other environment value)", is two wordings of a reading; 12ao-OPEN reads the
+  service's environment names, no values, and says which holds. Finding 5 is CC's, caught
+  before anything was written. Finding 6 is a reading.
+R860(e) — Carried to 12ao and the plan, from the closure's "Carried forward": U36's Phase A;
+  the two candidates under R509 for the PI to class (R858(e); R855(e)); row C10's text, a
+  reading; CLAUDE.md's cloud bullets, the PI's; the HK-ARCH lines; whether ~/scratch is
+  backed up, with the PI; the cross-lane readings; the untracked directory in
+  claude-config, left as it lies (R849(d)); the 2026-12-15 and later nightlies against
+  12an_close/expected_nightly_20261215.md while the engine tree is 43c0fa3's. And one
+  item named here: the band has been cut from clean gates and R677(f) set aside at each
+  of the last wraps on this host state, and the architect brings the PI an amendment of
+  R677(f), as text with what "nothing beside it" means, as its own item in 12ao. Until
+  the PI approves one in words, R677(f) stands unamended.
+R860(f) — The lane line (sha256
+  b4c2ccb5f23c12d5ae26dc8c6b53b09f328b49498db900788cc232aa41097458, 9,615 bytes, 10 lines,
+  ~/scratch/12an-close/lane_line_12an.txt) is approved with one replacement. First verify
+  the file's sha256. Then write ~/scratch/12an-close/lane_line_12an_r860.txt, the file with
+  this change and no other, the passage quoted from the file before it is replaced, with
+  the number of the file line it was found in. The passage is found by its first and last
+  words among the file's lines that begin "+", never by a line's position: the one
+  passage that runs from "the band for 12ao to be set by the wrap ruling" to "960–1172 s,
+  a reading", with any emphasis marks that open or close it in the file, becomes the text
+  between the markers; what follows the passage in the file, the parenthesis naming
+  12an_close/band_computation.txt, stays:
+  ----- BEGIN replacement -----
+  **the band for 12ao 960–1172 s (R860(b))**, ±10% of the last four gates with nothing beside them (mean 1065.678 s), R677(f) set aside once more on the PI's word; R677(f)'s own figure, from the last four gates, is 1002–1223 s
+  ----- END replacement -----
+  The replacement is the text between its markers without the two leading spaces. Print
+  the new file's sha256, bytes and lines, its diff against the draft, and its last "+" line
+  whole. If the sha256 differs, or the passage is not found once, STOP before anything is
+  applied and report what stands. Otherwise apply the new file: in
+  ~/claude-config/primer.md, find this lane's five lane lines by content as one run
+  (R834(b)), which must equal the file's five "−" lines, and replace them with its five
+  "+" lines, applied from the file, not from a paste; commit primer.md with any
+  uncommitted hook row, the staged names printed first and nothing of skills/.trash/ among
+  them (R846(b), R849(d)); push; level. Task-only: the clock is read by date -u before
+  that commit; at or after 08:45 UTC and before 10:35 UTC, hold and say so.
+R860(g) — 12ao-OPEN checks claude-config at the commit the wrap leaves (the lane-line commit,
+  or a child carrying only hook rows, reported), level and clean as R849(d) reads "clean",
+  the lane lines found by content. Its item 0 writes this ruling as the next block (Block
+  258), copies lane_line_12an_r860.txt into 12an_close/ with r860.txt beside it; no
+  standing rule, the three rules files untouched by content. It runs
+  session_open_check.py and the explicit steps against the "Expected values at
+  session-12ao open" block, its band line read with (b); the recount by
+  12an_close/recount_12an_close.py; reads the 2026-12-15 and every later job run before
+  it against 12an_close/expected_nightly_20261215.md; the gate by the wrapper as a unit,
+  against 960–1172 s (b). Its brief is committed at its item 0 as brief_12ao_OPEN.md, in
+  12an_open/brief_12an_OPEN.md's form. Then U36's Phase A.
+R860(h) — Session 12an closes now. After R860(f) has landed, run /wrap; this ruling authorizes
+  /wrap's own commits and pushes and nothing else. The project primer and the global primer
+  record the session as the lane line states it. Lane status: closed clean; next,
+  12ao-OPEN. Report the new lane-line file's sha256, bytes and lines, the passage as
+  quoted from the draft with its file line, the lane-line commit's hash and parent, the
+  wrap's verdict, and the archive command to be run after /exit.

@@ -1,0 +1,213 @@
+RULING [evidence-engine 12ao-R862] — 12ao-U36A accepted; row INT-i12-10 is true at HEAD on
+  both transports; the PI's words on U36's design: "1 A 2 A 3 A 4 A"; U36's design:
+  build_prompt passes the path beside the database; nothing else compares or refuses at
+  run time; build_extraction_prompt's default left as it is, with one row for it; the two
+  read paths refuse a database with no codebook of its review beside it; a database
+  copied under a new review id is R235's layout and is not refused; the PI's words on the
+  three carried items: "Agree with your recommendations"; the amendment of R677(f)
+  approved, to be stated at the 12ao closeout; one architect's error; no standing rule
+STATUS: PI ruling, 2026-12-16 UTC, session 12ao, on architect recommendation, on the PI's
+  words "1 A 2 A 3 A 4 A" and "Agree with your recommendations" and the 12ao-U36A final
+  report (item 0 deb68e377c3892ff9885f2cfa3f858e0c12e9ad6; read-out
+  452302385f7bb3773dbf245533141451b498d009). Transcribe at item 0 of the 12ao-U36B brief
+  below, by transcribe_ruling.py, in the block after R861's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ao-U36A final report, quoted; wrapped lines joined): "U36's Phase A
+    read-out is committed at 4523023, after item 0 at deb68e3. Both repositories are
+    pushed and level, and the database fingerprint was IDENTICAL before and after each
+    push. INT-i12-10 is still true on both transports, and both statements of the entry's
+    acceptance test fail at HEAD."; "HEAD 6e3f10e, one commit past 7459423 (see below).
+    Lane lines are one run, at line 43. This lane's rows went 744 → 745, none missing. git
+    status --porcelain printed nothing"; "It is the PI's TRASH-1 ruling, applied by another
+    Claude session: .gitignore gains skills/.trash/ (+2 lines)."; "2026-12-16 health job:
+    light check, three GET requests, no load, NV_ERR_NO_MEMORY still 3 lines. Its nightly
+    was not yet due"; "r861.txt. sha256 08713e71…4948, 10,212 B, 124 lines, equal to the
+    architect's hash."; "The brief file.
+    e4d04b93a4fdbeff50e23abd413e7b05c7e990da23d97385b32a25ce0c7c126b, 49,900 B, 653 lines.";
+    "plan numstat +135 / −0, beside R2's 135"; "The plan is now f9d4f4c1…6985, 4,168,830 B,
+    25,796 lines."; "Ledger 07aa261, parent 081dac5."; "The prompt actually sent is built
+    from data/<review_id>/'s codebook, because engine/cloud/base.py:422 passes no path.";
+    "Nothing refuses."; "69 test functions (183 ids) reach build_prompt. Every one uses a
+    database outside its review's data root, and every one has a codebook beside it
+    byte-equal to the tracked one. None tests a split."; "On a defaulted --db the prompt,
+    the payload and the request hash would be byte-identical (one file, one cached
+    object), and the resolver's prompt hash already uses the beside path (M:649).";
+    "--progress and --dry-run check nothing."; "ACCEPT 2, "--db for a different review is
+    refused": FAILS. run_arm refuses only v(a). The read paths and v(b) are not refused.";
+    "The CodebookError is tried three times as a paper fault (O:222 / A:227), and the run
+    closes completed."; "I widened the redirect to catch the root by value, and case i
+    then ran."; "40 database opens, all under the scratch root; 1 refused, the negative
+    control."; "Evidence commit. 4523023, parent deb68e3: seven files, all new (+2,093).";
+    "Ledger 5113721, parent 07aa261, no foreign rows."; "Its lines after the header are
+    identical to that file's, so it stays in scratch and nothing is overwritten."; "git
+    status --porcelain on data/ cannot show a change, because data/ is gitignored.";
+    "081dac5 is the same other session as 6e3f10e: primer.md +14 / −0, lane lines intact.";
+    "This brief forbids opening the held files, so the hold-out read's negative control
+    used a synthetic file, not 12ak-open/hold_snapshot.txt."
+  READ (the committed read-out, 12ao_U36A/12ao_U36A.md, sha256
+    2bec7bf31f27676539b04516ae707b8f870ba43239ac857af7990141954cf975; its blocking answer,
+    its Q5 and Q6 and its §7 to §9 read whole; quoted, wrapped lines joined): "the prompt
+    asked for all twenty, the class expected nineteen, the twentieth answer was dropped at
+    the store"; "three identical sends, nothing stored"; "the send side loses
+    `load_codebook_for`'s review check (K:455), which `run_arm` has already made (M:530)";
+    "On a defaulted `--db` the path beside the database and `data_root_for(review_id)`'s
+    are one file and `load_codebook` returns one cached object (K:424; FAKE i)"; "Under
+    7.1(a)/(b) their prompts are byte-identical (the same text, loaded from a different
+    path) and none changes result"; "neither reads a codebook (C:98–102; C:121)"; "a
+    database another review's run wrote to, with this review's codebook beside it, took a
+    manifest for this review"; "Fail-first at HEAD: statement 1 fails (case ii); statement
+    2 fails on v(b) and on the read paths, holds on v(a) for `run_arm`."
+  READ (the architect's clone at origin main 452302385f7bb3773dbf245533141451b498d009;
+    quotations with wrapped lines joined): the two hashes in STATUS in a straight chain
+    on b6c76ba; 12ao_U36A/brief_12ao_U36A.md and
+    12ao_open/r861.txt equal to the architect's copies by cmp; the plan's sha256
+    f9d4f4c171d290eb5b0de44372ecb689eed798463f57e774d578bae6fe046985, 4168830 bytes, 25796
+    lines, last line "The decision log in this file ends at R861."; git diff --stat 43c0fa3
+    HEAD on engine tests scripts analysis review_specs, empty; engine/cloud/base.py:199,
+    "self._codebook = load_codebook(self._review_dir / CODEBOOK_FILENAME)", and :422,
+    "return build_extraction_prompt(parsed_text, self.spec)";
+    scripts/run_cloud_extraction.py's _open_read_only (:72), which tests
+    "Path(db_path).is_file()" before its one connect, with show_progress (:91) and dry_run
+    (:115) each opening through it and loading no codebook; engine/core/codebook.py's
+    load_codebook_for (:443), "Raises `CodebookIdentityError` if the document names a
+    different review, override or not", that class a CodebookError (:93), and load_codebook
+    (:416), "Cached by resolved path"; tests/test_api_parity.py, whose
+    test_engine_import_resolves takes one parameter for each name a script imports from
+    engine; tests/test_u35_cloud_opt_in.py's case of a path that does not exist, whose
+    directory holds no codebook and whose expected stderr is U35's first line; the
+    decision log's R235 (plan :7280), "runs on a **throwaway copy of the review** — a
+    verified `auto_backup` under a new review id, the spec and codebook copied under
+    `data/<id>/` with `review_id` / `review:` changed and nothing else";
+    12an_U35A/12an_U35A.md's Q6, "R812(a)'s window is a rule for sessions and briefs" and
+    the lock's stated scope, "that can reach a local model call or an Ollama restart";
+    engine/migrations/014_cloud_tables.py:44, the one call of init_cloud_tables under
+    engine/ and scripts/; docs/plan/STANDING_RULES.md's R677(f), "cut from the last four
+    standard gates on this host state".
+  INFERRED — BLOCKING (verified at the build's steps 2a and 2b; false = STOP before any
+    edit): within one process load_codebook returns, for the path beside the database,
+    the object the constructor holds; and the tests the design reaches are within the
+    bound R862(c) sets.
+
+R862(a) — The 12ao-U36A final report is accepted as printed. Item 0 deb68e3 (Block 259 by the
+  tool; r861.txt and the brief file equal to the architect's copies; the plan +135 / −0;
+  the rules files untouched), ledger 07aa261. The read-out 4523023 (the read-out, the
+  census and the probe, each with its output; the 2026-12-16 health read), ledger
+  5113721, no foreign rows. Row INT-i12-10 is true at HEAD on both transports. Its
+  departures are accepted as reported: the redirect of the data root widened to catch it
+  by value; the proof that nothing under data/ changed taken from the codebook's sha256,
+  the directory's entries and its modification time ((g)); the hold-out read's control
+  run on a synthetic file; the second NVRM read of one UTC date left in scratch. The two
+  commits another session made in claude-config, 6e3f10e and 081dac5, are accepted under
+  R663(b), and this clause is their record; since 6e3f10e that repository ignores
+  skills/.trash/, so "clean" there means clean but for other lanes' pending ledger rows.
+  The count so far in 12ao: no stop; no pause; one architect's error ((g)).
+R862(b) — The PI's ruling, in his words: "1 A 2 A 3 A 4 A", the first option of each of the
+  four decisions the architect put with the read-out's §7. U36's design:
+  (1) [§7.1(a)] build_prompt passes build_extraction_prompt the path beside the database,
+      the path the constructor loads the class's own codebook from. Nothing else of the
+      class changes. The review check load_codebook_for made on the send side is not
+      replaced there: a run's codebook is checked when the run opens, and send refuses
+      outside an open run (R855(b)(1)).
+  (2) [§7.2(a)] Nothing compares the two files, and nothing new refuses at run time. The
+      entry's acceptance test is the guard against the split's return.
+  (3) [§7.3] build_extraction_prompt is not edited: given no path it reads
+      data/<review_id>/'s codebook, as now. The five callers under analysis/eval/ and the
+      four test lines that pass no path are not touched by U36. One row is opened for
+      that default and those callers, Class 3, P7, at the 12ao closeout's item 0, its
+      text carried in that brief.
+  (4) [§7.4, its first option, on all three paths] "--db for a different review" is read
+      as: the codebook beside the database declares another review, or there is none. A
+      run already refuses both before an extractor exists, and that is unchanged.
+      --progress and --dry-run make the same test before the database is opened, and
+      after the test that the path is a file: a database with no codebook beside it,
+      and one whose codebook declares another review, each end in one line on stderr and
+      exit status 2, with the database not opened and nothing changed. Nothing is read
+      from the database to decide it. A database that another review's run wrote to,
+      with this review's codebook beside it (the probe's case v(b)), is the layout R235
+      orders for every smoke and is not refused; no row is opened for it.
+R862(c) — The entry's acceptance test,
+  test_cloud_prompt_is_built_from_the_codebook_the_manifest_hashed, is written for both
+  transports and is fail-first, with the cases the build brief lists, in a file of its
+  own. One engine commit: the entry's two files; its tests; the inventory; the pins
+  unmoved. engine/agents/extractor.py, engine/core/codebook.py,
+  engine/core/run_manifest.py, engine/core/effective_config.py and the two transports
+  are not edited. A test the change reaches is rewritten under R725(b), every assertion
+  kept: a test that enters a read path on a database with no codebook of its review
+  beside it is given one. One bound, task-only, measured before any edit: more than 8
+  such test functions is a STOP with the list. A comment or docstring in the entry's two
+  files or under tests/ that (b) makes false is corrected in that commit, its words
+  only. INT-i12-10 gains a dated note at the item 0 that transcribes this ruling and
+  closes, its class unchanged, at the item 0 after the engine commit lands.
+R862(d) — Not taken, and whose each is. A prompt rendered from the constructor's object, or
+  a constructor handed run_arm's object; a refusal when the two files differ; a run-time
+  check of the sent prompt against the stage row; a path required by
+  build_extraction_prompt; a mark in the database, or a test of its directory's name:
+  not taken. That a CodebookError inside run() is tried three times as a paper fault and
+  the run closes completed: after (b)(1) a missing data/<review_id>/ no longer raises
+  it, and the general case joins INT-ae12-2's readings. That load_codebook's cache is
+  keyed by path: a reading, and the reason (b)(1) gives one object in one process. That
+  the cloud stage's prompt hash is a rendering and the request hash the record of what
+  was sent: a reading for the methods note. The lines of docs/architecture/ that (b)
+  makes false or leaves stale: the HK-ARCH line's.
+R862(e) — The PI's words on the three items R861(f) carried: "Agree with your
+  recommendations".
+  (1) The amendment of R677(f) is approved in those words, with the second test's bound
+      at a third of the gate's wall time. It becomes a standing rule by its own ruling,
+      which carries the text below and no other and which the 12ao closeout's item 0
+      transcribes, with the id list, a gloss and STANDING_RULES.md regenerated there.
+      Until that item 0, R677(f) stands as the rules file states it. The text approved,
+      between the markers, its three paragraphs beginning at "The band is cut", "How a
+      gate enters" and "The closeout computes":
+  ----- BEGIN approved text -----
+  The band is cut from the last four standard gates on this host state that entered the
+  series with nothing beside them: ±10% of their mean, rounded inward as R683(c) rounded.
+  While this host state has fewer than four such gates, the band is cut from those it
+  has and is a reading until there are four (R657(d)). A confounded gate stays in the
+  series with its confounder recorded and does not enter the mean.
+  How a gate enters the series is stated once, by the ruling that accepts the gate's
+  report, from its hold snapshot, its two host snapshots and the temp root's listing
+  after it. A gate has nothing beside it when, between its launch and its exit: (1) no
+  full test suite of another lane and no encode ran; (2) the test runs of other lanes
+  that were not full suites lasted, together, less than a third of the gate's wall time;
+  and (3) it was not launched at the bound of its hold (R805(f)). These are recorded
+  beside a gate and do not confound it: a hold that ended before the launch; a service
+  of another lane that the snapshots of earlier clean gates also name; another lane's
+  commit; a read-only request to Ollama. A case these lines do not settle is put to the
+  PI with the gate's report.
+  The closeout computes the band under this clause and writes beside it, as a reading,
+  the figure from the last four standard gates of every kind. The wrap ruling records
+  the band and does not choose it. A gate outside the band is reported with its
+  concurrent jobs, and with the number of tests it selected beside the numbers the gates
+  of the mean selected; it is not adapted to.
+  ----- END approved text -----
+  (2) The older shape of a cloud table (R858(e)): no row. A dated note on row C10, written
+      at the 12ao closeout's item 0, its text carried in that brief: what U35 changed for
+      the row, the failure that remains (a cloud table in an older shape fails at the
+      first store, after one provider call, as a run fault), and a constructor that
+      refuses a cloud table lacking a declared column as part of what C10's fix must
+      hold, decided with 023.
+  (3) The cloud script's want of the experiment lock and of a window check (R855(e)): no
+      row for either. R528's "model-calling entry point" is read as an entry point that
+      can reach a local model call or an Ollama restart, which the cloud script cannot.
+      The day's window is a rule for sessions and briefs on this host, and no engine
+      code reads it. A dated note that says so is written at the 12ao closeout's item
+      0, its place and its text carried in that brief.
+  (4) Whether ~/scratch is backed up: a read-only reading at the build's step 0, on the
+      PI's word: what the 10:30 UTC snapshot job copies, read from its unit and from the
+      script it runs, which are files of the dgx-infra lane, read and not edited; and
+      whether the directories of the ten held files lie inside it.
+R862(f) — Readings, no row. The census's data-root list missing the name DATA_DIR in
+  migrations 004 and 005, and the row's quoted line numbers having moved, are readings.
+  The 2026-12-16 nightly and each later job is read by the first brief after it runs
+  (R861(e)). After U36's engine commit the nightly runs on a new tree: until the closeout
+  writes that tree's expected file, a nightly on it is read against the U36 gate's own
+  counts and its collected ids.
+R862(g) — An architect's error, the first of 12ao. The 12ao-U36A brief's step 2i named git
+  status --porcelain on data/ as its proof that nothing there changed, and git ignores
+  data/, which the architect had not read. CC proved it another way, and that is
+  accepted ((a)). No file and no result is touched by it.
+R862(h) — This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.
+  The amendment (e)(1) approves becomes one at the closeout's item 0 and not before.
+  Next: U36's build, the brief below.

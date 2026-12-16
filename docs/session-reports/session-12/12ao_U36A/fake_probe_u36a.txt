@@ -1,0 +1,297 @@
+installed (importlib.metadata): openai 2.24.0, anthropic 0.84.0, httpx 0.28.1
+the two provider key names in this process's environment: [False, False] (launched with both unset; a membership test, no value read)
+data/ before: the tracked codebook's sha256 89dbfa91b5033f2b3dff713e36c7ecd0aa086739b5832059948b6f55b29ead82; data/'s top-level entries 7; data/'s mtime_ns 1792370821958869152
+
+=== GUARD — the connect guard's negative control: one open of a path outside the scratch root
+  sqlite3.connect(<scratch parent>/u36a_guard_control_outside.db) raised RuntimeError: probe: a database path outside the scratch directory was refused; the file exists after: False
+
+=== CASE i — one file: the layout a defaulted --db gives, the data root REDIRECTED in process (FAKE)
+  [openai] loaded module attributes (any name) equal to the real data root, each patched to the scratch root (5): ['engine.adjudication.categorizer.DATA_ROOT', 'engine.core.database.DATA_ROOT', 'engine.core.review_paths.DATA_ROOT', 'engine.migrations.004_pdf_quality_check.DATA_DIR', 'engine.migrations.005_model_digest.DATA_DIR']
+  [openai] loaded module attributes, of any name, still equal to the real data root after the patch (the probe's own REAL_DATA_ROOT apart): none; data_root_for('surgical_autonomy') -> <scratch>/ci_openai/surgical_autonomy; codebook_path_for -> <scratch>/ci_openai/surgical_autonomy/extraction_codebook.yaml; the database's directory is that data root: True
+  [openai] the redirect is complete for the cloud path's resolvers: True
+  [openai] main() --review surgical_autonomy --spec <scratch spec, arm enabled> --arm openai_o4_mini_2025_04_16_high (no --db): returned 0; provider calls 1
+  [openai] load_codebook(beside the database) and load_codebook(codebook_path_for(review)) are one cached object: True
+  [openai] prompt sent #1, rebuilt on the sentinel text and hashed by prompt_hash: = the manifest's cloud stage prompt hash: True
+  [anthropic] loaded module attributes (any name) equal to the real data root, each patched to the scratch root (5): ['engine.adjudication.categorizer.DATA_ROOT', 'engine.core.database.DATA_ROOT', 'engine.core.review_paths.DATA_ROOT', 'engine.migrations.004_pdf_quality_check.DATA_DIR', 'engine.migrations.005_model_digest.DATA_DIR']
+  [anthropic] loaded module attributes, of any name, still equal to the real data root after the patch (the probe's own REAL_DATA_ROOT apart): none; data_root_for('surgical_autonomy') -> <scratch>/ci_anthropic/surgical_autonomy; codebook_path_for -> <scratch>/ci_anthropic/surgical_autonomy/extraction_codebook.yaml; the database's directory is that data root: True
+  [anthropic] the redirect is complete for the cloud path's resolvers: True
+  [anthropic] main() --review surgical_autonomy --spec <scratch spec, arm enabled> --arm anthropic_claude_sonnet_4_6 (no --db): returned 0; provider calls 1
+  [anthropic] load_codebook(beside the database) and load_codebook(codebook_path_for(review)) are one cached object: True
+  [anthropic] prompt sent #1, rebuilt on the sentinel text and hashed by prompt_hash: = the manifest's cloud stage prompt hash: True
+
+=== CASE ii — two files, one field set: a MARKED copy beside a database under the scratch root, the tracked file at data/<review_id>/ (FAKE)
+
+--- [openai] the marked copy differs from the tracked file: semantic hash True; field names equal True
+  [openai] run_arm returned
+  [openai] provider calls to the fake: 1
+  [openai] the manifest: review_id 'surgical_autonomy'; end_status 'completed'; codebook_hash 29f079a445b79503…, codebook_sha256 c43d680e83f09071…
+  [openai]   = the file beside the database's (semantic 29f079a445b79503…, sha256 c43d680e83f09071…): True; = the tracked file's (semantic f261af76feadd650…, sha256 89dbfa91b5033f2b…): False
+  [openai] the cloud stage's prompt hash in run_stage_configs: 77fa3ae86aca8d9b…; the resolver's hash over the file beside the database 77fa3ae86aca8d9b… (equal: True); over the tracked file 8da35aa578e61c30… (equal: False)
+  [openai] prompt sent #1: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 8da35aa578e61c30… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [openai] run_calls: [('cloud:openai_o4_mini_2025_04_16_high', 'completed', 'be150bbba69c')]; each request hash = sha256_canonical of the payload the fake received: [True]
+  [openai] the arm pin: codebook_hash 29f079a445b79503… = the file beside the database's: True; = the tracked file's: False; its stage prompt hash(es) {'cloud:openai_o4_mini_2025_04_16_high': '77fa3ae86aca8d9b'}
+  [openai] cloud_extractions id 1: codebook_hash = beside's True, = tracked's False; codebook_sha256 = beside's True; mark in its stored prompt_text False
+  [openai] cloud_evidence_spans fields stored: 20; claim events (count, distinct fields): (20, 20)
+  [openai] anything refused or warned: run_arm returned; manifest end_status completed
+
+--- [anthropic] the marked copy differs from the tracked file: semantic hash True; field names equal True
+  [anthropic] run_arm returned
+  [anthropic] provider calls to the fake: 1
+  [anthropic] the manifest: review_id 'surgical_autonomy'; end_status 'completed'; codebook_hash 29f079a445b79503…, codebook_sha256 c43d680e83f09071…
+  [anthropic]   = the file beside the database's (semantic 29f079a445b79503…, sha256 c43d680e83f09071…): True; = the tracked file's (semantic f261af76feadd650…, sha256 89dbfa91b5033f2b…): False
+  [anthropic] the cloud stage's prompt hash in run_stage_configs: 5954f5c9175ab261…; the resolver's hash over the file beside the database 5954f5c9175ab261… (equal: True); over the tracked file 120e0c9c119642af… (equal: False)
+  [anthropic] prompt sent #1: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 120e0c9c119642af… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [anthropic] run_calls: [('cloud:anthropic_claude_sonnet_4_6', 'completed', '8cea0d8bab14')]; each request hash = sha256_canonical of the payload the fake received: [True]
+  [anthropic] the arm pin: codebook_hash 29f079a445b79503… = the file beside the database's: True; = the tracked file's: False; its stage prompt hash(es) {'cloud:anthropic_claude_sonnet_4_6': '5954f5c9175ab261'}
+  [anthropic] cloud_extractions id 1: codebook_hash = beside's True, = tracked's False; codebook_sha256 = beside's True; mark in its stored prompt_text False
+  [anthropic] cloud_evidence_spans fields stored: 20; claim events (count, distinct fields): (20, 20)
+  [anthropic] anything refused or warned: run_arm returned; manifest end_status completed
+
+=== CASE iii — two files, two field sets (FAKE): the fake answers one span per field of the TRACKED codebook
+
+--- [openai] the copy beside the database LACKS the tracked file's last field: beside 19 fields, tracked 20; only beside [], only tracked ['clinical_readiness_assessment']
+  [openai] run_arm returned
+  [openai] provider calls to the fake: 1
+  [openai] the manifest: review_id 'surgical_autonomy'; end_status 'completed'; codebook_hash 4e54369af9c6b87a…, codebook_sha256 54e1e1f8bb4bcae7…
+  [openai]   = the file beside the database's (semantic 4e54369af9c6b87a…, sha256 54e1e1f8bb4bcae7…): True; = the tracked file's (semantic f261af76feadd650…, sha256 89dbfa91b5033f2b…): False
+  [openai] the cloud stage's prompt hash in run_stage_configs: 20d2ee3fe516007f…; the resolver's hash over the file beside the database 20d2ee3fe516007f… (equal: True); over the tracked file 8da35aa578e61c30… (equal: False)
+  [openai] prompt sent #1: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 8da35aa578e61c30… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [openai] run_calls: [('cloud:openai_o4_mini_2025_04_16_high', 'completed', 'be150bbba69c')]; each request hash = sha256_canonical of the payload the fake received: [True]
+  [openai] the arm pin: codebook_hash 4e54369af9c6b87a… = the file beside the database's: True; = the tracked file's: False; its stage prompt hash(es) {'cloud:openai_o4_mini_2025_04_16_high': '20d2ee3fe516007f'}
+  [openai] cloud_extractions id 1: codebook_hash = beside's True, = tracked's False; codebook_sha256 = beside's True; mark in its stored prompt_text False
+  [openai] cloud_evidence_spans fields stored: 19; claim events (count, distinct fields): (19, 19)
+  [openai] the prompt asked for 20 fields (names in the prompt sent, of the tracked file's); the class's expected field set held 19 (the file beside the database's, expected_field_names over it)
+  [openai] the completeness check (telemetry rows: attempt, outcome, missing): [(1, 'stored', None)]
+  [openai] the store: spans written for 19 field(s); dropped (sent, not stored) ['clinical_readiness_assessment']; run closed completed
+
+--- [anthropic] the copy beside the database LACKS the tracked file's last field: beside 19 fields, tracked 20; only beside [], only tracked ['clinical_readiness_assessment']
+  [anthropic] run_arm returned
+  [anthropic] provider calls to the fake: 1
+  [anthropic] the manifest: review_id 'surgical_autonomy'; end_status 'completed'; codebook_hash 4e54369af9c6b87a…, codebook_sha256 54e1e1f8bb4bcae7…
+  [anthropic]   = the file beside the database's (semantic 4e54369af9c6b87a…, sha256 54e1e1f8bb4bcae7…): True; = the tracked file's (semantic f261af76feadd650…, sha256 89dbfa91b5033f2b…): False
+  [anthropic] the cloud stage's prompt hash in run_stage_configs: 88eb3c5cd79148ba…; the resolver's hash over the file beside the database 88eb3c5cd79148ba… (equal: True); over the tracked file 120e0c9c119642af… (equal: False)
+  [anthropic] prompt sent #1: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 120e0c9c119642af… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [anthropic] run_calls: [('cloud:anthropic_claude_sonnet_4_6', 'completed', '8cea0d8bab14')]; each request hash = sha256_canonical of the payload the fake received: [True]
+  [anthropic] the arm pin: codebook_hash 4e54369af9c6b87a… = the file beside the database's: True; = the tracked file's: False; its stage prompt hash(es) {'cloud:anthropic_claude_sonnet_4_6': '88eb3c5cd79148ba'}
+  [anthropic] cloud_extractions id 1: codebook_hash = beside's True, = tracked's False; codebook_sha256 = beside's True; mark in its stored prompt_text False
+  [anthropic] cloud_evidence_spans fields stored: 19; claim events (count, distinct fields): (19, 19)
+  [anthropic] the prompt asked for 20 fields (names in the prompt sent, of the tracked file's); the class's expected field set held 19 (the file beside the database's, expected_field_names over it)
+  [anthropic] the completeness check (telemetry rows: attempt, outcome, missing): [(1, 'stored', None)]
+  [anthropic] the store: spans written for 19 field(s); dropped (sent, not stored) ['clinical_readiness_assessment']; run closed completed
+
+--- [openai] the copy beside the database HAS a field the tracked file lacks: beside 21 fields, tracked 20; only beside ['u36a_extra_field'], only tracked []
+  [openai] run_arm returned
+  [openai] provider calls to the fake: 3
+  [openai] the manifest: review_id 'surgical_autonomy'; end_status 'completed'; codebook_hash b01b98bad8b339c5…, codebook_sha256 cc2cba2dfeeccf8d…
+  [openai]   = the file beside the database's (semantic b01b98bad8b339c5…, sha256 cc2cba2dfeeccf8d…): True; = the tracked file's (semantic f261af76feadd650…, sha256 89dbfa91b5033f2b…): False
+  [openai] the cloud stage's prompt hash in run_stage_configs: 44998fa576a0e989…; the resolver's hash over the file beside the database 44998fa576a0e989… (equal: True); over the tracked file 8da35aa578e61c30… (equal: False)
+  [openai] prompt sent #1: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 8da35aa578e61c30… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [openai] prompt sent #2: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 8da35aa578e61c30… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [openai] prompt sent #3: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 8da35aa578e61c30… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [openai] run_calls: [('cloud:openai_o4_mini_2025_04_16_high', 'completed', 'be150bbba69c'), ('cloud:openai_o4_mini_2025_04_16_high', 'completed', 'be150bbba69c'), ('cloud:openai_o4_mini_2025_04_16_high', 'completed', 'be150bbba69c')]; each request hash = sha256_canonical of the payload the fake received: [True, True, True]
+  [openai] the arm pin: codebook_hash b01b98bad8b339c5… = the file beside the database's: True; = the tracked file's: False; its stage prompt hash(es) {'cloud:openai_o4_mini_2025_04_16_high': '44998fa576a0e989'}
+  [openai] cloud_evidence_spans fields stored: 0; claim events (count, distinct fields): (0, 0)
+  [openai] the prompt asked for 20 fields (names in the prompt sent, of the tracked file's); the class's expected field set held 21 (the file beside the database's, expected_field_names over it)
+  [openai] the completeness check (telemetry rows: attempt, outcome, missing): [(1, 'incomplete_retry', ['u36a_extra_field']), (2, 'incomplete_retry', ['u36a_extra_field']), (3, 'incomplete_exhausted', ['u36a_extra_field'])]
+  [openai] the store: spans written for 0 field(s); dropped (sent, not stored) —; run closed completed
+
+--- [anthropic] the copy beside the database HAS a field the tracked file lacks: beside 21 fields, tracked 20; only beside ['u36a_extra_field'], only tracked []
+  [anthropic] run_arm returned
+  [anthropic] provider calls to the fake: 3
+  [anthropic] the manifest: review_id 'surgical_autonomy'; end_status 'completed'; codebook_hash b01b98bad8b339c5…, codebook_sha256 cc2cba2dfeeccf8d…
+  [anthropic]   = the file beside the database's (semantic b01b98bad8b339c5…, sha256 cc2cba2dfeeccf8d…): True; = the tracked file's (semantic f261af76feadd650…, sha256 89dbfa91b5033f2b…): False
+  [anthropic] the cloud stage's prompt hash in run_stage_configs: 3e34e617c86455a5…; the resolver's hash over the file beside the database 3e34e617c86455a5… (equal: True); over the tracked file 120e0c9c119642af… (equal: False)
+  [anthropic] prompt sent #1: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 120e0c9c119642af… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [anthropic] prompt sent #2: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 120e0c9c119642af… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [anthropic] prompt sent #3: mark present False; = the builder's prompt from the tracked file True; = from the file beside the database False; rebuilt on the sentinel text and hashed by prompt_hash: 120e0c9c119642af… = the manifest's stage prompt hash: False; = the tracked file's: True
+  [anthropic] run_calls: [('cloud:anthropic_claude_sonnet_4_6', 'completed', '8cea0d8bab14'), ('cloud:anthropic_claude_sonnet_4_6', 'completed', '8cea0d8bab14'), ('cloud:anthropic_claude_sonnet_4_6', 'completed', '8cea0d8bab14')]; each request hash = sha256_canonical of the payload the fake received: [True, True, True]
+  [anthropic] the arm pin: codebook_hash b01b98bad8b339c5… = the file beside the database's: True; = the tracked file's: False; its stage prompt hash(es) {'cloud:anthropic_claude_sonnet_4_6': '3e34e617c86455a5'}
+  [anthropic] cloud_evidence_spans fields stored: 0; claim events (count, distinct fields): (0, 0)
+  [anthropic] the prompt asked for 20 fields (names in the prompt sent, of the tracked file's); the class's expected field set held 21 (the file beside the database's, expected_field_names over it)
+  [anthropic] the completeness check (telemetry rows: attempt, outcome, missing): [(1, 'incomplete_retry', ['u36a_extra_field']), (2, 'incomplete_retry', ['u36a_extra_field']), (3, 'incomplete_exhausted', ['u36a_extra_field'])]
+  [anthropic] the store: spans written for 0 field(s); dropped (sent, not stored) —; run closed completed
+
+=== CASE iv — one file absent (FAKE)
+
+--- [openai] a scratch review under its own id 'u36aprobe'; data/u36aprobe/ exists: False; the codebook beside the database declares 'u36aprobe'
+  [openai] run_arm returned
+  [openai] provider calls to the fake: 0
+  [openai] written by then: manifests (run_kind, end_status, end_reason) [('extraction', None, None), ('extraction', 'completed', None)]; arms pinned ['openai_o4_mini_2025_04_16_high']; run_calls 0; cloud_extractions 0
+  [openai] telemetry rows beside the database: 0; data/u36aprobe/ exists after: False
+--- [openai] a database directory with no codebook beside it
+  [openai] run_arm raised — CodebookError: Codebook not found at <scratch>/civ_nocb_openai/surgical_autonomy/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+  [openai] provider calls to the fake: 0
+  [openai] written by then: manifests 1; fake clients built 5 in all so far
+
+--- [anthropic] a scratch review under its own id 'u36aprobe'; data/u36aprobe/ exists: False; the codebook beside the database declares 'u36aprobe'
+  [anthropic] run_arm returned
+  [anthropic] provider calls to the fake: 0
+  [anthropic] written by then: manifests (run_kind, end_status, end_reason) [('extraction', None, None), ('extraction', 'completed', None)]; arms pinned ['anthropic_claude_sonnet_4_6']; run_calls 0; cloud_extractions 0
+  [anthropic] telemetry rows beside the database: 0; data/u36aprobe/ exists after: False
+--- [anthropic] a database directory with no codebook beside it
+  [anthropic] run_arm raised — CodebookError: Codebook not found at <scratch>/civ_nocb_anthropic/surgical_autonomy/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+  [anthropic] provider calls to the fake: 0
+  [anthropic] written by then: manifests 1; fake clients built 5 in all so far
+
+=== CASE v — another review (N36) (FAKE)
+
+--- [openai] (a) the codebook beside the database declares 'u36aother'; the spec is 'surgical_autonomy''s, the arm enabled
+  [openai] run_arm raised — CodebookReviewMismatch: run refused: the codebook at <scratch>/cv_otherdecl_openai/surgical_autonomy/extraction_codebook.yaml declares review 'u36aother', and this run is for review 'surgical_autonomy'. Nothing was written. Read the codebook's `revi
+  [openai] provider calls to the fake: 0
+  [openai] database opens before the refusal: 0; fake clients built: 0; manifests written 1
+  [openai] show_progress: returned None; printed ['anthropic_claude_sonnet_4_6: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)']; database opens 1; refused: False
+  [openai] dry_run: returned None; printed ['openai_o4_mini_2025_04_16_high: 1 papers pending', '  Paper 1: P1']; database opens 1; refused: False
+  [openai] main --progress: returned None; printed ['anthropic_claude_sonnet_4_6: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)']; database opens 1
+  [openai] main --dry-run: returned None; printed ['openai_o4_mini_2025_04_16_high: 1 papers pending', '  Paper 1: P1']; database opens 1
+
+--- [openai] (b) the earlier run: review 'u36aother', its database at <scratch>/cv_shared_openai/u36aother/review.db, its codebook beside it; the data root redirected to <scratch>/cv_shared_openai for that run only
+  [openai] run_arm returned
+  [openai] provider calls to the fake: 1
+  [openai] after the earlier run: manifests [('fixture', None), ('u36aother', 'completed')]; cloud_extractions 1; arm pinned ['openai_o4_mini_2025_04_16_high']
+  [openai] (load_codebook's cache, keyed by resolved path, still answered 'u36aother' for the rewritten file before clear_cache(); after it: 'surgical_autonomy')
+  [openai] then this review's codebook is put beside the same database, and 'surgical_autonomy''s run is made on it (--spec <scratch copy for 'surgical_autonomy'>, arm enabled)
+  [openai] run_arm returned
+  [openai] provider calls to the fake: 0
+  [openai] after: manifests (review_id, end_status) [('fixture', None), ('u36aother', 'completed'), ('surgical_autonomy', 'completed')]; cloud_extractions [(1, 'openai_o4_mini_2025_04_16_high')]
+  [openai] show_progress on it for 'surgical_autonomy': returned None; printed ['anthropic_claude_sonnet_4_6: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 1/1 papers (0 remaining) — $0.00 cost of stored extractions (not total spend)']
+  [openai] dry_run on it for 'surgical_autonomy': returned None; printed ['openai_o4_mini_2025_04_16_high: 0 papers pending']
+
+--- [anthropic] (a) the codebook beside the database declares 'u36aother'; the spec is 'surgical_autonomy''s, the arm enabled
+  [anthropic] run_arm raised — CodebookReviewMismatch: run refused: the codebook at <scratch>/cv_otherdecl_anthropic/surgical_autonomy/extraction_codebook.yaml declares review 'u36aother', and this run is for review 'surgical_autonomy'. Nothing was written. Read the codebook's `r
+  [anthropic] provider calls to the fake: 0
+  [anthropic] database opens before the refusal: 0; fake clients built: 0; manifests written 1
+  [anthropic] show_progress: returned None; printed ['anthropic_claude_sonnet_4_6: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)']; database opens 1; refused: False
+  [anthropic] dry_run: returned None; printed ['anthropic_claude_sonnet_4_6: 1 papers pending', '  Paper 1: P1']; database opens 1; refused: False
+  [anthropic] main --progress: returned None; printed ['anthropic_claude_sonnet_4_6: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)']; database opens 1
+  [anthropic] main --dry-run: returned None; printed ['anthropic_claude_sonnet_4_6: 1 papers pending', '  Paper 1: P1']; database opens 1
+
+--- [anthropic] (b) the earlier run: review 'u36aother', its database at <scratch>/cv_shared_anthropic/u36aother/review.db, its codebook beside it; the data root redirected to <scratch>/cv_shared_anthropic for that run only
+  [anthropic] run_arm returned
+  [anthropic] provider calls to the fake: 1
+  [anthropic] after the earlier run: manifests [('fixture', None), ('u36aother', 'completed')]; cloud_extractions 1; arm pinned ['anthropic_claude_sonnet_4_6']
+  [anthropic] (load_codebook's cache, keyed by resolved path, still answered 'u36aother' for the rewritten file before clear_cache(); after it: 'surgical_autonomy')
+  [anthropic] then this review's codebook is put beside the same database, and 'surgical_autonomy''s run is made on it (--spec <scratch copy for 'surgical_autonomy'>, arm enabled)
+  [anthropic] run_arm returned
+  [anthropic] provider calls to the fake: 0
+  [anthropic] after: manifests (review_id, end_status) [('fixture', None), ('u36aother', 'completed'), ('surgical_autonomy', 'completed')]; cloud_extractions [(1, 'anthropic_claude_sonnet_4_6')]
+  [anthropic] show_progress on it for 'surgical_autonomy': returned None; printed ['anthropic_claude_sonnet_4_6: 1/1 papers (0 remaining) — $0.00 cost of stored extractions (not total spend)', 'openai_o4_mini_2025_04_16_high: 0/1 papers (1 remaining) — $0.00 cost of stored extractions (not total spend)']
+  [anthropic] dry_run on it for 'surgical_autonomy': returned None; printed ['anthropic_claude_sonnet_4_6: 0 papers pending']
+
+=== SCHEMA — Q6: what a fresh scratch database holds of a review's id (the engine's migrations; never live)
+  table provenance_census_runs: columns holding 'review' ['review_name']; all columns ['census_run_id', 'review_name', 'created_at', 'definitions_sha256', 'normalization_version', 'tokenizer', 'tokenizer_version', 'threshold_primary', 'threshold_band', 'min_sentence_tokens', 'ratio_ceiling', 'spans_total', 'notes', 'absence_pattern_version']
+  table review_identities: columns holding 'review' []; all columns ['kind', 'key', 'value_json', 'recorded_at']
+  table review_runs: columns holding 'review' ['review_spec_hash']; all columns ['id', 'review_spec_hash', 'screening_hash', 'extraction_hash', 'started_at', 'completed_at', 'status', 'log', 'codebook_hash', 'codebook_sha256']
+  table run_manifests: columns holding 'review' ['review_id']; all columns ['run_id', 'run_uid', 'review_id', 'run_kind', 'git_commit', 'git_dirty', 'git_tag', 'engine_state', 'spec_hash', 'codebook_hash', 'codebook_sha256', 'library_versions_json', 'host', 'started_at', 'ended_at', 'end_status', 'end_reason', 'cloud_arms_json', 'payload_description', 'manifest_json', 'manifest_sha256']
+  review_identities rows in a fresh database: 0
+  tables in all 36
+
+=== Q2's table — case by transport
+case | transport | the prompt's codebook | the manifest's codebook | prompt as sent (sentinel) vs the manifest's stage prompt hash | refused | stored / other
+i one file (defaulted --db, data root redirected) | openai | beside = data root | beside = data root | equal | no | stored 1 extraction(s), end completed
+i one file (defaulted --db, data root redirected) | anthropic | beside = data root | beside = data root | equal | no | stored 1 extraction(s), end completed
+ii two files, one field set | openai | tracked (no mark) | beside | NOT equal | no | stored 1 extraction(s), its codebook hashes the beside file's; end completed
+ii two files, one field set | anthropic | tracked (no mark) | beside | NOT equal | no | stored 1 extraction(s), its codebook hashes the beside file's; end completed
+iii two field sets (lack) | openai | tracked (20 fields asked) | beside (19 fields expected) | NOT equal | no | sends 1; stored 1 extraction(s), 19 span field(s); end completed
+iii two field sets (lack) | anthropic | tracked (20 fields asked) | beside (19 fields expected) | NOT equal | no | sends 1; stored 1 extraction(s), 19 span field(s); end completed
+iii two field sets (extra) | openai | tracked (20 fields asked) | beside (21 fields expected) | NOT equal | no | sends 3; stored 0 extraction(s), 0 span field(s); end completed
+iii two field sets (extra) | anthropic | tracked (20 fields asked) | beside (21 fields expected) | NOT equal | no | sends 3; stored 0 extraction(s), 0 span field(s); end completed
+iv own id, no data/<id>/ | openai | none (raised before) | beside | — | raised in build_prompt, caught by run(): paper failed | manifest completed; sends 0
+iv no codebook beside the database | openai | none | none | — | refused: CodebookError | manifests 1
+iv own id, no data/<id>/ | anthropic | none (raised before) | beside | — | raised in build_prompt, caught by run(): paper failed | manifest completed; sends 0
+iv no codebook beside the database | anthropic | none | none | — | refused: CodebookError | manifests 1
+v(a) codebook beside declares another review: run_arm | openai | none | — | — | refused: CodebookReviewMismatch | opens 0
+v(a) the same: show_progress | openai | none | — | — | NO (read) | opens 1
+v(a) the same: dry_run | openai | none | — | — | NO (read) | opens 1
+v(b) a database another review's run wrote to: run_arm | openai | none | beside | — | refused: NO | manifests review_ids ['fixture', 'u36aother', 'surgical_autonomy']; sends 0
+v(a) codebook beside declares another review: run_arm | anthropic | none | — | — | refused: CodebookReviewMismatch | opens 0
+v(a) the same: show_progress | anthropic | none | — | — | NO (read) | opens 1
+v(a) the same: dry_run | anthropic | none | — | — | NO (read) | opens 1
+v(b) a database another review's run wrote to: run_arm | anthropic | none | beside | — | refused: NO | manifests review_ids ['fixture', 'u36aother', 'surgical_autonomy']; sends 0
+
+=== ACCEPT — the acceptance test's two statements at HEAD
+  1. 'With a database under another directory whose codebook differs from data/<review_id>/'s, the cloud prompt carries that database's codebook and hashes to the manifest's prompt hash': FAILS — [openai] prompt from tracked (no mark), hash NOT equal; [anthropic] prompt from tracked (no mark), hash NOT equal — decided by engine/cloud/base.py:422 'return build_extraction_prompt(parsed_text, self.spec)' (no path)
+  2. '`--db` for a different review is refused (N36)': FAILS — [openai] v(a) codebook beside declares another review: run_arm: refused: CodebookReviewMismatch; [openai] v(a) the same: show_progress: NO (read); [openai] v(a) the same: dry_run: NO (read); [openai] v(b) a database another review's run wrote to: run_arm: refused: NO; [anthropic] v(a) codebook beside declares another review: run_arm: refused: CodebookReviewMismatch; [anthropic] v(a) the same: show_progress: NO (read); [anthropic] v(a) the same: dry_run: NO (read); [anthropic] v(b) a database another review's run wrote to: run_arm: refused: NO
+
+=== PART 6 — Q4: the existing tests that name the cloud classes, run under an observer (TESTS RUN; nothing under tests/ is edited)
+  test files that hold one of ('OpenAIExtractor', 'AnthropicExtractor', 'CloudExtractorBase', 'run_cloud_extraction', 'engine.cloud') (text): 27
+    tests/analysis/paper1/test_judge_cli.py
+    tests/analysis/paper1/test_judge_loader.py
+    tests/test_arm_pinned_at_extract.py
+    tests/test_cloud_extraction.py
+    tests/test_cloud_package_init.py
+    tests/test_codebook_provenance.py
+    tests/test_codebook_review_at_open.py
+    tests/test_completeness_guard.py
+    tests/test_corpus_authority.py
+    tests/test_database.py
+    tests/test_effective_config.py
+    tests/test_failed_close_reason.py
+    tests/test_parsed_text_resolver.py
+    tests/test_request_capture.py
+    tests/test_review_paths.py
+    tests/test_run_manifest.py
+    tests/test_u19_env_recheck.py
+    tests/test_u27_cloud_run_faults.py
+    tests/test_u28_cloud_gate_and_boundary.py
+    tests/test_u29_cloud_call_record.py
+    tests/test_u30_cloud_interrupt.py
+    tests/test_u31_cloud_response_repair.py
+    tests/test_u32_cloud_transports_agree.py
+    tests/test_u33_cloud_max_cost.py
+    tests/test_u34_cloud_retry_after.py
+    tests/test_u35_cloud_opt_in.py
+    tests/test_u40_cloud_claim_events.py
+  child pytest: -m 'not network and not ollama and not integration' -p u36a_observer -p no:cacheprovider --basetemp <scratch>/p6_basetemp; exit 0; last line: 609 passed in 265.87s (0:04:25)
+  in the child: the two provider key names in its environment [False, False]
+  test ids observed: 609; distinct test functions: 344
+  tests that reach build_prompt: 183 test id(s), 69 test function(s)
+      tests/test_cloud_extraction.py: ['test_429_triggers_30s_plus_backoff', 'test_429_uses_retry_after_header', 'test_an_empty_value_is_refused_at_the_write_boundary', 'test_anthropic_401_aborts_immediately', 'test_cost_calculation', 'test_distribution_collapse_not_caught', 'test_extract_paper', 'test_json_extracted_from_text_blocks', 'test_nonempty_string_unchanged', 'test_null_converted_to_nr', 'test_openai_401_aborts_immediately', 'test_openai_store_failure_continues_run', 'test_reasoning_trace_from_thinking_blocks']
+      tests/test_request_capture.py: ['test_anthropic_request_as_sent', 'test_openai_request_as_sent']
+      tests/test_u27_cloud_run_faults.py: ['test_run_faults_leave_the_cloud_handlers_as_themselves']
+      tests/test_u29_cloud_call_record.py: ['test_a_cloud_send_that_raises_still_records_its_call', 'test_a_complete_response_is_completed_with_a_content_digest', 'test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault', 'test_a_truncated_or_refused_response_is_an_error_row_with_its_detail_and_a_digest', 'test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row', 'test_outside_a_run_nothing_is_recorded_and_the_exception_passes']
+      tests/test_u30_cloud_interrupt.py: ['test_10_an_uncited_field_outside_the_codebook_no_longer_costs_the_paper', 'test_1_an_interrupt_between_the_extraction_and_span_inserts_leaves_nothing', 'test_2_an_interrupt_inside_the_event_writers_savepoint_leaves_nothing', 'test_3_an_interrupt_inside_the_provider_call_is_recorded', 'test_4_a_signal_interrupt_closes_interrupted_with_its_reason', 'test_8_a_run_that_returns_closes_completed_with_no_reason', 'test_9_a_cited_field_outside_the_codebook_is_dropped_before_any_write']
+      tests/test_u31_cloud_response_repair.py: ['test_10_the_stored_extracted_data_is_the_response_as_received', 'test_11_a_whole_response_the_provider_calls_truncated_is_stored_as_now', 'test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored', 'test_9_a_second_complete_response_is_the_one_stored']
+      tests/test_u32_cloud_transports_agree.py: ['test_2_the_neighbouring_bodies_are_stored_identically_too', 'test_3_both_transports_hand_the_store_equal_spans', 'test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it', 'test_both_transports_store_the_same_response_identically']
+      tests/test_u33_cloud_max_cost.py: ['test_a_complete_result_that_passes_the_ceiling_is_stored_and_the_run_then_stops', 'test_a_raised_call_is_counted_and_not_priced', 'test_a_response_the_store_refuses_is_paid_for_and_stops_the_run', 'test_a_returned_response_the_transport_cannot_read_is_counted_with_the_raised_calls', 'test_a_truncated_refused_or_unparsed_response_counts_as_an_incomplete_one_does', 'test_max_cost_counts_every_paid_attempt', 'test_the_ceiling_is_per_arm_of_one_invocation', 'test_the_progress_line_names_its_figure_as_the_stored_extractions_cost', 'test_the_report_line_is_printed_when_run_does_not_return', 'test_the_report_line_is_printed_when_run_returns', 'test_with_no_ceiling_every_paper_is_reached_and_stored_as_before']
+      tests/test_u34_cloud_retry_after.py: ['test_a_non_integer_retry_after_falls_back_to_backoff', 'test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run', 'test_a_retry_after_that_is_not_usable_falls_back_to_backoff', 'test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff', 'test_the_rate_limit_log_line_says_where_the_wait_came_from', 'test_three_rate_limit_errors_with_no_header_fail_the_paper_after_30_and_60']
+      tests/test_u35_cloud_opt_in.py: ['test_a_cloud_runs_manifest_records_its_spec_file', 'test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition', 'test_an_extractor_for_an_enabled_arm_refuses_to_send_with_no_run', 'test_an_extractor_refuses_to_send_outside_an_open_run_of_an_enabled_arm', 'test_main_with_a_spec_override_runs_as_before_and_records_the_override', 'test_pin_run_arm_with_the_arm_enabled_sends_records_and_stores', 'test_the_refusal_ends_run_at_once']
+      tests/test_u40_cloud_claim_events.py: ['test_a_refused_cloud_store_leaves_nothing_in_either_store', 'test_cloud_gate_sees_what_store_result_wrote', 'test_the_legacy_rows_and_the_claims_agree', 'test_the_processing_axis_is_untouched_by_cloud_stores']
+    … on a database whose directory IS the data root of its spec's review id: 0 test id(s), 0 test function(s)
+    … on a database whose directory is NOT the data root of its spec's review id: 183 test id(s), 69 test function(s)
+      tests/test_cloud_extraction.py: ['test_429_triggers_30s_plus_backoff', 'test_429_uses_retry_after_header', 'test_an_empty_value_is_refused_at_the_write_boundary', 'test_anthropic_401_aborts_immediately', 'test_cost_calculation', 'test_distribution_collapse_not_caught', 'test_extract_paper', 'test_json_extracted_from_text_blocks', 'test_nonempty_string_unchanged', 'test_null_converted_to_nr', 'test_openai_401_aborts_immediately', 'test_openai_store_failure_continues_run', 'test_reasoning_trace_from_thinking_blocks']
+      tests/test_request_capture.py: ['test_anthropic_request_as_sent', 'test_openai_request_as_sent']
+      tests/test_u27_cloud_run_faults.py: ['test_run_faults_leave_the_cloud_handlers_as_themselves']
+      tests/test_u29_cloud_call_record.py: ['test_a_cloud_send_that_raises_still_records_its_call', 'test_a_complete_response_is_completed_with_a_content_digest', 'test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault', 'test_a_truncated_or_refused_response_is_an_error_row_with_its_detail_and_a_digest', 'test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row', 'test_outside_a_run_nothing_is_recorded_and_the_exception_passes']
+      tests/test_u30_cloud_interrupt.py: ['test_10_an_uncited_field_outside_the_codebook_no_longer_costs_the_paper', 'test_1_an_interrupt_between_the_extraction_and_span_inserts_leaves_nothing', 'test_2_an_interrupt_inside_the_event_writers_savepoint_leaves_nothing', 'test_3_an_interrupt_inside_the_provider_call_is_recorded', 'test_4_a_signal_interrupt_closes_interrupted_with_its_reason', 'test_8_a_run_that_returns_closes_completed_with_no_reason', 'test_9_a_cited_field_outside_the_codebook_is_dropped_before_any_write']
+      tests/test_u31_cloud_response_repair.py: ['test_10_the_stored_extracted_data_is_the_response_as_received', 'test_11_a_whole_response_the_provider_calls_truncated_is_stored_as_now', 'test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored', 'test_9_a_second_complete_response_is_the_one_stored']
+      tests/test_u32_cloud_transports_agree.py: ['test_2_the_neighbouring_bodies_are_stored_identically_too', 'test_3_both_transports_hand_the_store_equal_spans', 'test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it', 'test_both_transports_store_the_same_response_identically']
+      tests/test_u33_cloud_max_cost.py: ['test_a_complete_result_that_passes_the_ceiling_is_stored_and_the_run_then_stops', 'test_a_raised_call_is_counted_and_not_priced', 'test_a_response_the_store_refuses_is_paid_for_and_stops_the_run', 'test_a_returned_response_the_transport_cannot_read_is_counted_with_the_raised_calls', 'test_a_truncated_refused_or_unparsed_response_counts_as_an_incomplete_one_does', 'test_max_cost_counts_every_paid_attempt', 'test_the_ceiling_is_per_arm_of_one_invocation', 'test_the_progress_line_names_its_figure_as_the_stored_extractions_cost', 'test_the_report_line_is_printed_when_run_does_not_return', 'test_the_report_line_is_printed_when_run_returns', 'test_with_no_ceiling_every_paper_is_reached_and_stored_as_before']
+      tests/test_u34_cloud_retry_after.py: ['test_a_non_integer_retry_after_falls_back_to_backoff', 'test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run', 'test_a_retry_after_that_is_not_usable_falls_back_to_backoff', 'test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff', 'test_the_rate_limit_log_line_says_where_the_wait_came_from', 'test_three_rate_limit_errors_with_no_header_fail_the_paper_after_30_and_60']
+      tests/test_u35_cloud_opt_in.py: ['test_a_cloud_runs_manifest_records_its_spec_file', 'test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition', 'test_an_extractor_for_an_enabled_arm_refuses_to_send_with_no_run', 'test_an_extractor_refuses_to_send_outside_an_open_run_of_an_enabled_arm', 'test_main_with_a_spec_override_runs_as_before_and_records_the_override', 'test_pin_run_arm_with_the_arm_enabled_sends_records_and_stores', 'test_the_refusal_ends_run_at_once']
+      tests/test_u40_cloud_claim_events.py: ['test_a_refused_cloud_store_leaves_nothing_in_either_store', 'test_cloud_gate_sees_what_store_result_wrote', 'test_the_legacy_rows_and_the_claims_agree', 'test_the_processing_axis_is_untouched_by_cloud_stores']
+        of those, the codebook beside the database byte-equal to the tracked one: 183 test id(s), 69 test function(s)
+      tests/test_cloud_extraction.py: ['test_429_triggers_30s_plus_backoff', 'test_429_uses_retry_after_header', 'test_an_empty_value_is_refused_at_the_write_boundary', 'test_anthropic_401_aborts_immediately', 'test_cost_calculation', 'test_distribution_collapse_not_caught', 'test_extract_paper', 'test_json_extracted_from_text_blocks', 'test_nonempty_string_unchanged', 'test_null_converted_to_nr', 'test_openai_401_aborts_immediately', 'test_openai_store_failure_continues_run', 'test_reasoning_trace_from_thinking_blocks']
+      tests/test_request_capture.py: ['test_anthropic_request_as_sent', 'test_openai_request_as_sent']
+      tests/test_u27_cloud_run_faults.py: ['test_run_faults_leave_the_cloud_handlers_as_themselves']
+      tests/test_u29_cloud_call_record.py: ['test_a_cloud_send_that_raises_still_records_its_call', 'test_a_complete_response_is_completed_with_a_content_digest', 'test_a_recorder_fault_during_a_provider_exception_surfaces_as_the_run_fault', 'test_a_truncated_or_refused_response_is_an_error_row_with_its_detail_and_a_digest', 'test_every_hash_in_a_stored_claims_chain_has_a_run_calls_row', 'test_outside_a_run_nothing_is_recorded_and_the_exception_passes']
+      tests/test_u30_cloud_interrupt.py: ['test_10_an_uncited_field_outside_the_codebook_no_longer_costs_the_paper', 'test_1_an_interrupt_between_the_extraction_and_span_inserts_leaves_nothing', 'test_2_an_interrupt_inside_the_event_writers_savepoint_leaves_nothing', 'test_3_an_interrupt_inside_the_provider_call_is_recorded', 'test_4_a_signal_interrupt_closes_interrupted_with_its_reason', 'test_8_a_run_that_returns_closes_completed_with_no_reason', 'test_9_a_cited_field_outside_the_codebook_is_dropped_before_any_write']
+      tests/test_u31_cloud_response_repair.py: ['test_10_the_stored_extracted_data_is_the_response_as_received', 'test_11_a_whole_response_the_provider_calls_truncated_is_stored_as_now', 'test_8_a_response_that_never_gives_the_value_is_re_asked_and_nothing_is_stored', 'test_9_a_second_complete_response_is_the_one_stored']
+      tests/test_u32_cloud_transports_agree.py: ['test_2_the_neighbouring_bodies_are_stored_identically_too', 'test_3_both_transports_hand_the_store_equal_spans', 'test_4_the_anthropic_transport_returns_an_empty_value_as_the_parser_returns_it', 'test_both_transports_store_the_same_response_identically']
+      tests/test_u33_cloud_max_cost.py: ['test_a_complete_result_that_passes_the_ceiling_is_stored_and_the_run_then_stops', 'test_a_raised_call_is_counted_and_not_priced', 'test_a_response_the_store_refuses_is_paid_for_and_stops_the_run', 'test_a_returned_response_the_transport_cannot_read_is_counted_with_the_raised_calls', 'test_a_truncated_refused_or_unparsed_response_counts_as_an_incomplete_one_does', 'test_max_cost_counts_every_paid_attempt', 'test_the_ceiling_is_per_arm_of_one_invocation', 'test_the_progress_line_names_its_figure_as_the_stored_extractions_cost', 'test_the_report_line_is_printed_when_run_does_not_return', 'test_the_report_line_is_printed_when_run_returns', 'test_with_no_ceiling_every_paper_is_reached_and_stored_as_before']
+      tests/test_u34_cloud_retry_after.py: ['test_a_non_integer_retry_after_falls_back_to_backoff', 'test_a_non_integer_retry_after_on_the_third_attempt_fails_the_paper_and_not_the_run', 'test_a_retry_after_that_is_not_usable_falls_back_to_backoff', 'test_a_usable_retry_after_is_waited_for_and_no_header_takes_the_backoff', 'test_the_rate_limit_log_line_says_where_the_wait_came_from', 'test_three_rate_limit_errors_with_no_header_fail_the_paper_after_30_and_60']
+      tests/test_u35_cloud_opt_in.py: ['test_a_cloud_runs_manifest_records_its_spec_file', 'test_a_run_id_that_is_not_an_open_run_of_the_arm_is_refused_with_its_condition', 'test_an_extractor_for_an_enabled_arm_refuses_to_send_with_no_run', 'test_an_extractor_refuses_to_send_outside_an_open_run_of_an_enabled_arm', 'test_main_with_a_spec_override_runs_as_before_and_records_the_override', 'test_pin_run_arm_with_the_arm_enabled_sends_records_and_stores', 'test_the_refusal_ends_run_at_once']
+      tests/test_u40_cloud_claim_events.py: ['test_a_refused_cloud_store_leaves_nothing_in_either_store', 'test_cloud_gate_sees_what_store_result_wrote', 'test_the_legacy_rows_and_the_claims_agree', 'test_the_processing_axis_is_untouched_by_cloud_stores']
+        of those, the codebook beside the database present and NOT byte-equal to the tracked one: 0 test id(s), 0 test function(s)
+        of those, no codebook beside the database: 0 test id(s), 0 test function(s)
+    (the observer could not read the instance): 0 test id(s), 0 test function(s)
+
+=== the record
+fake SDK client constructions: {'openai': 7, 'anthropic': 7}; provider calls made to the fake: 14; httpx sends 0; socket connects 0
+the real SDK classes were never constructed by the probe: for its whole length openai.OpenAI and anthropic.Anthropic in the transport modules were the fakes (oe.openai.OpenAI is the real class: False; ae.anthropic.Anthropic: False)
+provider key names asked of the environment by the transports: 14 ask(s), every one answered by the probe's proxy; the process's real environment held neither name: [False, False]
+sqlite3.connect was wrapped for the whole probe: 40 recorded open(s), every path under the scratch root: True; paths refused as outside it: 1 (the negative control's one)
+data/ after: the tracked codebook's sha256 89dbfa91b5033f2b3dff713e36c7ecd0aa086739b5832059948b6f55b29ead82 (unchanged: True); top-level entries unchanged: True; data/'s mtime_ns unchanged: True; data/u36aprobe exists: False; data/u36aother exists: False
+
+=== the Ollama journal for the probe's window (2026-12-16 07:18:23 to 2026-12-16 07:23:04 UTC), journalctl -u ollama
+  -- No entries --
+  model loads (starting runner) in the window: 0

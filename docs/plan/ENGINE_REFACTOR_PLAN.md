@@ -25659,3 +25659,138 @@ R860(h) — Session 12an closes now. After R860(f) has landed, run /wrap; this r
 | 2026-12-15 | R860(a) — The 12an-CLOSE closeout is accepted as committed: item 0 2fa8c13 (Blocks 254 to 257; the four ruling files and the brief file equal to the architect's copies; INT-j12-33 CLOSED on 43c0fa3; the dated units line, 40 and 39; the rules files untouched), the closeout 12f9437 (the closure and the 12ao expected-values block; 12an_close/'s files; the new recount script at 291; the retention file and the new expected-nightly file each read by its reader; the held files listed from disk, ten; the band computation), ledgers ec77af8 and 8807b7b. E1 to E8 held as measured. R860(b) — The PI's ruling on the band, in his word: "A", the first of three options the architect put. The band for session 12ao is 960–1172 s: ±10% of the last four standard gates on this host state with nothing beside them as the rulings read them, 1025.09, 1053.46, 1069.78 and 1114.38 s (mean 1065.678 s), rounded inward. This sets aside R677(f) once more, for 12ao only, and on the PI's word; its own figure at this closeout is 1002–1223 s. R677(f) is not amended and stands for every later cut. One gate has run on the tree that collects 3,806, at 1114.38 s. A 12ao gate outside the band is reported with its concurrent jobs, not adapted to. The 12ao closeout computes its figure under R677(f) as written, from the last four standard gates this host state then has, with the clean gates' figure beside it as a reading, and its wrap ruling sets the band. R860(c) — The count for session 12an stands as R859(g) has it; the closeout added no stop, no pause and no architect's error. The session's measured point for the estimate is as the closure states it from the record: one CC session; one fix unit landed, U35; one Phase A read-out and one design ruling; two gates; three stops; no standing rule. R860(d) — Readings, no row. Finding 1, the forms the form names in turn not read whole and said before step 0, the work done from the 12am closeout as the worked example, is accepted. Finding 2, the unpaired emphasis mark that ends the lane line's last line as it ends the primer's, is kept. Finding 3 is the record's own gap. Finding 4, the keep-alive line's "(among 5 OLLAMA_ values of its environment)" beside the 12am file's "(no other environment value)", is two wordings of a reading; 12ao-OPEN reads the service's environment names, no values, and says which holds. Finding 5 is CC's, caught before anything was written. Finding 6 is a reading. R860(e) — Carried to 12ao and the plan, from the closure's "Carried forward": U36's Phase A; the two candidates under R509 for the PI to class (R858(e); R855(e)); row C10's text, a reading; CLAUDE.md's cloud bullets, the PI's; the HK-ARCH lines; whether ~/scratch is backed up, with the PI; the cross-lane readings; the untracked directory in claude-config, left as it lies (R849(d)); the 2026-12-15 and later nightlies against 12an_close/expected_nightly_20261215.md while the engine tree is 43c0fa3's. And one item named here: the band has been cut from clean gates and R677(f) set aside at each of the last wraps on this host state, and the architect brings the PI an amendment of R677(f), as text with what "nothing beside it" means, as its own item in 12ao. Until the PI approves one in words, R677(f) stands unamended. R860(f) — The lane line (sha256 b4c2ccb5f23c12d5ae26dc8c6b53b09f328b49498db900788cc232aa41097458, 9,615 bytes, 10 lines, ~/scratch/12an-close/lane_line_12an.txt) is approved with one replacement. First verify the file's sha256. Then write ~/scratch/12an-close/lane_line_12an_r860.txt, the file with this change and no other, the passage quoted from the file before it is replaced, with the number of the file line it was found in. The passage is found by its first and last words among the file's lines that begin "+", never by a line's position: the one passage that runs from "the band for 12ao to be set by the wrap ruling" to "960–1172 s, a reading", with any emphasis marks that open or close it in the file, becomes the text between the markers; what follows the passage in the file, the parenthesis naming 12an_close/band_computation.txt, stays: ----- BEGIN replacement ----- **the band for 12ao 960–1172 s (R860(b))**, ±10% of the last four gates with nothing beside them (mean 1065.678 s), R677(f) set aside once more on the PI's word; R677(f)'s own figure, from the last four gates, is 1002–1223 s ----- END replacement ----- The replacement is the text between its markers without the two leading spaces. Print the new file's sha256, bytes and lines, its diff against the draft, and its last "+" line whole. If the sha256 differs, or the passage is not found once, STOP before anything is applied and report what stands. Otherwise apply the new file: in ~/claude-config/primer.md, find this lane's five lane lines by content as one run (R834(b)), which must equal the file's five "−" lines, and replace them with its five "+" lines, applied from the file, not from a paste; commit primer.md with any uncommitted hook row, the staged names printed first and nothing of skills/.trash/ among them (R846(b), R849(d)); push; level. Task-only: the clock is read by date -u before that commit; at or after 08:45 UTC and before 10:35 UTC, hold and say so. R860(g) — 12ao-OPEN checks claude-config at the commit the wrap leaves (the lane-line commit, or a child carrying only hook rows, reported), level and clean as R849(d) reads "clean", the lane lines found by content. Its item 0 writes this ruling as the next block (Block 258), copies lane_line_12an_r860.txt into 12an_close/ with r860.txt beside it; no standing rule, the three rules files untouched by content. It runs session_open_check.py and the explicit steps against the "Expected values at session-12ao open" block, its band line read with (b); the recount by 12an_close/recount_12an_close.py; reads the 2026-12-15 and every later job run before it against 12an_close/expected_nightly_20261215.md; the gate by the wrapper as a unit, against 960–1172 s (b). Its brief is committed at its item 0 as brief_12ao_OPEN.md, in 12an_open/brief_12an_OPEN.md's form. Then U36's Phase A. R860(h) — Session 12an closes now. After R860(f) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12ao-OPEN. Report the new lane-line file's sha256, bytes and lines, the passage as quoted from the draft with its file line, the lane-line commit's hash and parent, the wrap's verdict, and the archive command to be run after /exit. | PI, 2026-12-15, during session 12an, on architect recommendation, on the PI's word "A" and the 12an-CLOSE final report (item 0 2fa8c13; closeout 12f9437) |
 
 The decision log in this file ends at R860.
+
+**Block 259.** *Transcribed 2026-12-16 (item 0 of the 12ao-U36A brief), in its own commit with the brief file it orders, in the R597(e) form:* ruling R861, made by PI on architect recommendation on 2026-12-16 UTC, during session 12ao, on the PI's words "after its report, U36's Phase A (12ao-U36A)" and the 12ao-OPEN final report (item 0 `b50ec7c401501d74b360206832499fcb81e50c44`; evidence `b6c76ba81d6d073421c06db8bce418c13262503e`). The 12ao-U36A brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ao-R861] — 12ao-OPEN accepted; session 12ao is open; the gate's
+  1114.82 s inside the band and a clean member of the series; the names in the Ollama
+  service's environment read, and the 12an file's wording holds; the health log's
+  Environment line a reading; three items carried with the PI and not ruled; the PI's
+  words: "after its report, U36's Phase A (12ao-U36A)"; no standing rule
+STATUS: PI ruling, 2026-12-16 UTC, session 12ao, on architect recommendation, on the PI's
+  words "after its report, U36's Phase A (12ao-U36A)" and the 12ao-OPEN final report (item
+  0 b50ec7c401501d74b360206832499fcb81e50c44; evidence
+  b6c76ba81d6d073421c06db8bce418c13262503e). Transcribe at item 0 of the 12ao-U36A brief
+  below, by transcribe_ruling.py, in the block after R860's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ao-OPEN final report, quoted; wrapped lines joined): "Session 12ao's open
+    finished without a stop. Item 0 is b50ec7c and the evidence commit is b6c76ba; both
+    repositories are pushed and level, and the database fingerprint was IDENTICAL before
+    and after each push."; "Both hashes in V1 were proved. HEAD is 3f0c711 with parent
+    8807b7b, and git log 3f0c711..HEAD is empty."; "git status --porcelain, whole: ??
+    skills/.trash/."; "This lane has 742 ledger rows."; "Its five "+" lines match primer.md
+    in exactly one place, starting at line 43. None of its "−" lines is present."; "No
+    session of this lane falls between its last entry and this open."; "The full sweep
+    runs only when date -u +%u is 7, at 07:00 UTC. I5 holds."; "D15: the names, in the
+    order read, are PATH, OLLAMA_KV_CACHE_TYPE, OLLAMA_MAX_LOADED_MODELS,
+    OLLAMA_NUM_PARALLEL, OLLAMA_FLASH_ATTENTION and OLLAMA_KEEP_ALIVE. That is 6 names, 5
+    of them beginning OLLAMA_. No environment file is named. E11 held."; "(viii) All 14
+    rows (10 held files plus 4 lane-model reads) are equal to R15's."; "Matches line for
+    line on 12f9437 (tree equal to 43c0fa3's); ids 3789, 0/0; journal window empty; lock
+    unchanged"; "The nightly's pytest time was 1110.92 s, beside the 1111.71 s of the gate
+    of record."; "NV_ERR_NO_MEMORY lines this boot are still 3."; "E10: no model was loaded
+    after 12an's last entry."; "It is byte-identical to the copy in ~/scratch/12an-close/.";
+    "The plan: numstat +138 / −0, equal to R6's 138. "Ends at" lines went from 214 to 215,
+    "*Dated " lines stayed 30, and six-cell INT- rows stayed 217. The plan is now
+    a9275bac…17ae, 4,153,757 B, 25,661 lines."; "The brief file:
+    f6caeaed6cd04bcac7641101b2279155a4f74b1fe5d3ba7fb326d56de9ec6a07, 66,462 B, 884 lines.";
+    "Nothing was taken out. The dry run and the real run both passed with identical
+    output."; "Ledger: 097efb1, parent 3f0c711. It carries one row of this lane and no rows
+    of another lane; the only staged name was PROJECT_LEDGER.md."; "3b, the open check: exit
+    0, RESULT: PASS."; "3c, the recount: exit 0; 291 rows (95 / 59 / 137 / 0); 40 with 39
+    done; expected_holds true."; "3d, R510: 217 at 12f9437 and 217 at b50ec7c, in 0, out 0,
+    no class or package move."; "Hold: not needed. The snapshots before and after name only
+    surgical-cv's uvicorn (pid 1261861)."; "Wall time was 1114.82 s, inside 960–1172 s. Ids
+    0/0, no phase slower by more than 10 s, and all nineteen file names are present."; "The
+    window: only the launcher's own GET reads, no model load. 07:00 is outside it, so E12
+    does not apply."; "Over the 27 files to stage, the read found no path of another lane
+    that the record does not already hold, so no file was held out."; "Commit: b6c76ba,
+    parent b50ec7c, 27 new files (+13,860)."; "Ledger: 7459423, parent 097efb1, one row of
+    this lane, no foreign rows."; "The temp root holds 4,632,186,267 B."; "The health job's
+    dated log carries that same line with its values"; "My 0a read also printed that log's
+    head to the session."; "Step 1 ran at 06:12, before 07:00, so that run was not on
+    disk."
+  READ (CC's): the step-0 section and its I5 line; the D14 lists; findings 1 to 5.
+  READ (the architect's clone at origin main b6c76ba81d6d073421c06db8bce418c13262503e): the
+    two hashes in STATUS in a straight chain on 12f9437; 12ao_open/brief_12ao_OPEN.md and
+    12an_close/r860.txt equal to the architect's copies by cmp; the plan's sha256
+    a9275bac21f3e498435d0949483e2d1a97887f44425a2f7fee8f4850e45817ae, 4153757 bytes, 25661
+    lines, last line "The decision log in this file ends at R860."; Block 258's header, one
+    sentence, at :25525; git diff --numstat 12f9437 b50ec7c listing four files, the plan
+    "138 0"; git diff --stat b50ec7c b6c76ba, "27 files changed, 13860 insertions(+)"; the
+    three rules files at the hashes the 12ao-OPEN brief's R3 gave; git diff --stat 43c0fa3
+    HEAD on engine tests scripts analysis review_specs, empty;
+    12ao_open/gate_12ao_open/gate_wall.txt, "wall: 1114.816801275 s"; that directory's
+    host_snapshot_before_gate.txt and host_snapshot_after_gate.txt, each naming one
+    concurrent job, a uvicorn process of another lane, pid 1261861, started 2026-12-11
+    17:42:46, the pid 12an_open/hold_snapshot.txt names; its temp_root_after.txt, whose
+    entries are pytest-217 (last changed 2026-12-14 20:32:36), pytest-218 (2026-12-15
+    09:18:34) and pytest-219 (2026-12-16 06:33:46), the link pytest-current pointing to
+    pytest-219 from 06:15:15, and whose size line reads "4664004174";
+    12an_close/nightly_20261215.txt, "so the 2026-12-15 09:00:01 UTC run read 12f9437's
+    tree"; 12ao_open/between_sessions_read.txt, "assignments: 6 ; beginning OLLAMA_: 5 ;
+    tokens without =: 0", with no value in D15's lines; 12an_close/health_job_20261215.txt,
+    whose quoted log holds one line that begins "Environment=PATH=" and carries six
+    assignments, a PATH of system directories and five that begin "OLLAMA_"; twenty-seven
+    files named health_job_*.txt under docs/session-reports/session-12/ hold a line that
+    begins "Environment=PATH", the earliest 12ag_close/health_job_20261116.txt.
+  INFERRED: none that a clause below rests on.
+
+R861(a) — The 12ao-OPEN final report is accepted as printed. Item 0 b50ec7c (Block 258 by
+  the tool, its header one sentence in Block 239's order; r860.txt and the brief file
+  equal to the architect's copies; the 12an lane-line copy; the plan +138 / −0, no dated
+  line added; the rules files untouched), ledger 097efb1, no foreign rows. The evidence
+  commit b6c76ba (the gate's nineteen files, the launcher's stdout and the hold snapshot;
+  the job reads of 2026-12-15; the between-session read), ledger 7459423, no foreign
+  rows. The blocking items held, and the report names no expectation as missed. Session
+  12ao is open on a verified base. The count so far in 12ao: no stop; no pause; no
+  architect's error.
+R861(b) — The gate is accepted as green: the 12ao block's counts line for line, ids 0 / 0, no
+  model load in its window, launched as a unit. Its wall time, 1114.82 s, is inside
+  960–1172 s (R860(b)). It enters the series as a standard gate with nothing beside it: no
+  hold was needed; its snapshots name one job, the uvicorn service of another lane that
+  the two 12an gates' snapshots also name (R854(b), R859(c)); and the temp root's listing
+  after it shows no test run of another lane inside its window. The series on this host
+  state is now ten: 1134.03 and 1144.81, both confounded; 999.15, 1000.13, 1025.09 and
+  1053.46; 1211.44, confounded; 1069.78, 1114.38 and 1114.82. The first nightly on
+  43c0fa3's tree matched, at 1110.92 s by pytest's seconds, a reading. The 12ao closeout
+  cuts its figures as R860(b) orders, and its wrap ruling sets the band.
+R861(c) — The reading R860(d) ordered is made. ollama.service's Environment property holds
+  six names, PATH and five that begin OLLAMA_, and the unit names no environment file. The
+  wording that holds is 12an_close/host_state_close.txt's "(among 5 OLLAMA_ values of its
+  environment)". 12am_close/host_state_close.txt's "(no other environment value)" is read
+  with this clause; neither file is edited.
+R861(d) — Readings, no row. Finding 1, the health job's dated log carrying the Environment
+  line with its values, is a reading, and no file is edited for it. D15 bounded its own
+  read, and that read printed no value. The line is the health job's own output, quoted
+  whole by this lane's health read files since 2026-11-16; what it holds is a PATH of
+  system directories and the host's five Ollama settings, no credential and no path of
+  another lane. The form stands: a health read file quotes the dated log as it stands.
+  This is the architect's call; the PI may rule otherwise, and a ruling of his would
+  apply from its own date. That the 0a read printed the log's head to the session is
+  CC's and is a reading. Finding 2, a light-check log with no "Run:" line, is a reading.
+  Finding 3 is as (e) orders. Finding 4, FETCH_HEAD dated after the closeout's push with
+  no ref moved, is a reading. Finding 5, a helper's output named for the session it
+  counts from, in scratch and not committed, is a reading. The shared temp root at
+  4,632,186,267 B before the gate joins the cross-lane readings for dgx-infra. The
+  lane-model list is unchanged since b5af93d, which the PI carries to the workbench.
+R861(e) — The 2026-12-16 health run and each later job is read by the first brief after it
+  runs (R749(b)), the nightly against 12an_close/expected_nightly_20261215.md while the
+  engine tree is 43c0fa3's.
+R861(f) — Carried, with the PI, and not ruled here: the amendment of R677(f), which the
+  architect put to him as text on 2026-12-16 UTC; the two candidates under R509
+  (R858(e); R855(e)), each with the architect's recommendation; and whether ~/scratch is
+  backed up. Until he rules in words R677(f) stands unamended (R860(e)), and no row and
+  no note is written for either candidate.
+R861(g) — This ruling states no standing rule: the id list, the glosses file and
+  STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content.
+  Next, on the PI's words: U36's Phase A (the brief below), read-only.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-16 | R861(a) — The 12ao-OPEN final report is accepted as printed. Item 0 b50ec7c (Block 258 by the tool, its header one sentence in Block 239's order; r860.txt and the brief file equal to the architect's copies; the 12an lane-line copy; the plan +138 / −0, no dated line added; the rules files untouched), ledger 097efb1, no foreign rows. The evidence commit b6c76ba (the gate's nineteen files, the launcher's stdout and the hold snapshot; the job reads of 2026-12-15; the between-session read), ledger 7459423, no foreign rows. The blocking items held, and the report names no expectation as missed. Session 12ao is open on a verified base. The count so far in 12ao: no stop; no pause; no architect's error. R861(b) — The gate is accepted as green: the 12ao block's counts line for line, ids 0 / 0, no model load in its window, launched as a unit. Its wall time, 1114.82 s, is inside 960–1172 s (R860(b)). It enters the series as a standard gate with nothing beside it: no hold was needed; its snapshots name one job, the uvicorn service of another lane that the two 12an gates' snapshots also name (R854(b), R859(c)); and the temp root's listing after it shows no test run of another lane inside its window. The series on this host state is now ten: 1134.03 and 1144.81, both confounded; 999.15, 1000.13, 1025.09 and 1053.46; 1211.44, confounded; 1069.78, 1114.38 and 1114.82. The first nightly on 43c0fa3's tree matched, at 1110.92 s by pytest's seconds, a reading. The 12ao closeout cuts its figures as R860(b) orders, and its wrap ruling sets the band. R861(c) — The reading R860(d) ordered is made. ollama.service's Environment property holds six names, PATH and five that begin OLLAMA_, and the unit names no environment file. The wording that holds is 12an_close/host_state_close.txt's "(among 5 OLLAMA_ values of its environment)". 12am_close/host_state_close.txt's "(no other environment value)" is read with this clause; neither file is edited. R861(d) — Readings, no row. Finding 1, the health job's dated log carrying the Environment line with its values, is a reading, and no file is edited for it. D15 bounded its own read, and that read printed no value. The line is the health job's own output, quoted whole by this lane's health read files since 2026-11-16; what it holds is a PATH of system directories and the host's five Ollama settings, no credential and no path of another lane. The form stands: a health read file quotes the dated log as it stands. This is the architect's call; the PI may rule otherwise, and a ruling of his would apply from its own date. That the 0a read printed the log's head to the session is CC's and is a reading. Finding 2, a light-check log with no "Run:" line, is a reading. Finding 3 is as (e) orders. Finding 4, FETCH_HEAD dated after the closeout's push with no ref moved, is a reading. Finding 5, a helper's output named for the session it counts from, in scratch and not committed, is a reading. The shared temp root at 4,632,186,267 B before the gate joins the cross-lane readings for dgx-infra. The lane-model list is unchanged since b5af93d, which the PI carries to the workbench. R861(e) — The 2026-12-16 health run and each later job is read by the first brief after it runs (R749(b)), the nightly against 12an_close/expected_nightly_20261215.md while the engine tree is 43c0fa3's. R861(f) — Carried, with the PI, and not ruled here: the amendment of R677(f), which the architect put to him as text on 2026-12-16 UTC; the two candidates under R509 (R858(e); R855(e)), each with the architect's recommendation; and whether ~/scratch is backed up. Until he rules in words R677(f) stands unamended (R860(e)), and no row and no note is written for either candidate. R861(g) — This ruling states no standing rule: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next, on the PI's words: U36's Phase A (the brief below), read-only. | PI, 2026-12-16, during session 12ao, on architect recommendation, on the PI's words "after its report, U36's Phase A (12ao-U36A)" and the 12ao-OPEN final report (item 0 b50ec7c; evidence b6c76ba) |
+
+The decision log in this file ends at R861.

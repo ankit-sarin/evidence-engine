@@ -1,0 +1,17 @@
+Running as unit: gate-12ap_open.service; invocation ID: 49789ead400a4b14950379b8d8c81a0a
+2026-12-17T19:46:06.918799096Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12ap_open --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12ap-open/gate_12ap_open/run_gate.sh /home/ankitsarin/scratch/12ap-open/gate_12ap_open 12ap_open docs/session-reports/session-12/12ao_close/collected_ids_12ao_close.txt docs/session-reports/session-12/12ao_close/durations_12ao_u36b.txt 
+● gate-12ap_open.service - /usr/bin/bash /home/ankitsarin/scratch/12ap-open/gate_12ap_open/run_gate.sh /home/ankitsarin/scratch/12ap-open/gate_12ap_open 12ap_open docs/session-reports/session-12/12ao_close/collected_ids_12ao_close.txt docs/session-reports/session-12/12ao_close/durations_12ao_u36b.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12ap_open.service; transient)
+  Transient: yes
+     Active: active (running) since Thu 2026-12-17 19:46:06 UTC; 6ms ago
+   Main PID: 2424226 (bash)
+      Tasks: 2 (limit: 153552)
+     Memory: 2.1M (peak: 2.1M)
+        CPU: 5ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12ap_open.service
+             ├─2424226 /usr/bin/bash /home/ankitsarin/scratch/12ap-open/gate_12ap_open/run_gate.sh /home/ankitsarin/scratch/12ap-open/gate_12ap_open 12ap_open docs/session-reports/session-12/12ao_close/collected_ids_12ao_close.txt docs/session-reports/session-12/12ao_close/durations_12ao_u36b.txt
+             └─2424234 /usr/bin/bash /home/ankitsarin/scratch/12ap-open/gate_12ap_open/run_gate.sh /home/ankitsarin/scratch/12ap-open/gate_12ap_open 12ap_open docs/session-reports/session-12/12ao_close/collected_ids_12ao_close.txt docs/session-reports/session-12/12ao_close/durations_12ao_u36b.txt
+
+Dec 17 19:46:06 spark-59e4 systemd[2837]: Started gate-12ap_open.service - /usr/bin/bash /home/ankitsarin/scratch/12ap-open/gate_12ap_open/run_gate.sh /home/ankitsarin/scratch/12ap-open/gate_12ap_open 12ap_open docs/session-reports/session-12/12ao_close/collected_ids_12ao_close.txt docs/session-reports/session-12/12ao_close/durations_12ao_u36b.txt.
+Linger=yes

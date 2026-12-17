@@ -1,0 +1,196 @@
+# 12ap-OPEN step 0h — between-session readings (read-only). Each command with its UTC timestamp, output beneath.
+# (v) was read first, before step 0b's fetch, as the brief orders; its lines below are that read's own file (0h_v_refs.txt), copied in whole. Then (i)–(iv), (vi) and (viii).
+# (vii), the lane-model list, is written to ~/scratch/12ap-open/lane_models_read.txt and to no other file (the brief's 0h(vii)); nothing of it is here.
+# (iii) keeps of the unit's Environment property the one assignment that begins OLLAMA_KEEP_ALIVE= (D15); the property's unfiltered output is printed nowhere and written to no file.
+## (v) the refs (I6), read before 0b's fetch
+# 0h(v), read before step 0b's fetch (the fetch ran at 2026-12-17 19:28:45 UTC, 0b_head.txt); this file is that read's output, 0h_v_refs.txt, copied in whole
+2026-12-17 19:28:01 Thursday
+--- FETCH_HEAD
+2026-12-17 02:33:48.236895041 +0000 98
+84339c285561471fd3a3b9ab12fd350644955c59		branch 'main' of github.com:ankit-sarin/evidence-engine
+--- reflog HEAD
+84339c2 HEAD@{2026-12-17 01:47:19 +0000}: commit: docs(plan): 12ao-CLOSE — session 12ao closed; the closure; the 12ap expected values; 12ao_close/
+f9f455e HEAD@{2026-12-17 01:37:31 +0000}: commit: docs(plan): 12ao-CLOSE item 0 — R863 and R864 as Blocks 261–262; INT-i12-10 CLOSED; the dated units line (U36 landed); INT-ao12-1; notes on C10 and A-1; "A R864(a)" and the rules file regenerated; the brief file
+0a51266 HEAD@{2026-12-17 00:25:51 +0000}: commit: docs(session-reports): 12ao-U36B — U36's gate evidence, its parent run, 2b's lists, the id rule's comparison; the 2026-12-16 nightly read
+7bfb5c8 HEAD@{2026-12-17 00:05:32 +0000}: commit: fix(cloud): U36 — a cloud arm's prompt is built from the codebook its run's manifest hashed; the read paths refuse a database not of the review
+7ef77d1 HEAD@{2026-12-16 23:45:35 +0000}: commit: docs(plan): 12ao-U36B item 0 — R862 as Block 260; a dated note on INT-i12-10; the brief file
+4523023 HEAD@{2026-12-16 07:27:21 +0000}: commit: docs(session-reports): 12ao-U36A — U36's Phase A read-out (INT-i12-10, N36), its census and its probe; the 2026-12-16 health read
+--- reflog main
+84339c2 main@{2026-12-17 01:47:19 +0000}: commit: docs(plan): 12ao-CLOSE — session 12ao closed; the closure; the 12ap expected values; 12ao_close/
+f9f455e main@{2026-12-17 01:37:31 +0000}: commit: docs(plan): 12ao-CLOSE item 0 — R863 and R864 as Blocks 261–262; INT-i12-10 CLOSED; the dated units line (U36 landed); INT-ao12-1; notes on C10 and A-1; "A R864(a)" and the rules file regenerated; the brief file
+0a51266 main@{2026-12-17 00:25:51 +0000}: commit: docs(session-reports): 12ao-U36B — U36's gate evidence, its parent run, 2b's lists, the id rule's comparison; the 2026-12-16 nightly read
+7bfb5c8 main@{2026-12-17 00:05:32 +0000}: commit: fix(cloud): U36 — a cloud arm's prompt is built from the codebook its run's manifest hashed; the read paths refuse a database not of the review
+7ef77d1 main@{2026-12-16 23:45:35 +0000}: commit: docs(plan): 12ao-U36B item 0 — R862 as Block 260; a dated note on INT-i12-10; the brief file
+4523023 main@{2026-12-16 07:27:21 +0000}: commit: docs(session-reports): 12ao-U36A — U36's Phase A read-out (INT-i12-10, N36), its census and its probe; the 2026-12-16 health read
+--- reflog origin/main
+84339c2 refs/remotes/origin/main@{2026-12-17 01:47:27 +0000}: update by push
+f9f455e refs/remotes/origin/main@{2026-12-17 01:37:37 +0000}: update by push
+0a51266 refs/remotes/origin/main@{2026-12-17 00:25:53 +0000}: update by push
+7bfb5c8 refs/remotes/origin/main@{2026-12-17 00:25:27 +0000}: update by push
+7ef77d1 refs/remotes/origin/main@{2026-12-16 23:45:41 +0000}: update by push
+4523023 refs/remotes/origin/main@{2026-12-16 07:27:24 +0000}: update by push
+--- refs
+84339c285561471fd3a3b9ab12fd350644955c59
+84339c285561471fd3a3b9ab12fd350644955c59
+84339c285561471fd3a3b9ab12fd350644955c59
+84339c285561471fd3a3b9ab12fd350644955c59 commit	refs/heads/main
+84339c285561471fd3a3b9ab12fd350644955c59 commit	refs/remotes/origin/main
+stash entries: 0
+/home/ankitsarin/projects/evidence-engine  84339c2 [main]
+status lines: 0
+
+## (i) the health job (I5)
+
+$ crontab -l | grep -n ollama_health    # 2026-12-17T19:29:30.876Z
+7:0 7 * * * /bin/bash /home/ankitsarin/scripts/ollama_health_check.sh >> /home/ankitsarin/logs/ollama_health_cron.log 2>&1
+
+$ readlink -f ~/scripts/ollama_health_check.sh; sha256sum ~/projects/dgx-infra/scripts/ollama_health_check.sh ~/projects/dgx-infra/scripts/ollama_check_one.py    # 2026-12-17T19:29:30.882Z
+/home/ankitsarin/projects/dgx-infra/scripts/ollama_health_check.sh
+42c11f18ba8d3411b79196cc7c39c893ed67331669fc9cc7fa1ae058cd7de50b  /home/ankitsarin/projects/dgx-infra/scripts/ollama_health_check.sh
+971a03f96d001deae09fb35dd20109e9feda8468cd9f778ecf4305a373e8188b  /home/ankitsarin/projects/dgx-infra/scripts/ollama_check_one.py
+
+$ GIT_OPTIONAL_LOCKS=0 git -C ~/projects/dgx-infra log -1 --format="%H %cI %s" -- scripts/ollama_health_check.sh scripts/ollama_check_one.py; GIT_OPTIONAL_LOCKS=0 git -C ~/projects/dgx-infra status --porcelain -- scripts/ollama_health_check.sh scripts/ollama_check_one.py; echo "(status lines for the two scripts: above; empty = clean)"    # 2026-12-17T19:29:30.888Z
+b5af93d854060402a33bdf767adfa0ff286d8dbe 2026-11-15T23:55:39+00:00 ollama health check: daily light check, full sweep on Sundays (PI 2026-11-15, OHC-1)
+(status lines for the two scripts: above; empty = clean)
+
+$ grep -nE "date -u \+%u|MODE=|MODE_WHY|flock|experiment.lock|LOCK|ollama list|LOG=|LOGFILE|ollama_health_" ~/projects/dgx-infra/scripts/ollama_health_check.sh    # 2026-12-17T19:29:30.896Z
+14:#           standing down while the experiment lock is held.
+18:#           load, so it neither consults nor holds the experiment lock.
+20:#   --light | --full     force a mode (or OLLAMA_HEALTH_MODE=light|full)
+32:MODE="${OLLAMA_HEALTH_MODE:-}"
+33:MODE_WHY="forced"
+37:    --light)   MODE=light ;;
+38:    --full)    MODE=full ;;
+45:  if [[ "$(date -u +%u)" == 7 ]]; then
+46:    MODE=full;  MODE_WHY="Sunday (UTC) full sweep"
+48:    MODE=light; MODE_WHY="weekday light check; full sweep on Sundays (UTC)"
+57:LOGFILE="$LOGDIR/ollama_health_$(date +%Y%m%d).log"
+61:# Dict is the source of truth — survives `ollama list` format changes.
+103:  echo "DRY RUN — mode: $MODE ($MODE_WHY). Server: $OLLAMA_URL. No log is written."
+110:  echo "Would consult the experiment lock (flock -n ${OLLAMA_EXPERIMENT_LOCK:-$HOME/.ollama_experiment.lock}) and stand down if held."
+111:  # A real run enumerates with `ollama list` (GET /api/tags, plus a HEAD /);
+129:# ── OPS-GUARD-01 (B): experiment lock ────────────────────────────────────
+133:# flock(2) only — never an existence check. The lock file is created once and
+146:LOCKFILE="${OLLAMA_EXPERIMENT_LOCK:-$HOME/.ollama_experiment.lock}"
+148:  LOCK_STATE="NOT_CONSULTED"
+150:  LOCK_OK=true
+151:  exec 9>>"$LOCKFILE" 2>/dev/null || LOCK_OK=false
+152:  if ! $LOCK_OK; then
+153:    LOCK_STATE="ERROR"
+154:  elif flock -n 9; then
+155:    LOCK_STATE="ACQUIRED"
+157:    LOCK_STATE="HELD"
+172:  echo "Mode: $MODE ($MODE_WHY)"
+185:} > "$LOGFILE"
+204:  } >> "$LOGFILE"
+206:    echo "ALERT — see $LOGFILE" >&2
+214:if [[ "$LOCK_STATE" == "HELD" ]]; then
+218:  msg="SKIPPED — experiment lock held ($LOCKFILE)"
+225:  } >> "$LOGFILE"
+229:if [[ "$LOCK_STATE" == "ERROR" ]]; then
+230:  msg="WARN: cannot open experiment lock $LOCKFILE (FAIL: guard unavailable)"
+234:    echo "Skipped inference because experiment-lock state is unknown."
+238:  } >> "$LOGFILE"
+242:MODELS=$(ollama list 2>/dev/null | tail -n +2 | awk '{print $1}')
+245:  echo "No models found in ollama list" >> "$LOGFILE"
+251:  echo "Resident at start: $resident" >> "$LOGFILE"
+253:  echo "Resident at start: unknown (/api/ps unreadable)" >> "$LOGFILE"
+269:  printf '%-30s %-40s %8ss\n' "$model" "$status" "$elapsed" >> "$LOGFILE"
+278:} >> "$LOGFILE"
+281:  echo "ALERT — see $LOGFILE" >&2
+
+$ cat /etc/timezone; timedatectl | grep "Time zone"    # 2026-12-17T19:29:30.900Z
+Etc/UTC
+                Time zone: Etc/UTC (UTC, +0000)
+
+## (ii) the snapshot timer
+
+$ systemctl cat dgx-snapshot-user.timer | grep -E "^OnCalendar|^Persistent|^RandomizedDelay"    # 2026-12-17T19:29:30.986Z
+OnCalendar=*-*-* 10:30:00 UTC
+RandomizedDelaySec=120
+Persistent=true
+
+$ systemctl show dgx-snapshot-user.timer -p LastTriggerUSec -p NextElapseUSecRealtime    # 2026-12-17T19:29:30.994Z
+NextElapseUSecRealtime=Fri 2026-12-18 10:31:52 UTC
+LastTriggerUSec=Thu 2026-12-17 10:30:44 UTC
+
+## (iii) ollama.service (E7)
+
+$ systemctl show ollama -p ExecMainStartTimestamp -p MainPID -p NRestarts -p RestartUSec    # 2026-12-17T19:29:31.000Z
+RestartUSec=10s
+MainPID=2743
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-11-30 01:01:23 UTC
+
+$ systemctl show ollama -p Environment --value | tr " " "\n" | grep "^OLLAMA_KEEP_ALIVE="    # 2026-12-17T19:29:31.008Z
+OLLAMA_KEEP_ALIVE=30m
+
+$ curl -s -m 10 http://127.0.0.1:11434/api/version; echo; curl -s -m 10 http://127.0.0.1:11434/api/ps; echo    # 2026-12-17T19:29:31.016Z
+{"version":"0.21.0"}
+{"models":[]}
+
+$ cat /proc/sys/kernel/random/boot_id; uptime -s    # 2026-12-17T19:29:31.033Z
+28c259b3-9066-4919-9662-d53ab21975ee
+2026-11-30 00:59:33
+
+## (iv) the twenty-three clones (E6, V6), from outside only
+
+$ python3 -I -B ~/scratch/12ap-open/helpers/clones_outside.py ~/scratch/12ai-open/recount ~/scratch/12ai-u41b/clone ~/scratch/12ai-u30b/clone ~/scratch/12ai-clna/clone ~/scratch/12ai-close/recount_clone ~/scratch/12aj-open/recount ~/scratch/12aj-u31r/clone ~/scratch/12aj-close/recount_clone ~/scratch/12ak-open/recount ~/scratch/12ak-u32a/clone ~/scratch/12ak-close/recount_clone ~/scratch/12al-open/recount ~/scratch/12al-close/units_clone ~/scratch/12al-close/recount_clone ~/scratch/12am-open/recount ~/scratch/12am-close/units_clone ~/scratch/12am-close/recount_clone ~/scratch/12an-open/recount ~/scratch/12an-close/units_clone ~/scratch/12an-close/recount_clone ~/scratch/12ao-open/recount ~/scratch/12ao-close/units_clone ~/scratch/12ao-close/recount_clone     # 2026-12-17T19:29:31.040Z
+kept  present, a directory  mtime 2026-11-19 15:08:40Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-open/recount
+kept  present, a directory  mtime 2026-11-20 05:20:42Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-u41b/clone
+kept  present, a directory  mtime 2026-11-20 21:11:01Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-u30b/clone
+kept  present, a directory  mtime 2026-11-20 22:08:20Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-clna/clone
+kept  present, a directory  mtime 2026-11-20 23:05:34Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ai-close/recount_clone
+kept  present, a directory  mtime 2026-11-23 04:04:47Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12aj-open/recount
+kept  present, a directory  mtime 2026-11-23 06:15:08Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12aj-u31r/clone
+kept  present, a directory  mtime 2026-11-23 07:30:39Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12aj-close/recount_clone
+kept  present, a directory  mtime 2026-11-29 04:47:15Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ak-open/recount
+kept  present, a directory  mtime 2026-11-29 20:23:39Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ak-u32a/clone
+kept  present, a directory  mtime 2026-11-30 00:26:36Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ak-close/recount_clone
+kept  present, a directory  mtime 2026-12-09 06:26:08Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12al-open/recount
+kept  present, a directory  mtime 2026-12-10 04:51:48Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12al-close/units_clone
+kept  present, a directory  mtime 2026-12-10 04:56:13Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12al-close/recount_clone
+kept  present, a directory  mtime 2026-12-10 20:07:36Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12am-open/recount
+kept  present, a directory  mtime 2026-12-11 00:45:38Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12am-close/units_clone
+kept  present, a directory  mtime 2026-12-11 04:08:54Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12am-close/recount_clone
+kept  present, a directory  mtime 2026-12-12 19:23:40Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12an-open/recount
+kept  present, a directory  mtime 2026-12-15 04:52:43Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12an-close/units_clone
+kept  present, a directory  mtime 2026-12-15 04:56:37Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12an-close/recount_clone
+kept  present, a directory  mtime 2026-12-16 06:14:42Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ao-open/recount
+kept  present, a directory  mtime 2026-12-17 01:35:02Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ao-close/units_clone
+kept  present, a directory  mtime 2026-12-17 01:41:12Z  mode drwxr-xr-x  /home/ankitsarin/scratch/12ao-close/recount_clone
+kept present 23 of 23; not present as a directory: []
+
+## (vi) how this open's config is supplied (R11)
+
+$ cd ~/projects/evidence-engine && sed -n 2p docs/session-reports/tools/session_open_check.py    # 2026-12-17T19:29:31.051Z
+"""The session-open check (R746(e)(iii)). usage, from the repository root: session_open_check.py <expected.json>
+
+$ ls -la --time-style=full-iso ~/scratch/12ao-open/expected_12ao.json && sha256sum ~/scratch/12ao-open/expected_12ao.json    # 2026-12-17T19:29:31.056Z
+-rw-r--r-- 1 ankitsarin ankitsarin 3562 2026-12-16 06:14:20.984640925 +0000 /home/ankitsarin/scratch/12ao-open/expected_12ao.json
+d78e55eb246da1b29044ad7a5a0adbc3d8ad0ac6761664266c04b3f6c1918455  /home/ankitsarin/scratch/12ao-open/expected_12ao.json
+
+$ cd ~/projects/evidence-engine && git ls-files | grep -iE "expected.*\.json$" | cat; echo "(committed expected*.json: above)"    # 2026-12-17T19:29:31.061Z
+docs/session-reports/session-12/12aa_SETUP/open_expected_validation.json
+(committed expected*.json: above)
+
+## (viii) the ten held files (V7, E9) and the six files beside the list (R15), hashed where they lie; nothing of their content is printed
+
+$ cd ~/projects/evidence-engine && python3 -I -B ~/scratch/12ap-open/helpers/held_files.py docs/session-reports/session-12/12ao_close/held_files_close.txt    # 2026-12-17T19:29:31.068Z
+row 1 R832(f) | ~/scratch/12aj-open/between_sessions_read.txt | read 7fd1a1724e3aa88b8cf341fba87a40f1f33de742849a1ffca44a0987d62d462b 22029 B 311 lines | list 7fd1a1724e3aa88b8cf341fba87a40f1f33de742849a1ffca44a0987d62d462b 22029 B 311 lines | EQUAL
+row 2 R832(f) | ~/scratch/12aj-u31r/crontab_l.txt | read 2dad51473c9562ec38ecee8333cc22b75ab33cdbf37f0d87271abe47ca02fdca 827 B 8 lines | list 2dad51473c9562ec38ecee8333cc22b75ab33cdbf37f0d87271abe47ca02fdca 827 B 8 lines | EQUAL
+row 3 R832(f) | ~/scratch/12aj-u31r/timers.txt | read 5924d33a780362a7c08d430d3cea96d8a96cf40bfcc7d445b83b7c2727f2126e 4788 B 39 lines | list 5924d33a780362a7c08d430d3cea96d8a96cf40bfcc7d445b83b7c2727f2126e 4788 B 39 lines | EQUAL
+row 4 R835(b) | ~/scratch/12ak-open/hold_snapshot.txt | read 248353be52d6a57260bee2d11758d1f0f762de0416fd92b8c1cf57bf05f215c7 781 B 5 lines | list 248353be52d6a57260bee2d11758d1f0f762de0416fd92b8c1cf57bf05f215c7 781 B 5 lines | EQUAL
+row 5 R837(e) | ~/scratch/12ak-u31b/hold_snapshot.txt | read 283627a886df8d8c1d619ad1195e68bfdbc39faeb1ceb30e0c816aee57145cfe 2069 B 11 lines | list 283627a886df8d8c1d619ad1195e68bfdbc39faeb1ceb30e0c816aee57145cfe 2069 B 11 lines | EQUAL
+row 6 R837(e) | ~/scratch/12ak-u31b/gate_u31b/host_snapshot_before_gate.txt | read 350555d6038ccca4225622205428ac34ce4d780cf5c81c422583d5d171e44cf5 3292 B 39 lines | list 350555d6038ccca4225622205428ac34ce4d780cf5c81c422583d5d171e44cf5 3292 B 39 lines | EQUAL
+row 7 R837(e) | ~/scratch/12ak-u31b/gate_u31b/host_snapshot_after_gate.txt | read 56034f3ed3caeedcd1a81b556b77b5c66ab96ee04906d5a1efcfecf92f1448eb 2861 B 38 lines | list 56034f3ed3caeedcd1a81b556b77b5c66ab96ee04906d5a1efcfecf92f1448eb 2861 B 38 lines | EQUAL
+row 8 R840(d) | ~/scratch/12ak-u32b/hold_snapshot.txt | read 5dc225e792317cb097d81ed69bc1b6a787147927695c47874d6efaefe86c6118 607 B 4 lines | list 5dc225e792317cb097d81ed69bc1b6a787147927695c47874d6efaefe86c6118 607 B 4 lines | EQUAL
+row 9 R840(d) | ~/scratch/12ak-u32b/gate_u32b/host_snapshot_before_gate.txt | read 43251fad29c06fd51b381b8536af95c922f3b794648ddcddb6081ec8018093e9 2389 B 35 lines | list 43251fad29c06fd51b381b8536af95c922f3b794648ddcddb6081ec8018093e9 2389 B 35 lines | EQUAL
+row 10 R851(d) | ~/scratch/12am-u34b/gate_u34b/host_snapshot_after_gate.txt | read f772636c791841099675a913b0a10b20b9d094f7ecb892ca89946b7a9a951c54 2907 B 39 lines | list f772636c791841099675a913b0a10b20b9d094f7ecb892ca89946b7a9a951c54 2907 B 39 lines | EQUAL
+row 11 R836(f) | ~/scratch/12ak-open/lane_models_read.txt | read cb9050b1fa12159c7ccdf6bcec31091b4074480ed83ead3448c5f566aab85609 948 B 14 lines | list cb9050b1fa12159c7ccdf6bcec31091b4074480ed83ead3448c5f566aab85609 948 B 14 lines | EQUAL
+row 12 R836(f) | ~/scratch/12al-open/lane_models_read.txt | read de2c8b11b677f04f957c449d3e1a5a96bf9fd43cbe2f9c75ea0b7bed663ad4fe 1034 B 14 lines | list de2c8b11b677f04f957c449d3e1a5a96bf9fd43cbe2f9c75ea0b7bed663ad4fe 1034 B 14 lines | EQUAL
+row 13 R849(f) | ~/scratch/12am-open/lane_models_read.txt | read 7d7c4135a69be598d3a68b756550897ce32f9381f66a6d1eb97e10f3f4ef3f7a 671 B 12 lines | list 7d7c4135a69be598d3a68b756550897ce32f9381f66a6d1eb97e10f3f4ef3f7a 671 B 12 lines | EQUAL
+row 14 R854(e) | ~/scratch/12an-open/lane_models_read.txt | read 1105667c4dae2b4aaaa7ff40a312cc49bb7ecbd47a50db95584762dd0ac27840 677 B 12 lines | list 1105667c4dae2b4aaaa7ff40a312cc49bb7ecbd47a50db95584762dd0ac27840 677 B 12 lines | EQUAL
+row 15 R861(d) | ~/scratch/12ao-open/lane_models_read.txt | read fc4eea849b3ba92f1b7bc5156f459ce998de1fd5273dbe05cfa3d8b71a4d8043 1404 B 21 lines | list fc4eea849b3ba92f1b7bc5156f459ce998de1fd5273dbe05cfa3d8b71a4d8043 1404 B 21 lines | EQUAL
+row 16 R862(e)(4) | ~/scratch/12ao-u36b/scratch_backup_read.txt | read 304ff481909a7630653050182fb69d58491d26b1b9d564a028296b723360d6aa 26686 B 553 lines | list 304ff481909a7630653050182fb69d58491d26b1b9d564a028296b723360d6aa 26686 B 553 lines | EQUAL
+rows 16; equal to the list 16

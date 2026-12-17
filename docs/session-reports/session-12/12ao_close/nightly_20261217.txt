@@ -1,0 +1,21 @@
+-- lines
+12:collecting ... collected 3840 items / 17 deselected / 3823 selected
+6793:=== 3822 passed, 17 deselected, 1 xfailed, 2 warnings in 1140.38s (0:19:00) ====
+6795:pytest exit code: 0
+last line: pytest exit code: 0
+durations: 2942 lines, 326429 B
+-- journal ollama 09:00–09:25
+-- No entries --
+-- warnings
+3838:=============================== warnings summary ===============================
+3840:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+3844:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+-- the HEAD it ran on (read at 12ap-OPEN): log Run line; reflog: HEAD@ last move before the run, and the first after it
+Run: 2026-12-17 09:00:01 UTC
+84339c2 HEAD@{2026-12-17 01:47:19 +0000}: commit: docs(plan): 12ao-CLOSE — session 12ao closed; the closure; the 12ap expected values; 12ao_close/
+next move: (none)
+so the 2026-12-17 09:00:01 UTC run read 84339c2's tree; git diff --stat 7bfb5c8 84339c2 -- engine tests scripts analysis review_specs: (empty) (I3)
+-- lock
+2026-07-27 23:22:08.906609268 +0000 /home/ankitsarin/.ollama_experiment.lock
+-- governed by 12ao_close/expected_nightly_20261217.md (R865(f), (h)): 'collected 3840 items / 17 deselected / 3823 selected', '3822 passed, 17 deselected, 1 xfailed, 2 warnings', 'pytest exit code: 0' last; ids against 12ao_close/collected_ids_12ao_close.txt (3823 ids)
+-- match: collection True; summary True; exit-last True; durations True; journal-empty True; lock True; ids True; head True

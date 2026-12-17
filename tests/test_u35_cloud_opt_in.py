@@ -1,9 +1,10 @@
 """U35 (INT-j12-33; R855(b), (c), (d); R856(b); R857(b)): opt-in and the manifest are enforced by the extractor classes.
 
 Seams: tests/test_u29_cloud_call_record.py's and 12an_U35A/fake_probe_u35a.py's. Every database is a scratch `ReviewDatabase` under
-tmp_path, built by the engine's own migrations, under the tracked review id (the prompt's codebook is read from data/<review_id>/, the
-read-out's §7.8) with the tracked codebook copied beside it and a spec copy whose `enabled_arms` the case sets. The transport classes
-are the real ones, with a placeholder key handed in; `openai.OpenAI` and `anthropic.Anthropic` are fakes that count their constructions
+tmp_path, built by the engine's own migrations, under the tracked review id (when U35 landed the prompt's codebook was read from
+data/<review_id>/, the read-out's §7.8; since U36, R862(b)(1), from beside the database) with the tracked codebook copied beside it
+and a spec copy whose `enabled_arms` the case sets. The transport classes are the real ones, with a placeholder key handed in;
+`openai.OpenAI` and `anthropic.Anthropic` are fakes that count their constructions
 and their calls and answer in the pinned SDKs' own response types; `os` in each transport module is a proxy that answers for the two
 provider key names itself and records the ask, so the process's environment is never read for either; `httpx.Client.send` and
 `socket.socket.connect` are refusing recorders; `rm.git_state` is patched clean except where a case says dirty. The `bench` fixture

@@ -418,8 +418,11 @@ class CloudExtractorBase:
         return text
 
     def build_prompt(self, parsed_text: str) -> str:
-        """Build the extraction prompt — identical to the local extractor."""
-        return build_extraction_prompt(parsed_text, self.spec)
+        """Build the extraction prompt from the codebook beside the database — the file
+        the constructor loads the class's codebook from, and the one the run's manifest,
+        its prompt hash and the arm's pin are taken over (U36, R862(b)(1)); as the local
+        extractor builds its prompt from the codebook beside its database."""
+        return build_extraction_prompt(parsed_text, self.spec, self._review_dir / CODEBOOK_FILENAME)
 
     def parse_response_to_spans(self, response_json: str | dict) -> list[dict]:
         """Parse a cloud model's JSON response into evidence span dicts.

@@ -12,7 +12,10 @@ refusals, before an extractor or a client exists (U35, R855(b)(2)).
 `--progress` and `--dry-run` read only (U35, R855(b)(3)): each opens the database
 once, read-only, creates no file and no table, and builds no extractor. Against
 a path that does not exist, or a database without the cloud tables, each prints
-one line to stderr and exits 2.
+one line to stderr and exits 2. Before it opens the database, each refuses one
+with no codebook of its review beside it — none there, or one that declares a
+review other than the spec's — with one line to stderr and exit status 2, the
+database not opened (U36, R862(b)(4)).
 
 Usage:
     python scripts/run_cloud_extraction.py --review surgical_autonomy --arm <arm_name>
@@ -32,6 +35,7 @@ from engine.core.review_paths import data_root_for, load_spec_for, spec_path_for
 from engine.cloud.anthropic_extractor import AnthropicExtractor
 from engine.cloud.base import PAYLOAD_DESCRIPTION, arm_progress, pending_papers
 from engine.cloud.openai_extractor import OpenAIExtractor
+from engine.core.codebook import CODEBOOK_FILENAME, load_codebook
 from engine.core.run_manifest import CloudArmNotEnabled
 
 logging.basicConfig(
@@ -88,18 +92,43 @@ def _open_read_only(db_path: str):
     return conn
 
 
+def _open_read_only_for_its_review(db_path: str, spec_path: str):
+    """U36 (R862(b)(4)): (the spec, the read path's one connection), or a None connection
+    after one line on stderr. U35's test that the path is a file comes first and is
+    `_open_read_only`'s. Then, before the database is opened, the spec file given is loaded
+    and the codebook beside the database is asked for: none there, or one whose declared
+    review is not the spec's review id (compared as `opening_refusals` compares them), and
+    the database is not opened. Nothing is read from the database to decide it. Any other
+    error the codebook's loader raises is not caught. Then `_open_read_only`, as it is."""
+    if not Path(db_path).is_file():
+        return None, _open_read_only(db_path)
+    from engine.core.review_spec import load_review_spec
+    spec = load_review_spec(spec_path)
+    beside = Path(db_path).parent / CODEBOOK_FILENAME
+    if not beside.is_file():
+        print(f"refused: no codebook beside {db_path} ({CODEBOOK_FILENAME}). The database was not opened.",
+              file=sys.stderr)
+        return spec, None
+    declared = str(getattr(load_codebook(beside), "review", "") or "").strip()
+    if declared != spec.review_id:
+        print(f"refused: the codebook beside {db_path} declares review {declared}, not {spec.review_id}. "
+              "The database was not opened.", file=sys.stderr)
+        return spec, None
+    return spec, _open_read_only(db_path)
+
+
 def show_progress(db_path: str, spec_path: str):
     """Show extraction progress for all arms without calling APIs.
 
     Opens the database once, read-only; creates no table and builds no extractor
     (U35, R855(b)(3)). Returns 2 after its one stderr line when there is no database
-    at the path or it holds no cloud tables; otherwise None."""
-    from engine.core.review_spec import load_review_spec
-    conn = _open_read_only(db_path)
+    at the path or it holds no cloud tables, or — the database not opened — when
+    there is no codebook of the spec's review beside it (U36, R862(b)(4)); otherwise
+    None."""
+    spec, conn = _open_read_only_for_its_review(db_path, spec_path)
     if conn is None:
         return 2
     try:
-        spec = load_review_spec(spec_path)
         for arm in _cloud_arm_names(spec, conn):
             progress = arm_progress(conn, arm)
             print(
@@ -117,8 +146,10 @@ def dry_run(db_path: str, spec_path: str, arms: list[str]):
 
     Opens the database once, read-only; creates no table and builds no extractor
     (U35, R855(b)(3)). Returns 2 after its one stderr line when there is no database
-    at the path or it holds no cloud tables; otherwise None."""
-    conn = _open_read_only(db_path)
+    at the path or it holds no cloud tables, or — the database not opened — when
+    there is no codebook of the spec's review beside it (U36, R862(b)(4)); otherwise
+    None."""
+    _, conn = _open_read_only_for_its_review(db_path, spec_path)
     if conn is None:
         return 2
     try:
@@ -145,7 +176,6 @@ def run_arm(
     here, through `rm.opening_refusals`, before the extractor is constructed: a run that
     cannot open builds no extractor, reads no key and builds no client. The manifest
     records the spec file the run read (`spec_source`, R855(b)(5))."""
-    from engine.core.codebook import CODEBOOK_FILENAME, load_codebook
     from engine.core import run_manifest as rm
 
     from engine.core.review_spec import load_review_spec

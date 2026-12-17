@@ -1,0 +1,49 @@
+gate ids 3823 ref 3789
+only-gate: 34; only-ref: 0
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_raises_the_loaders_error_for_a_codebook_it_refuses[dry_run]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_raises_the_loaders_error_for_a_codebook_it_refuses[show_progress]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[dry_run]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[main --dry-run]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[main --progress]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[show_progress]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[with the cloud tables-dry_run]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[with the cloud tables-main --dry-run]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[with the cloud tables-main --progress]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[with the cloud tables-show_progress]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[without the cloud tables-dry_run]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[without the cloud tables-main --dry-run]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[without the cloud tables-main --progress]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[without the cloud tables-show_progress]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_review_under_its_own_id_with_no_data_directory_is_extracted[anthropic]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_a_review_under_its_own_id_with_no_data_directory_is_extracted[openai]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_cloud_prompt_is_built_from_the_codebook_the_manifest_hashed[anthropic]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_cloud_prompt_is_built_from_the_codebook_the_manifest_hashed[openai]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_a_byte_equal_copy_gives_the_tracked_files_prompts_and_hash[anthropic]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_a_byte_equal_copy_gives_the_tracked_files_prompts_and_hash[openai]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_load_codebook_returns_the_constructors_object[anthropic]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_load_codebook_returns_the_constructors_object[openai]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[dry_run]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[main --dry-run]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[main --progress]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[show_progress]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_raises_the_loaders_error_with_no_codebook_beside_the_database[anthropic]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_raises_the_loaders_error_with_no_codebook_beside_the_database[openai]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_refuses_a_codebook_that_declares_another_review[anthropic]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_refuses_a_codebook_that_declares_another_review[openai]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[extra-anthropic]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[extra-openai]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[lack-anthropic]
+  only-gate tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[lack-openai]
+phases ref 2909 gate 2933
+slower by >10 s: 0
+-- summary line
+=== 3822 passed, 17 deselected, 1 xfailed, 2 warnings in 1139.83s (0:18:59) ====
+-- warnings
+===============================
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+    k = xp.sum(w_mat * confusion) / xp.sum(w_mat * expected)

@@ -1,0 +1,457 @@
+# 12ao-U36B 2c — tests/test_u36_cloud_prompt_codebook.py run on the parent: HEAD 7ef77d1d7e18a0c95f29bc52ae6ece9421453064 (item 0; engine tree 43c0fa3's), the new file untracked, nothing else changed; 2026-12-16T23:56:39Z
+# git status --porcelain: ?? tests/test_u36_cloud_prompt_codebook.py 
+# command: env -u OPENAI_API_KEY -u ANTHROPIC_API_KEY .venv/bin/python -B -m pytest tests/test_u36_cloud_prompt_codebook.py -v -p no:cacheprovider --basetemp /home/ankitsarin/scratch/12ao-u36b/bt_b0 -m 'not network and not ollama and not integration'
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /home/ankitsarin/projects/evidence-engine/.venv/bin/python
+rootdir: /home/ankitsarin/projects/evidence-engine
+configfile: pyproject.toml
+plugins: Faker-40.4.0, anyio-4.12.1
+collecting ... collected 34 items
+
+tests/test_u36_cloud_prompt_codebook.py::test_cloud_prompt_is_built_from_the_codebook_the_manifest_hashed[openai] FAILED [  2%]
+tests/test_u36_cloud_prompt_codebook.py::test_cloud_prompt_is_built_from_the_codebook_the_manifest_hashed[anthropic] FAILED [  5%]
+tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[lack-openai] FAILED [  8%]
+tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[lack-anthropic] FAILED [ 11%]
+tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[extra-openai] FAILED [ 14%]
+tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[extra-anthropic] FAILED [ 17%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_review_under_its_own_id_with_no_data_directory_is_extracted[openai] FAILED [ 20%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_review_under_its_own_id_with_no_data_directory_is_extracted[anthropic] FAILED [ 23%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_a_byte_equal_copy_gives_the_tracked_files_prompts_and_hash[openai] PASSED [ 26%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_a_byte_equal_copy_gives_the_tracked_files_prompts_and_hash[anthropic] PASSED [ 29%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_load_codebook_returns_the_constructors_object[openai] PASSED [ 32%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_load_codebook_returns_the_constructors_object[anthropic] PASSED [ 35%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[show_progress] FAILED [ 38%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[dry_run] FAILED [ 41%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[main --progress] FAILED [ 44%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[main --dry-run] FAILED [ 47%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_refuses_a_codebook_that_declares_another_review[openai] PASSED [ 50%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_refuses_a_codebook_that_declares_another_review[anthropic] PASSED [ 52%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[with the cloud tables-show_progress] FAILED [ 55%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[with the cloud tables-dry_run] FAILED [ 58%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[with the cloud tables-main --progress] FAILED [ 61%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[with the cloud tables-main --dry-run] FAILED [ 64%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[without the cloud tables-show_progress] FAILED [ 67%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[without the cloud tables-dry_run] FAILED [ 70%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[without the cloud tables-main --progress] FAILED [ 73%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_database_with_no_codebook_beside_it[without the cloud tables-main --dry-run] FAILED [ 76%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_raises_the_loaders_error_with_no_codebook_beside_the_database[openai] PASSED [ 79%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_raises_the_loaders_error_with_no_codebook_beside_the_database[anthropic] PASSED [ 82%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_raises_the_loaders_error_for_a_codebook_it_refuses[show_progress] FAILED [ 85%]
+tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_raises_the_loaders_error_for_a_codebook_it_refuses[dry_run] FAILED [ 88%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[show_progress] PASSED [ 91%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[dry_run] PASSED [ 94%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[main --progress] PASSED [ 97%]
+tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[main --dry-run] PASSED [100%]
+
+=================================== FAILURES ===================================
+E   assert 'U36B-MARK-BESIDE-THE-DATABASE' in 'Extract structured data from the following paper for a systematic review.\n\n## Extraction Schema\n\n### Tier 1 — Explicit (expected κ > 0.90)\n- **study_type** (categorical (allowed values: Original Research, Case Report/Series, Review, Systematic Review, Meta-Analysis, Conference Abstract, Technical Report, Other)): The type of study as described in the methods section.\n  *Instruction:* Look for explicit statements like "prospective study," "case series," "systematic review," etc. If the paper does not explicitly state the study type, infer from the methods section structure.\n  **Value definitions:**\n  - **Original Research** — Primary research reporting new data — experiments, trials, technical evaluations, algorithm development with results.\n  - **Case Report/Series** — Report of one or a small number of clinical cases, typically without a formal experimental design.\n  - **Review** — Narrative or scoping review summarizing existing literature without systematic search methodology.\n  - **Systematic Review** — Review following a pre-specified protocol with systematic search, screening, and synthesis (PRISMA or equivalent).\n  - **Meta-Analysis** — Quantitative synthesis ...the value from the paper and provide:\n- **field_name**: Exactly as listed above.\n- **value**: The extracted data. If the field is not found in the paper, set to "NR".\n  - For all categorical fields: use ONLY the exact allowed values listed. Do not paraphrase, abbreviate, or combine them.\n- **source_snippet**: A verbatim quote (1-3 sentences) copied character-for-character from the paper that supports your extraction. Do NOT paraphrase, summarize, or rephrase in any way. Do NOT bridge distant passages with "..." or ellipses — quote one continuous passage only. If value is "NR", set source_snippet to "". Never fabricate a snippet — every non-empty snippet must be a real quote from the paper. For Tier 4 judgment fields, quote the passage that most informed your judgment.\n- **confidence**: How clearly the paper states this information (0.0 to 1.0). For Tier 4 judgment fields, this reflects your confidence in your assessment.\n- **tier**: The tier number of the field (1, 2, 3, or 4).\n\nYou MUST emit exactly one entry per field listed above (20 fields total), including Tier 4 judgment fields.\n\n## Paper Text\nA paper.\n\nSnippet for study_type.\n\nForty patients were enrolled.\n'
+----------------------------- Captured stdout call -----------------------------
+openai_o4_mini_2025_04_16_high: paid $0.00 over 2 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00
+----------------------------- Captured stderr call -----------------------------
+[Cloud o4-mini] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+============================================================
+[Cloud o4-mini] COMPLETE
+  Total papers : 2
+  Succeeded    : 2
+  Failed       : 0
+  Wall time    : 0s
+  Mean/paper   : 0s
+  Median/paper : 0s
+  Max/paper    : 0s
+============================================================
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:315: assert 'U36B-MARK-BESIDE-THE-DATABASE' in 'Extract structured data from the following paper for a systematic review.\n\n## Extraction Schema\n\n### Tier 1 — Explicit (expected κ > 0.90)\n- **study_type** (categorical (allowed values: Original Research, Case Report/Series, Review, Systematic Review, Meta-Analysis, Conference Abstract, Technical Report, Other)): The type of study as described in the methods section.\n  *Instruction:* Look for explicit statements like "prospective study," "case series," "systematic review," etc. If the paper does not explicitly state the study type, infer from the methods section structure.\n  **Value definitions:**\n  - **Original Research** — Primary research reporting new data — experiments, trials, technical evaluations, algorithm development with results.\n  - **Case Report/Series** — Report of one or a small number of clinical cases, typically without a formal experimental design.\n  - **Review** — Narrative or scoping review summarizing existing literature without systematic search methodology.\n  - **Systematic Review** — Review following a pre-specified protocol with systematic search, screening, and synthesis (PRISMA or equivalent).\n  - **Meta-Analysis** — Quantitative synthesis ...the value from the paper and provide:\n- **field_name**: Exactly as listed above.\n- **value**: The extracted data. If the field is not found in the paper, set to "NR".\n  - For all categorical fields: use ONLY the exact allowed values listed. Do not paraphrase, abbreviate, or combine them.\n- **source_snippet**: A verbatim quote (1-3 sentences) copied character-for-character from the paper that supports your extraction. Do NOT paraphrase, summarize, or rephrase in any way. Do NOT bridge distant passages with "..." or ellipses — quote one continuous passage only. If value is "NR", set source_snippet to "". Never fabricate a snippet — every non-empty snippet must be a real quote from the paper. For Tier 4 judgment fields, quote the passage that most informed your judgment.\n- **confidence**: How clearly the paper states this information (0.0 to 1.0). For Tier 4 judgment fields, this reflects your confidence in your assessment.\n- **tier**: The tier number of the field (1, 2, 3, or 4).\n\nYou MUST emit exactly one entry per field listed above (20 fields total), including Tier 4 judgment fields.\n\n## Paper Text\nA paper.\n\nSnippet for study_type.\n\nForty patients were enrolled.\n'
+E   assert 'U36B-MARK-BESIDE-THE-DATABASE' in 'Extract structured data from the following paper for a systematic review.\n\n## Extraction Schema\n\n### Tier 1 — Explicit (expected κ > 0.90)\n- **study_type** (categorical (allowed values: Original Research, Case Report/Series, Review, Systematic Review, Meta-Analysis, Conference Abstract, Technical Report, Other)): The type of study as described in the methods section.\n  *Instruction:* Look for explicit statements like "prospective study," "case series," "systematic review," etc. If the paper does not explicitly state the study type, infer from the methods section structure.\n  **Value definitions:**\n  - **Original Research** — Primary research reporting new data — experiments, trials, technical evaluations, algorithm development with results.\n  - **Case Report/Series** — Report of one or a small number of clinical cases, typically without a formal experimental design.\n  - **Review** — Narrative or scoping review summarizing existing literature without systematic search methodology.\n  - **Systematic Review** — Review following a pre-specified protocol with systematic search, screening, and synthesis (PRISMA or equivalent).\n  - **Meta-Analysis** — Quantitative synthesis ...the value from the paper and provide:\n- **field_name**: Exactly as listed above.\n- **value**: The extracted data. If the field is not found in the paper, set to "NR".\n  - For all categorical fields: use ONLY the exact allowed values listed. Do not paraphrase, abbreviate, or combine them.\n- **source_snippet**: A verbatim quote (1-3 sentences) copied character-for-character from the paper that supports your extraction. Do NOT paraphrase, summarize, or rephrase in any way. Do NOT bridge distant passages with "..." or ellipses — quote one continuous passage only. If value is "NR", set source_snippet to "". Never fabricate a snippet — every non-empty snippet must be a real quote from the paper. For Tier 4 judgment fields, quote the passage that most informed your judgment.\n- **confidence**: How clearly the paper states this information (0.0 to 1.0). For Tier 4 judgment fields, this reflects your confidence in your assessment.\n- **tier**: The tier number of the field (1, 2, 3, or 4).\n\nYou MUST emit exactly one entry per field listed above (20 fields total), including Tier 4 judgment fields.\n\n## Paper Text\nA paper.\n\nSnippet for study_type.\n\nForty patients were enrolled.\n'
+----------------------------- Captured stdout call -----------------------------
+anthropic_claude_sonnet_4_6: paid $0.01 over 2 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.01
+----------------------------- Captured stderr call -----------------------------
+[Cloud Sonnet] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+============================================================
+[Cloud Sonnet] COMPLETE
+  Total papers : 2
+  Succeeded    : 2
+  Failed       : 0
+  Wall time    : 0s
+  Mean/paper   : 0s
+  Median/paper : 0s
+  Max/paper    : 0s
+============================================================
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:315: assert 'U36B-MARK-BESIDE-THE-DATABASE' in 'Extract structured data from the following paper for a systematic review.\n\n## Extraction Schema\n\n### Tier 1 — Explicit (expected κ > 0.90)\n- **study_type** (categorical (allowed values: Original Research, Case Report/Series, Review, Systematic Review, Meta-Analysis, Conference Abstract, Technical Report, Other)): The type of study as described in the methods section.\n  *Instruction:* Look for explicit statements like "prospective study," "case series," "systematic review," etc. If the paper does not explicitly state the study type, infer from the methods section structure.\n  **Value definitions:**\n  - **Original Research** — Primary research reporting new data — experiments, trials, technical evaluations, algorithm development with results.\n  - **Case Report/Series** — Report of one or a small number of clinical cases, typically without a formal experimental design.\n  - **Review** — Narrative or scoping review summarizing existing literature without systematic search methodology.\n  - **Systematic Review** — Review following a pre-specified protocol with systematic search, screening, and synthesis (PRISMA or equivalent).\n  - **Meta-Analysis** — Quantitative synthesis ...the value from the paper and provide:\n- **field_name**: Exactly as listed above.\n- **value**: The extracted data. If the field is not found in the paper, set to "NR".\n  - For all categorical fields: use ONLY the exact allowed values listed. Do not paraphrase, abbreviate, or combine them.\n- **source_snippet**: A verbatim quote (1-3 sentences) copied character-for-character from the paper that supports your extraction. Do NOT paraphrase, summarize, or rephrase in any way. Do NOT bridge distant passages with "..." or ellipses — quote one continuous passage only. If value is "NR", set source_snippet to "". Never fabricate a snippet — every non-empty snippet must be a real quote from the paper. For Tier 4 judgment fields, quote the passage that most informed your judgment.\n- **confidence**: How clearly the paper states this information (0.0 to 1.0). For Tier 4 judgment fields, this reflects your confidence in your assessment.\n- **tier**: The tier number of the field (1, 2, 3, or 4).\n\nYou MUST emit exactly one entry per field listed above (20 fields total), including Tier 4 judgment fields.\n\n## Paper Text\nA paper.\n\nSnippet for study_type.\n\nForty patients were enrolled.\n'
+E   AssertionError: assert {'autonomy_le..._metric', ...} == {'autonomy_le...e_value', ...}
+      
+      Extra items in the left set:
+      'clinical_readiness_assessment'
+      
+      Full diff:
+        {
+            'autonomy_level',...
+      
+      ...Full output truncated (20 lines hidden), use '-vv' to show
+----------------------------- Captured stdout call -----------------------------
+openai_o4_mini_2025_04_16_high: paid $0.00 over 2 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00
+----------------------------- Captured stderr call -----------------------------
+[Cloud o4-mini] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+============================================================
+[Cloud o4-mini] COMPLETE
+  Total papers : 2
+  Succeeded    : 2
+  Failed       : 0
+  Wall time    : 0s
+  Mean/paper   : 0s
+  Median/paper : 0s
+  Max/paper    : 0s
+============================================================
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:351: AssertionError: assert {'autonomy_le..._metric', ...} == {'autonomy_le...e_value', ...}
+E   AssertionError: assert {'autonomy_le..._metric', ...} == {'autonomy_le...e_value', ...}
+      
+      Extra items in the left set:
+      'clinical_readiness_assessment'
+      
+      Full diff:
+        {
+            'autonomy_level',...
+      
+      ...Full output truncated (20 lines hidden), use '-vv' to show
+----------------------------- Captured stdout call -----------------------------
+anthropic_claude_sonnet_4_6: paid $0.01 over 2 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.01
+----------------------------- Captured stderr call -----------------------------
+[Cloud Sonnet] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+============================================================
+[Cloud Sonnet] COMPLETE
+  Total papers : 2
+  Succeeded    : 2
+  Failed       : 0
+  Wall time    : 0s
+  Mean/paper   : 0s
+  Median/paper : 0s
+  Max/paper    : 0s
+============================================================
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:351: AssertionError: assert {'autonomy_le..._metric', ...} == {'autonomy_le...e_value', ...}
+E   AssertionError: assert {'autonomy_le..._metric', ...} == {'autonomy_le..._metric', ...}
+      
+      Extra items in the right set:
+      'u36b_extra_field'
+      
+      Full diff:
+        {
+            'autonomy_level',...
+      
+      ...Full output truncated (21 lines hidden), use '-vv' to show
+----------------------------- Captured stdout call -----------------------------
+openai_o4_mini_2025_04_16_high: paid $0.00 over 2 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00
+----------------------------- Captured stderr call -----------------------------
+[Cloud o4-mini] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud o4-mini] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+============================================================
+[Cloud o4-mini] COMPLETE
+  Total papers : 2
+  Succeeded    : 2
+  Failed       : 0
+  Wall time    : 0s
+  Mean/paper   : 0s
+  Median/paper : 0s
+  Max/paper    : 0s
+============================================================
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:351: AssertionError: assert {'autonomy_le..._metric', ...} == {'autonomy_le..._metric', ...}
+E   AssertionError: assert {'autonomy_le..._metric', ...} == {'autonomy_le..._metric', ...}
+      
+      Extra items in the right set:
+      'u36b_extra_field'
+      
+      Full diff:
+        {
+            'autonomy_level',...
+      
+      ...Full output truncated (21 lines hidden), use '-vv' to show
+----------------------------- Captured stdout call -----------------------------
+anthropic_claude_sonnet_4_6: paid $0.01 over 2 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.01
+----------------------------- Captured stderr call -----------------------------
+[Cloud Sonnet] 1/2 (50.0%) | Paper EE-001 EXTRACTED | 0s | ETA ~0s | 0 failed
+[Cloud Sonnet] 2/2 (100.0%) | Paper EE-002 EXTRACTED | 0s | ETA ~0s | 0 failed
+============================================================
+[Cloud Sonnet] COMPLETE
+  Total papers : 2
+  Succeeded    : 2
+  Failed       : 0
+  Wall time    : 0s
+  Mean/paper   : 0s
+  Median/paper : 0s
+  Max/paper    : 0s
+============================================================
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:351: AssertionError: assert {'autonomy_le..._metric', ...} == {'autonomy_le..._metric', ...}
+E   assert 0 == 2
+     +  where 0 = len([])
+----------------------------- Captured stdout call -----------------------------
+openai_o4_mini_2025_04_16_high: paid $0.00 over 0 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00
+----------------------------- Captured stderr call -----------------------------
+[Cloud o4-mini] 1/2 (50.0%) | Paper EE-001 FAILED | 0s | ETA ~0s | 1 failed
+[Cloud o4-mini] 2/2 (100.0%) | Paper EE-002 FAILED | 0s | ETA ~0s | 2 failed
+============================================================
+[Cloud o4-mini] COMPLETE
+  Total papers : 2
+  Succeeded    : 0
+  Failed       : 2
+  Wall time    : 0s
+  Mean/paper   : 0s
+  Median/paper : 0s
+  Max/paper    : 0s
+============================================================
+------------------------------ Captured log call -------------------------------
+WARNING  engine.cloud.openai_extractor:openai_extractor.py:227 Paper 1 attempt 1 failed: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml. — retrying in 2s
+WARNING  engine.cloud.openai_extractor:openai_extractor.py:227 Paper 1 attempt 2 failed: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml. — retrying in 4s
+ERROR    engine.cloud.openai_extractor:openai_extractor.py:233 Paper 1 failed after 3 attempts: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+Traceback (most recent call last):
+  File "/home/ankitsarin/projects/evidence-engine/engine/cloud/openai_extractor.py", line 187, in run
+    result = self.extract_with_completeness(pid, parsed_text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/cloud/base.py", line 749, in extract_with_completeness
+    result = self.extract_paper(paper_id, parsed_text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/cloud/openai_extractor.py", line 83, in extract_paper
+    prompt = self.build_prompt(parsed_text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/cloud/base.py", line 422, in build_prompt
+    return build_extraction_prompt(parsed_text, self.spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/agents/extractor.py", line 147, in build_extraction_prompt
+    else load_codebook_for(spec.review_id))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/core/codebook.py", line 454, in load_codebook_for
+    cb = load_codebook(path)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/core/codebook.py", line 427, in load_codebook
+    cached = _parse(path)
+             ^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/core/codebook.py", line 469, in _parse
+    raise CodebookError(
+engine.core.codebook.CodebookError: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+WARNING  engine.cloud.openai_extractor:openai_extractor.py:227 Paper 2 attempt 1 failed: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml. — retrying in 2s
+WARNING  engine.cloud.openai_extractor:openai_extractor.py:227 Paper 2 attempt 2 failed: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml. — retrying in 4s
+ERROR    engine.cloud.openai_extractor:openai_extractor.py:233 Paper 2 failed after 3 attempts: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+Traceback (most recent call last):
+  File "/home/ankitsarin/projects/evidence-engine/engine/cloud/openai_extractor.py", line 187, in run
+    result = self.extract_with_completeness(pid, parsed_text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/cloud/base.py", line 749, in extract_with_completeness
+    result = self.extract_paper(paper_id, parsed_text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/cloud/openai_extractor.py", line 83, in extract_paper
+    prompt = self.build_prompt(parsed_text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/cloud/base.py", line 422, in build_prompt
+    return build_extraction_prompt(parsed_text, self.spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/agents/extractor.py", line 147, in build_extraction_prompt
+    else load_codebook_for(spec.review_id))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/core/codebook.py", line 454, in load_codebook_for
+    cb = load_codebook(path)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/core/codebook.py", line 427, in load_codebook
+    cached = _parse(path)
+             ^^^^^^^^^^^^
+  File "/home/ankitsarin/projects/evidence-engine/engine/core/codebook.py", line 469, in _parse
+    raise CodebookError(
+engine.core.codebook.CodebookError: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:370: assert 0 == 2
+E   assert 0 == 2
+     +  where 0 = len([])
+----------------------------- Captured stdout call -----------------------------
+anthropic_claude_sonnet_4_6: paid $0.00 over 0 returned call(s); 0 call(s) raised, cost not known; stored extractions' cost $0.00
+----------------------------- Captured stderr call -----------------------------
+[Cloud Sonnet] 1/2 (50.0%) | Paper EE-001 FAILED | 0s | ETA ~0s | 1 failed
+[Cloud Sonnet] 2/2 (100.0%) | Paper EE-002 FAILED | 0s | ETA ~0s | 2 failed
+============================================================
+[Cloud Sonnet] COMPLETE
+  Total papers : 2
+  Succeeded    : 0
+  Failed       : 2
+  Wall time    : 0s
+  Mean/paper   : 0s
+  Median/paper : 0s
+  Max/paper    : 0s
+============================================================
+------------------------------ Captured log call -------------------------------
+WARNING  engine.cloud.anthropic_extractor:anthropic_extractor.py:232 Paper 1 attempt 1 failed: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml. — retrying in 2s
+WARNING  engine.cloud.anthropic_extractor:anthropic_extractor.py:232 Paper 1 attempt 2 failed: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml. — retrying in 4s
+ERROR    engine.cloud.anthropic_extractor:anthropic_extractor.py:238 Paper 1 failed after 3 attempts: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+WARNING  engine.cloud.anthropic_extractor:anthropic_extractor.py:232 Paper 2 attempt 1 failed: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml. — retrying in 2s
+WARNING  engine.cloud.anthropic_extractor:anthropic_extractor.py:232 Paper 2 attempt 2 failed: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml. — retrying in 4s
+ERROR    engine.cloud.anthropic_extractor:anthropic_extractor.py:238 Paper 2 failed after 3 attempts: Codebook not found at /home/ankitsarin/projects/evidence-engine/data/u36bown/extraction_codebook.yaml. Every review carries one at data/<review_id>/extraction_codebook.yaml.
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:370: assert 0 == 2
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_cod0/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_cod0/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stdout call -----------------------------
+anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:462: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_cod1/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_cod1/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stdout call -----------------------------
+
+openai_o4_mini_2025_04_16_high: 2 papers pending
+  Paper 1: P1
+  Paper 2: P2
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:462: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_cod2/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_cod2/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stdout call -----------------------------
+anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:462: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_cod3/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_cod3/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stdout call -----------------------------
+
+openai_o4_mini_2025_04_16_high: 2 papers pending
+  Paper 1: P1
+  Paper 2: P2
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:462: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat0/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat0/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stdout call -----------------------------
+anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:497: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat1/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat1/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stdout call -----------------------------
+
+openai_o4_mini_2025_04_16_high: 2 papers pending
+  Paper 1: P1
+  Paper 2: P2
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:497: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat2/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat2/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stdout call -----------------------------
+anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:497: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat3/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat3/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stdout call -----------------------------
+
+openai_o4_mini_2025_04_16_high: 2 papers pending
+  Paper 1: P1
+  Paper 2: P2
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:497: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat4/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat4/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stderr call -----------------------------
+refused: /home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat4/case1/surgical_autonomy/review.db holds no cloud tables (cloud_extractions, cloud_evidence_spans); migration 014 creates them. Nothing was changed.
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:497: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat5/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat5/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stderr call -----------------------------
+refused: /home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat5/case1/surgical_autonomy/review.db holds no cloud tables (cloud_extractions, cloud_evidence_spans); migration 014 creates them. Nothing was changed.
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:497: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat6/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat6/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stderr call -----------------------------
+refused: /home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat6/case1/surgical_autonomy/review.db holds no cloud tables (cloud_extractions, cloud_evidence_spans); migration 014 creates them. Nothing was changed.
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:497: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+      
+      Left contains one more item: 'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat7/case1/surgical_autonomy/review.db?mode=ro'
+      
+      Full diff:
+      - []
+      + [
+      +     'file:/home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat7/case1/surgical_autonomy/review.db?mode=ro',
+      + ]
+----------------------------- Captured stderr call -----------------------------
+refused: /home/ankitsarin/scratch/12ao-u36b/bt_b0/test_a_read_path_refuses_a_dat7/case1/surgical_autonomy/review.db holds no cloud tables (cloud_extractions, cloud_evidence_spans); migration 014 creates them. Nothing was changed.
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:497: AssertionError: assert ['file:/home/...w.db?mode=ro'] == []
+E   Failed: DID NOT RAISE <class 'engine.core.codebook.CodebookError'>
+----------------------------- Captured stdout call -----------------------------
+anthropic_claude_sonnet_4_6: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+openai_o4_mini_2025_04_16_high: 0/2 papers (2 remaining) — $0.00 cost of stored extractions (not total spend)
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:524: Failed: DID NOT RAISE <class 'engine.core.codebook.CodebookError'>
+E   Failed: DID NOT RAISE <class 'engine.core.codebook.CodebookError'>
+----------------------------- Captured stdout call -----------------------------
+
+openai_o4_mini_2025_04_16_high: 2 papers pending
+  Paper 1: P1
+  Paper 2: P2
+/home/ankitsarin/projects/evidence-engine/tests/test_u36_cloud_prompt_codebook.py:524: Failed: DID NOT RAISE <class 'engine.core.codebook.CodebookError'>
+======================== 22 failed, 12 passed in 23.63s ========================

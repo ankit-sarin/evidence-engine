@@ -1,0 +1,21 @@
+-- lines
+12:collecting ... collected 3806 items / 17 deselected / 3789 selected
+6706:=== 3788 passed, 17 deselected, 1 xfailed, 2 warnings in 1106.41s (0:18:26) ====
+6708:pytest exit code: 0
+last line: pytest exit code: 0
+durations: 2889 lines, 319614 B
+-- journal ollama 09:00–09:25
+-- No entries --
+-- warnings
+3804:=============================== warnings summary ===============================
+3806:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+3810:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+-- the HEAD it ran on (read at 12ao-U36B): log Run line; reflog: HEAD@ last move before the run, and the first after it
+Run: 2026-12-16 09:00:01 UTC
+4523023 HEAD@{2026-12-16 07:27:21 +0000}: commit: docs(session-reports): 12ao-U36A — U36's Phase A read-out (INT-i12-10, N36), its census and its probe; the 2026-12-16 health read
+next move: (none)
+so the 2026-12-16 09:00:01 UTC run read 4523023's tree; git diff --stat 43c0fa3 4523023 -- engine tests scripts analysis review_specs: (empty) (I3)
+-- lock
+2026-07-27 23:22:08.906609268 +0000 /home/ankitsarin/.ollama_experiment.lock
+-- governed by 12an_close/expected_nightly_20261215.md (R860(e), (g)): 'collected 3806 items / 17 deselected / 3789 selected', '3788 passed, 17 deselected, 1 xfailed, 2 warnings', 'pytest exit code: 0' last; ids against 12an_close/collected_ids_12an_close.txt (3789 ids)
+-- match: collection True; summary True; exit-last True; durations True; journal-empty True; lock True; ids True; head True

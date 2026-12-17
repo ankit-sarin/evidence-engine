@@ -1,0 +1,30 @@
+# 12ao-U36B 2a — every line in docs/architecture/, CLAUDE.md, and the comments and docstrings of B, C, X and tests/ that states which
+# codebook a cloud prompt is built from, or what --progress or --dry-run check or open; found by text:
+#   /usr/bin/grep -rn -i 'data/<review_id>\|codebook.*prompt\|prompt.*codebook\|--progress\|--dry-run\|dry.run\|show_progress\|beside the database'
+#        docs/architecture CLAUDE.md engine/cloud/base.py scripts/run_cloud_extraction.py engine/agents/extractor.py
+#   /usr/bin/grep -n -i --include='*.py' -r 'codebook' tests | grep -i 'prompt\|data/\|data root\|data_root' (comments and docstrings kept)
+#   /usr/bin/grep -rn --include='*.py' -i 'read.only\|reads only' tests | grep -i 'progress\|dry\|read path'
+# Each marked TRUE or FALSE after R862(b); a FALSE line in B, C or tests/ is "corrected at 2d", elsewhere "reported".
+# Lines the search found that state neither (CLI usage lines, --dry-run of other modules, the codebook-to-prompt mechanism in general,
+# the local path's tokens) are not listed.
+
+docs/architecture/pipeline.md:243  "1. Both arms share the same codebook prompt (via `CloudExtractorBase.build_prompt()`)"  — TRUE (both arms' prompts still come from build_prompt; it names no file)
+docs/architecture/pipeline.md:259-260  "--progress" / "--dry-run" usage lines with no --review  — states nothing of what they check; not marked (HK-ARCH's, a stale CLI, already noted)
+docs/architecture/models.md:124  "**Prompt building:** Delegates to local extractor's `build_extraction_prompt()` (codebook-driven, same prompt for all arms)"  — TRUE (names no file)
+docs/architecture/modules.md:438  "| `run_cloud_extraction.py` | Cloud concordance arms | `--arm`, `--max-cost`, `--progress`, `--dry-run` |"  — TRUE (lists flags only)
+CLAUDE.md:118  "7. **CLOUD EXTRACT** — ... Same codebook prompt, independent parsing"  — TRUE
+CLAUDE.md:389  "`CloudExtractorBase` (engine/cloud/base.py): shared logic — ... codebook-driven prompt building ..."  — TRUE (names no file)
+CLAUDE.md:607  "PYTHONPATH=. python scripts/run_cloud_extraction.py --review surgical_autonomy --progress"  — usage line; TRUE
+engine/cloud/base.py:196-198  "# The prompt is built from the codebook, so its content is recorded / # beside the spec-derived schema hash (CODEBOOK-AUTH-01). Loaded from / # the DATABASE's own directory, which is this review's root."  — FALSE at HEAD (the prompt was built from data/<review_id>/), TRUE after R862(b)(1); a constructor line, not edited (R862(c), the brief's DO NOT TOUCH)
+engine/cloud/base.py:421  build_prompt's docstring "Build the extraction prompt — identical to the local extractor."  — FALSE after R862(b)(1) as a statement of where it reads (it does not say which file; the local extractor passes the path beside the database, which build_prompt now also does — so "identical" becomes true in source but the docstring names no file); rewritten at 2d as 2d orders (names the file, U36, R862(b)(1)) — corrected at 2d
+engine/cloud/base.py:62-64  pending_papers: "the one body of `CloudExtractorBase.get_pending_papers` and of the cloud script's `--dry-run`. Reads only."  — TRUE
+engine/cloud/base.py:80-82  arm_progress: "... and of the cloud script's `--progress`. Reads only."  — TRUE
+scripts/run_cloud_extraction.py:12-15  "`--progress` and `--dry-run` read only (U35, R855(b)(3)): each opens the database / once, read-only, creates no file and no table, and builds no extractor. Against / a path that does not exist, or a database without the cloud tables, each prints / one line to stderr and exits 2."  — FALSE after R862(b)(4) (incomplete: a database with no codebook of its review beside it is also refused) — corrected at 2d
+scripts/run_cloud_extraction.py:73-75  _open_read_only's docstring "the one connection of a read path ... or None after one line on stderr, when the path does not exist or the database lacks a cloud table."  — TRUE of that function if it keeps its two tests; corrected at 2d only if 2d moves the new test into it
+scripts/run_cloud_extraction.py:92-95  show_progress's docstring "Opens the database once, read-only; ... Returns 2 after its one stderr line when there is no database at the path or it holds no cloud tables; otherwise None."  — FALSE after R862(b)(4) (incomplete) — corrected at 2d
+scripts/run_cloud_extraction.py:116-119  dry_run's docstring, the same words  — FALSE after R862(b)(4) — corrected at 2d
+engine/agents/extractor.py:141-145  "codebook_path: Optional override. Defaults to the review's own / codebook; an override must declare the same review." and the comment "# Load codebook. The review is the spec's, so an override naming a / # different review is refused rather than silently prompting for it."  — FALSE at HEAD and after (the path branch, load_codebook, makes no identity check, K:416) — reported (X is not edited, R862(c))
+tests/test_u35_cloud_opt_in.py:4  "(the prompt's codebook is read from data/<review_id>/, the read-out's §7.8)"  — FALSE after R862(b)(1) — corrected at 2d
+tests/test_u35_cloud_opt_in.py:23  "10  the two read paths open one read-only connection and build no class"  — TRUE (a refusal of U36 opens none; on a database of its review, one)
+tests/test_u35_cloud_opt_in.py:593  "Case 10, R855(b)(3): each read path opens one connection, read-only, and enters no constructor of the three classes."  — TRUE (that case's database has its review's codebook beside it)
+tests/_event_store_fixture.py:331-339  use_spec_codebook's docstring: conftest's placeholder codebook "declaring the scratch review's own name" — states no cloud prompt source; not marked

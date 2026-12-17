@@ -26583,3 +26583,237 @@ R865(i) — Session 12ao closes now. After R865(g) has landed, run /wrap; this r
 | 2026-12-17 | R865(a) — The 12ao-CLOSE closeout is accepted as committed: item 0 f9f455e (Blocks 261 and 262; the two ruling files and the brief file equal to the architect's copies; INT-i12-10 CLOSED on 7bfb5c8; the dated units line, 40 and 40; row INT-ao12-1 in a table of its own; the dated notes on rows C10 and A-1; "A R864(a)" on the id list, one gloss, the rules file regenerated within R766(b)'s kinds), the closeout 84339c2 (the closure and the 12ap expected-values block; 12ao_close/'s files; the new recount script at 292; the retention file and the new expected-nightly file each read by its reader; the held files listed from disk, ten; the band computation), ledgers 42f3b67 and a6c0dd0. E1 to E9 held as measured. R865(b) — The band for session 12ap is recorded: 1000–1221 s, as the closeout computed it under R864(a): ±10% of the mean, 1110.341 s, of the last four standard gates on this host state that entered the series with nothing beside them, 1069.78 (R854(b)), 1114.38 (R859(c)), 1114.82 (R861(b)) and 1142.38 s (R863(c)), rounded inward. The figure from the last four standard gates of every kind is cut from the same four and is the same, a reading. One gate has run on the tree that collects 3,840, at 1142.38 s. This ruling records the band and does not choose it. R865(c) — The PI's ruling on R677(f)'s section, in his words: "dropping the old section at the next session's open." At 12ap-OPEN's item 0 the id list records R677(f) as dropped: its line "A R677(f)" is removed and the line "D R677(f)  # amended by R864(a)" is added after the list's last "D " line, in the form of its line for R674(b); STANDING_RULES.md is regenerated, and R677(f)'s section leaves it. At that item 0 and at no other, the check R766(b) orders allows one more kind of changed line beside its three: a line of R677(f)'s section removed, every line of that section and no line of another. R766(b) is not amended. No gloss is added or removed: the "D " line makes R677(f)'s gloss, where it lies, no refusal. R677(f)'s clause stands in the decision log as the record of what it was. Until that item 0 both sections stand and R864(a) governs (R863(f)). R865(d) — The count for session 12ao stands as R863(j) has it; the closeout added no stop, no pause and no architect's error. The session's measured point for the estimate is as the closure states it from the record: one CC session; one fix unit landed, U36; one Phase A read-out and one design ruling; two gates; one stop; one standing rule stated; one row opened and one closed. R865(e) — Readings, no row. Findings 1 and 2 are CC's, each caught before the check it bears on was run. Finding 3: the brief's R2 named the two glosses files in the order the architect ran them, the record's order is the other, the two files share no key, and either order reproduces the file; the record's order stands. Findings 4, 5 and 6 are accepted as done. Findings 7, 8 and 9 are readings of the host. Finding 10: the negative control's listing, shown in the session's output, named two paths that tracked files hold; the path the record does not hold stayed in its file, and nothing of it is committed. Findings 11 and 12 are readings. Finding 13, the two checks' text shown in the session and named by hash in the report, is accepted. R865(f) — Carried to 12ap and the plan, from the closure's "Carried forward": what 12ap takes up after its open, the PI's to say, the architect recommending a read-only read-out of what P1's close requires (R863(k)); (c)'s change at 12ap-OPEN's item 0; the held files' six directories into the snapshot job's list, the dgx-infra lane's change or the PI's (R863(g)); CLAUDE.md's cloud bullets, the PI's; the HK-ARCH lines; the cross-lane readings; the 2026-12-17 and later nightlies against 12ao_close/expected_nightly_20261217.md while the engine tree is 7bfb5c8's. R865(g) — The lane line (sha256 f2d50279c0f177e0f6f7d4c2dce023a82abc97562adda23cb67f83b375d6fd17, 10,435 bytes, 10 lines, ~/scratch/12ao-close/lane_line_12ao.txt) is approved with one replacement. First verify the file's sha256. Then write ~/scratch/12ao-close/lane_line_12ao_r865.txt, the file with this change and no other, the passage quoted from the file before it is replaced, with the number of the file line it was found in. The passage is found by its first and last words among the file's lines that begin "+", never by a line's position: the one passage that runs from "(R677(f)'s line and section left as they are" to "with the PI, R863(f))", both parentheses included, becomes the text between the markers; what stands before and after the passage in the file stays: ----- BEGIN replacement ----- (R677(f)'s line and section left as they are at the closeout; on the PI's word they leave the list and the file at 12ap-OPEN's item 0, R865(c)) ----- END replacement ----- The replacement is the text between its markers without the two leading spaces. Print the new file's sha256, bytes and lines, its diff against the draft, and its last "+" line whole. If the sha256 differs, or the passage is not found once, STOP before anything is applied and report what stands. Otherwise apply the new file: in ~/claude-config/primer.md, find this lane's five lane lines by content as one run (R834(b)), which must equal the file's five "−" lines, and replace them with its five "+" lines, applied from the file, not from a paste; commit primer.md with any uncommitted hook row, the staged names printed first (R846(b)); push; level. Task-only: the clock is read by date -u before that commit; at or after 08:45 UTC and before 10:35 UTC, hold and say so. R865(h) — 12ap-OPEN checks claude-config at the commit the wrap leaves (the lane-line commit, or a child carrying only hook rows, reported), level and clean as R862(a) reads "clean", the lane lines found by content. Its item 0 writes this ruling as the next block (Block 263), copies lane_line_12ao_r865.txt into 12ao_close/ with r865.txt beside it, and carries out (c). This ruling states no standing rule. It runs session_open_check.py and the explicit steps against the "Expected values at session-12ap open" block, its lines on the standing rules read with (c) and its band line with (b); the recount by 12ao_close/recount_12ao_close.py; reads the 2026-12-17 and every later job run before it against 12ao_close/expected_nightly_20261217.md; the gate by the wrapper as a unit, against 1000–1221 s (b). Its brief is committed at its item 0 as brief_12ap_OPEN.md, in 12ao_open/brief_12ao_OPEN.md's form. Then what the PI says (R863(k)). R865(i) — Session 12ao closes now. After R865(g) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12ap-OPEN. Report the new lane-line file's sha256, bytes and lines, the passage as quoted from the draft with its file line, the lane-line commit's hash and parent, the wrap's verdict, and the archive command to be run after /exit. | PI, 2026-12-17, during session 12ao, on architect recommendation, on the PI's words "dropping the old section at the next session's open." and the 12ao-CLOSE final report (item 0 f9f455e; closeout 84339c2) |
 
 The decision log in this file ends at R865.
+
+**Block 264.** *Transcribed 2026-12-17 (item 0 of the 12ap-SORT brief), in its own commit with the brief file it orders, in the R597(e) form:* ruling R866, made by PI on architect recommendation on 2026-12-17 UTC, during session 12ap, on the PI's words "after its report, the read-only sort (plan §6.2), which stops for my lanes ruling" and "B" and the 12ap-OPEN final report (item 0 `0352e3e6d4578f55b58f788bcb63576cf7186a72`; evidence `79b26778dfb1ef3226e6c87a5d03b443e4eccc11`). The 12ap-SORT brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ap-R866] — 12ap-OPEN accepted; session 12ap is open; the three
+  values the plan carried from the 12ao wrap confirmed on the box; the gate green at
+  1290.01 s, outside the band, a confounded member of the series under R864(a); R865(c)
+  carried out, R677(f)'s section gone from the rules file; three files held out; the
+  PI's word on the process recorded, "B", with the option as it was put; the PI's
+  words: "after its report, the read-only sort (plan §6.2), which stops for my lanes
+  ruling"; no standing rule
+STATUS: PI ruling, 2026-12-17 UTC, session 12ap, on architect recommendation, on the PI's
+  words "after its report, the read-only sort (plan §6.2), which stops for my lanes
+  ruling" and "B" and the 12ap-OPEN final report (item 0
+  0352e3e6d4578f55b58f788bcb63576cf7186a72; evidence
+  79b26778dfb1ef3226e6c87a5d03b443e4eccc11). Transcribe at item 0 of the 12ap-SORT brief
+  below, by transcribe_ruling.py, in the block after R865's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-OPEN final report, quoted; wrapped lines joined): "Session 12ap is
+    open: nothing stopped it, and both commits are pushed and level with origin. The gate
+    is green, but it took 1290.01 s, outside the 1000–1221 s band. Another lane's full
+    test suite started about six minutes after launch and ran past the gate's exit.";
+    "The database fingerprint was IDENTICAL before and after each push."; "Form files. All
+    twelve hashes match."; "R1–R15: all match; 0 differ."; "a6c0dd0 names one commit,
+    a6c0dd021b368ed28be8d29c3534378ccd4f5176, this lane's row for 84339c2."; "This lane's
+    row count was 751."; the chain's two rows, "4a87cd2e461ce5b70ab114f5bd9efde54bedac0d",
+    "this lane", "the lane-line commit, primer.md only", and
+    "4a2d121c2a896624b9c410c5ef5dd43a1645077e", "surgical-cv-wd-b1", "six ledger rows
+    only"; "E13: the lane-line commit, its parent and the lane-line file (1d66498a…2030,
+    10,475 B, 10 lines) all equal the carried values. HEAD was 4a2d121, not V1's commit.";
+    "(a) and (b) hold."; "(c) has one match, at primer.md line 43."; "(d) occurs once, in
+    file line 7."; "0f (I2 holds): session 0073aa44 ran from 2026-12-16 06:09:27 to
+    2026-12-17 02:37:47 UTC and is archived."; "No process or later session of this lane
+    was found."; "There were 0 gate-* units and 0 such timers. The 11 run-* units are all
+    system mounts."; "The ten held files and the six beside them are 16 of 16 EQUAL to
+    R15's rows."; "0i (I9 holds): the tool printed "101 clauses of 2072". One line
+    differs, the Plan blob line, which carries 5f7eb332…b2ca."; the 2026-12-17 jobs,
+    "light check: 3 GETs, no load, no FAIL" and "line-for-line match on 84339c2, ids 0/0,
+    1140.38 s (R10's gate: 1139.83 s)"; "Plan numstat: +161 / −0, beside R6's 161.";
+    "Regeneration: it printed "100 clauses of 2081"."; "E14 holds: numstat is 1/1 and
+    6/22, with sixteen section lines removed and six lines changed:"; "Check: PASS, with
+    the dry run and the chain giving equal output."; "Negative control: the new D16
+    assertions failed on all eight deliberately broken inputs."; "3a values: claude-config
+    at 7c5d6ae, parent 4a2d121."; "Open check: exit 0, RESULT: PASS (0 mismatches), with
+    one SKIPPED line, health, as D8 expects."; "Recount: exit 0; 292 rows (95 / 59 / 138,
+    0 unclassed), 40 / 40, expected_holds true, JSON byte-equal to the committed one.";
+    "R510: 218 and 218, in 0, out 0, no move."; "Launch: unit gate-12ap_open, started
+    19:46:06 UTC, Linger=yes."; "Result: 3,822 passed / 1 xfailed / 17 deselected, 3,823
+    of 3,840 selected, exit 0, ids 0/0. No phase was slower by more than 10 s, and there
+    was no model load."; "Band values: all four equal R12's."; "Hold: taken from 19:32:45
+    to 19:46:00 UTC by wait pid 2354097. It waited on eight full suites and two whole-file
+    ffmpeg decodes, all surgical-cv's, which ended by themselves."; of R864(a)'s three
+    tests, "Not met. surgical-cv's full suite (pid 2424913) ran from 19:52:00 to past the
+    gate's exit; the after-gate snapshot names it.", "None seen." and "Met."; "D12's
+    control found its path. 27 files were read, 24 committed and three held out:";
+    "123,521,759 B before the gate and 2,240,924,065 B after. Nothing was emptied."; the
+    two ledger commits in full, 7c5d6ae163a90c0c251ea910f1b29d4e58f0d977 and
+    59d28cebe43d18992f69a08e35f55a6e0ec21e98, each joined from the two lines of its
+    table cell.
+  READ (CC's): the report's findings 1 to 9; its D14 lists; its table of the three
+    held-out files.
+  READ (the architect's clone at origin main 79b26778dfb1ef3226e6c87a5d03b443e4eccc11):
+    the two hashes in STATUS in a straight chain on 84339c2; 12ap_open/brief_12ap_OPEN.md
+    (3c0d371c3ce760ea36b3a494dd4116a674f46f0749da028fbe5f4ba6b7a3763a) and
+    12ao_close/r865.txt equal to the architect's copies by cmp; the plan's sha256
+    46e0d25d9add3ab21265ec992d0f100b0f1abf8c7f23b757b7f956a08ec31ca7, 4293637 bytes, 26585
+    lines, last line "The decision log in this file ends at R865."; Block 263's header,
+    one sentence, at :26426; git diff --numstat 84339c2 0352e3e listing six files, the
+    plan "161 0", STANDING_RULES.md "6 22", the id list "1 1"; STANDING_RULES.md
+    02120cd6e3e896130f5166a07e4b347ca90a394856c926ddc474f460da81aed5, equal to the file of
+    the architect's dry run but for its Plan blob line, its Selection line "Tier A 92,
+    Tier B 8, 100 of 2081 clauses in the log", one hundred section headings; the id list
+    71413ed9beadc1d32d65b08201bdfaabea6f10a57456298ea8a83e1770c8c396; the glosses file
+    unchanged; 12ao_close/lane_line_12ao_r865.txt
+    1d66498a5daaf00ccf6d028ad35508f32ec5e91d4b239e7277fe4e6948e42030, 10475 bytes, 10
+    lines; git diff --shortstat 0352e3e 79b2677, "24 files changed, 14107 insertions(+)";
+    12ap_open/gate_12ap_open/ holding seventeen files, the two host snapshots not among
+    them; its gate_wall.txt, "wall: 1290.011033958 s"; its gate.log, "3822 passed, 17
+    deselected, 1 xfailed, 2 warnings in 1287.96s"; its temp_root_before.txt, read at
+    19:46:00 UTC, listing pytest-231, pytest-234, pytest-328, pytest-329 and pytest-330;
+    its temp_root_after.txt, read at 20:07:36 UTC, listing pytest-231, pytest-234,
+    pytest-330, pytest-331 with 3825 entries and pytest-332 with 7396, the link
+    pytest-current pointing to pytest-332 from 19:52:08 UTC; 12ao_close/nightly_20261217.txt,
+    "so the 2026-12-17 09:00:01 UTC run read 84339c2's tree"; git diff --stat 7bfb5c8 HEAD
+    on engine tests scripts analysis review_specs, empty.
+  READ (unified plan v113, §8.1, the PI's document in project knowledge, and the PI's
+    message to the architect stamped 2026-12-17 18:43 UTC): the PI's word "B", the
+    question it answered, its stamp, and the option as the architect put it, quoted whole
+    in (g); his words "I ruled the two-speed process (plan §8.1)" and the words in STATUS.
+  INFERRED: none that a clause below rests on.
+
+R866(a) — The 12ap-OPEN final report is accepted as printed. Item 0 0352e3e (Block 263 by
+  the tool, its header one sentence in the order of Blocks 258 and 261; r865.txt and the
+  brief file equal to the architect's copies; the 12ao lane-line copy; the plan +161 / −0,
+  no dated line added; the id list and STANDING_RULES.md changed as (d) records; the
+  glosses file untouched), ledger 7c5d6ae, which carried seventeen pending rows of
+  another lane, each named in its message (R654(d)). The evidence commit 79b2677
+  (seventeen of the gate's nineteen files and the launcher's stdout; the job reads of
+  2026-12-17; the between-session read), ledger 59d28ce, no foreign rows. The blocking
+  items held, I9 and I10 among them, and the twelve form files were read whole before
+  step 0. Session 12ap is open on a verified base. The count so far in 12ap: no stop;
+  no pause; one architect's error ((f), finding 3); one departure of CC's ((f),
+  finding 2).
+R866(b) — The three values unified plan v113 carried from the 12ao wrap, which the
+  architect could not set beside that wrap's report, are confirmed on the box: the
+  lane-line commit 4a87cd2e461ce5b70ab114f5bd9efde54bedac0d, primer.md only; its parent
+  a6c0dd021b368ed28be8d29c3534378ccd4f5176, the closeout's ledger commit; and the applied
+  lane-line file, 1d66498a5daaf00ccf6d028ad35508f32ec5e91d4b239e7277fe4e6948e42030,
+  10,475 bytes, 10 lines, now 12ao_close/lane_line_12ao_r865.txt. claude-config stood
+  one commit past the wrap's: 4a2d121c2a896624b9c410c5ef5dd43a1645077e, six ledger rows
+  of another lane and nothing else. It is accepted (R654(d); R663(b) as R834(b) reads
+  it), and this clause is its record. The wrap of session 0073aa44 had printed no clean
+  verdict; the open found no process, no later session, no gate-* unit and no timer of
+  this lane left by it.
+R866(c) — The gate is accepted as green: the 12ap block's counts line for line, ids 0 / 0,
+  no phase slower by more than 10 s, no model load in its window, launched as the unit
+  gate-12ap_open at 19:46:06 UTC after a hold from 19:32:45 to 19:46:00 UTC that ended
+  on the jobs' own exits and not at its bound. Its wall time, 1290.01 s, is outside
+  1000–1221 s (R865(b)); it is reported, not adapted to and not re-run. Under R864(a)
+  it enters the series as a standard gate that is confounded. Test (1) is not met:
+  another lane's full test suite ran from 19:52:00 UTC to past the gate's exit, as the
+  report reads the after-gate snapshot, and the committed temp_root_after.txt shows two
+  basetemps new since the listing before the gate, pytest-331 with 3,825 entries and
+  pytest-332 with 7,396, the link pytest-current moved to the second at 19:52:08 UTC.
+  Test (2) found no other test run; test (3) is met. The gate stays in the series with
+  its confounder recorded and does not enter the mean. The series on this host state
+  is now twelve: 1134.03 and 1144.81, both confounded; 999.15, 1000.13, 1025.09 and
+  1053.46; 1211.44, confounded; 1069.78, 1114.38, 1114.82 and 1142.38; and 1290.01,
+  confounded. The last four gates that entered with nothing beside them are unchanged,
+  so a band cut today is still 1000–1221 s, a reading; the 12ap closeout computes the
+  band and its wrap ruling records it. The first nightly on 7bfb5c8's tree matched line
+  for line at 1140.38 s by pytest's seconds, beside the 1139.83 s of the gate of
+  record, a reading. The job of finding 1, a frame comparison by ffmpeg that is not an
+  encode and ran from before the launch to about 19:51:56 UTC, is of a kind neither
+  R805(f) nor R864(a) names. Test (1) settles this gate without it. Whether such a job
+  belongs in the hold and in test (1) is carried to the PI with the lanes ruling ((h));
+  no rule is changed here.
+R866(d) — R865(c) is carried out, and this clause is its record. In the id list the line
+  "A R677(f)" is gone and "D R677(f)  # amended by R864(a)" stands after the line for
+  R720(e). STANDING_RULES.md was regenerated by the command of record, "100 clauses of
+  2081": R677(f)'s section, sixteen lines, left it, and its six other changed lines are
+  the header's Plan blob, Id list and Selection lines and three "Named by" lines that
+  only append ids, R766(b)'s, R834(b)'s and R864(a)'s, each classed by the check. The
+  check's new assertions failed on each of eight deliberately broken inputs before they
+  were relied on. The file holds one hundred clauses, Tier A 92 and Tier B 8. This is
+  the first section to leave the rules file; R865(c)'s one more kind of changed line
+  was allowed at that item 0 and is allowed at no other. From that item 0 R864(a)
+  alone governs the band.
+R866(e) — The 2026-12-17 health job was a light check with no load, and the 2026-12-17
+  nightly a line-for-line match on 84339c2, whose engine tree is 7bfb5c8's, ids 0 / 0.
+  The 2026-12-18 pair and each later job is read by the first brief after it runs
+  (R749(b)), the nightly against 12ao_close/expected_nightly_20261217.md while the
+  engine tree is 7bfb5c8's.
+R866(f) — Readings, no row. Finding 1 is CC's: its helper for the hold left out any ffmpeg
+  process younger than sixty seconds, a rule no brief and no tool states, and so missed
+  one job at the launch; what that job was is in (c). Finding 2 is a departure of
+  CC's: before step 0 the first five lines of ~/scratch/12ao-open/lane_models_read.txt,
+  a file the brief orders hashed and not opened, were printed to the session; its hash
+  is unchanged and nothing of it reached a file or a commit. Finding 3 is the
+  architect's, the first error of 12ap and of the kind R842(d) names: D12 did not say
+  what a run directory of another lane under the shared pytest temp root is. CC's
+  choice is accepted: the after-gate snapshot, which names two such paths, is held out,
+  and the brief below says what such a path is for its own scan. Finding 4, another
+  lane's scratch path shown in the session's output and written to no file, is a
+  reading. Finding 5: the hold snapshot and the gate's two host snapshots are all held
+  out, so the public record of what ran beside this gate is (c)'s quoted lines, the
+  evidence commit's message and temp_root_after.txt; it joins the tools item on the
+  launcher's snapshots (R837(e)), which now bears on every gate R864(a) reads. Finding
+  6: the three diff files of 12ao_close/ were written at a graph width their first
+  lines do not state; a closeout's diff file states its command as it was run, a
+  reading for the next closeout's brief. Findings 7 and 9 are readings. Finding 8, a
+  log of other lanes' processes kept during the gate, which the brief did not order,
+  stays in scratch, is committed nowhere and is named beside the held files at the
+  closeout. Three files were held out at this open and stay in ~/scratch/12ap-open/,
+  unedited: hold_snapshot.txt
+  (f6cf358a44494c80f0afbe7177fbd99b22c276f85bcfc6b7a10ce32135c4a16b, 5,559 bytes, 43
+  lines), gate_12ap_open/host_snapshot_before_gate.txt
+  (c15bc85e7f0fbefd899e81b144746927baf1506ccc72384e4efb974fd99a6d88, 2,583 bytes, 36
+  lines) and gate_12ap_open/host_snapshot_after_gate.txt
+  (dedf0e9eeb0ebaed20b90a5ddafe3044b3cc76bd13656c6abdd9e85aca86ee2f, 2,627 bytes, 37
+  lines). They join the list of held files at the closeout (R847(e)), thirteen then,
+  none published and none in a backup (R863(g)). The shared temp root, 123,521,759 B
+  before the gate and 2,240,924,065 B after, joins the cross-lane readings for
+  dgx-infra. The lane-model list is unchanged since b5af93d, which the PI carries to
+  the workbench.
+R866(g) — The PI's ruling on how the rest of the pre-tag list is worked, in his word: "B",
+  given on 2026-12-17 UTC (his message stamp 03:30 UTC) to the architect's question "Do
+  you want the two-speed process (B), starting with the read-only sort of the 228
+  rows?", and said again in his words of 18:43 UTC that day, "I ruled the two-speed
+  process (plan §8.1)". The option as the architect put it, whole, is the text between
+  the markers, each of its paragraphs on one line:
+  ----- BEGIN option B as put -----
+  **B. Two speeds (recommended).** The slow lane stays as now for the live database, the two migrations, anything that changes what Run 7 computes or measures, the freeze, the tag and Run 7. Everything else, including the 126 wording and test rows, goes to a fast lane:
+  - Claude Code works a whole package unattended on a branch, each row with a failing test first, then the fix, in its own commit.
+  - A second agent that has not seen the work reviews the diff.
+  - I read the branch from the repository, and you rule once per package.
+  - The cost is a thinner trail for low-risk rows, and a wrong "done" is caught by review rather than by you.
+  I recommend B. Its first step is one read-only session that sorts the 228 rows into the two lanes, with a reason for each. That session is also the re-estimate due at P1's close.
+  B changes two standing rules: R607's one handoff per fix unit, and "one task per handoff" in the project instructions. Each task keeps its own test and commit; what goes is the relay through you between tasks.
+  ----- END option B as put -----
+  What is ruled: the two lanes by that test; the fast lane's shape, a package at a time,
+  unattended, on a branch, one commit a row, an independent review, one ruling a
+  package; and the first step, the read-only sort. What stands until the PI's lanes
+  ruling: every standing rule as it reads, R607 included; the sort is a read-only Phase
+  A under today's rules, and no fast-lane brief is written before that ruling. Not
+  ruled, and put to the PI with the sort's read-out: which rows are in which lane; the
+  fast lane's mechanics, namely the branch and its merge, what a row with no testable
+  behaviour does in place of a failing test, the one suite run and its band, who the
+  reviewing agent is and what it is given, the form of the one report, and what stops
+  the lane; which steps of an open, a closeout and a wrap the fast lane keeps; the
+  words of the rule changes, a standing rule changing only on the PI's approval of its
+  text; and option C, by which rows on code Run 7 never executes would move after the
+  tag, which reverses part of R540 and needs the sort's count first. The architect's
+  reading, not a ruling: the condition the PI set on the lighter process of 2026-10-30,
+  that every engine-protecting control is kept, holds for the fast lane until he says
+  otherwise. This clause states no standing rule and changes none.
+R866(h) — Carried, with the PI, and not ruled here: the held files' directories into the
+  snapshot job's list, which now include ~/scratch/12ap-open/ and its gate directory,
+  the dgx-infra lane's change or the PI's (R863(g)); whether a job like finding 1's
+  belongs in R805(f)'s hold and in R864(a)'s first test ((c)); the tools change, the
+  launcher's snapshots first (R837(e); (f), finding 5); CLAUDE.md's cloud bullets, the
+  PI's (R859(d)); and what (g) lists as not ruled.
+R866(i) — This ruling states no standing rule and changes none: the id list, the glosses
+  file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted
+  by content. Next, on the PI's words: the sort (the brief below), read-only, which
+  stops for his lanes ruling.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-17 | R866(a) — The 12ap-OPEN final report is accepted as printed. Item 0 0352e3e (Block 263 by the tool, its header one sentence in the order of Blocks 258 and 261; r865.txt and the brief file equal to the architect's copies; the 12ao lane-line copy; the plan +161 / −0, no dated line added; the id list and STANDING_RULES.md changed as (d) records; the glosses file untouched), ledger 7c5d6ae, which carried seventeen pending rows of another lane, each named in its message (R654(d)). The evidence commit 79b2677 (seventeen of the gate's nineteen files and the launcher's stdout; the job reads of 2026-12-17; the between-session read), ledger 59d28ce, no foreign rows. The blocking items held, I9 and I10 among them, and the twelve form files were read whole before step 0. Session 12ap is open on a verified base. The count so far in 12ap: no stop; no pause; one architect's error ((f), finding 3); one departure of CC's ((f), finding 2). R866(b) — The three values unified plan v113 carried from the 12ao wrap, which the architect could not set beside that wrap's report, are confirmed on the box: the lane-line commit 4a87cd2e461ce5b70ab114f5bd9efde54bedac0d, primer.md only; its parent a6c0dd021b368ed28be8d29c3534378ccd4f5176, the closeout's ledger commit; and the applied lane-line file, 1d66498a5daaf00ccf6d028ad35508f32ec5e91d4b239e7277fe4e6948e42030, 10,475 bytes, 10 lines, now 12ao_close/lane_line_12ao_r865.txt. claude-config stood one commit past the wrap's: 4a2d121c2a896624b9c410c5ef5dd43a1645077e, six ledger rows of another lane and nothing else. It is accepted (R654(d); R663(b) as R834(b) reads it), and this clause is its record. The wrap of session 0073aa44 had printed no clean verdict; the open found no process, no later session, no gate-* unit and no timer of this lane left by it. R866(c) — The gate is accepted as green: the 12ap block's counts line for line, ids 0 / 0, no phase slower by more than 10 s, no model load in its window, launched as the unit gate-12ap_open at 19:46:06 UTC after a hold from 19:32:45 to 19:46:00 UTC that ended on the jobs' own exits and not at its bound. Its wall time, 1290.01 s, is outside 1000–1221 s (R865(b)); it is reported, not adapted to and not re-run. Under R864(a) it enters the series as a standard gate that is confounded. Test (1) is not met: another lane's full test suite ran from 19:52:00 UTC to past the gate's exit, as the report reads the after-gate snapshot, and the committed temp_root_after.txt shows two basetemps new since the listing before the gate, pytest-331 with 3,825 entries and pytest-332 with 7,396, the link pytest-current moved to the second at 19:52:08 UTC. Test (2) found no other test run; test (3) is met. The gate stays in the series with its confounder recorded and does not enter the mean. The series on this host state is now twelve: 1134.03 and 1144.81, both confounded; 999.15, 1000.13, 1025.09 and 1053.46; 1211.44, confounded; 1069.78, 1114.38, 1114.82 and 1142.38; and 1290.01, confounded. The last four gates that entered with nothing beside them are unchanged, so a band cut today is still 1000–1221 s, a reading; the 12ap closeout computes the band and its wrap ruling records it. The first nightly on 7bfb5c8's tree matched line for line at 1140.38 s by pytest's seconds, beside the 1139.83 s of the gate of record, a reading. The job of finding 1, a frame comparison by ffmpeg that is not an encode and ran from before the launch to about 19:51:56 UTC, is of a kind neither R805(f) nor R864(a) names. Test (1) settles this gate without it. Whether such a job belongs in the hold and in test (1) is carried to the PI with the lanes ruling ((h)); no rule is changed here. R866(d) — R865(c) is carried out, and this clause is its record. In the id list the line "A R677(f)" is gone and "D R677(f)  # amended by R864(a)" stands after the line for R720(e). STANDING_RULES.md was regenerated by the command of record, "100 clauses of 2081": R677(f)'s section, sixteen lines, left it, and its six other changed lines are the header's Plan blob, Id list and Selection lines and three "Named by" lines that only append ids, R766(b)'s, R834(b)'s and R864(a)'s, each classed by the check. The check's new assertions failed on each of eight deliberately broken inputs before they were relied on. The file holds one hundred clauses, Tier A 92 and Tier B 8. This is the first section to leave the rules file; R865(c)'s one more kind of changed line was allowed at that item 0 and is allowed at no other. From that item 0 R864(a) alone governs the band. R866(e) — The 2026-12-17 health job was a light check with no load, and the 2026-12-17 nightly a line-for-line match on 84339c2, whose engine tree is 7bfb5c8's, ids 0 / 0. The 2026-12-18 pair and each later job is read by the first brief after it runs (R749(b)), the nightly against 12ao_close/expected_nightly_20261217.md while the engine tree is 7bfb5c8's. R866(f) — Readings, no row. Finding 1 is CC's: its helper for the hold left out any ffmpeg process younger than sixty seconds, a rule no brief and no tool states, and so missed one job at the launch; what that job was is in (c). Finding 2 is a departure of CC's: before step 0 the first five lines of ~/scratch/12ao-open/lane_models_read.txt, a file the brief orders hashed and not opened, were printed to the session; its hash is unchanged and nothing of it reached a file or a commit. Finding 3 is the architect's, the first error of 12ap and of the kind R842(d) names: D12 did not say what a run directory of another lane under the shared pytest temp root is. CC's choice is accepted: the after-gate snapshot, which names two such paths, is held out, and the brief below says what such a path is for its own scan. Finding 4, another lane's scratch path shown in the session's output and written to no file, is a reading. Finding 5: the hold snapshot and the gate's two host snapshots are all held out, so the public record of what ran beside this gate is (c)'s quoted lines, the evidence commit's message and temp_root_after.txt; it joins the tools item on the launcher's snapshots (R837(e)), which now bears on every gate R864(a) reads. Finding 6: the three diff files of 12ao_close/ were written at a graph width their first lines do not state; a closeout's diff file states its command as it was run, a reading for the next closeout's brief. Findings 7 and 9 are readings. Finding 8, a log of other lanes' processes kept during the gate, which the brief did not order, stays in scratch, is committed nowhere and is named beside the held files at the closeout. Three files were held out at this open and stay in ~/scratch/12ap-open/, unedited: hold_snapshot.txt (f6cf358a44494c80f0afbe7177fbd99b22c276f85bcfc6b7a10ce32135c4a16b, 5,559 bytes, 43 lines), gate_12ap_open/host_snapshot_before_gate.txt (c15bc85e7f0fbefd899e81b144746927baf1506ccc72384e4efb974fd99a6d88, 2,583 bytes, 36 lines) and gate_12ap_open/host_snapshot_after_gate.txt (dedf0e9eeb0ebaed20b90a5ddafe3044b3cc76bd13656c6abdd9e85aca86ee2f, 2,627 bytes, 37 lines). They join the list of held files at the closeout (R847(e)), thirteen then, none published and none in a backup (R863(g)). The shared temp root, 123,521,759 B before the gate and 2,240,924,065 B after, joins the cross-lane readings for dgx-infra. The lane-model list is unchanged since b5af93d, which the PI carries to the workbench. R866(g) — The PI's ruling on how the rest of the pre-tag list is worked, in his word: "B", given on 2026-12-17 UTC (his message stamp 03:30 UTC) to the architect's question "Do you want the two-speed process (B), starting with the read-only sort of the 228 rows?", and said again in his words of 18:43 UTC that day, "I ruled the two-speed process (plan §8.1)". The option as the architect put it, whole, is the text between the markers, each of its paragraphs on one line: ----- BEGIN option B as put ----- **B. Two speeds (recommended).** The slow lane stays as now for the live database, the two migrations, anything that changes what Run 7 computes or measures, the freeze, the tag and Run 7. Everything else, including the 126 wording and test rows, goes to a fast lane: - Claude Code works a whole package unattended on a branch, each row with a failing test first, then the fix, in its own commit. - A second agent that has not seen the work reviews the diff. - I read the branch from the repository, and you rule once per package. - The cost is a thinner trail for low-risk rows, and a wrong "done" is caught by review rather than by you. I recommend B. Its first step is one read-only session that sorts the 228 rows into the two lanes, with a reason for each. That session is also the re-estimate due at P1's close. B changes two standing rules: R607's one handoff per fix unit, and "one task per handoff" in the project instructions. Each task keeps its own test and commit; what goes is the relay through you between tasks. ----- END option B as put ----- What is ruled: the two lanes by that test; the fast lane's shape, a package at a time, unattended, on a branch, one commit a row, an independent review, one ruling a package; and the first step, the read-only sort. What stands until the PI's lanes ruling: every standing rule as it reads, R607 included; the sort is a read-only Phase A under today's rules, and no fast-lane brief is written before that ruling. Not ruled, and put to the PI with the sort's read-out: which rows are in which lane; the fast lane's mechanics, namely the branch and its merge, what a row with no testable behaviour does in place of a failing test, the one suite run and its band, who the reviewing agent is and what it is given, the form of the one report, and what stops the lane; which steps of an open, a closeout and a wrap the fast lane keeps; the words of the rule changes, a standing rule changing only on the PI's approval of its text; and option C, by which rows on code Run 7 never executes would move after the tag, which reverses part of R540 and needs the sort's count first. The architect's reading, not a ruling: the condition the PI set on the lighter process of 2026-10-30, that every engine-protecting control is kept, holds for the fast lane until he says otherwise. This clause states no standing rule and changes none. R866(h) — Carried, with the PI, and not ruled here: the held files' directories into the snapshot job's list, which now include ~/scratch/12ap-open/ and its gate directory, the dgx-infra lane's change or the PI's (R863(g)); whether a job like finding 1's belongs in R805(f)'s hold and in R864(a)'s first test ((c)); the tools change, the launcher's snapshots first (R837(e); (f), finding 5); CLAUDE.md's cloud bullets, the PI's (R859(d)); and what (g) lists as not ruled. R866(i) — This ruling states no standing rule and changes none: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next, on the PI's words: the sort (the brief below), read-only, which stops for his lanes ruling. | PI, 2026-12-17, during session 12ap, on architect recommendation, on the PI's words "after its report, the read-only sort (plan §6.2), which stops for my lanes ruling" and "B" and the 12ap-OPEN final report (item 0 0352e3e; evidence 79b2677) |
+
+The decision log in this file ends at R866.

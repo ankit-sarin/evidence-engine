@@ -1,0 +1,38 @@
+RULING [evidence-engine 12ao-R864] — R677(f) as amended: the band is cut from the last four
+  standard gates that entered the series with nothing beside them; how a gate enters the
+  series is stated once; the closeout computes the band and the wrap ruling records it;
+  a standing rule
+STATUS: PI ruling, 2026-12-17 UTC, session 12ao, on architect recommendation, on the PI's
+  words "Agree with your recommendations", given on 2026-12-16 UTC to the text the
+  architect put to him, with the second test's bound at a third of the gate's wall time
+  (R862(e)(1)). The one clause below is that text and no other. It amends R677(f) and
+  is a standing rule from the item 0 that transcribes it (R863(f)). Transcribe at item
+  0 of the 12ao-CLOSE brief below, by transcribe_ruling.py, in the block after R863's.
+
+ASSUMPTIONS IN THIS RULING:
+  READ (12ao_open/r862.txt, sha256
+    8eb50a45be57dc7c569a8c4e0c704fe847dec21cc838c6570f7e9823dad0812a): the text between
+    its lines "----- BEGIN approved text -----" and "----- END approved text -----",
+    which the clause below equals word for word, its line breaks apart.
+  INFERRED: none that the clause rests on.
+
+R864(a) — The band is cut from the last four standard gates on this host state that entered the
+  series with nothing beside them: ±10% of their mean, rounded inward as R683(c) rounded.
+  While this host state has fewer than four such gates, the band is cut from those it
+  has and is a reading until there are four (R657(d)). A confounded gate stays in the
+  series with its confounder recorded and does not enter the mean.
+  How a gate enters the series is stated once, by the ruling that accepts the gate's
+  report, from its hold snapshot, its two host snapshots and the temp root's listing
+  after it. A gate has nothing beside it when, between its launch and its exit: (1) no
+  full test suite of another lane and no encode ran; (2) the test runs of other lanes
+  that were not full suites lasted, together, less than a third of the gate's wall time;
+  and (3) it was not launched at the bound of its hold (R805(f)). These are recorded
+  beside a gate and do not confound it: a hold that ended before the launch; a service
+  of another lane that the snapshots of earlier clean gates also name; another lane's
+  commit; a read-only request to Ollama. A case these lines do not settle is put to the
+  PI with the gate's report.
+  The closeout computes the band under this clause and writes beside it, as a reading,
+  the figure from the last four standard gates of every kind. The wrap ruling records
+  the band and does not choose it. A gate outside the band is reported with its
+  concurrent jobs, and with the number of tests it selected beside the numbers the gates
+  of the mean selected; it is not adapted to.

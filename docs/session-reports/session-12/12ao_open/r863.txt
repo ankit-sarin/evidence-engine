@@ -1,0 +1,158 @@
+RULING [evidence-engine 12ao-R863] — 12ao-U36B accepted; U36 landed; INT-i12-10 closes at
+  this item 0; the PI's words: "A and close session now"; the gate green and its 1142.38 s
+  a clean member of the series; one row opened, INT-ao12-1; a note on row C10 and one on
+  row A-1; R864(a) joins the standing rules, R677(f)'s section left as it is; the held
+  files' backup is the dgx-infra lane's change; readings; the session closes after this
+  closeout
+STATUS: PI ruling, 2026-12-17 UTC, session 12ao, on architect recommendation, on the PI's
+  words "A and close session now" and the 12ao-U36B final report (item 0
+  7ef77d1d7e18a0c95f29bc52ae6ece9421453064; engine
+  7bfb5c8a48b2a54613bc1315ffb096550e9e4895; evidence
+  0a512665d8664042710712551f507bfbdf93b211). Transcribe at item 0 of the 12ao-CLOSE brief
+  below, by transcribe_ruling.py, in the block after R862's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ao-U36B final report, quoted; wrapped lines joined): "U36 has landed: the
+    cloud prompt is now built from the codebook beside the database, the file the run's
+    manifest, prompt hash and pin are taken over, and the two read paths refuse a database
+    whose codebook belongs to no review or another review."; "Both repositories are pushed
+    and level, and the database fingerprint was IDENTICAL before and after every push. The
+    gate passed with E3's counts, wall 1142.38 s, inside 960–1172 s. Nothing was held at
+    the clock."; "One departure first: I did not read the form brief's Section 2 before
+    step 0, as FORM requires. I read it whole after step 0 and before item 0."; "I started
+    at 23:43:15 UTC on 2026-12-16, a Wednesday, outside the window; the next window opens
+    Thursday at 09:00. This was after the earlier stop at 08:46:58, on your word to go
+    ahead."; "No. The user-tier snapshot job copies a fixed, named list of sources, none of
+    which is ~/scratch, so ~/scratch is not in that backup:"; "Where the copy goes: another
+    directory on this host's own disk. A separate upload job sends those snapshots
+    off-box; I did not read that job."; "r862.txt:
+    8eb50a45be57dc7c569a8c4e0c704fe847dec21cc838c6570f7e9823dad0812a, 17,163 B, 213 lines,
+    one trailing newline, equal to the architect's hash."; "The brief file:
+    030964efe6bd1dc21184cd158ebffffb00960f1206df2bd99a2db4b0b7b16dd9, 65,976 B, 846 lines.";
+    "The plan is now 33f134a5a05b9e40170ac28ed31bb04c9fc9aef9401b28e690ade6a14badde1e,
+    4,197,898 B, 26,020 lines."; "(m1): 21 entries in 8 functions. I3's figure is 0 test
+    functions, against a bound of 8."; "B: +5 / −2, build_prompt's lines only. The
+    constructor is untouched."; "_open_read_only_for_its_review(db_path, spec_path), which
+    returns (spec, conn). It sits beside _open_read_only, which is unchanged."; "The id
+    rule (2d_api_parity_*): 69 ids on the parent and 69 on the edited tree. None was added
+    or removed; only the order changed. The parent collection was made after B's edit, but
+    test_api_parity scans only scripts/, which was then unchanged."; "The pins are
+    byte-identical to 12an_close/pin_tuples_close.json (aea19354…bf24f). The audit
+    prompt_hash is unchanged at d972c46d…838d."; "There were no reds and no skips;
+    test_cloud_extraction.py's tests ran."; "Wall: 1142.38 s, inside the band. Nothing was
+    slower than the reference by more than 10 s."; "Model load: none; the Ollama journal
+    for 00:05:58–00:25:02 has no entries."; "Hold: not needed. The snapshot named only
+    surgical-cv's uvicorn service (pid 1261861)."; "Jobs of another lane: none. Both host
+    snapshots name only that uvicorn service. The temp root after the gate holds
+    pytest-222 (this gate), pytest-221 (the 2026-12-16 nightly) and pytest-220 (an earlier
+    session)."; "0a51266 adds 33 new files (+15,101):"; "The read paths now load the spec
+    before testing for the cloud tables."; "No line of docs/architecture/ or CLAUDE.md is
+    made false by U36."; and, from its table of commits, the three ledger commits 5a21165,
+    d7afb2b and eacea5a.
+  READ (the architect's clone at origin main 0a512665d8664042710712551f507bfbdf93b211;
+    quotations with wrapped lines joined): the three hashes in STATUS in a straight chain
+    on 4523023; 12ao_open/r862.txt and 12ao_U36B/brief_12ao_U36B.md equal to the
+    architect's copies by cmp; git show --stat 7bfb5c8, "6 files changed, 636
+    insertions(+), 34 deletions(-)", its paths the two engine files, two inventory files
+    and two test files; the diffs of the two engine files, whole: build_prompt's one call,
+    "return build_extraction_prompt(parsed_text, self.spec, self._review_dir /
+    CODEBOOK_FILENAME)", and _open_read_only_for_its_review, which tests "if not
+    Path(db_path).is_file():" first, loads the spec, prints the two lines the build brief
+    gave, word for word, and compares "if declared != spec.review_id:"; the seven files the
+    build brief's R3 forbade, at its hashes; row INT-i12-10 holding the note of the build
+    brief's 1c word for word; 12ao_U36B/gate_u36b/gate_wall.txt, "wall: 1142.378439752 s";
+    its gate.log, "3822 passed, 17 deselected, 1 xfailed, 2 warnings in 1139.83s", the two
+    warnings those of the 12ao open's gate; its id_and_durations_compare.txt, "only-gate:
+    34; only-ref: 0"; its two host snapshots, each naming one concurrent job, the uvicorn
+    process the earlier gates name; its temp_root_after.txt, three entries, pytest-220,
+    pytest-221 and pytest-222, the last two dated 2026-12-16 09:18 and 2026-12-17 00:25
+    UTC; 12ao_U36B/hold_snapshot.txt, "the hold (R805(f)): not needed";
+    12ao_U36B/b0_parent_acceptance.txt, "22 failed, 12 passed in 23.63s";
+    12ao_U36B/2b_lists.txt, "0 entr(ies), 0 test id(s), 0 test function(s) — I3's bound is
+    8 test functions"; tests/test_u36_cloud_prompt_codebook.py:87, a skip of the module
+    when the tracked codebook or the spec is absent, the line
+    tests/test_u35_cloud_opt_in.py:77 holds; 12an_close/nightly_20261216.txt, "3788 passed,
+    17 deselected, 1 xfailed, 2 warnings in 1106.41s"; docs/plan/STANDING_RULES.md's
+    R766(b), "a new section for an id the list gained, and a "Named by" line that only
+    appends ids; any other changed line is a stop"; the id list's line 114, "D R674(b)  #
+    amended by R675(b)"; plan :465, row A-1, whose last note records "that the census
+    covers local model calls and restarts only (R625(a)(3)); no row."; git diff --stat
+    7bfb5c8 HEAD on engine tests scripts analysis review_specs, empty; the plan's last
+    line "The decision log in this file ends at R862."
+  INFERRED: none that a clause below rests on.
+
+R863(a) — The 12ao-U36B final report is accepted as printed. Item 0 7ef77d1 (Block 260 by the
+  tool; r862.txt and the brief file equal to the architect's copies; the plan +225 / −1;
+  the rules files untouched), ledger 5a21165. The engine commit 7bfb5c8, ledger d7afb2b.
+  The evidence commit 0a51266, ledger eacea5a. U36 is landed at 7bfb5c8: a cloud arm's
+  prompt is built from the codebook beside the database, the file its run's manifest,
+  its prompt hash and its pin are taken over; --progress and --dry-run refuse, before
+  the database is opened, one with no codebook of its review beside it. The names are
+  accepted as CC chose them: _open_read_only_for_its_review, the spec's import moved
+  into it, and run_arm's codebook import moved to module level. P1 has forty fix units
+  by R853(c)'s count and forty have landed.
+R863(b) — INT-i12-10 closes at this item 0, on 7bfb5c8, Class 1 (conditional) and its
+  package unchanged, and is counted until P1 closes. Its acceptance test and the other
+  fail-first cases of tests/test_u36_cloud_prompt_codebook.py, twenty-two ids, were red
+  on the parent and are green in the gate; its pins, twelve ids, were green on both.
+R863(c) — The gate is accepted as green on 7bfb5c8: 3,822 passed, 1 xfailed, 17 deselected,
+  on 3,840 collected and 3,823 selected, no model load, launched as a unit, nineteen
+  files. Its ids differ from the reference by the new file's thirty-four and by no
+  other. Its wall time, 1142.38 s, is inside 960–1172 s (R860(b)) and enters the series
+  as a standard gate with nothing beside it: no hold; one job in its hold snapshot and
+  in both host snapshots, the uvicorn service the snapshots of the earlier clean gates
+  also name; and in the temp root's listing after it no test run of another lane
+  between its launch and its exit. It is the first gate on a tree with thirty-four more
+  tests. The series on this host state is now eleven.
+R863(d) — The row R862(b)(3) orders is opened at this item 0, in a table of its own:
+  INT-ao12-1, Class 3, P7, for build_extraction_prompt's default with no path and its
+  callers, its text carried in the brief below. The build's finding 5, that function's
+  docstring saying an override must declare the same review where the path branch
+  tests none, is part of the row's text and opens no other. R510 for session 12ao:
+  rows in 1, rows out 0, no class move.
+R863(e) — The two notes R862(e)(2) and (3) order are written at this item 0, their texts
+  carried in the brief below: one on row C10, and one on row A-1, R528's row. No class
+  and no package moves by either.
+R863(f) — The amendment of R677(f) is stated by R864, the block after this one, whose one
+  clause, R864(a), is the text the PI approved (R862(e)(1)). At this item 0 the id list
+  gains the line "A R864(a)" after its last "A " line; one gloss is added for it, which
+  begins by naming R677(f) as the clause it amends; and STANDING_RULES.md is
+  regenerated, its changed lines classified as R766(b) orders. The line "A R677(f)"
+  and R677(f)'s section stay as they are at this item 0: R766(b) allows no removed
+  section, and whether that section leaves the file is put to the PI with the wrap.
+  Where the two differ R864(a) governs: R677(f)'s figures, and its sentence that a
+  confounded reading enters the mean, no longer hold. This closeout computes the band
+  for the next session under R864(a), and the wrap ruling records it.
+R863(g) — The ten held files are in no backup (the build's reading at 0k: the snapshot job
+  copies a fixed list of sources, ~/scratch is not among them, and its copies stay on
+  this host's disk until another job, not read, sends them on). On the PI's word, "A":
+  the six directories of the held files are to be added to that job's list. That is a
+  change to files of the dgx-infra lane, made by that lane or by the PI, not by this
+  lane and not by this closeout. It is carried to that lane with the cross-lane items;
+  until it is made, the held files are as exposed as they were.
+R863(h) — Readings, no row beyond (d)'s. Finding 1, the form's Section 2 read after step 0
+  and before item 0, is a departure of CC's with no effect, step 0 being read-only.
+  Finding 2: the brief was pasted thirteen minutes before the day's window opened; CC
+  stopped at step 0 with nothing written, as the brief orders, and ran it whole from
+  23:43 UTC on the PI's word. Finding 3 is CC's, caught before anything was written.
+  Finding 4: the constructor's comment, false before the build, is true since U36.
+  Finding 6, the spec file loaded before the test of the cloud tables, is what the
+  build brief ordered; through main the spec is loaded before either read path is
+  entered.
+  Findings 7 to 13 are readings. The id rule's parent collection, made after the edit
+  of base.py, is accepted: the test it collects reads scripts/ only. The new test
+  file's skip of its module when the tracked codebook or the spec is absent is the
+  suite's practice; the gate ran its thirty-four ids, none skipped, and a skip would
+  change the gate's counts.
+R863(i) — From 7bfb5c8 the nightly runs on a new tree. The closeout writes that tree's
+  expected file from the U36B gate, and every nightly on a tree equal to 7bfb5c8's is
+  read against it; one that ran on that tree before the file exists is read against the
+  gate's own counts and ids (R862(f)).
+R863(j) — The count for session 12ao: one fix unit landed, U36; one Phase A read-out and one
+  design ruling; two gates; one stop, at step 0 on the clock (R863(h)), with no resume
+  file; no pause; one architect's error (R862(g)); one departure of CC's (finding 1);
+  one standing rule stated (R864(a)); one row opened and one closed.
+R863(k) — On the PI's words, session 12ao closes after this closeout: the brief below, then
+  the wrap ruling, which records the band this closeout computes. Next: session 12ap,
+  fresh. What it takes up after its open is the PI's to say; the architect recommends a
+  read-only read-out of what P1's close requires, before anything is planned on it.

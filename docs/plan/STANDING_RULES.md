@@ -3,9 +3,9 @@
 **Status: adopted under R754, selected by the committed id list.** A quoted clause is the rule's source; a figure, date, session condition or named commit inside it is that day's, and the current value is the "Expected values at session-N open" block's. A rule this file lacks is a rule a brief must restate. Clause text is the plan's, by script; only the lines headed "Gloss (CC's, not ruled):" are composed, and they rule nothing.
 
 - Generator: `docs/session-reports/tools/extract_rules.py`, sha256 `fc95e62a246a4571295a99180f61b93dd10fc11a528f98d4320dcb8bb82bd7f2`
-- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `7504b645f56ff34c86594c502c40f60dc43c8761122481eeef6ba5b126eb598e`
-- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `dd1ff3df2051bfe4c93e6b13f61d19ee82659b94331b552873bb9fabeb5cd619`
-- Selection: the id list: Tier A 92, Tier B 8, 100 of 1890 clauses in the log.
+- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `2bfb3f1b940a07e9358edcbe485a5f06e4aa57b3e476910b732acc40a0726773`
+- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `e673c8acecdb450f96658c584bd89c25059fcd13cd75b58e6d55b4efe473a780`
+- Selection: the id list: Tier A 93, Tier B 8, 101 of 2072 clauses in the log.
 - "Named by" lists later clauses that carry the exact id; a range or a bare ruling number does not count.
 
 # Tier A — process rules
@@ -54,7 +54,7 @@ Gloss (CC's, not ruled): Sessions close pushed and measured at origin; the earli
 R514 — **A finding is closed when its own acceptance test passes** (the test in the original assessment or in `12f_triage_rows.md`). Capability work beyond that test stays in its owning state. Clarifies R512; does not narrow it. Applied: B-F13's run and configuration identity stays in S4 (junior); B-F10's terminal-state writer stays D20's.
 ```
 
-Named by: R517, R676(b), R682(b), R688(f), R691(b), R721(f), R728(b), R736(b), R763(b), R768(g), R770(g), R773(b), R781(j), R782(b), R785(f), R787(b), R789(b), R793(b), R799(c), R801(c).
+Named by: R517, R676(b), R682(b), R688(f), R691(b), R721(f), R728(b), R736(b), R763(b), R768(g), R770(g), R773(b), R781(j), R782(b), R785(f), R787(b), R789(b), R793(b), R799(c), R801(c), R845(b).
 
 Gloss (CC's, not ruled): A finding closes when its own acceptance test passes, and capability beyond that test stays in its owning state.
 
@@ -86,7 +86,7 @@ R654(d) — From this ruling on, "another lane's rows found uncommitted in PROJE
   lane's rows missing) stays a STOP.
 ```
 
-Named by: R662(c), R663(b), R672(d), R678(d), R683(f), R688(a), R692(f), R698(a), R698(f), R699(a), R700(a), R701(a), R701(f), R709(f), R719(e), R729(e), R737(e), R755(a), R765(a), R773(d), R827(c), R834(b), R835(f).
+Named by: R662(c), R663(b), R672(d), R678(d), R683(f), R688(a), R692(f), R698(a), R698(f), R699(a), R700(a), R701(a), R701(f), R709(f), R719(e), R729(e), R737(e), R755(a), R765(a), R773(d), R827(c), R834(b), R835(f), R846(a).
 
 Gloss (CC's, not ruled): Another lane's uncommitted ledger rows found at an open are committed by this lane's next ledger step and named; any other dirt in claude-config is a stop.
 
@@ -263,7 +263,7 @@ R663(b) — S2: claude-config 9aa59b3 is accepted as found. The ledger commit is
   non-row dirt, divergence). Item 0(c)'s note is written, naming 2466df3 and 9aa59b3.
 ```
 
-Named by: R672(d), R678(d), R683(f), R691(d), R692(f), R693(b), R701(f), R702(b), R709(c), R709(f), R710(c), R717(a), R719(e), R726(b), R729(e), R730(d), R737(e), R738(e), R751(d), R758(d), R779(c), R784(c), R797(c), R804(d), R806(d), R809(d), R810(c), R826(c), R834(b), R834(d), R835(f), R836(d).
+Named by: R672(d), R678(d), R683(f), R691(d), R692(f), R693(b), R701(f), R702(b), R709(c), R709(f), R710(c), R717(a), R719(e), R726(b), R729(e), R730(d), R737(e), R738(e), R751(d), R758(d), R779(c), R784(c), R797(c), R804(d), R806(d), R809(d), R810(c), R826(c), R834(b), R834(d), R835(f), R836(d), R842(e), R846(c), R862(a).
 
 Gloss (CC's, not ruled): Another lane's committed claude-config change that leaves this lane's rows and primer lines 41–45 intact is accepted as found, noted by hash and lane.
 
@@ -418,7 +418,7 @@ R677(f) — The band (R657(d), R674(c), R676(e)): cut from the last four standar
   enters the mean from here; the host's concurrent encodes are its usual state (R676(e)).
 ```
 
-Named by: R678(e), R680(c), R682(d), R683(c), R793(c), R795(f), R796(b), R797(d), R805(b), R805(f), R811(b), R816(b), R827(b), R833(b), R835(e).
+Named by: R678(e), R680(c), R682(d), R683(c), R793(c), R795(f), R796(b), R797(d), R805(b), R805(f), R811(b), R816(b), R827(b), R833(b), R835(e), R837(d), R840(e), R841(b), R845(c), R847(b), R847(c), R847(h), R849(b), R851(c), R853(b), R853(g), R860(b), R860(e), R860(f), R861(f), R862(e), R863(f).
 
 Gloss (CC's, not ruled): A confounded gate reading still counts toward the wall-time band's mean, with its confounder recorded.
 
@@ -510,7 +510,7 @@ R683(c) — The band (R657(d), R677(f), R682(d)): cut from the last four standar
   906.50, 858.50, 895.02, 872.27, 887.58 s.
 ```
 
-Named by: R692(c), R693(f), R700(e), R701(b), R702(c), R707(g), R709(b), R719(b), R729(b), R737(b), R748(b), R764(d), R765(b), R774(c), R778(b), R782(c), R783(b), R795(f), R796(b), R813(c), R817(b), R827(b), R831(d).
+Named by: R692(c), R693(f), R700(e), R701(b), R702(c), R707(g), R709(b), R719(b), R729(b), R737(b), R748(b), R764(d), R765(b), R774(c), R778(b), R782(c), R783(b), R795(f), R796(b), R813(c), R817(b), R827(b), R831(d), R862(e), R864(a).
 
 Gloss (CC's, not ruled): The band is cut from the last four standard gates on the host state, confounded readings included and recorded, rounded inward; a gate outside it is reported, not adapted to; its figures are that day's.
 
@@ -654,7 +654,7 @@ R704(e) — Readings, no row: (i) ledger 5a9ae9e's message timestamp (17:12:22Z)
   absent; the grep found none.
 ```
 
-Named by: none.
+Named by: R837(f).
 
 Gloss (CC's, not ruled): One wait means one waiting process of any kind for one job (item (ii)); the clause's other two items are dated readings.
 
@@ -682,7 +682,7 @@ R705(d) — The tree check: the first version failed and was revised before the 
   at fault; the revised check is proposed in the report and run only under a ruling.
 ```
 
-Named by: R706(e), R716(a), R763(c), R769(a).
+Named by: R706(e), R716(a), R763(c), R769(a), R838(a), R852(a).
 
 Gloss (CC's, not ruled): A failing check is a stop even if the check is what's wrong; a revised check runs only under a ruling.
 
@@ -870,7 +870,7 @@ R725(b) — The rule, reversing the form the 12y-U18B brief and R722(a)–R724(a
   class (c), not stops. Engine files stay predicted and I5's STOP stays for them.
 ```
 
-Named by: R726(d), R728(f), R731(f), R734(g), R738(f), R747(c), R761(d), R762(e), R767(e), R768(d), R772(b), R779(f), R780(e).
+Named by: R726(d), R728(f), R731(f), R734(g), R738(f), R747(c), R761(d), R762(e), R767(e), R768(d), R772(b), R779(f), R780(e), R855(c), R862(c).
 
 Gloss (CC's, not ruled): An engine commit's test-side Touched list is not predicted: tests pinning what changes are found by census or the gate, and a red is classified as coupled or as a regression.
 
@@ -1059,7 +1059,7 @@ R736(c) — Finding 1 is accepted as the code required: ServerEnvChanged is rais
   is P7's with the test-name housekeeping. Finding 5's two self-corrected defects are readings.
 ```
 
-Named by: R747(c), R764(a).
+Named by: R747(c), R764(a), R839(b).
 
 Gloss (CC's, not ruled): An acceptance id that pins a non-refusal or an unchanged shape is green on its parent by construction, so the brief names it a pin.
 
@@ -1128,7 +1128,7 @@ R738(d) — Finding 4: gate_12aa_open/'s nineteen files (gate_c2's set: collecte
   seventeen stand as the earlier form, its launch line reconstructed (R733(a)).
 ```
 
-Named by: R808(c).
+Named by: R808(c), R837(e).
 
 Gloss (CC's, not ruled): gate_12aa_open's nineteen files are the gate evidence set of record.
 
@@ -1157,7 +1157,7 @@ R742(b) — Rule from here: a check script takes every value that varies by comm
   such value is carried as a literal from an earlier script.
 ```
 
-Named by: none.
+Named by: R838(b).
 
 Gloss (CC's, not ruled): A check script takes per-commit values from its arguments or the files it checks, never as literals carried over.
 
@@ -1202,7 +1202,7 @@ R747(b) — transcribe_ruling.py is accepted for every block from here. session_
   is reported as the wrapper's (finding 8).
 ```
 
-Named by: R748(e), R753(e), R765(h), R778(f), R783(g), R796(g), R803(g), R811(g), R816(g), R825(g), R833(g).
+Named by: R748(e), R753(e), R765(h), R778(f), R783(g), R796(g), R803(g), R811(g), R816(g), R825(g), R833(g), R841(g).
 
 Gloss (CC's, not ruled): The tools in force and their limits: transcribe_ruling.py for every block, session_open_check.py for what it checks, the gate wrapper pending its first full gate.
 
@@ -1223,7 +1223,7 @@ R749(b) — An open does not wait for a day's scheduled jobs. A brief is valid a
   … health job and … nightly" clause in timing only.
 ```
 
-Named by: R764(c), R767(d), R774(b), R782(f), R784(e), R795(e), R796(d), R812(a), R812(b), R812(d), R836(f).
+Named by: R764(c), R767(d), R774(b), R782(f), R784(e), R795(e), R796(d), R812(a), R812(b), R812(d), R836(f), R842(f), R849(f), R854(e), R861(e).
 
 Gloss (CC's, not ruled): An open does not wait for a day's jobs; each job is read by the first brief after it runs, against its governing expected file, and a gate must exit before 07:00 UTC.
 
@@ -1337,7 +1337,7 @@ R763(c) — Finding 50: the notes after the gate, in U20's form, is the record's
   the check is corrected and re-run, under a ruling; this once stands.
 ```
 
-Named by: R765(f), R765(h), R766(d), R767(a), R769(a), R807(a), R826(a), R830(a).
+Named by: R765(f), R765(h), R766(d), R767(a), R769(a), R807(a), R826(a), R830(a), R838(a), R838(b), R852(a).
 
 Gloss (CC's, not ruled): A check that crashes is a check that failed: the crash is reported before the check is corrected and re-run, under a ruling; the clause's other items are dated.
 
@@ -1354,7 +1354,7 @@ R766(b) — The 17 "Named by" lines are accepted: each only appends ids, no exis
   classification is written by the check into its own evidence file, never by eye.
 ```
 
-Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g).
+Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f).
 
 Gloss (CC's, not ruled): A regeneration of STANDING_RULES.md after new blocks moves its derived "Named by" lines; the pre-commit check classifies every changed line and allows only the three header lines, a new section for an id the list gained, and a "Named by" line that only appends ids.
 
@@ -1438,7 +1438,7 @@ R784(g) — Rule from here, a standing rule (PI's word, 2026-11-09): a brief car
   12ae-U24A's item 0 (R754(c)(iii)), the file regenerated there, the diff classified (R766(b)).
 ```
 
-Named by: R785(a), R795(i), R796(a), R796(c), R796(g), R803(g), R811(g), R816(g), R825(g), R833(g).
+Named by: R785(a), R795(i), R796(a), R796(c), R796(g), R803(g), R811(g), R816(g), R825(g), R833(g), R841(g).
 
 Gloss (CC's, not ruled): In this lane a brief carries only what is new to its task: a standing rule is cited by id, a tool or a deliverable's form is named by path, the open block is quoted only where a value gates a stop, and each brief is committed as pasted at its own item 0 and hashed.
 
@@ -1470,7 +1470,7 @@ R805(f) — The hold, the PI's ruling: "Yes". Rule from here: before a standard 
   confounded (R677(f)). A gate brief does not restate it.
 ```
 
-Named by: R807(a), R812(a), R812(b), R812(d).
+Named by: R807(a), R812(a), R812(b), R812(d), R862(e), R864(a).
 
 Gloss (CC's, not ruled): Before a standard gate is launched, a snapshot naming another lane's full test suite or an encode makes the launch wait for it: one wait, by pid, nothing signalled, bounded at sixty minutes and by the R86 clock; a launch at the bound is reported with the job named, its value enters the series as confounded (R677(f)), and a gate brief does not restate it.
 
@@ -1525,9 +1525,40 @@ R834(b) — The PI's ruling, in his word: "1". Rule from here, a standing rule (
   R833 alone and leaves the three rules files untouched, as its brief has it.
 ```
 
-Named by: R835(f), R836(d), R836(g).
+Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f).
 
 Gloss (CC's, not ruled): In R654(d), R663(b) and every later clause, brief and wrap ruling of this lane, "primer.md lines 41–45" reads as this lane's lane lines in ~/claude-config/primer.md, the five lines the last wrap applied, found by content: one contiguous run, in order, each line byte-equal, the run present once; the line numbers they sit at are a reading (R805(c)); a change to any of the five, a missing line, a break in the run or a second copy of it stays a stop, and a wrap finds the five lines to replace by content, from the lane-line file's "−" lines, not by line number.
+
+## R864(a)
+
+2026-12-17, session 12ao.
+
+```text
+R864(a) — The band is cut from the last four standard gates on this host state that entered the
+  series with nothing beside them: ±10% of their mean, rounded inward as R683(c) rounded.
+  While this host state has fewer than four such gates, the band is cut from those it
+  has and is a reading until there are four (R657(d)). A confounded gate stays in the
+  series with its confounder recorded and does not enter the mean.
+  How a gate enters the series is stated once, by the ruling that accepts the gate's
+  report, from its hold snapshot, its two host snapshots and the temp root's listing
+  after it. A gate has nothing beside it when, between its launch and its exit: (1) no
+  full test suite of another lane and no encode ran; (2) the test runs of other lanes
+  that were not full suites lasted, together, less than a third of the gate's wall time;
+  and (3) it was not launched at the bound of its hold (R805(f)). These are recorded
+  beside a gate and do not confound it: a hold that ended before the launch; a service
+  of another lane that the snapshots of earlier clean gates also name; another lane's
+  commit; a read-only request to Ollama. A case these lines do not settle is put to the
+  PI with the gate's report.
+  The closeout computes the band under this clause and writes beside it, as a reading,
+  the figure from the last four standard gates of every kind. The wrap ruling records
+  the band and does not choose it. A gate outside the band is reported with its
+  concurrent jobs, and with the number of tests it selected beside the numbers the gates
+  of the mean selected; it is not adapted to.
+```
+
+Named by: none.
+
+Gloss (CC's, not ruled): R677(f) as amended: the band is ±10% of the mean of the last four standard gates on this host state that entered the series with nothing beside them, rounded inward, and a reading while there are fewer than four; a confounded gate stays in the series with its confounder recorded and does not enter the mean; the ruling that accepts a gate's report states once how it enters the series, from its hold snapshot, its two host snapshots and the temp root's listing after it; the closeout computes the band, with the figure from the last four standard gates of every kind beside it as a reading, and the wrap ruling records it and does not choose it.
 
 # Tier B — engine governance, pending the adoption ruling
 
@@ -1563,7 +1594,7 @@ Gloss (CC's, not ruled): The extraction field names and definitions are frozen f
 R71 — R22-U4 extended: no cloud extraction until session 9 (unlinked writer) and session 8 (glob resolver) both land; cloud opt-in is built and tested on fixtures, the live spec keeps `cloud.enabled_arms` empty
 ```
 
-Named by: R210, R237, R599, R791(d), R792(g), R793(f), R798(h), R799(d), R800(f), R836(b).
+Named by: R210, R237, R599, R791(d), R792(g), R793(f), R798(h), R799(d), R800(f), R836(b), R850(d), R855(e).
 
 Gloss (CC's, not ruled): No cloud extraction until sessions 8 and 9 land, and the live spec keeps cloud.enabled_arms empty.
 
@@ -1575,7 +1606,7 @@ Gloss (CC's, not ruled): No cloud extraction until sessions 8 and 9 land, and th
 R510 — **Y4.** "Each close records pre-tag rows in / out and counts by class."
 ```
 
-Named by: R540, R607, R632(a), R634(c), R635(a), R643(b), R648(e), R651(a), R659(d), R683(d), R692(d), R695(c), R698(g), R700(f), R705(e), R707(e), R720(e), R721(f), R728(e), R731(e), R736(e), R738(e), R747(b), R747(f), R751(a), R758(a), R763(f), R764(d), R767(a), R774(c), R779(a), R780(g), R781(i), R782(g), R784(a), R795(g), R796(g), R797(a), R803(g), R804(c), R811(g), R816(g), R827(a), R835(d).
+Named by: R540, R607, R632(a), R634(c), R635(a), R643(b), R648(e), R651(a), R659(d), R683(d), R692(d), R695(c), R698(g), R700(f), R705(e), R707(e), R720(e), R721(f), R728(e), R731(e), R736(e), R738(e), R747(b), R747(f), R751(a), R758(a), R763(f), R764(d), R767(a), R774(c), R779(a), R780(g), R781(i), R782(g), R784(a), R795(g), R796(g), R797(a), R803(g), R804(c), R811(g), R816(g), R827(a), R835(d), R863(d).
 
 Gloss (CC's, not ruled): Each close records pre-tag rows in and out and the counts by class.
 

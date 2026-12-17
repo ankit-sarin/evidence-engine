@@ -1,0 +1,6 @@
+# git diff --stat 12f9437 HEAD -- engine tests scripts analysis review_specs, at 2026-12-17T01:40:15Z, HEAD f9f455e10aeafc7ae6c0d418cdb3b15a6ff17032
+ engine/cloud/base.py                    |   7 +-
+ scripts/run_cloud_extraction.py         |  46 ++++++++++---
+ tests/test_u35_cloud_opt_in.py          |   7 +-
+ tests/test_u36_cloud_prompt_codebook.py | 568 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 615 insertions(+), 13 deletions(-)

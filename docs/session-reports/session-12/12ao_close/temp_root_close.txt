@@ -1,0 +1,13 @@
+# temp root at the 12ao closeout, 2026-12-17T01:40:15Z (R647(c)); a reading, nothing emptied
+total 944
+drwx------    5 ankitsarin ankitsarin   4096 2026-12-17 00:25:00.187132255 +0000 .
+drwxrwxrwt  156 root       root        81920 2026-12-17 01:40:07.390692133 +0000 ..
+drwx------   93 ankitsarin ankitsarin  12288 2026-12-16 06:34:21.943340459 +0000 pytest-220
+drwx------ 3791 ankitsarin ankitsarin 425984 2026-12-16 09:18:29.190448343 +0000 pytest-221
+drwx------ 3825 ankitsarin ankitsarin 430080 2026-12-17 00:25:00.196132253 +0000 pytest-222
+lrwxrwxrwx    1 ankitsarin ankitsarin     36 2026-12-17 00:06:02.766383417 +0000 pytest-current -> /tmp/pytest-of-ankitsarin/pytest-222
+2706437	/tmp/pytest-of-ankitsarin/pytest-220
+1554669437	/tmp/pytest-of-ankitsarin/pytest-221
+1572705073	/tmp/pytest-of-ankitsarin/pytest-222
+36	/tmp/pytest-of-ankitsarin/pytest-current
+3130080983	/tmp/pytest-of-ankitsarin   (du -sb of the root alone, read 2026-12-17T01:40:15Z)

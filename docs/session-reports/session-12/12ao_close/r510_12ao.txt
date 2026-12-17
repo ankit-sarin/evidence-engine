@@ -1,0 +1,4 @@
+# R510 for session 12ao: six-cell INT- rows at 12f9437 (HEAD at the 12ao open, the 12an closeout) and at f9f455e (12ao-CLOSE item 0)
+12f9437: 217; f9f455e: 218; rows in 1 ['INT-ao12-1']; rows out 0 []
+no class or package move: True [] (leading digit of the Class cell and first token of the Owning-package cell compared, row by row)
+method: lines starting '| INT-' with six ' | '-separated cells, as 12an_close/r510_12an.txt's method line

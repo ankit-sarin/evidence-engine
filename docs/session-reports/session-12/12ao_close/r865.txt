@@ -1,0 +1,150 @@
+RULING [evidence-engine 12ao-R865] — wrap ruling: closeout accepted; the band for 12ap
+  recorded, 1000–1221 s, as the closeout computed it under R864(a); the PI's words on
+  R677(f)'s section: "dropping the old section at the next session's open."; no stop in
+  the closeout; readings; no standing rule; lane line approved on one replacement and
+  applied; close now
+STATUS: PI ruling, 2026-12-17 UTC, session 12ao, on architect recommendation, on the PI's
+  words "dropping the old section at the next session's open." and the 12ao-CLOSE final
+  report (item 0 f9f455e10aeafc7ae6c0d418cdb3b15a6ff17032; closeout
+  84339c285561471fd3a3b9ab12fd350644955c59). Transcribe at item 0 of 12ap-OPEN by
+  transcribe_ruling.py, in the block after R864's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ao-CLOSE final report, quoted; wrapped lines joined): "Session 12ao's
+    record is closed and pushed. Item 0 (f9f455e) and the closeout (84339c2) each passed
+    their check in one chain. Each has its ledger row in claude-config (42f3b67 and
+    a6c0dd0). Both repositories are clean and level, and the database fingerprint was
+    IDENTICAL before and after every push."; "The band for 12ap, computed under R864(a), is
+    1000–1221 s; the wrap ruling records it. The recount reads 292 rows. Every expectation
+    E1–E9 held. The lane line is drafted and not applied."; "NEW 1: R864(a), 31 lines,
+    after R834(b);"; "NAMED-BY 20, each only appending ids;"; "OTHER 0."; "The brief file:
+    c2d7f658a67dd20cc0a9a43b8df44032c41cacb98d4402f665d6f283cb3f0bc1, 67,942 B, 844 lines.";
+    "The dry run and the chain both gave RESULT: PASS (46 PASS lines)."; "E4, retention: 23
+    MATCH / 0 MISMATCH. The reader's rule takes 23 lines of three tokens each."; "E8, held
+    files: the ten held files are found at 12an's values, 10 of 10."; "None has run since
+    the 2026-12-16 nightly: the health cron log was last written 2026-12-16 07:00 and the
+    nightly at 09:18, read at 01:40 UTC."; "On f9f455e's plan: 292 rows (95 / 59 / 138, 0
+    unclassed); INT-ao12-1 entered at (3, P7); P7 is 123 rows, one more than 12an's; 40 /
+    40; expected_holds true; exit 0."; "R510: 217 → 218, in 1 ['INT-ao12-1'], out 0, no
+    move."; "Mean 1110.341 s; ×0.9 = 999.307; ×1.1 = 1221.375; rounded inward, 1000–1221
+    s."; "(2) The closeout: 84339c285561471fd3a3b9ab12fd350644955c59, parent f9f455e,
+    ledger a6c0dd0"; "The plan is now
+    5f7eb3320ca79ef94ab652647c2db84d923e86d209e73afa94ae81ac4b11b2ca, 4,273,384 B, 26,424
+    lines."; the lane line, "f2d50279c0f177e0f6f7d4c2dce023a82abc97562adda23cb67f83b375d6fd17,
+    10,435 B, 10 lines. It is not applied.", its "+" lines the file's lines 6 to 10.
+  READ (CC's): the report's findings 1 to 13; the lane line's five "+" lines as the report
+    prints them.
+  READ (the architect's clone at origin main 84339c285561471fd3a3b9ab12fd350644955c59):
+    the two hashes in STATUS in a straight chain on 0a51266; 12ao_CLOSE/brief_12ao_CLOSE.md
+    and 12ao_open/r863.txt and r864.txt equal to the architect's copies by cmp; the plan's
+    sha256 5f7eb3320ca79ef94ab652647c2db84d923e86d209e73afa94ae81ac4b11b2ca, 4273384 bytes,
+    26424 lines, last line "The decision log in this file ends at R864."; the rules files:
+    STANDING_RULES.md 0007d5d115c098574e188be79a322611f19e251730c9efac63c1e0dbd78ee86c, its
+    Selection line "Tier A 93, Tier B 8, 101 of 2072 clauses in the log"; the id list
+    e673c8acecdb450f96658c584bd89c25059fcd13cd75b58e6d55b4efe473a780, its lines 20 and 99
+    "A R677(f)" and "A R864(a)", and among its "D " lines "D R674(b)  # amended by
+    R675(b)"; the glosses 7c52d5e24d8de62031389121111f59fa4eea1404c2018b8009a11a81ced067c7;
+    twenty-two files in 12ao_close/; git diff --stat 7bfb5c8 HEAD on engine tests scripts
+    analysis review_specs, empty; 12ao_close/band_computation.txt, "mean 1110.341 s; x0.9
+    999.307; x1.1 1221.375" and "rounded inward: 1000–1221 s"; 12ao_close/r510_12ao.txt,
+    "12f9437: 217; f9f455e: 218; rows in 1 ['INT-ao12-1']; rows out 0 []"; the plan's block
+    "Expected values at session-12ap open" (:7149), whose line on the standing rules reads
+    "R677(f)'s line and section stay in the rules file until the PI says otherwise
+    (R863(f))". On a clone at 84339c2, with this ruling appended as Block 263, the
+    architect made (c)'s change to the id list and ran the regeneration command of
+    record: one section was lost, R677(f)'s, sixteen lines with its heading; three header
+    lines changed, and three "Named by" lines by ids appended; no other line changed; the
+    Selection line read "Tier A 92, Tier B 8, 100 of 2081 clauses in the log".
+  INFERRED — BLOCKING (verified before R865(g) is carried out; false = STOP, nothing
+    applied): the lane-line file's sha256 is the report's, and the passage R865(g) replaces
+    occurs once among the file's lines that begin "+". The architect has not read that
+    file; it lies in scratch.
+
+R865(a) — The 12ao-CLOSE closeout is accepted as committed: item 0 f9f455e (Blocks 261 and
+  262; the two ruling files and the brief file equal to the architect's copies;
+  INT-i12-10 CLOSED on 7bfb5c8; the dated units line, 40 and 40; row INT-ao12-1 in a
+  table of its own; the dated notes on rows C10 and A-1; "A R864(a)" on the id list, one
+  gloss, the rules file regenerated within R766(b)'s kinds), the closeout 84339c2 (the
+  closure and the 12ap expected-values block; 12ao_close/'s files; the new recount
+  script at 292; the retention file and the new expected-nightly file each read by its
+  reader; the held files listed from disk, ten; the band computation), ledgers 42f3b67
+  and a6c0dd0. E1 to E9 held as measured.
+R865(b) — The band for session 12ap is recorded: 1000–1221 s, as the closeout computed it
+  under R864(a): ±10% of the mean, 1110.341 s, of the last four standard gates on this
+  host state that entered the series with nothing beside them, 1069.78 (R854(b)),
+  1114.38 (R859(c)), 1114.82 (R861(b)) and 1142.38 s (R863(c)), rounded inward. The
+  figure from the last four standard gates of every kind is cut from the same four and
+  is the same, a reading. One gate has run on the tree that collects 3,840, at 1142.38
+  s. This ruling records the band and does not choose it.
+R865(c) — The PI's ruling on R677(f)'s section, in his words: "dropping the old section at
+  the next session's open." At 12ap-OPEN's item 0 the id list records R677(f) as
+  dropped: its line "A R677(f)" is removed and the line "D R677(f)  # amended by
+  R864(a)" is added after the list's last "D " line, in the form of its line for
+  R674(b); STANDING_RULES.md is regenerated, and R677(f)'s section leaves it. At that
+  item 0 and at no other, the check R766(b) orders allows one more kind of changed line
+  beside its three: a line of R677(f)'s section removed, every line of that section and
+  no line of another. R766(b) is not amended. No gloss is added or removed: the "D "
+  line makes R677(f)'s gloss, where it lies, no refusal. R677(f)'s clause stands in the
+  decision log as the record of what it was. Until that item 0 both sections stand and
+  R864(a) governs (R863(f)).
+R865(d) — The count for session 12ao stands as R863(j) has it; the closeout added no stop,
+  no pause and no architect's error. The session's measured point for the estimate is as
+  the closure states it from the record: one CC session; one fix unit landed, U36; one
+  Phase A read-out and one design ruling; two gates; one stop; one standing rule stated;
+  one row opened and one closed.
+R865(e) — Readings, no row. Findings 1 and 2 are CC's, each caught before the check it
+  bears on was run. Finding 3: the brief's R2 named the two glosses files in the order
+  the architect ran them, the record's order is the other, the two files share no key,
+  and either order reproduces the file; the record's order stands. Findings 4, 5 and 6
+  are accepted as done. Findings 7, 8 and 9 are readings of the host. Finding 10: the
+  negative control's listing, shown in the session's output, named two paths that
+  tracked files hold; the path the record does not hold stayed in its file, and nothing
+  of it is committed. Findings 11 and 12 are readings. Finding 13, the two checks' text
+  shown in the session and named by hash in the report, is accepted.
+R865(f) — Carried to 12ap and the plan, from the closure's "Carried forward": what 12ap
+  takes up after its open, the PI's to say, the architect recommending a read-only
+  read-out of what P1's close requires (R863(k)); (c)'s change at 12ap-OPEN's item 0;
+  the held files' six directories into the snapshot job's list, the dgx-infra lane's
+  change or the PI's (R863(g)); CLAUDE.md's cloud bullets, the PI's; the HK-ARCH lines;
+  the cross-lane readings; the 2026-12-17 and later nightlies against
+  12ao_close/expected_nightly_20261217.md while the engine tree is 7bfb5c8's.
+R865(g) — The lane line (sha256
+  f2d50279c0f177e0f6f7d4c2dce023a82abc97562adda23cb67f83b375d6fd17, 10,435 bytes, 10
+  lines, ~/scratch/12ao-close/lane_line_12ao.txt) is approved with one replacement. First
+  verify the file's sha256. Then write ~/scratch/12ao-close/lane_line_12ao_r865.txt, the
+  file with this change and no other, the passage quoted from the file before it is
+  replaced, with the number of the file line it was found in. The passage is found by its
+  first and last words among the file's lines that begin "+", never by a line's
+  position: the one passage that runs from "(R677(f)'s line and section left as they
+  are" to "with the PI, R863(f))", both parentheses included, becomes the text between
+  the markers; what stands before and after the passage in the file stays:
+  ----- BEGIN replacement -----
+  (R677(f)'s line and section left as they are at the closeout; on the PI's word they leave the list and the file at 12ap-OPEN's item 0, R865(c))
+  ----- END replacement -----
+  The replacement is the text between its markers without the two leading spaces. Print
+  the new file's sha256, bytes and lines, its diff against the draft, and its last "+" line
+  whole. If the sha256 differs, or the passage is not found once, STOP before anything is
+  applied and report what stands. Otherwise apply the new file: in
+  ~/claude-config/primer.md, find this lane's five lane lines by content as one run
+  (R834(b)), which must equal the file's five "−" lines, and replace them with its five
+  "+" lines, applied from the file, not from a paste; commit primer.md with any
+  uncommitted hook row, the staged names printed first (R846(b)); push; level. Task-only:
+  the clock is read by date -u before that commit; at or after 08:45 UTC and before 10:35
+  UTC, hold and say so.
+R865(h) — 12ap-OPEN checks claude-config at the commit the wrap leaves (the lane-line commit,
+  or a child carrying only hook rows, reported), level and clean as R862(a) reads "clean",
+  the lane lines found by content. Its item 0 writes this ruling as the next block (Block
+  263), copies lane_line_12ao_r865.txt into 12ao_close/ with r865.txt beside it, and
+  carries out (c). This ruling states no standing rule. It runs session_open_check.py
+  and the explicit steps against the "Expected values at session-12ap open" block, its
+  lines on the standing rules read with (c) and its band line with (b); the recount by
+  12ao_close/recount_12ao_close.py; reads the 2026-12-17 and every later job run before
+  it against 12ao_close/expected_nightly_20261217.md; the gate by the wrapper as a unit,
+  against 1000–1221 s (b). Its brief is committed at its item 0 as brief_12ap_OPEN.md, in
+  12ao_open/brief_12ao_OPEN.md's form. Then what the PI says (R863(k)).
+R865(i) — Session 12ao closes now. After R865(g) has landed, run /wrap; this ruling authorizes
+  /wrap's own commits and pushes and nothing else. The project primer and the global primer
+  record the session as the lane line states it. Lane status: closed clean; next,
+  12ap-OPEN. Report the new lane-line file's sha256, bytes and lines, the passage as
+  quoted from the draft with its file line, the lane-line commit's hash and parent, the
+  wrap's verdict, and the archive command to be run after /exit.

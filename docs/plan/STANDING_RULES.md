@@ -3,9 +3,9 @@
 **Status: adopted under R754, selected by the committed id list.** A quoted clause is the rule's source; a figure, date, session condition or named commit inside it is that day's, and the current value is the "Expected values at session-N open" block's. A rule this file lacks is a rule a brief must restate. Clause text is the plan's, by script; only the lines headed "Gloss (CC's, not ruled):" are composed, and they rule nothing.
 
 - Generator: `docs/session-reports/tools/extract_rules.py`, sha256 `fc95e62a246a4571295a99180f61b93dd10fc11a528f98d4320dcb8bb82bd7f2`
-- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `2bfb3f1b940a07e9358edcbe485a5f06e4aa57b3e476910b732acc40a0726773`
-- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `e673c8acecdb450f96658c584bd89c25059fcd13cd75b58e6d55b4efe473a780`
-- Selection: the id list: Tier A 93, Tier B 8, 101 of 2072 clauses in the log.
+- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `46e0d25d9add3ab21265ec992d0f100b0f1abf8c7f23b757b7f956a08ec31ca7`
+- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `71413ed9beadc1d32d65b08201bdfaabea6f10a57456298ea8a83e1770c8c396`
+- Selection: the id list: Tier A 92, Tier B 8, 100 of 2081 clauses in the log.
 - "Named by" lists later clauses that carry the exact id; a range or a bare ruling number does not count.
 
 # Tier A — process rules
@@ -405,22 +405,6 @@ R676(d) — Notes, no rows: (i) F5 — docs/architecture/state-machine.md's inva
 Named by: R700(b).
 
 Gloss (CC's, not ruled): Ad-hoc pytest runs pass --basetemp under scratch, so the shared temp root holds only gates and the nightly.
-
-## R677(f)
-
-2026-10-19, session 12s.
-
-```text
-R677(f) — The band (R657(d), R674(c), R676(e)): cut from the last four standard gates on this host
-  state, 871.59, 906.50, 858.50 and 895.02 s (mean 882.90 s), confounded readings included with
-  their confounders recorded: 795–971 s. The session-12t startup verify's gate is matched against
-  it; a gate outside it is reported with its concurrent jobs, not adapted to. A confounded reading
-  enters the mean from here; the host's concurrent encodes are its usual state (R676(e)).
-```
-
-Named by: R678(e), R680(c), R682(d), R683(c), R793(c), R795(f), R796(b), R797(d), R805(b), R805(f), R811(b), R816(b), R827(b), R833(b), R835(e), R837(d), R840(e), R841(b), R845(c), R847(b), R847(c), R847(h), R849(b), R851(c), R853(b), R853(g), R860(b), R860(e), R860(f), R861(f), R862(e), R863(f).
-
-Gloss (CC's, not ruled): A confounded gate reading still counts toward the wall-time band's mean, with its confounder recorded.
 
 ## R678(f)
 
@@ -1354,7 +1338,7 @@ R766(b) — The 17 "Named by" lines are accepted: each only appends ids, no exis
   classification is written by the check into its own evidence file, never by eye.
 ```
 
-Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f).
+Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c).
 
 Gloss (CC's, not ruled): A regeneration of STANDING_RULES.md after new blocks moves its derived "Named by" lines; the pre-commit check classifies every changed line and allows only the three header lines, a new section for an id the list gained, and a "Named by" line that only appends ids.
 
@@ -1525,7 +1509,7 @@ R834(b) — The PI's ruling, in his word: "1". Rule from here, a standing rule (
   R833 alone and leaves the three rules files untouched, as its brief has it.
 ```
 
-Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f).
+Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g).
 
 Gloss (CC's, not ruled): In R654(d), R663(b) and every later clause, brief and wrap ruling of this lane, "primer.md lines 41–45" reads as this lane's lane lines in ~/claude-config/primer.md, the five lines the last wrap applied, found by content: one contiguous run, in order, each line byte-equal, the run present once; the line numbers they sit at are a reading (R805(c)); a change to any of the five, a missing line, a break in the run or a second copy of it stays a stop, and a wrap finds the five lines to replace by content, from the lane-line file's "−" lines, not by line number.
 
@@ -1556,7 +1540,7 @@ R864(a) — The band is cut from the last four standard gates on this host state
   of the mean selected; it is not adapted to.
 ```
 
-Named by: none.
+Named by: R865(a), R865(b), R865(c).
 
 Gloss (CC's, not ruled): R677(f) as amended: the band is ±10% of the mean of the last four standard gates on this host state that entered the series with nothing beside them, rounded inward, and a reading while there are fewer than four; a confounded gate stays in the series with its confounder recorded and does not enter the mean; the ruling that accepts a gate's report states once how it enters the series, from its hold snapshot, its two host snapshots and the temp root's listing after it; the closeout computes the band, with the figure from the last four standard gates of every kind beside it as a reading, and the wrap ruling records it and does not choose it.
 

@@ -17,7 +17,6 @@ A R673(a)
 A R675(b)
 A R676(c)
 A R676(d)
-A R677(f)
 A R678(f)
 A R680(b)
 A R680(c)
@@ -114,6 +113,7 @@ D R672(a)  # closeout element order, superseded by R683(b) and R729(c)
 D R678(a)  # closeout element order, superseded by R683(b) and R729(c)
 D R674(b)  # amended by R675(b)
 D R720(e)  # one day's readings
+D R677(f)  # amended by R864(a)
 
 # Left out, no clause selected
 # R607(d): entered at the 12ab-ADOPT item-0 regeneration, R753(d). R607 parses whole: "R607 — Package process, from P1 on: (a) one Phase A read-out per package"

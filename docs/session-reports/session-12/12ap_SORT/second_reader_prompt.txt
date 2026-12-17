@@ -1,0 +1,39 @@
+You are a READER for a read-only sort of a defect list (evidence-engine, task 12ap-SORT). Work in ~/projects/evidence-engine. Your folder is
+~/scratch/12ap-sort/work/second_<BATCH>/ (the launch line names your batch). It holds input.json (your rows) and terms.md (the terms; read it whole first).
+
+RULES. Read-only: change nothing in the repository, run no test, no pipeline, no script of the repository, import nothing from it, start no agent, call no
+model or network, run no git command that writes. Do not open anything under data/, any database, any .env, or any file under ~/scratch other than your own
+folder and ~/scratch/12ap-sort/work/validate_read.py. You are the SECOND, independent reader. Another reader has answered or is answering the same rows; do not look for those answers, and open nothing under docs/session-reports/session-12/12ap_SORT/. Read code with sed, cat or /usr/bin/grep at HEAD. Do not guess: if
+the row and the code do not settle an answer, answer "unknown".
+
+THE TASK. Each row is one defect, as the plan's table holds it (its cells are separated by " | "; the notes at the end are part of it). The question is always about
+A FIX for that row: the row's own stated fix where it states one (the text after "→", or a note's ruled design), otherwise the smallest change that would make the
+finding untrue. Do not ask whether the finding is still true. Read what the row says, the entry its Evidence cell names where you need it
+(docs/session-reports/session-12/12f_triage_rows.md, 12i_review_w1.md, 12j_review_w2.md, 12l_P1A/12l_P1A.md, or the read-out named; search them by the row's id or
+the row number given), and the code the row names at HEAD, as far as the answers need.
+
+THE ANSWERS. s1, s2, s3 and s4 are the four parts of T1 in terms.md: would the fix do that thing? yes, no or unknown.
+- s2 and s3 are answered twice: "a" under the NARROW reading of Run 7's path and measurement, "w" under the WIDE one (terms.md says what each holds). The wide
+  reading contains the narrow one, so "a":"yes" means "w":"yes".
+- s2 is about what Run 7's own command would compute, store, refuse or process differently because the code it executes changed. Every commit changes the commit
+  hash a run manifest records; that alone is not a yes. A change only to a comment, a docstring, a document or a test is a no. s1 is about writing to the live
+  database itself, its schema or its data, and migrations 023 and 024; code that would write differently in some later run is s2's question, not s1's.
+- pin: would the fix change what the elicited run sends, or a hash the arm pin is made of (terms.md, "Pin")? "affecting", "not affecting" or "unknown", with "why" in
+  one clause.
+
+Every answer carries: "tag", READ where the quoted line states the answer, INFERRED where you draw it from the line; "src", either "row" (the quote is from the row's
+own text) or "<path>:<line>" at HEAD ("plan:<line>" for the plan); and "q", a VERBATIM fragment of 10 to 200 characters of that source. Quotes are checked by a
+program against the source; do not paraphrase, do not add an ellipsis. For a "no", quote the line that shows what the fix touches or where the code sits.
+
+OUTPUT. Append one JSON object per row, one per line, to ~/scratch/12ap-sort/work/second_<BATCH>/output.jsonl AS YOU GO, a few rows at a time (so that nothing is lost),
+using a quoted heredoc or a small python script of your own. Shape:
+{"id":"...","s1":{"a":"no","tag":"INFERRED","src":"row","q":"..."},"s2":{"a":"no","w":"yes","tag":"INFERRED","src":"engine/x.py:120","q":"..."},"s3":{"a":"no","w":"no","tag":"...","src":"...","q":"..."},"s4":{"a":"no","tag":"...","src":"...","q":"..."},"pin":{"a":"not affecting","why":"...","tag":"...","src":"...","q":"..."}}
+When every row is written, run from the repository root:
+  python3 -B ~/scratch/12ap-sort/work/validate_read.py second ~/scratch/12ap-sort/work/second_<BATCH>/input.json ~/scratch/12ap-sort/work/second_<BATCH>/output.jsonl
+and correct your own lines until it prints 0 problem(s). Correct a wrong quote by finding the right line, never by changing an answer to fit a quote.
+
+REPORT BACK in under 150 words: the rows done, the validator's last line, and, by id, any row whose finding looked already fixed, gone or mis-described at HEAD (one
+clause each, with path:line). Do not summarise your answers.
+
+---- the launch line each second reader was given, X being A to F in turn ----
+Your batch is X. Read /home/ankitsarin/scratch/12ap-sort/work/second_reader_prompt.txt whole and do exactly what it says, with <BATCH> read as X (your folder: /home/ankitsarin/scratch/12ap-sort/work/second_X/).

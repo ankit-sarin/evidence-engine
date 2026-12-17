@@ -1,0 +1,191 @@
+# census_rows_12ap_sort.txt — the outputs of census_rows_12ap_sort.py, one section per mode, each under its command. <work> is ~/scratch/12ap-sort/work
+
+$ census_rows_12ap_sort.py ids <work>/ids.tsv <the fourteen plans> docs/plan/ENGINE_REFACTOR_PLAN.md    (2a; in the recount clone, on the plan at 92aa889)
+chain exit 0; ids 292; JSON printed byte-equal to the committed one: True; counts by package and class equal to that JSON's: True
+  P1: 64 (26 / 26 / 12)
+  P2: 20 (12 / 7 / 1)
+  P3: 14 (10 / 2 / 2)
+  P4: 35 (24 / 11 / 0)
+  P5: 24 (15 / 9 / 0)
+  P6: 12 (8 / 3 / 1)
+  P7: 123 (0 / 1 / 122)
+
+$ census_rows_12ap_sort.py census <work>/ids.tsv <work>/census.tsv <work>/texts.json    (2c)
+# 2c: rows located in the plan's Step 2, their closing mark, the code they name
+E1: D26(b): 1 line(s) [320] no row of its own: the chain counts part (b) of row D26
+rows 292; CLOSED 32; OPEN 260
+rows whose text holds the bare mark '**CLOSED**': 25; CLOSED by a dated mark only: ['INT-i12-7', 'INT-i12-8', 'INT-i12-12', 'INT-i12-45', 'INT-i12-73', 'INT-r12-1', 'INT-s12-1']
+rows with a mark undone by a later reopening note (OPEN): ['C34', 'C42', 'C47']
+OPEN rows with closing words that are not the mark: [('B-F17', 'P1', '**item (g) closed**; **items (a)–(e) closed**'), ('D23', 'P6', '**CODE CLOSED 2026-10-06**'), ('INT-l12-25', 'P1', '**closed** by'), ('INT-p12-2', 'P1', ':* CLOSED at `b3f0072`')]
+package: class 1 / 2 / 3, CLOSED then OPEN
+  P1: CLOSED 31 (13 / 16 / 2); OPEN 33 (13 / 10 / 10)
+  P2: CLOSED 0 (0 / 0 / 0); OPEN 20 (12 / 7 / 1)
+  P3: CLOSED 0 (0 / 0 / 0); OPEN 14 (10 / 2 / 2)
+  P4: CLOSED 0 (0 / 0 / 0); OPEN 35 (24 / 11 / 0)
+  P5: CLOSED 0 (0 / 0 / 0); OPEN 24 (15 / 9 / 0)
+  P6: CLOSED 0 (0 / 0 / 0); OPEN 12 (8 / 3 / 1)
+  P7: CLOSED 1 (0 / 0 / 1); OPEN 122 (0 / 1 / 121)
+OPEN rows that name no code file (none found under engine/, scripts/, analysis/ or tests/, none missing): 82: ['B-F02', 'B-F04', 'B-F10', 'B-F16', 'A-1N', 'A-2', 'A-3', 'A-8', 'A-9', 'A-10', 'INT-g2-1', 'INT-g3-1', 'HK-ROOTDB', 'HK-12C', 'R501', 'INT-g12-2', 'INT-g12-5', 'INT-g12-9', 'INT-g12-10', 'INT-h12-1', 'INT-i12-2', 'INT-i12-6', 'INT-i12-14', 'INT-i12-15', 'INT-i12-16', 'INT-i12-17', 'INT-i12-18', 'INT-i12-19', 'INT-i12-20', 'INT-i12-21', 'INT-i12-22', 'INT-i12-23', 'INT-i12-24', 'INT-i12-26', 'INT-i12-27', 'INT-i12-28', 'INT-i12-29', 'INT-i12-30', 'INT-i12-32', 'INT-i12-33', 'INT-i12-34', 'INT-i12-35', 'INT-i12-36', 'INT-i12-37', 'INT-i12-38', 'INT-i12-39', 'INT-i12-40', 'INT-i12-41', 'INT-i12-42', 'INT-i12-44', 'INT-i12-46', 'INT-i12-47', 'INT-i12-48', 'INT-i12-49', 'INT-i12-50', 'INT-i12-51', 'INT-i12-52', 'INT-i12-53', 'INT-i12-54', 'INT-i12-56', 'INT-i12-57', 'INT-i12-58', 'INT-i12-59', 'INT-i12-60', 'INT-i12-61', 'INT-i12-62', 'INT-i12-63', 'INT-i12-64', 'INT-i12-65', 'INT-i12-66', 'INT-i12-86', 'D25', 'I21', 'E-METHODS', 'E-TEST', 'A2', 'INT-j12-14', 'INT-j12-25', 'INT-j12-44', 'INT-j12-45', 'INT-j12-55', 'INT-m12-5']
+  of those, rows that name code in plain words, outside backticks (this program's added pass, not the brief's rule): 45; naming none either way: ['B-F02', 'B-F04', 'B-F10', 'B-F16', 'A-1N', 'A-2', 'A-3', 'A-8', 'A-9', 'A-10', 'INT-g2-1', 'INT-g3-1', 'HK-ROOTDB', 'HK-12C', 'R501', 'INT-g12-2', 'INT-g12-5', 'INT-g12-9', 'INT-g12-10', 'INT-h12-1', 'INT-i12-34', 'INT-i12-42', 'INT-i12-46', 'INT-i12-61', 'INT-i12-62', 'INT-i12-86', 'D25', 'I21', 'E-METHODS', 'E-TEST', 'A2', 'INT-j12-14', 'INT-j12-25', 'INT-j12-44', 'INT-j12-45', 'INT-j12-55', 'INT-m12-5']
+OPEN rows of which no named code file is found at HEAD: 1: [('INT-n12-2', 'P7', ['analysis/paper1/runner_smoke_phase2a.py'])]
+OPEN rows that name a found file and also one not found: [('A-1', 'P1', ['run_screen2f.py']), ('INT-g6-2', 'P2', ['scripts/rescreen_with_specialty.py']), ('INT-i12-75', 'P7', ['scripts/smoke_test_fixes.py']), ('INT-l12-6', 'P7', ['scripts/smoke_test_fixes.py'])]
+OPEN rows naming a definition not found in a file that is: [('INT-g6-2', ['pdf_parser.parse_all']), ('HK-ARCH', ['get_model_digest(model_name)', 'ollama.show()']), ('INT-i12-80', ['fail(PS.REASON_UNCLASSIFIED_ERROR)']), ('I20', ['engine.utils.ollama_client._client.ps', 'engine.utils.ollama_preflight.ollama.ps']), ('C37', ['conn.commit()', 'conn.executescript(_WORKFLOW_STATE_TABLE)']), ('C42', ['review_db._conn.commit()']), ('C47', ['rm.interrupt_signals()']), ('INT-j12-53', ['getattr(…message, "reasoning_content", None)']), ('INT-ae12-2', ['logger.critical(…)', 'time.sleep(wait)'])]
+
+$ census_rows_12ap_sort.py p1 <work>/census.tsv rows_p1_12ap_sort.tsv <work>/texts.json    (2h, and section 6)
+# 2h(ii), (iii): P1
+P1 rows 64: CLOSED by their mark 31; OPEN 33
+OPEN rows for which the record names an acceptance test and the gate of record collected every one named: 30: ['B-F17', 'A-1', 'A-1N', 'A-7', 'A-10', 'INT-g6-1', 'INT-g12-1', 'INT-g12-4', 'INT-g12-7', 'INT-i12-1', 'INT-i12-2', 'INT-i12-3', 'INT-i12-4', 'INT-i12-5', 'INT-i12-6', 'INT-i12-9', 'INT-i12-38', 'INT-i12-69', 'E-UNITMAP', 'E-TEST', 'C34', 'INT-l12-1', 'INT-l12-14', 'INT-l12-20', 'INT-l12-25', 'INT-m12-1', 'INT-m12-2', 'INT-m12-4', 'INT-p12-2', 'INT-w12-1']
+OPEN rows with some of the tests named collected: 0: []
+OPEN rows with none named, or none of those named collected: [('A-11', 'test_r535_floor_on_a_real_state_copy (docs/session-reports/s', 'test_r535_floor_on_a_real_state_copy'), ('INT-l12-12', 'test_a_long_near_verbatim_snippet_is_located_and_a_verbatim_', 'test_a_long_near_verbatim_snippet_is_located_and_a_verbatim_ellipsis_is_not_bridged'), ('INT-l12-18', 'test_r535_floor_on_a_real_state_copy (docs/session-reports/s', 'test_r535_floor_on_a_real_state_copy')]
+OPEN rows whose own words say something is owed: ['B-F17', 'A-7', 'INT-i12-5', 'INT-i12-69', 'INT-m12-2', 'INT-w12-1']
+OPEN rows with closing words that are not the mark: [('B-F17', '**item (g) closed**; **items (a)–(e) closed**'), ('INT-l12-25', '**closed** by'), ('INT-p12-2', ':* CLOSED at `b3f0072`')]
+units whose commits are read from subjects, the plan holding no 'landed at' sentence: {'U05': ['6a9b58c'], 'U08': ['3b4b6a7'], 'U12': ['9cf9318', '954796e', '9390328', 'f6a13a6', '9a00dc9', 'f7f7409', 'e240cea', 'f4a5586', 'ce9d4cc', 'f957ccb', '5dbd3c4'], 'U15': ['9cfd726'], 'U16': ['2c3822b'], 'U17': ['e81d699'], 'U38': ['731ebf2']}; from a closing note: {'U14': ['7074305']}; with none: ['U13']
+
+# section 6: for each P1 unit, the first and the last commit of a579915..HEAD whose subject names it (UTC)
+  U01: 2 commits; first 10cc974 2026-10-11T20:48:58Z; last f323708 2026-10-11T20:54:45Z
+  U02: 2 commits; first 13822e6 2026-10-11T21:22:28Z; last e2189c1 2026-10-11T22:29:54Z
+  U03: 2 commits; first bc93976 2026-10-11T22:48:50Z; last 822f1fb 2026-10-11T23:02:24Z
+  U04: 6 commits; first 36de472 2026-10-11T23:21:05Z; last 304b13a 2026-10-12T00:00:50Z
+  U05: 2 commits; first 6a9b58c 2026-10-12T00:23:39Z; last ace5388 2026-10-12T00:33:42Z
+  U06: 3 commits; first e52c17e 2026-10-12T01:10:25Z; last b6f7fc1 2026-10-12T01:40:45Z
+  U07: 3 commits; first ab240d9 2026-10-12T01:48:44Z; last ed112d1 2026-10-12T02:35:54Z
+  U08: 3 commits; first 3b4b6a7 2026-10-12T02:47:00Z; last 736e2c9 2026-10-12T03:12:34Z
+  U09: 4 commits; first e816afa 2026-10-12T03:22:32Z; last ef5e7fb 2026-10-17T00:06:19Z
+  U10: 3 commits; first a332f36 2026-10-12T04:06:15Z; last af9a46b 2026-10-12T04:28:55Z
+  U11: 3 commits; first e2d76a2 2026-10-12T04:41:08Z; last e9944d7 2026-10-12T05:04:25Z
+  U12: 27 commits; first b2d3dfa 2026-10-12T19:08:27Z; last f723c6e 2026-10-15T05:59:47Z
+  U13: 6 commits; first 57c1604 2026-10-15T14:46:33Z; last d7bafc4 2026-10-19T01:57:50Z
+  U14: 5 commits; first 134f41b 2026-10-19T16:41:42Z; last cb27494 2026-10-19T17:28:48Z
+  U15: 5 commits; first 01751e7 2026-10-19T17:42:01Z; last 5a250c6 2026-10-20T20:55:45Z
+  U16: 8 commits; first a50e067 2026-10-22T02:37:10Z; last 0ceec48 2026-10-22T17:06:25Z
+  U17: 7 commits; first 87e416b 2026-10-24T16:36:51Z; last c5ab505 2026-10-24T19:04:03Z
+  U18: 7 commits; first b2557a5 2026-10-28T17:19:13Z; last 81db498 2026-10-29T21:48:33Z
+  U19: 6 commits; first a6cfc10 2026-10-30T01:55:19Z; last c5e11e8 2026-10-30T04:02:33Z
+  U20: 10 commits; first 697f0db 2026-10-30T18:54:23Z; last ca12c30 2026-10-30T23:07:54Z
+  U21: 13 commits; first 42e21de 2026-10-31T04:26:35Z; last 228ee31 2026-10-31T06:44:58Z
+  U22: 8 commits; first 718ef7f 2026-10-31T19:35:47Z; last 6095e6c 2026-11-01T01:30:50Z
+  U23: 7 commits; first c83b0d5 2026-11-02T04:25:10Z; last 6cb4ab6 2026-11-02T05:37:10Z
+  U24: 6 commits; first 2b0badd 2026-11-09T04:22:07Z; last 7732a4f 2026-11-09T05:37:54Z
+  U25: 5 commits; first d488573 2026-11-09T06:14:06Z; last 0854f29 2026-11-09T16:38:40Z
+  U26: 5 commits; first 5e38485 2026-11-09T17:01:30Z; last 5895e8c 2026-11-09T18:38:49Z
+  U27: 5 commits; first dd1b0b5 2026-11-09T19:00:10Z; last 1f0b364 2026-11-09T19:42:26Z
+  U28: 6 commits; first c4e13f6 2026-11-09T20:03:09Z; last 840db24 2026-11-09T23:17:30Z
+  U29: 6 commits; first ffc6c38 2026-11-11T03:46:48Z; last 7ddabca 2026-11-11T05:58:32Z
+  U30: 5 commits; first faa6729 2026-11-11T05:31:21Z; last d7a0bf7 2026-11-20T21:40:42Z
+  U31: 9 commits; first fed257b 2026-11-23T05:17:37Z; last cdcec11 2026-11-29T21:08:24Z
+  U32: 6 commits; first cdcec11 2026-11-29T21:08:24Z; last 7265c08 2026-11-30T00:27:08Z
+  U33: 6 commits; first 7cb7065 2026-12-09T07:12:47Z; last 0fa9748 2026-12-10T04:52:55Z
+  U34: 6 commits; first 0727590 2026-12-10T23:02:04Z; last b2a477a 2026-12-11T04:06:26Z
+  U35: 6 commits; first 8d632cf 2026-12-12T21:49:53Z; last 2fa8c13 2026-12-15T04:54:12Z
+  U36: 6 commits; first deb68e3 2026-12-16T07:02:39Z; last f9f455e 2026-12-17T01:37:31Z
+  U37: 9 commits; first 1e15b50 2026-10-23T16:35:38Z; last 553609a 2026-10-23T23:30:53Z
+  U38: 5 commits; first 553609a 2026-10-23T23:30:53Z; last 9ea15a5 2026-10-24T05:26:40Z
+  U39: 6 commits; first 88e28bb 2026-10-26T02:45:08Z; last 39a87ab 2026-10-26T17:05:31Z
+  U40: 6 commits; first 6bfbe36 2026-11-09T20:36:51Z; last 0814545 2026-11-11T03:18:34Z
+  U41: 3 commits; first ee20dba 2026-11-20T05:23:20Z; last 03abfaf 2026-11-20T06:09:40Z
+
+$ census_rows_12ap_sort.py join <work> .    (2g, 2i; it wrote rows_first, rows_second and rows_12ap_sort.tsv) and then
+$ census_rows_12ap_sort.py report rows_12ap_sort.tsv rows_p1_12ap_sort.tsv    (the same figures from the two committed tables)
+# 2g, 2i: computed from rows_12ap_sort.tsv
+rows 292; read twice 226; not read 65 (P1's 64 and 1 CLOSED outside P1); set aside ['INT-n12-2']
+
+lane, narrow reading: package: SLOW (class 1 / 2 / 3); FAST (class 1 / 2 / 3)
+  P2: SLOW 10 (8 / 2 / 0); FAST 10 (4 / 5 / 1)
+  P3: SLOW 3 (2 / 0 / 1); FAST 11 (8 / 2 / 1)
+  P4: SLOW 4 (4 / 0 / 0); FAST 31 (20 / 11 / 0)
+  P5: SLOW 7 (7 / 0 / 0); FAST 17 (8 / 9 / 0)
+  P6: SLOW 10 (7 / 2 / 1); FAST 2 (1 / 1 / 0)
+  P7: SLOW 29 (0 / 0 / 29); FAST 92 (0 / 1 / 91)
+  all: SLOW 63 (28 / 4 / 31); FAST 163 (41 / 29 / 93)
+  SLOW by the part that made it slow (a row may have several): {'s1': 20, 's2': 40, 's3': 8, 's4': 2}; by the exact set: {'s2': 33, 's1': 14, 's3': 7, 's1 s2': 6, 's4': 2, 's2 s3': 1}
+  SLOW only because an answer is unknown: 8: ['B-F10', 'INT-g12-10', 'INT-h12-1', 'INT-i12-19', 'D20', 'INT-j12-15', 'INT-l12-9', 'INT-ad12-2']
+  SLOW by one read alone (the other answered no to all four): 8: ['B-F10', 'INT-i12-19', 'INT-i12-76', 'INT-j12-15', 'INT-j12-49', 'INT-l12-9', 'INT-l12-24', 'INT-ae12-1']
+  FAST rows that are Class 1: 41: [('B-F01', 'P2'), ('B-F03', 'P2'), ('B-F05', 'P3'), ('B-F07', 'P3'), ('B-F08', 'P3'), ('B-F13', 'P4'), ('B-F15', 'P5'), ('INT-g2-1', 'P3'), ('INT-g6-2', 'P2'), ('INT-i12-16', 'P2'), ('INT-i12-17', 'P4'), ('INT-i12-18', 'P4'), ('INT-i12-20', 'P4'), ('INT-i12-21', 'P3'), ('INT-i12-22', 'P4'), ('INT-i12-25', 'P6'), ('INT-i12-26', 'P5'), ('INT-i12-27', 'P5'), ('INT-i12-72', 'P3'), ('INT-i12-77', 'P5'), ('B18', 'P5'), ('E-METHODS', 'P3'), ('J8', 'P4'), ('A2', 'P4'), ('C12', 'P5'), ('C37', 'P5'), ('C42', 'P4'), ('C47', 'P5'), ('INT-j12-3', 'P4'), ('INT-j12-4', 'P4'), ('INT-j12-5', 'P4'), ('INT-j12-6', 'P4'), ('INT-j12-7', 'P4'), ('INT-j12-8', 'P4'), ('INT-j12-9', 'P4'), ('INT-j12-10', 'P4'), ('INT-j12-12', 'P4'), ('INT-j12-13', 'P4'), ('INT-j12-14', 'P4'), ('INT-j12-16', 'P3'), ('INT-j12-22', 'P4')]
+  FAST rows by whether a failing test can exist: yes 124, no 39; by package P2 9 / 1; P3 10 / 1; P4 31 / 0; P5 17 / 0; P6 2 / 0; P7 55 / 37
+
+lane, wide reading: package: SLOW (class 1 / 2 / 3); FAST (class 1 / 2 / 3)
+  P2: SLOW 10 (8 / 2 / 0); FAST 10 (4 / 5 / 1)
+  P3: SLOW 6 (5 / 0 / 1); FAST 8 (5 / 2 / 1)
+  P4: SLOW 10 (8 / 2 / 0); FAST 25 (16 / 9 / 0)
+  P5: SLOW 15 (10 / 5 / 0); FAST 9 (5 / 4 / 0)
+  P6: SLOW 10 (7 / 2 / 1); FAST 2 (1 / 1 / 0)
+  P7: SLOW 40 (0 / 1 / 39); FAST 81 (0 / 0 / 81)
+  all: SLOW 91 (38 / 12 / 41); FAST 135 (31 / 21 / 83)
+  SLOW by the part that made it slow (a row may have several): {'s1': 20, 's2': 58, 's3': 26, 's4': 2}; by the exact set: {'s2': 47, 's3': 20, 's1': 9, 's1 s2': 7, 's1 s3': 2, 's2 s3': 2, 's4': 2, 's1 s2 s3': 2}
+  SLOW only because an answer is unknown: 8: ['B-F10', 'INT-g12-10', 'INT-i12-19', 'INT-i12-26', 'D20', 'INT-j12-15', 'INT-l12-9', 'INT-ad12-2']
+  SLOW by one read alone (the other answered no to all four): 12: ['B-F10', 'B-F13', 'INT-i12-19', 'INT-i12-26', 'INT-i12-27', 'INT-i12-76', 'INT-j12-15', 'INT-j12-49', 'INT-j12-55', 'INT-l12-9', 'INT-l12-24', 'INT-ae12-1']
+  FAST rows that are Class 1: 31: [('B-F01', 'P2'), ('B-F03', 'P2'), ('B-F05', 'P3'), ('B-F08', 'P3'), ('INT-g2-1', 'P3'), ('INT-g6-2', 'P2'), ('INT-i12-16', 'P2'), ('INT-i12-17', 'P4'), ('INT-i12-18', 'P4'), ('INT-i12-25', 'P6'), ('INT-i12-72', 'P3'), ('INT-i12-77', 'P5'), ('B18', 'P5'), ('A2', 'P4'), ('C12', 'P5'), ('C37', 'P5'), ('C42', 'P4'), ('C47', 'P5'), ('INT-j12-3', 'P4'), ('INT-j12-4', 'P4'), ('INT-j12-5', 'P4'), ('INT-j12-6', 'P4'), ('INT-j12-7', 'P4'), ('INT-j12-8', 'P4'), ('INT-j12-9', 'P4'), ('INT-j12-10', 'P4'), ('INT-j12-12', 'P4'), ('INT-j12-13', 'P4'), ('INT-j12-14', 'P4'), ('INT-j12-16', 'P3'), ('INT-j12-22', 'P4')]
+  FAST rows by whether a failing test can exist: yes 96, no 39; by package P2 9 / 1; P3 7 / 1; P4 25 / 0; P5 9 / 0; P6 2 / 0; P7 44 / 37
+
+rows FAST under the narrow reading and SLOW under the wide: 28: ['B-F07', 'B-F09', 'B-F13', 'B-F15', 'A-6', 'INT-g3-1', 'INT-i12-20', 'INT-i12-21', 'INT-i12-22', 'INT-i12-26', 'INT-i12-27', 'INT-i12-28', 'INT-i12-35', 'INT-i12-48', 'INT-i12-54', 'C48', 'E-METHODS', 'A14', 'J8', 'INT-j12-29', 'INT-j12-30', 'INT-j12-34', 'INT-j12-52', 'INT-j12-53', 'INT-j12-55', 'INT-ae12-2', 'INT-af12-1', 'INT-ak12-2']
+rows marked DIFFER: 17 of 226; by part {'s2_wide': 8, 's2_narrow': 7, 's1': 5, 's3_wide': 4, 's4': 1, 's3_narrow': 1}; rows whose LANE the two reads would give differently: narrow 8; wide 12
+  B-F04 (P3, class 1): s1 yes / unknown
+  B-F10 (P4, class 1): s1 unknown / no
+  B-F13 (P4, class 1): s2_wide no / yes
+  INT-i12-19 (P2, class 1): s2_narrow unknown / no; s2_wide unknown / no
+  INT-i12-26 (P5, class 1): s3_wide no / unknown
+  INT-i12-27 (P5, class 1): s3_wide no / yes
+  INT-i12-43 (P7, class 3): s1 unknown / no
+  INT-i12-47 (P7, class 3): s2_narrow yes / unknown; s2_wide yes / unknown
+  INT-i12-76 (P7, class 3): s4 no / yes
+  INT-j12-11 (P2, class 1): s1 no / unknown
+  INT-j12-15 (P4, class 1): s1 unknown / no
+  INT-j12-48 (P7, class 3): s2_narrow unknown / yes; s2_wide unknown / yes
+  INT-j12-49 (P7, class 3): s2_narrow yes / no; s2_wide yes / no
+  INT-j12-55 (P7, class 3): s3_wide yes / no
+  INT-l12-9 (P7, class 3): s2_narrow unknown / no; s2_wide unknown / no
+  INT-l12-24 (P7, class 3): s2_narrow yes / no; s2_wide yes / no; s3_narrow yes / no; s3_wide yes / no
+  INT-ae12-1 (P7, class 3): s2_narrow no / yes; s2_wide no / yes
+
+pin: affecting by either read 6: [('INT-h12-2', 'P7', 'affecting', 'affecting'), ('INT-i12-41', 'P7', 'affecting', 'affecting'), ('INT-i12-42', 'P7', 'affecting', 'affecting'), ('INT-l12-4', 'P7', 'affecting', 'affecting'), ('INT-l12-13', 'P7', 'affecting', 'affecting'), ('INT-l12-17', 'P7', 'affecting', 'affecting')]; unknown by either and affecting by neither: []
+
+option C: OPEN rows outside P1 whose code Run 7 neither executes nor its measurement reads
+  narrow: 89 (36 / 16 / 37); by package P2 6 (4 / 2 / 0); P3 9 (7 / 2 / 0); P4 27 (19 / 8 / 0); P5 8 (4 / 4 / 0); P6 3 (2 / 0 / 1); P7 36 (0 / 0 / 36)
+    both by census 12 (4 / 0 / 8); both by reading 69 (28 / 14 / 27); one each way 8 (4 / 2 / 2); of these rows, lane SLOW 8, FAST 81
+  wide: 72 (28 / 12 / 32); by package P2 6 (4 / 2 / 0); P3 7 (5 / 2 / 0); P4 21 (14 / 7 / 0); P5 5 (4 / 1 / 0); P6 2 (1 / 0 / 1); P7 31 (0 / 0 / 31)
+    both by census 12 (4 / 0 / 8); both by reading 54 (20 / 11 / 23); one each way 6 (4 / 1 / 1); of these rows, lane SLOW 6, FAST 66
+  NO CODE (the row names none, so neither question is answered; not in the counts above): 34 (10 / 4 / 20): ['B-F02', 'B-F04', 'B-F10', 'B-F16', 'A-2', 'A-3', 'A-8', 'A-9', 'INT-g2-1', 'INT-g3-1', 'HK-ROOTDB', 'HK-12C', 'R501', 'INT-g12-2', 'INT-g12-5', 'INT-g12-9', 'INT-g12-10', 'INT-h12-1', 'INT-i12-34', 'INT-i12-42', 'INT-i12-46', 'INT-i12-61', 'INT-i12-62', 'INT-i12-86', 'D25', 'I21', 'E-METHODS', 'A2', 'INT-j12-14', 'INT-j12-25', 'INT-j12-44', 'INT-j12-45', 'INT-j12-55', 'INT-m12-5']
+  unknown in either question: 0: []
+
+Class 3 rows outside P1: 126; SLOW 31 narrow, 41 wide; candidate units whatever the lane: 198
+
+2i: candidate units (rows grouped by unit_key within a package and lane; a proposal of the first read, INFERRED)
+  narrow: P2 SLOW 10, FAST 10; P3 SLOW 3, FAST 9; P4 SLOW 4, FAST 27; P5 SLOW 6, FAST 15; P6 SLOW 8, FAST 2; P7 SLOW 26, FAST 80; all SLOW 57, FAST 143
+    keys split over both lanes of one package: 2: ['extractor-duplicate-retry-row', 'ollama-preflight-vram-and-env']
+  wide: P2 SLOW 10, FAST 10; P3 SLOW 5, FAST 7; P4 SLOW 9, FAST 22; P5 SLOW 13, FAST 8; P6 SLOW 8, FAST 2; P7 SLOW 36, FAST 71; all SLOW 81, FAST 120
+    keys split over both lanes of one package: 3: ['extractor-duplicate-retry-row', 'ollama-preflight-vram-and-env', 'screeners-paper-id-run-calls']
+    P2 FAST codebook-sha256-file-bytes: 1: INT-i12-51
+    P2 FAST database-open-missing-review: 1: INT-i12-74
+    P2 FAST db-backup-restore-exclusion: 1: B-F03
+    P2 FAST db-fingerprint-separator: 1: B-F16
+    P2 FAST distribution-monitor-spec-thresholds: 1: INT-i12-16
+    P3 FAST openalex-advertised-count: 2: B-F08 INT-g2-1
+    P3 SLOW methods-section-recorded-calls: 2: B-F07 E-METHODS
+    P3 FAST database-add-papers-doi: 1: B-F05
+    P3 FAST pubmed-fetched-count: 1: INT-j12-16
+    P3 FAST pubmed-term-parentheses: 1: INT-j12-28
+    P4 FAST screening-adjudicator-one-transaction-import: 3: A2 C42 INT-j12-22
+    P4 FAST adjudication-html-draft-state: 2: INT-j12-14 INT-j12-25
+    P4 SLOW ft-screener-reason-code-validation: 2: INT-i12-20 INT-i12-35
+    P4 FAST abstract-adjudication-html-batch-exclusion: 1: INT-j12-5
+    P4 FAST abstract-adjudication-html-keyboard-focus: 1: INT-j12-4
+    P5 FAST adjudication-schema-ensure-commit: 2: C12 C37
+    P5 SLOW concordance-grid-no-value: 2: INT-j12-1 INT-j12-2
+    P5 SLOW review-workbook-text-cell: 2: B-F15 INT-g3-1
+    P5 FAST events-against-claims-cell: 1: INT-i12-70
+    P5 FAST human-import-nr-sentinel: 1: B18
+    P6 SLOW audit-events-refusal-event: 2: D22 D23
+    P6 SLOW migration-023-claim-inputs: 2: D25 D26(b)
+    P6 FAST migrations-runner-include-data: 1: INT-i12-25
+    P6 FAST migrations-runner-receipt-gap: 1: INT-i12-34
+    P6 SLOW cloud-schema-table-shape: 1: C10
+    P7 FAST core-docstring-batch: 9: HK-WITHMODEL INT-g12-3 INT-i12-55 INT-i12-79 INT-i12-80 INT-i12-81 INT-i12-82 INT-i12-83 INT-l12-21
+    P7 FAST extractor-docstrings: 3: INT-i12-85 INT-i12-88 INT-i12-89
+    P7 SLOW contracts-step-violation-codes: 2: INT-l12-4 INT-l12-17
+    P7 SLOW extractor-duplicate-retry-row: 2: INT-l12-23 INT-q12-3
+    P7 SLOW ollama-preflight-timeout: 2: INT-j12-48 INT-l12-7
+
+# P1, computed from rows_p1_12ap_sort.tsv
+rows 64; CLOSED by their mark 31; OPEN 33 (class 13 / 10 / 10)
+OPEN rows whose named acceptance tests were all collected by the gate of record: 30; OPEN rows with none named or not all collected: ['A-11', 'INT-l12-12', 'INT-l12-18']
+OPEN rows whose own words say something is owed: ['B-F17', 'A-7', 'INT-i12-5', 'INT-i12-69', 'INT-m12-2', 'INT-w12-1']

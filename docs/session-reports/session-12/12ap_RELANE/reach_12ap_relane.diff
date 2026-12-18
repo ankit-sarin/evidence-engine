@@ -1,0 +1,71 @@
+1c1
+< """12ap-TRACE 2a (reach_12ap_trace.py): which defs under engine/, scripts/ and analysis/ each seed of T1 can reach by name, and which classes are SCHEMA
+---
+> """12ap-RELANE 2a (reach_12ap_relane.py, made from 12ap_TRACE/reach_12ap_trace.py at cd3d523 by replacement): which defs under engine/, scripts/ and analysis/ each seed of T1 can reach by name, and which classes are SCHEMA
+14a15,17
+> T2 as R868(b) corrects it, the mode of record here: (i) the `if __name__ == "__main__":` block of a file that is not the seed file is not followed (its
+> statements are not module level for this purpose); (ii) the name main marks only the def of that name in the naming file. Nothing else in T2 changes. This
+> is reach_12ap_trace.py's guard=True reading, now the default.
+18c21
+< The .tsv has one line per def (its last column, any_seed_without_main_guards, is the sensitivity reading in the .txt, not T2: no file's __main__ block but the seed's followed, and the name main resolved within its own file), then one line per file whose qualname is <module> (kind module): its module level, REACHED for a seed when the file is in
+---
+> The .tsv has one line per def (its last column, any_seed_12ap_trace_T2, is the 12ap-TRACE brief's T2 before R868(b), every file's __main__ block followed and the name main matched across files; it enters no lane), then one line per file whose qualname is <module> (kind module): its module level, REACHED for a seed when the file is in
+20c23
+< usage, from the repository root (or a fixture root): reach_12ap_trace.py <out.tsv> <out.txt>      controls: reach_12ap_trace.py --controls <fixture dir>"""
+---
+> usage, from the repository root (or a fixture root): reach_12ap_relane.py <out.tsv> <out.txt>      controls: reach_12ap_relane.py --controls <fixture dir>"""
+109c112
+< def analyse(root, census, guard=False):
+---
+> def analyse(root, census, guard=True):   # guard=True is T2 as R868(b) corrects it; guard=False is the 12ap-TRACE brief's T2
+135c138
+<         def look(nm, f):   # the sensitivity reading only: the name main resolves to defs of the naming file alone
+---
+>         def look(nm, f):   # R868(b)(ii): the name main resolves to defs of the naming file alone
+137c140
+<         def mod_body(f):   # the sensitivity reading only: a file's `if __name__ == "__main__":` block is not followed unless the file is the seed's
+---
+>         def mod_body(f):   # R868(b)(i): a file's `if __name__ == "__main__":` block is not followed unless the file is the seed's
+214c217
+<         "engine/a.py": "def go(f):\n    return f()\n\ndef cb_callback():\n    pass\n\ndef cb_unfollowed():\n    pass\n\ndef orphan_def():\n    pass\n",
+---
+>         "engine/a.py": "def go(f):\n    return f()\n\ndef cb_callback():\n    pass\n\ndef cb_unfollowed():\n    pass\n\ndef orphan_def():\n    pass\n\ndef only_in_main_block():\n    pass\n\ndef main():\n    pass\n\nif __name__ == '__main__':\n    only_in_main_block()\n",
+225c228
+<     A = analyse(fx, census); P = A["out"]["PATH"]
+---
+>     A = analyse(fx, census); P = A["out"]["PATH"]; AO = analyse(fx, census, guard=False); O = AO["out"]["PATH"]   # O: the 12ap-TRACE T2, the negative control for the two R868(b) controls
+226a230
+>     def ro(f, q): return any(d.file == f and d.qual == q and id(d) in O["reached"] for d in AO["defs"])
+233c237,241
+<            "a class named in a SCHEMA class's field annotation is SCHEMA (Inner, from Top's list[Inner]); a class not so named is not (Unrelated)": sc("Top") and sc("Inner") and not sc("Unrelated")}
+---
+>            "a class named in a SCHEMA class's field annotation is SCHEMA (Inner, from Top's list[Inner]); a class not so named is not (Unrelated)": sc("Top") and sc("Inner") and not sc("Unrelated"),
+>            "R868(b)(i): a def named only inside a non-seed file's `if __name__ == \"__main__\":` block is not REACHED (engine/a.py::only_in_main_block)": not r("engine/a.py", "only_in_main_block"),
+>            "R868(b)(ii): a def named main in file X is not REACHED by a seed that names only its own main (engine/a.py::main not REACHED; scripts/run_pipeline.py::main REACHED)": not r("engine/a.py", "main") and r("scripts/run_pipeline.py", "main")}
+>     neg = {"under the 12ap-TRACE T2, engine/a.py::only_in_main_block is REACHED (control 7 could fail)": ro("engine/a.py", "only_in_main_block"),
+>            "under the 12ap-TRACE T2, engine/a.py::main is REACHED (control 8 could fail)": ro("engine/a.py", "main")}
+235c243,244
+<     return all(res.values())
+---
+>     for k, v in neg.items(): print(f"negative control: {k}: {'yes' if v else 'NO'}")
+>     return all(res.values()) and all(neg.values())
+243c252
+<     V = analyse(repo, census, guard=True)   # the sensitivity reading, not the lane of record: a non-seed file's `if __name__ == "__main__":` block is not followed, and the name main resolves within its own file
+---
+>     V = analyse(repo, census, guard=False)   # the 12ap-TRACE brief's T2, for comparison only: every file's `if __name__ == "__main__":` block followed, and the name main matched across files
+247c256
+<         t.write("path\tqualname\tkind\tfirst\tlast\tPATH\tRESCREEN\tMEASURE\tSCHEMA\tany_seed_without_main_guards\n")
+---
+>         t.write("path\tqualname\tkind\tfirst\tlast\tPATH\tRESCREEN\tMEASURE\tSCHEMA\tany_seed_12ap_trace_T2\n")
+252c261
+<     p("# reach_12ap_trace.txt — 2a, syntax trees only; the program's docstring states T1 to T3 as it implements them")
+---
+>     p("# reach_12ap_relane.txt — 2a, syntax trees only, T2 as R868(b) corrects it; the program's docstring states T1 to T3 as it implements them")
+266c275
+<     p(f"sensitivity, not the lane of record: with the `if __name__ == \"__main__\":` block of every file but the seed's not followed and the name main resolved within its own file, defs REACHED from any seed {len(W)} of {len(V['defs'])}; def lines {tot(W)}; "
+---
+>     p(f"the 12ap-TRACE brief's T2, for comparison only (every file's `if __name__ == \"__main__\":` block followed, the name main matched across files): defs REACHED from any seed {len(W)} of {len(V['defs'])}; def lines {tot(W)}; "
+269c278
+<     p(f"defs named main REACHED from some seed by T2: {len(mains)}: " + ", ".join(sorted(d.file for d in mains)))
+---
+>     p(f"defs named main REACHED from some seed by T2 as corrected: {len(mains)}: " + ", ".join(sorted(d.file for d in mains)))

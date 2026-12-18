@@ -1,0 +1,120 @@
+1,2c1,5
+< """12ap-TRACE 2d (lanes_12ap_trace.py): the join. Reads rows_12ap_sort.tsv (12ap_SORT/), reach_12ap_trace.tsv and the two reads of 2c; writes the two
+< targets tables and lanes_12ap_trace.tsv, one line per row of rows_12ap_sort.tsv under one header line; then prints the figures of "The blocking answers".
+---
+> """12ap-RELANE 2b (lanes_12ap_relane.py, made from 12ap_TRACE/lanes_12ap_trace.py at cd3d523 by replacement): the join, with no new read. Reads
+> rows_12ap_sort.tsv (12ap_SORT/), reach_12ap_relane.tsv (T2 as R868(b) corrects it), and the committed targets_first_12ap_trace.tsv and
+> targets_second_12ap_trace.tsv (12ap_TRACE/; each target's kind as read, its reach cell ignored and recomputed); takes the 12ap-TRACE lane and the readers'
+> noticed items from the committed lanes_12ap_trace.tsv; writes lanes_12ap_relane.tsv, one line per row of rows_12ap_sort.tsv under one header line; then
+> prints the figures.
+9,11c12,13
+< Its main_local column is a sensitivity reading and enters no lane: L3-without-main-guards where a BEHAVIOUR target stays REACHED when no file's
+< `if __name__ == "__main__":` block but the seed's is followed and the name main resolves within its own file (reach_12ap_trace.tsv's last column).
+< Refuses to write lanes_12ap_trace.tsv if an id is missing or repeated, a required cell is empty, or its counts by package and class differ from the sort's.
+---
+> Its lane_12ap_trace and slow_because_12ap_trace columns are the committed lanes_12ap_trace.tsv's lane and slow_because, and enter no lane.
+> Refuses to write lanes_12ap_relane.tsv if an id is missing or repeated, a required cell is empty, or its counts by package and class differ from the sort's.
+13,14c15,16
+<   lanes_12ap_trace.py join <rows_12ap_sort.tsv> <reach.tsv> <reads dir> <out dir>    (reads dir holds first_<X>/ and second_<X>/ with output.jsonl)
+<   lanes_12ap_trace.py report <lanes_12ap_trace.tsv>                                   (the figures, from the committed table alone)"""
+---
+>   lanes_12ap_relane.py join <rows_12ap_sort.tsv> <reach.tsv> <targets_first.tsv> <targets_second.tsv> <lanes_12ap_trace.tsv> <out dir>
+>   lanes_12ap_relane.py report <lanes_12ap_relane.tsv>                                  (the figures, from the committed table alone)"""
+23c25
+<         "lane_second_alone", "slow_only_by_L6", "main_local", "sort_lane_narrow", "sort_lane_wide", "estimate_lane", "estimate_because", "unit_key", "noticed"]
+---
+>         "lane_second_alone", "slow_only_by_L6", "lane_12ap_trace", "slow_because_12ap_trace", "sort_lane_narrow", "sort_lane_wide", "estimate_lane", "estimate_because", "unit_key", "noticed"]
+26c28,29
+< def reads(d, who):
+---
+> def reads(p, who):
+>     """one read from its committed targets table: per row a list of {t, kind, src, q}, or NONE / UNKNOWN with its src and q (the reach cell is not used)"""
+28,33c31,39
+<     for f in sorted(glob.glob(os.path.join(d, f"{who}_*", "output.jsonl"))):
+<         for l in open(f, encoding="utf-8"):
+<             if l.strip():
+<                 o = json.loads(l)
+<                 if o["id"] in out: raise SystemExit(f"REFUSED: {o['id']} read twice in the {who} read")
+<                 out[o["id"]] = o
+---
+>     for r in tsv(p):
+>         rid, t = r["id"], r["target"]
+>         if t in ("NONE", "UNKNOWN"):
+>             if rid in out: raise SystemExit(f"REFUSED: {rid} has {t} beside another line in the {who} read")
+>             q, _, why = r["q"].partition(" | why: "); out[rid] = {"targets": t, "src": r["src"], "q": q, "why": why}
+>         else:
+>             o = out.setdefault(rid, {"targets": []})
+>             if not isinstance(o["targets"], list) or r["kind"] not in ("BEHAVIOUR", "WORDING"): raise SystemExit(f"REFUSED: {rid}: line {t} {r['kind']} in the {who} read")
+>             o["targets"].append({"t": t, "kind": r["kind"], "src": r["src"], "q": r["q"]})
+53d58
+<         if x["kind"] == "BEHAVIOUR" and r is not None and r["any_seed_without_main_guards"] == "yes": L.add("L3-without-main-guards")
+59c64
+< def join(rows_p, reach_p, d, outd):
+---
+> def join(rows_p, reach_p, first_p, second_p, trace_p, outd):
+61,62c66,72
+<     F, B = reads(d, "first"), reads(d, "second")
+<     out, tg = [], {"first": [], "second": []}
+---
+>     F, B = reads(first_p, "first"), reads(second_p, "second")
+>     TR = {}
+>     for r in tsv(trace_p):
+>         if r["id"] in TR: raise SystemExit(f"REFUSED: {r['id']} twice in {trace_p}")
+>         TR[r["id"]] = r
+>     if set(TR) != {r["id"] for r in S}: raise SystemExit(f"REFUSED: {trace_p}'s ids differ from the sort's")
+>     out = []
+75c85,86
+<                     estimate_lane=est, estimate_because=" + ".join(e_because) or "-", unit_key=r["unit_key"] or "-")
+---
+>                     estimate_lane=est, estimate_because=" + ".join(e_because) or "-", unit_key=r["unit_key"] or "-",
+>                     lane_12ap_trace=TR[rid]["lane"], slow_because_12ap_trace=TR[rid]["slow_because"])
+78c89
+<                         slow_because="-", wording_on_path="-", lane_first_alone="-", lane_second_alone="-", slow_only_by_L6="-", main_local="-", noticed="-")
+---
+>                         slow_because="-", wording_on_path="-", lane_first_alone="-", lane_second_alone="-", slow_only_by_L6="-", noticed="-")
+83c94
+<                         wording_on_path="-", lane_first_alone="SLOW", lane_second_alone="SLOW", slow_only_by_L6="no", main_local="-", noticed="-")
+---
+>                         wording_on_path="-", lane_first_alone="SLOW", lane_second_alone="SLOW", slow_only_by_L6="no", noticed="-")
+87,92d97
+<         for who, o, c in (("first", F[rid], cf), ("second", B[rid], cb)):
+<             tgt = o["targets"]
+<             if isinstance(tgt, list):
+<                 for x, cell in zip(tgt, c): tg[who].append([rid, cell.split(" [")[0].split(" ")[0], x["kind"], cell.split(" [", 1)[1].rstrip("]"), x["src"], clean(x["q"])])
+<             else: tg[who].append([rid, tgt, "-", "-", o.get("src", "-"), clean(o.get("q", "")) + (f" | why: {clean(o['why'])}" if tgt == "UNKNOWN" else "")])
+<         ml = "L3-without-main-guards" if "L3-without-main-guards" in (Lf | Lb) else "-"; Lf.discard("L3-without-main-guards"); Lb.discard("L3-without-main-guards")
+96,97c101,102
+<                     lane_first_alone="SLOW" if Lf else "FAST", lane_second_alone="SLOW" if Lb else "FAST", slow_only_by_L6="yes" if Ls == ["L6"] else "no", main_local=ml,
+<                     noticed=" / ".join(clean(o["noticed"]) for o in (F[rid], B[rid]) if o.get("noticed")) or "-")
+---
+>                     lane_first_alone="SLOW" if Lf else "FAST", lane_second_alone="SLOW" if Lb else "FAST", slow_only_by_L6="yes" if Ls == ["L6"] else "no",
+>                     noticed=TR[rid]["noticed"] or "-")
+107,110c112
+<     for who in ("first", "second"):
+<         with open(os.path.join(outd, f"targets_{who}_12ap_trace.tsv"), "w", encoding="utf-8") as f:
+<             f.write("id\ttarget\tkind\treach\tsrc\tq\n"); f.writelines("\t".join(clean(c) for c in x) + "\n" for x in tg[who])
+<     with open(os.path.join(outd, "lanes_12ap_trace.tsv"), "w", encoding="utf-8") as f:
+---
+>     with open(os.path.join(outd, "lanes_12ap_relane.tsv"), "w", encoding="utf-8") as f:
+112c114
+<     print(f"wrote lanes_12ap_trace.tsv: {len(out)} rows; targets_first {len(tg['first'])} lines, targets_second {len(tg['second'])} lines")
+---
+>     print(f"wrote lanes_12ap_relane.tsv: {len(out)} rows, from {sum(len(o['targets']) if isinstance(o['targets'], list) else 1 for o in F.values())} first-read and {sum(len(o['targets']) if isinstance(o['targets'], list) else 1 for o in B.values())} second-read target lines")
+118c120
+<     print(f"# computed by: lanes_12ap_trace.py report {p}")
+---
+>     print(f"# computed by: lanes_12ap_relane.py report {p}")
+141,143c143,147
+<     ml = [l for l in Q if l["slow_because"] == "L3" and "L3-without-main-guards" not in l["main_local"]]
+<     print(f"\nsensitivity, not the lane of record (reach_12ap_trace.txt): rows SLOW by L3 alone that no BEHAVIOUR target of either read keeps REACHED when no file's __main__ block but the seed's is followed and the name main resolves within its own file: {len(ml)} ({cl(ml)})")
+<     for pk in sorted({l["package"] for l in ml}): print(f"  {pk}: " + ", ".join(l["id"] for l in ml if l["package"] == pk))
+---
+>     mv = [l for l in Q if l["lane"] != l["lane_12ap_trace"]]
+>     print(f"\nrows whose lane differs from lanes_12ap_trace.tsv: {len(mv)} ({cl(mv)}); SLOW to FAST {sum(l['lane'] == 'FAST' for l in mv)}, FAST to SLOW {sum(l['lane'] == 'SLOW' for l in mv)}")
+>     for l in mv: print(f"  {l['id']} ({l['package']}, class {l['class']}): 12ap-TRACE {l['lane_12ap_trace']} [{l['slow_because_12ap_trace']}], now {l['lane']} [{l['slow_because']}]")
+>     ch2 = [l for l in Q if l["lane"] == l["lane_12ap_trace"] == "SLOW" and l["slow_because"] != l["slow_because_12ap_trace"]]
+>     print(f"rows SLOW in both whose L changed: {len(ch2)}" + "".join(f"\n  {l['id']}: 12ap-TRACE [{l['slow_because_12ap_trace']}], now [{l['slow_because']}]" for l in ch2))
+155c159
+<     if sys.argv[1] == "join": join(*sys.argv[2:6])
+---
+>     if sys.argv[1] == "join": join(*sys.argv[2:8])

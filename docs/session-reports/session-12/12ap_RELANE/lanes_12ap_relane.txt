@@ -1,0 +1,153 @@
+# computed by: lanes_12ap_relane.py report docs/session-reports/session-12/12ap_RELANE/lanes_12ap_relane.tsv
+rows 292; with a lane of record 226; read twice 202; not read, SLOW by L1 or L2 24; no lane: not sorted (P1) 64, not sorted (CLOSED) 1, not sorted (SET ASIDE) 1
+
+lane of record by package (class 1 / 2 / 3):
+  P2: rows 20; SLOW 15 (9 / 5 / 1); FAST 5 (3 / 2 / 0)
+  P3: rows 14; SLOW 7 (4 / 1 / 2); FAST 7 (6 / 1 / 0)
+  P4: rows 35; SLOW 13 (9 / 4 / 0); FAST 22 (15 / 7 / 0)
+  P5: rows 24; SLOW 15 (11 / 4 / 0); FAST 9 (4 / 5 / 0)
+  P6: rows 12; SLOW 12 (8 / 3 / 1); FAST 0 (0 / 0 / 0)
+  P7: rows 121; SLOW 69 (0 / 1 / 68); FAST 52 (0 / 0 / 52)
+  all: rows 226; SLOW 131 (41 / 18 / 72); FAST 95 (28 / 15 / 52)
+
+SLOW rows by L (a row may have several): L1 12, L2 22, L3 101, L4 3, L6 6
+SLOW rows by their first L alone: L1 12, L2 12, L3 101, L6 6
+
+FAST and Class 1: 28: P2: B-F01, B-F03, INT-g6-2; P3: B-F07, B-F08, INT-g2-1, INT-i12-72, E-METHODS, INT-j12-16; P4: INT-i12-17, A2, C42, INT-j12-3, INT-j12-4, INT-j12-5, INT-j12-6, INT-j12-7, INT-j12-8, INT-j12-9, INT-j12-10, INT-j12-12, INT-j12-13, INT-j12-14, INT-j12-22; P5: B-F15, INT-i12-77, B18, C47
+
+the estimate's rule: SLOW 104, FAST 122 (R867(e)'s reading: 104 / 122)
+rows whose lane of record differs from the estimate's rule: 29
+  B-F05 (P3, class 1): record SLOW [L3], estimate FAST [-]
+  B-F12 (P3, class 2): record SLOW [L3], estimate FAST [-]
+  R501 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-g12-9 (P3, class 3): record SLOW [L6], estimate FAST [-]
+  INT-i12-15 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-i12-18 (P4, class 1): record SLOW [L3], estimate FAST [-]
+  INT-i12-21 (P3, class 1): record SLOW [L6], estimate FAST [-]
+  INT-i12-32 (P4, class 2): record SLOW [L3], estimate FAST [-]
+  INT-i12-46 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-i12-57 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-i12-61 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-i12-62 (P7, class 3): record SLOW [L3 L4], estimate FAST [-]
+  INT-i12-66 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-i12-68 (P2, class 2): record SLOW [L3], estimate FAST [-]
+  INT-i12-75 (P7, class 3): record SLOW [L6], estimate FAST [-]
+  INT-i12-84 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-j12-12 (P4, class 1): record FAST [-], estimate SLOW [on Run 7's code, testable]
+  INT-j12-39 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-j12-41 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-j12-44 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-j12-45 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-j12-55 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-j12-56 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-j12-59 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-l12-10 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-l12-11 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-l12-22 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-q12-2 (P7, class 3): record SLOW [L3], estimate FAST [-]
+  INT-ad12-1 (P7, class 3): record SLOW [L3], estimate FAST [-]
+
+FAST rows whose targets are all WORDING or NONE in both reads (the wording batch): 29 (0 / 0 / 29); WORDING-ON-PATH among them 15
+  A-4a (P7)
+  A-5 (P7)
+  A-8 (P7)  WORDING-ON-PATH
+  A-9 (P7)
+  HK-ROOTDB (P7)
+  HK-12C (P7)
+  HK-ARCH (P7)
+  HK-WITHMODEL (P7)  WORDING-ON-PATH
+  INT-g12-3 (P7)  WORDING-ON-PATH
+  INT-g12-5 (P7)
+  INT-i12-40 (P7)  WORDING-ON-PATH
+  INT-i12-78 (P7)  WORDING-ON-PATH
+  INT-i12-79 (P7)  WORDING-ON-PATH
+  INT-i12-80 (P7)  WORDING-ON-PATH
+  INT-i12-81 (P7)  WORDING-ON-PATH
+  INT-i12-82 (P7)  WORDING-ON-PATH
+  INT-i12-85 (P7)  WORDING-ON-PATH
+  INT-i12-86 (P7)  WORDING-ON-PATH
+  INT-i12-88 (P7)  WORDING-ON-PATH
+  INT-i12-89 (P7)  WORDING-ON-PATH
+  B12 (P7)
+  C38 (P7)
+  I20 (P7)
+  INT-l12-5 (P7)  WORDING-ON-PATH
+  INT-l12-21 (P7)  WORDING-ON-PATH
+  INT-m12-3 (P7)
+  INT-m12-5 (P7)
+  INT-p12-1 (P7)
+  INT-ad12-3 (P7)
+FAST rows marked WORDING-ON-PATH, all: 19: A-8, HK-WITHMODEL, INT-g12-3, INT-i12-40, INT-i12-55, INT-i12-78, INT-i12-79, INT-i12-80, INT-i12-81, INT-i12-82, INT-i12-83, INT-i12-85, INT-i12-86, INT-i12-88, INT-i12-89, C13, INT-j12-12, INT-l12-5, INT-l12-21
+
+rows on which the two reads' targets give different lanes: 7
+  B-F12 (P3): first alone SLOW, second alone FAST; record SLOW [L3]
+  INT-g12-9 (P3): first alone SLOW, second alone FAST; record SLOW [L6]
+  INT-h12-2 (P7): first alone FAST, second alone SLOW; record SLOW [L6]
+  INT-i12-15 (P7): first alone SLOW, second alone FAST; record SLOW [L3]
+  INT-i12-19 (P2): first alone FAST, second alone SLOW; record SLOW [L6]
+  INT-i12-21 (P3): first alone FAST, second alone SLOW; record SLOW [L6]
+  INT-j12-56 (P7): first alone SLOW, second alone FAST; record SLOW [L3]
+
+rows whose lane differs from lanes_12ap_trace.tsv: 18 (10 / 5 / 3); SLOW to FAST 18, FAST to SLOW 0
+  INT-g6-2 (P2, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-i12-36 (P4, class 2): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-i12-58 (P7, class 3): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-i12-77 (P5, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-3 (P4, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-4 (P4, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-5 (P4, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-6 (P4, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-7 (P4, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-8 (P4, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-9 (P4, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-14 (P4, class 1): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-24 (P4, class 2): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-25 (P4, class 2): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-27 (P4, class 2): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-j12-43 (P7, class 3): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-n12-1 (P7, class 3): 12ap-TRACE SLOW [L3], now FAST [-]
+  INT-ai12-2 (P4, class 2): 12ap-TRACE SLOW [L3], now FAST [-]
+rows SLOW in both whose L changed: 0
+
+rows SLOW only by L6: 6: INT-g12-9, INT-h12-2, INT-i12-19, INT-i12-21, INT-i12-75, INT-l12-13
+
+candidate units (the sort's unit_key) by lane of record:
+  P2: SLOW 15, FAST 5
+  P3: SLOW 7, FAST 5
+  P4: SLOW 12, FAST 19
+  P5: SLOW 13, FAST 8
+  P6: SLOW 10, FAST 0
+  P7: SLOW 64, FAST 42
+  all: SLOW 121, FAST 79
+
+noticed by a reader (gone, fixed or mis-described), not acted on:
+  B-F08: pyalex is pinned at HEAD (requirements.txt:4 pyalex==0.20); the count check is still absent
+  A-5: engine/elicitation/units.py:60 imports sentence_spans, not sentences, so the row's three imports of `sentences` are two at HEAD
+  INT-g6-2: the row names pdf_parser.parse_all; the def at HEAD is parse_all_pdfs (engine/parsers/pdf_parser.py:1022) / the row's `pdf_parser.parse_all` is `parse_all_pdfs` at HEAD (engine/parsers/pdf_parser.py:1022)
+  HK-RETIRE: four of I19's six (q8_validation.py, q8_validation_fast.py, rescreen_with_specialty.py, rescreen_original_251.py) are gone from scripts/ at HEAD; scripts/watch_run4.sh is not a .py so is not listed / four of I19's six (q8_validation.py, q8_validation_fast.py, rescreen_with_specialty.py, rescreen_original_251.py) are already retired at 954796e (tests/test_review_paths.py:191); scripts/watch_run4.sh still present but not a .py target
+  INT-h12-2: items (a), (b), (e) and R616(c)'s check landed (row's notes: 36de472, a0b818e, fe3ffe3, dccd679); the row says it moved to Class 3, P7
+  INT-i12-41: two of the four items read fixed at HEAD: the losing attempt's raw content is persisted (engine/elicitation/pipeline.py:527) and the prompt sentence now says the field fails (engine/elicitation/prompts.py:248) / two of four items look fixed at HEAD: the losing attempt's raw_content is persisted (engine/elicitation/pipeline.py:527) and the prompt sentence now says the field fails (engine/elicitation/prompts.py:247)
+  INT-i12-64: the log directory is now built from DATA_ROOT, not the cwd (engine/utils/background.py:49), so the reader file's cwd clause no longer holds; the pre-scan before validation does
+  INT-i12-67: the builtin ConnectionError is now a run fault re-raised before mapping (engine/core/extraction_events.py:470), so it no longer reads unclassified_error; the finding looks resolved at HEAD / at HEAD the builtin ConnectionError is a run fault in run_fault_classes (engine/core/extraction_events.py:470) and is re-raised, not classified unclassified_error
+  INT-i12-74: DATA_ROOT is no longer cwd-relative at HEAD (engine/core/database.py:21, REPO_ROOT / "data"), and pdf_quality_check and categorizer import it rather than declaring their own (engine/acquisition/pdf_quality_check.py:33, engine/adjudication/categorizer.py:17); a mistyped name still creates a new tree by the mkdir / the cwd-relative half is gone: DATA_ROOT = REPO_ROOT / "data" (engine/core/database.py:21), and pdf_quality_check.py:33 and categorizer.py:17 import it; a mistyped name still creates a tree (database.py:377)
+  INT-i12-75: gone: scripts/smoke_test_fixes.py does not exist at HEAD
+  INT-i12-80: the run-fault tuple the row quotes now lives in run_fault_classes (engine/core/extraction_events.py:468) and is wider; FileExistsError is still not in it
+  I20: the named live read is gone: tests/test_ollama_preflight.py:226 now patches engine.utils.ollama_client._client.ps, as the row's 2026-11-09 note records / test_raises_on_failure now patches engine.utils.ollama_client._client.ps (tests/test_ollama_preflight.py:226)
+  J8: R274's limit to runs that decided a paper is in place at HEAD (engine/agents/ft_screener.py:536 `if decisions_written:`)
+  A2: audit_adjudication is dropped at HEAD (migration 018, per CLAUDE.md table entry); targets name only the Wave 2 row 5 pre-tag finding, R598(b)
+  B2: the row's original finding (substring containment, no polarity, numbers as strings) is fixed at HEAD: engine/analysis/scoring.py:174-184 checks polarity and whole-token containment; only the Wave 2 rows 3 and 4 remain / the row's original substring/polarity half is fixed at HEAD: whole-token containment and a negation check (engine/analysis/scoring.py:71, :178)
+  C42: the FT half is closed at HEAD; only the abstract importer (engine/adjudication/screening_adjudicator.py:715) still records a decision it does not apply
+  C47: the row's own finding (run_pipeline and the FT CLI) is recorded CLOSED; only the Wave 2 import sites remain open
+  INT-j12-21: open_run now refuses a spec whose review_id differs from the codebook beside review_db (engine/core/run_manifest.py:530, CodebookReviewMismatch), which both importers pass, so the row may be closed in effect / possibly closed indirectly: open_run refuses a spec whose review_id differs from the codebook beside the database (engine/core/run_manifest.py:530, INT-i12-9)
+  INT-j12-55: item (c) is a document claim (CLAUDE.md, docs/architecture/pipeline.md), not code; review_workbook.py has two callers at HEAD
+  INT-l12-3: LIBRARIES now also carries pysbd (engine/core/run_manifest.py:117); docling and pymupdf are still absent / LIBRARIES now also records pysbd (engine/core/run_manifest.py:117); docling and pymupdf are still absent
+  INT-l12-6: engine/agents/auditor.py:133 audit_span now has no caller in engine/, scripts/ or analysis/ (scripts/smoke_test_fixes.py is gone); only tests remain
+  INT-l12-11: looks already fixed: engine/core/codebook.py:294 _validate_top_level calls _require_str on version and date, refusing a non-string before _parse coerces it / already refused at load: engine/core/codebook.py:294 `_require_str` on version and date (168199a, INT-i12-31)
+  INT-l12-23: F1 looks already fixed: engine/agents/extractor.py:939 falls back to getattr(exc, "telemetry", None) on the retry row / F1 looks fixed: the driver now reads exc.telemetry at engine/agents/extractor.py:939
+  INT-n12-1: the 'without a spec' half no longer holds: main now loads the spec and passes spec=spec (engine/utils/ollama_preflight.py:329); check_ollama_env() is still not called / main now loads a spec and passes spec=spec (engine/utils/ollama_preflight.py:329), so 'without a spec' no longer holds; check_ollama_env() is still not called
+  INT-q12-1: the raise now sits at engine/elicitation/pipeline.py:564-569, not 557-566
+  INT-q12-2: the row's extractor.py:656–660 is at extractor.py:671 at HEAD / the row's extractor.py:656–660 is now extractor.py:669–672 at HEAD
+  INT-q12-3: the falsy-tuple line the row cites as extraction_telemetry.py:97 is now extraction_telemetry.py:102
+  INT-ad12-1: two of the four f-string sites are gone at HEAD: scripts/backfill_cloud_spans.py and scripts/reparse_cloud_spans.py are not in the tree / two of the four f-string sites are gone at HEAD: scripts/backfill_cloud_spans.py and scripts/reparse_cloud_spans.py no longer exist
+  INT-ae12-1: possibly mis-described: engine/core/effective_config.py:215 _src labels `spec` only for names in the block's model_fields_set, which a default_factory instance leaves empty
+  INT-ae12-2: the cited line numbers have drifted: the generic except is now openai_extractor.py:222 and anthropic_extractor.py:227

@@ -516,7 +516,7 @@ def test_d23_t8_a_citation_on_a_claim_with_no_claim_inputs_row_is_admitted(db, r
 # ── U14 (R675(f)): every writer of the locator's version ──────────────
 def test_u14_every_writer_carries_locator_1_1(db, spec, run_id, review_dir, verify):
     """The citation_located payload, its actor name and the audited payload all read
-    LOCATOR_VERSION, which U14 made "locator-1.1"."""
+    LOCATOR_VERSION, which U14 made "locator-1.1" and U42 "locator-1.2" (R873(d))."""
     claim(db, spec, run_id, P7, "country", "Norway", "Conducted in Norway.")
     run(db, spec, run_id, review_dir)
     (name, payload), = db._conn.execute(
@@ -527,4 +527,4 @@ def test_u14_every_writer_carries_locator_1_1(db, spec, run_id, review_dir, veri
         (P7,)).fetchall()
     assert (name, json.loads(payload)["locator_version"],
             json.loads(audited_payload)["locator_version"]) == \
-        ("locator@locator-1.1", "locator-1.1", "locator-1.1")
+        ("locator@locator-1.2", "locator-1.2", "locator-1.2")

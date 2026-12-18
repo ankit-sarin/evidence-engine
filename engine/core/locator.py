@@ -7,7 +7,9 @@ for a value and for an absence sentinel (R17); a claim with no snippet is simply
 not located, and provenance says why (`snippet_supplied`), which is R22-U6's
 point that "located = false" and "no snippet" are one state with two histories.
 
-The match: exact substring on normalized text first; else every word window of
+The match: the snippet as supplied, stripped of leading and trailing whitespace,
+verbatim in the parsed text first (U42, R873(d)); else exact substring on
+normalized text; else every word window of
 the snippet's length is scored with `SequenceMatcher`, the `RESCORE_TOP_K` best
 windows are re-scored with `autojunk=False`, and the claim is located when the
 best re-scored ratio is strictly greater than the threshold. The whole text is
@@ -31,7 +33,10 @@ passages with an ellipsis the text does not have is, located or not.
 `LOCATOR_VERSION` names this algorithm. Changing the normalisation, the window
 rule, the scoring or the threshold is a new version, never an edit, because
 every `citation_located` event records the version it was decided by.
-"locator-1.1" is U14 (R675(f)); "locator-2" is the name R572 and R575 reserve.
+"locator-1.1" is U14 (R675(f)); "locator-1.2" is U42, the verbatim check first
+(R873(d), INT-l12-12: a snippet cut inside a glued token, verbatim in the text,
+normalised differently from the text and was reported fuzzy); "locator-2" is the
+name R572 and R575 reserve.
 """
 
 from __future__ import annotations
@@ -44,7 +49,7 @@ from difflib import SequenceMatcher
 
 from engine.core.constants import INVALID_SNIPPET_RE
 
-LOCATOR_VERSION = "locator-1.1"
+LOCATOR_VERSION = "locator-1.2"
 FUZZY_THRESHOLD = 0.85
 RESCORE_TOP_K = 5
 
@@ -87,6 +92,11 @@ def locate(parsed_text: str, snippet: str | None, *,
     ellipsis = bool(supplied and INVALID_SNIPPET_RE.search(snippet))
     if not supplied or not parsed_text:
         return LocateResult(False, NONE, None, supplied, ellipsis)
+
+    # U42 (R873(d)): verbatim first, so a snippet cut inside a glued token
+    # ("tanner.a." of "tanner.a.watts@…") is not normalised away from its own text.
+    if snippet.strip() in parsed_text:
+        return LocateResult(True, EXACT, 1.0, True, False)
 
     norm_text = normalize(parsed_text)
     if norm_snippet in norm_text:

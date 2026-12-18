@@ -75,7 +75,7 @@ def test_the_payload_carries_what_r17_names():
                          parsed_text_uid="u")
     assert set(p) == {"located", "kind", "score", "threshold", "locator_version",
                       "snippet_supplied", "bridged", "parsed_text_sha256", "parsed_text_uid"}
-    assert p["locator_version"] == L.LOCATOR_VERSION == "locator-1.1"   # U14, R675(f)
+    assert p["locator_version"] == L.LOCATOR_VERSION == "locator-1.2"   # U14, R675(f); U42, R873(d)
 
 
 # ── R6: verdict-identical to the legacy grep, and the names stay importable ─

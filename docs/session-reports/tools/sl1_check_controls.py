@@ -172,6 +172,60 @@ HL2 = W / "health_logs_fail"; HL2.mkdir(); shutil.copy2(Path.home() / "logs" / "
 (HL2 / "ollama_health_20261217.log").open("a").write("qwen3:8b FAIL planted\n")
 control("health_fail", "health", "a FAIL line appended to a copy of the 2026-12-17 health log", "FAIL",
         setup=back_a_day, vals_change=paths(lambda v: {"health_logs": str(HL2)}))
+# ---- R871(b)(i): the primer.md classing, on a claude-config clone (a scratch repository built for it, never the real one)
+def custom(name, check, plant, fn):
+    global n; n += 1
+    ok, line, base = fn()
+    rows.append((n, check, name, plant, line, base, "PASS" if ok else "UNPROVEN"))
+def cc_classing():
+    cc3 = clone("cc_primer_classing", C); pr3 = cc3 / "primer.md"; P3 = pr3.read_text(encoding="utf-8").split("\n")
+    lane = {l[1:] for l in ll.read_text(encoding="utf-8").split("\n") if l[:1] in "+-" and len(l) > 1}
+    k = next(i for i, l in enumerate(P3) if l.strip() and l not in lane); P3[k] = P3[k] + " planted-by-another-lane"; pr3.write_text("\n".join(P3), encoding="utf-8")
+    gc = lambda m: (git("-c", "user.name=control", "-c", "user.email=control@localhost", "commit", "-q", "-am", m, cwd=cc3), git("rev-parse", "--short=7", "HEAD", cwd=cc3).strip())[1]
+    A = gc("planted: another lane's primer change")
+    P3 = pr3.read_text(encoding="utf-8").split("\n"); j = P3.index(first_plus); P3[j] = first_plus + " planted"; pr3.write_text("\n".join(P3), encoding="utf-8")
+    Bc = gc("planted: this lane's lane line changed")
+    rc0, out0, _ = run("cc_primer_classing_base", "claude_config", fixture("cc_primer_classing_base"), values("cc_primer_classing_base"))
+    rc, out, rec = run("cc_primer_classing", "claude_config", fixture("cc_primer_classing"), values("cc_primer_classing", lambda v: v.update({"paths": {"claude_config": str(cc3)}})))
+    R = Path(rec).read_text(encoding="utf-8")
+    ra = [l for l in out.splitlines() if l.startswith("READING claude_config |") and A in l and "another lane" in l]
+    a_this = f"{A} this lane" in R
+    b_this = f"{Bc} this lane's lane-line commit" in R
+    dl = [l for l in out.splitlines() if l.startswith("DIFF claude_config |") and "lane lines" in l]
+    ok = bool(ra) and not a_this and b_this and bool(dl)
+    line = f"A {A}: reading {'yes' if ra else 'no'}, classed this lane's {a_this}; B {Bc}: classed this lane's {b_this}; lane-line DIFF {'yes' if dl else 'no'}" + (f" | {ra[0][:150]}" if ra else "")
+    return ok, line, f"baseline rc {rc0}: {out0.strip().splitlines()[-1] if out0.strip() else ''}"
+custom("cc_primer_classing", "claude_config", "two commits in a claude-config clone: A changes a primer.md line outside this lane's lane lines; B changes one of this lane's lane lines (R871(b)(i))", cc_classing)
+# ---- R871(b)(ii): the Ollama tag set, against a GET-only stub in this process (127.0.0.1, an ephemeral port), never the real server
+import http.server, threading
+RD = (CLOSE / "ollama_reads.txt").read_text(encoding="utf-8").split("\n"); rd = lambda ep: json.loads(RD[RD.index(next(l for l in RD if l.endswith(ep))) + 1])
+LANE_TAGS = rd("/api/tags"); VERSION = rd("/api/version")
+def stub(models):
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            body = {"/api/tags": {"models": [{"name": k, "digest": v} for k, v in models.items()]}, "/api/version": VERSION, "/api/ps": {"models": []}}.get(self.path)
+            self.send_response(200 if body is not None else 404); self.end_headers(); self.wfile.write(json.dumps(body or {}).encode())
+        def log_message(self, *x): pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start(); return srv
+def ollama_tags():
+    extra = {f"planted-extra-{i:02d}:latest": f"{i:064x}" for i in range(15)}
+    s1 = stub({**LANE_TAGS, **extra}); h1 = f"http://127.0.0.1:{s1.server_address[1]}"
+    rc0, out0, _ = run("ollama_tags_base", "ollama", fixture("ollama_tags_base"), values("ollama_tags_base"))
+    rc, out, rec = run("ollama_tags", "ollama", fixture("ollama_tags"), values("ollama_tags", lambda v: v.update({"paths": {"ollama_host": h1}})))
+    s1.shutdown(); s1.server_close()
+    tagline = [l for l in out.splitlines() if l.startswith(("READING ollama", "DIFF ollama")) and "planted-extra" in l]
+    names = sorted(LANE_TAGS); m_changed, m_gone = names[0], names[1]
+    bad = {k: v for k, v in LANE_TAGS.items() if k != m_gone}; bad[m_changed] = "0" * 64
+    s2 = stub({**bad, **extra}); h2 = f"http://127.0.0.1:{s2.server_address[1]}"
+    rc2, out2, _ = run("ollama_tags_bad", "ollama", fixture("ollama_tags_bad"), values("ollama_tags_bad", lambda v: v.update({"paths": {"ollama_host": h2}})))
+    s2.shutdown(); s2.server_close()
+    d1 = [l for l in out2.splitlines() if l.startswith(f"DIFF ollama | expected digest {m_changed} ")]
+    d2 = [l for l in out2.splitlines() if l.startswith(f"DIFF ollama | expected digest {m_gone} ") and l.endswith("found None")]
+    ok = not tagline and bool(d1) and bool(d2)
+    line = (f"(a) {len(LANE_TAGS)} lane models + 15 other tags: lines naming the tag set {len(tagline)}" + (f" ({tagline[0][:90]}…)" if tagline else "")
+            + f"; (b) {m_changed} digest changed: {'DIFF' if d1 else 'none'}; {m_gone} removed: {'DIFF, found None' if d2 else 'none'}")
+    return ok, line, f"baseline (the real server) rc {rc0}: {out0.strip().splitlines()[-1] if out0.strip() else ''}"
+custom("ollama_tags", "ollama", "a GET-only stub: (a) every lane model of ollama_reads.txt with its digest plus fifteen other tags; (b) one lane model's digest changed and one removed (R871(b)(ii))", ollama_tags)
 # ---- Ollama, host, readings
 control("ollama_digest", "ollama", "one digest in ollama_reads.txt changed", "digest", close_edit=lambda d: sub(d / "ollama_reads.txt", "a418f583", "00000000"))
 control("ollama_version", "ollama", "the version in ollama_reads.txt changed", "version", close_edit=lambda d: sub(d / "ollama_reads.txt", '{"version": "0.21.0"}', '{"version": "0.0.0"}'))

@@ -170,16 +170,22 @@ def c_claude_config(r):
     old = ledger_rows(g("show", f"{base}:PROJECT_LEDGER.md").stdout); new = ledger_rows(g("show", "HEAD:PROJECT_LEDGER.md").stdout)
     gone = [l for l in old if f"| {LANE} |" in l and l not in new]
     r.eq("claude_config", f"this lane's ledger rows at {base[:7]} all present at HEAD", [], "R654(d)", gone)
+    # this lane's lane lines (R834(b)): the close directory's lane-line file, its "+" and "−" lines, by content (R871(b)(i))
+    ll = sorted(r.close.glob("lane_line_*.txt"))
+    if len(ll) != 1: raise Refused(f"the close directory holds {len(ll)} lane_line_*.txt files, not one")
+    LL = ll[0].read_text(encoding="utf-8").split("\n"); plus = [l[1:] for l in LL if l.startswith("+")]; lane = {l[1:] for l in LL if l[:1] in "+-" and len(l) > 1}
     for c in g("rev-list", "--reverse", f"{base}..HEAD").stdout.split():
         files = g("show", "--name-only", "--format=", c).stdout.split()
         lanes = sorted({l.split(" | ")[1] for l in g("show", "--format=", c, "--", "PROJECT_LEDGER.md").stdout.splitlines() if l.startswith("+| 20")})
-        kind = "ledger rows" if files == ["PROJECT_LEDGER.md"] else "lane lines / primer" if "primer.md" in files else "another change"
+        if files == ["PROJECT_LEDGER.md"]: kind = "ledger rows"
+        elif "primer.md" in files:
+            ch = [l[1:] for l in g("show", "--format=", c, "--", "primer.md").stdout.splitlines() if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+            kind = "this lane's lane-line commit" if any(l in lane for l in ch) else "another lane's primer change"
+        else: kind = "another change"
         r.note("claude_config", f"{c[:7]} {kind}: files {files}; row lanes {lanes}; {g('log', '-1', '--format=%s', c).stdout.strip()[:100]}")
         if kind == "another change": r.reading("claude_config", "-", "R663(b): another lane's committed change", f"{c[:7]} {files}")
+        if kind == "another lane's primer change": r.reading("claude_config", "-", "R663(b): another lane's primer change, this lane's lane lines untouched", f"{c[:7]} {files}")
     # the lane lines (R834(b)): the close directory's lane-line file's "+" lines, one run in primer.md, once
-    ll = sorted(r.close.glob("lane_line_*.txt"))
-    if len(ll) != 1: raise Refused(f"the close directory holds {len(ll)} lane_line_*.txt files, not one")
-    plus = [l[1:] for l in ll[0].read_text(encoding="utf-8").split("\n") if l.startswith("+")]
     pr = (C / "primer.md").read_text(encoding="utf-8").split("\n")
     runs = [i for i in range(len(pr) - len(plus) + 1) if pr[i:i + len(plus)] == plus]
     r.eq("claude_config", f"the five lane lines of {ll[0].name} as one run in primer.md, once", 1, "R834(b)", len(runs))
@@ -425,7 +431,7 @@ def c_ollama(r):
     r.eq("ollama", "version", i("/api/version")["version"], f"{r.close.name}/ollama_reads.txt", get("version")["version"])
     want = i("/api/tags"); tags = {m["name"]: m["digest"] for m in get("tags")["models"]}
     for n, dg in sorted(want.items()): r.eq("ollama", f"digest {n}", dg, f"{r.close.name}/ollama_reads.txt", tags.get(n))
-    r.reading("ollama", sorted(want), "ollama_reads.txt", sorted(tags)) if set(tags) != set(want) else r.log("READING ollama | tags unchanged")
+    r.note("ollama", f"tags served: {len(tags)} (the reference names {len(want)} lane models; the set served is not compared, R871(b)(ii))")
     r.reading("ollama", [m["name"] for m in i("/api/ps")["models"]], "ollama_reads.txt", [m["name"] for m in get("ps")["models"]])
     hs = host_state(r); nr = re.search(r"^NRestarts=(\d+)", hs, re.M)
     r.eq("ollama", "NRestarts", nr.group(1) if nr else None, f"{r.close.name}/host_state_close.txt", r.sh("systemctl", "show", "ollama", "--property=NRestarts", "--value").stdout.strip())

@@ -3,9 +3,9 @@
 **Status: adopted under R754, selected by the committed id list.** A quoted clause is the rule's source; a figure, date, session condition or named commit inside it is that day's, and the current value is the "Expected values at session-N open" block's. A rule this file lacks is a rule a brief must restate. Clause text is the plan's, by script; only the lines headed "Gloss (CC's, not ruled):" are composed, and they rule nothing.
 
 - Generator: `docs/session-reports/tools/extract_rules.py`, sha256 `fc95e62a246a4571295a99180f61b93dd10fc11a528f98d4320dcb8bb82bd7f2`
-- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `127da2d8bfd0f6c4deb42952c76ccbf490ce675262e374da0aa7e89138434e22`
-- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `ba38af046970252308f403073046ac4cd8c7637d25dbda099c48679c6eda9f06`
-- Selection: the id list: Tier A 95, Tier B 8, 103 of 2112 clauses in the log.
+- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `fbd802f7d17accaccd4d83d8813797c8bfc38d15acd5fc85ff99815d493aafc0`
+- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `dc5a8cfeac329cec864f0cf0fc750fd57ef0671521106059e2011141f59d9a16`
+- Selection: the id list: Tier A 96, Tier B 8, 104 of 2123 clauses in the log.
 - "Named by" lists later clauses that carry the exact id; a range or a bare ruling number does not count.
 
 # Tier A — process rules
@@ -263,7 +263,7 @@ R663(b) — S2: claude-config 9aa59b3 is accepted as found. The ledger commit is
   non-row dirt, divergence). Item 0(c)'s note is written, naming 2466df3 and 9aa59b3.
 ```
 
-Named by: R672(d), R678(d), R683(f), R691(d), R692(f), R693(b), R701(f), R702(b), R709(c), R709(f), R710(c), R717(a), R719(e), R726(b), R729(e), R730(d), R737(e), R738(e), R751(d), R758(d), R779(c), R784(c), R797(c), R804(d), R806(d), R809(d), R810(c), R826(c), R834(b), R834(d), R835(f), R836(d), R842(e), R846(c), R862(a), R866(b).
+Named by: R672(d), R678(d), R683(f), R691(d), R692(f), R693(b), R701(f), R702(b), R709(c), R709(f), R710(c), R717(a), R719(e), R726(b), R729(e), R730(d), R737(e), R738(e), R751(d), R758(d), R779(c), R784(c), R797(c), R804(d), R806(d), R809(d), R810(c), R826(c), R834(b), R834(d), R835(f), R836(d), R842(e), R846(c), R862(a), R866(b), R871(b).
 
 Gloss (CC's, not ruled): Another lane's committed claude-config change that leaves this lane's rows and primer lines 41–45 intact is accepted as found, noted by hash and lane.
 
@@ -1186,7 +1186,7 @@ R747(b) — transcribe_ruling.py is accepted for every block from here. session_
   is reported as the wrapper's (finding 8).
 ```
 
-Named by: R748(e), R753(e), R765(h), R778(f), R783(g), R796(g), R803(g), R811(g), R816(g), R825(g), R833(g), R841(g).
+Named by: R748(e), R753(e), R765(h), R778(f), R783(g), R796(g), R803(g), R811(g), R816(g), R825(g), R833(g), R841(g), R870(b), R870(c).
 
 Gloss (CC's, not ruled): The tools in force and their limits: transcribe_ruling.py for every block, session_open_check.py for what it checks, the gate wrapper pending its first full gate.
 
@@ -1338,7 +1338,7 @@ R766(b) — The 17 "Named by" lines are accepted: each only appends ids, no exis
   classification is written by the check into its own evidence file, never by eye.
 ```
 
-Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c), R866(d), R869(f).
+Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c), R866(d), R869(f), R872(c).
 
 Gloss (CC's, not ruled): A regeneration of STANDING_RULES.md after new blocks moves its derived "Named by" lines; the pre-commit check classifies every changed line and allows only the three header lines, a new section for an id the list gained, and a "Named by" line that only appends ids.
 
@@ -1509,7 +1509,7 @@ R834(b) — The PI's ruling, in his word: "1". Rule from here, a standing rule (
   R833 alone and leaves the three rules files untouched, as its brief has it.
 ```
 
-Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d).
+Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b).
 
 Gloss (CC's, not ruled): In R654(d), R663(b) and every later clause, brief and wrap ruling of this lane, "primer.md lines 41–45" reads as this lane's lane lines in ~/claude-config/primer.md, the five lines the last wrap applied, found by content: one contiguous run, in order, each line byte-equal, the run present once; the line numbers they sit at are a reading (R805(c)); a change to any of the five, a missing line, a break in the run or a second copy of it stays a stop, and a wrap finds the five lines to replace by content, from the lane-line file's "−" lines, not by line number.
 
@@ -1599,7 +1599,7 @@ R869(c) — From this ruling the slow lane is the text between the markers, adop
   ----- END the slow lane as adopted -----
 ```
 
-Named by: none.
+Named by: R872(a).
 
 Gloss (CC's, not ruled): The slow lane, SL1 to SL4: a validated script does an open's mechanical checks while the fingerprint, the repository's state, leftover processes, the jobs read and the gate stay; a clean report is accepted by one dated line; one Phase A a package, then one brief a unit; the live-database rules, the gate, the band and hold, the held files, the migrations, the freeze, the tag and Run 7 unchanged.
 
@@ -1618,9 +1618,38 @@ R869(d) — What (b) and (c) amend. R607's "one Phase A read-out per package cov
   the ruling that adopts SL1's script names it and amends it.
 ```
 
-Named by: none.
+Named by: R872(c).
 
 Gloss (CC's, not ruled): R607(c)'s one handoff a unit holds for the slow lane and a fast package is one handoff; R508's per-row process holds for slow Class 1 rows and FL3 to FL8 replace it for fast ones; R510's close is a package close; an open's step SL1 removes stands until the ruling adopting SL1's script amends it.
+
+## R872(a)
+
+2026-12-18, session 12ap.
+
+```text
+R872(a) — SL2's dated line. As put:
+  ----- BEGIN the dated line as put -----
+  > *Dated line, no note (R869(c), SL2), 2026-12-18, session 12ap:* the 12ap-OPENSCRIPT-C final report (item 0 `d214e6b6d58b4bf659ac27462262a06dd036c4de`; fix `63eebce33ce0c04d2d8b514f672d41fa2f84e21e`) is accepted; nothing to decide.
+  - **Where it goes:** just above the plan's last line, so the plan still ends with "The decision log in this file ends at R871." It adds one line and removes none.
+  - **What it costs:** no ruling number and no block. The next brief's item 0 adds it, and its check confirms exactly one new dated line.
+  - **When a report counts as clean:**
+    - no stop;
+    - no finding I would put to you;
+    - no departure that changes a figure.
+    I judge that and say so in my read-out. You can always ask for a full ruling instead.
+  ----- END the dated line as put -----
+  From this ruling, a clean report is accepted by one line of that form, the date the
+  architect's read-out is given, its session, the report's name and its commits' full
+  hashes changed for each report, without the leading "> ": inserted by the next brief's
+  item 0 just above the plan's last line, one line added and none removed, the item-0 check
+  asserting exactly one new line that begins "*Dated line, no note (R869(c), SL2), ". "I"
+  is the architect and "you" the PI. When an item 0 also appends a block, the dated line is
+  inserted first and the block appended after it.
+```
+
+Named by: none.
+
+Gloss (CC's, not ruled): A clean report (no stop, no finding for the PI, no departure that changes a figure, by the architect's read-out) is accepted by one line, "*Dated line, no note (R869(c), SL2), <date>, session <s>:* the <report> final report (<commits, full hashes>) is accepted; nothing to decide.", inserted by the next item 0 just above the plan's last line, one line added, none removed, before any block that item 0 appends.
 
 # Tier B — engine governance, pending the adoption ruling
 

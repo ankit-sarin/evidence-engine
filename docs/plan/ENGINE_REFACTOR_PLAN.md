@@ -27417,4 +27417,69 @@ R871(d) — This ruling states no standing rule and changes none: the id list, t
 | --- | --- | --- |
 | 2026-12-18 | R871(a) — The 12ap-OPENSCRIPT-B final report is accepted as printed: item 0 e301d9b, ledger 0eb9f5f; the build b1a1f2c, ledger 684f6b2; I3 held on the committed bytes. CC's departures 1 to 6 are accepted. The two checks that would open the dgx-infra lane's files stay out of the script, and an open keeps reading those values as its form does. This report needed a fix, so it is accepted by this ruling and not by SL2's dated line, whose form waits for the first clean report. R871(b) — Two faults are fixed before any validation run (R870(b), J), each with a control that fails on the script at b1a1f2c and passes after the fix: (i) c_claude_config classes a commit that touches primer.md as this lane's only when the commit's diff of primer.md changes a line of this lane's lane lines, found by content from the close directory's lane-line file (R834(b)); any other primer.md change is another lane's, printed as a reading (R663(b)); (ii) c_ollama prints no reading for the set of tags the box serves: the digest of each lane model ollama_reads.txt names is the check, a missing model reads as a difference through its digest, and the count of tags served is a note. R871(c) — The report's finding 1 needs no fix. The script pins the plan and the rules files to HEAD's blobs, and HEAD is pinned by the values file; what changed since the last close is the item-0 check's to assert, as R870(b), A, leaves it. R871(d) — This ruling states no standing rule and changes none: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next: the fix (the brief below), which stops for the PI; then P1's read. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's words "fix brief" and the 12ap-OPENSCRIPT-B final report (item 0 e301d9b; build b1a1f2c) |
 
+*Dated line, no note (R869(c), SL2), 2026-12-18, session 12ap:* the 12ap-OPENSCRIPT-C final report (item 0 `d214e6b6d58b4bf659ac27462262a06dd036c4de`; fix `63eebce33ce0c04d2d8b514f672d41fa2f84e21e`) is accepted; nothing to decide.
 The decision log in this file ends at R871.
+
+**Block 270.** *Transcribed 2026-12-18 (item 0 of the 12ap-P1READ brief), in its own commit with the brief file it orders, in the R597(e) form:* ruling R872, made by PI on architect recommendation on 2026-12-18 UTC, during session 12ap, on the PI's word "yes" and the 12ap-OPENSCRIPT-C final report (item 0 `d214e6b6d58b4bf659ac27462262a06dd036c4de`; fix `63eebce33ce0c04d2d8b514f672d41fa2f84e21e`). The 12ap-P1READ brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ap-R872] — the form and place of SL2's dated line, in the PI's
+  word "yes"; its first use, accepting the 12ap-OPENSCRIPT-C final report, made at the item
+  0 below; one id into Tier A and the rules file regenerated; next, P1's read
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  word "yes" to the form and placement put to him with the 12ap-OPENSCRIPT-C final report
+  (item 0 d214e6b6d58b4bf659ac27462262a06dd036c4de; fix
+  63eebce33ce0c04d2d8b514f672d41fa2f84e21e). Transcribe at item 0 of the 12ap-P1READ brief
+  below, by transcribe_ruling.py, in the block after R871's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-OPENSCRIPT-C final report, quoted; wrapped lines joined): "Item 0 is
+    d214e6b (ledger 57c3fef): R871 as Block 269, and the brief file."; "The fix is 63eebce
+    (ledger 2127de4)."; "I3 held."; "Both reading-run expectations held (G4)."; "The check
+    passed (RESULT: PASS).".
+  READ (the architect's clone at origin main 63eebce): the two commits in a straight chain
+    on b1a1f2c; sl1_check.py 86ba16a02bc69f24…; the plan's last line "The decision log in
+    this file ends at R871."; plan:4126, the form of record for an acceptance with no note,
+    "*Dated line, no note (R691(d)), 2026-10-22:*"; R869(c), "a clean report's dated line
+    under SL2 takes its form and place from the ruling that first uses it".
+  READ (the PI's message stamped 2026-12-18 05:10 UTC, and the architect's message it
+    answers): his word in STATUS; the form, the placement and the test of a clean report as
+    put, quoted in (a).
+  INFERRED: none that a clause below rests on.
+
+R872(a) — SL2's dated line. As put:
+  ----- BEGIN the dated line as put -----
+  > *Dated line, no note (R869(c), SL2), 2026-12-18, session 12ap:* the 12ap-OPENSCRIPT-C final report (item 0 `d214e6b6d58b4bf659ac27462262a06dd036c4de`; fix `63eebce33ce0c04d2d8b514f672d41fa2f84e21e`) is accepted; nothing to decide.
+  - **Where it goes:** just above the plan's last line, so the plan still ends with "The decision log in this file ends at R871." It adds one line and removes none.
+  - **What it costs:** no ruling number and no block. The next brief's item 0 adds it, and its check confirms exactly one new dated line.
+  - **When a report counts as clean:**
+    - no stop;
+    - no finding I would put to you;
+    - no departure that changes a figure.
+    I judge that and say so in my read-out. You can always ask for a full ruling instead.
+  ----- END the dated line as put -----
+  From this ruling, a clean report is accepted by one line of that form, the date the
+  architect's read-out is given, its session, the report's name and its commits' full
+  hashes changed for each report, without the leading "> ": inserted by the next brief's
+  item 0 just above the plan's last line, one line added and none removed, the item-0 check
+  asserting exactly one new line that begins "*Dated line, no note (R869(c), SL2), ". "I"
+  is the architect and "you" the PI. When an item 0 also appends a block, the dated line is
+  inserted first and the block appended after it.
+R872(b) — Its first use: the 12ap-OPENSCRIPT-C final report is clean by (a)'s test, as the
+  architect's read-out of it says, and is accepted by the line in (a), inserted at the item
+  0 below. sl1_check.py at 63eebce
+  (86ba16a02bc69f24508065be122b00cb3da24910eecdd9b5f74d744c81cb9b2b) is the script that
+  R870(b)'s J validates; it is not adopted.
+R872(c) — At the item 0 that transcribes this ruling, "A R872(a)" is added to the id list's
+  Tier A after "A R869(d)", with the gloss carried in the brief below, and
+  STANDING_RULES.md is regenerated by the command of record; its pre-commit check allows
+  the three header lines, the one new section and "Named by" lines that only append ids
+  (R766(b)). No other standing rule changes. Next: P1's read (R867(e), decision 3, A), the
+  brief below, read-only after its item 0, which stops for the PI before any row is marked.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-18 | R872(a) — SL2's dated line. As put: ----- BEGIN the dated line as put ----- > *Dated line, no note (R869(c), SL2), 2026-12-18, session 12ap:* the 12ap-OPENSCRIPT-C final report (item 0 `d214e6b6d58b4bf659ac27462262a06dd036c4de`; fix `63eebce33ce0c04d2d8b514f672d41fa2f84e21e`) is accepted; nothing to decide. - **Where it goes:** just above the plan's last line, so the plan still ends with "The decision log in this file ends at R871." It adds one line and removes none. - **What it costs:** no ruling number and no block. The next brief's item 0 adds it, and its check confirms exactly one new dated line. - **When a report counts as clean:** - no stop; - no finding I would put to you; - no departure that changes a figure. I judge that and say so in my read-out. You can always ask for a full ruling instead. ----- END the dated line as put ----- From this ruling, a clean report is accepted by one line of that form, the date the architect's read-out is given, its session, the report's name and its commits' full hashes changed for each report, without the leading "> ": inserted by the next brief's item 0 just above the plan's last line, one line added and none removed, the item-0 check asserting exactly one new line that begins "*Dated line, no note (R869(c), SL2), ". "I" is the architect and "you" the PI. When an item 0 also appends a block, the dated line is inserted first and the block appended after it. R872(b) — Its first use: the 12ap-OPENSCRIPT-C final report is clean by (a)'s test, as the architect's read-out of it says, and is accepted by the line in (a), inserted at the item 0 below. sl1_check.py at 63eebce (86ba16a02bc69f24508065be122b00cb3da24910eecdd9b5f74d744c81cb9b2b) is the script that R870(b)'s J validates; it is not adopted. R872(c) — At the item 0 that transcribes this ruling, "A R872(a)" is added to the id list's Tier A after "A R869(d)", with the gloss carried in the brief below, and STANDING_RULES.md is regenerated by the command of record; its pre-commit check allows the three header lines, the one new section and "Named by" lines that only append ids (R766(b)). No other standing rule changes. Next: P1's read (R867(e), decision 3, A), the brief below, read-only after its item 0, which stops for the PI before any row is marked. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's word "yes" and the 12ap-OPENSCRIPT-C final report (item 0 d214e6b; fix 63eebce) |
+
+The decision log in this file ends at R872.

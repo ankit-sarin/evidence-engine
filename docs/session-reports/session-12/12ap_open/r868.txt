@@ -1,0 +1,96 @@
+RULING [evidence-engine 12ap-R868] — 12ap-TRACE accepted; the reach rule corrected (B); the
+  slow lane's three decisions ruled B (S1 opens and closeouts scripted, S2 a dated line for
+  a clean report, S3 one Phase A per package); the rule text of both lanes put to the PI
+  and not adopted; the corrected lane list next; no standing rule
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  words "B on the reach rule, and B on S1, S2 and S3" and the 12ap-TRACE final report (item
+  0 b767af1b2a72a5c28acf1d3631d64a19f06eebcf; read-out
+  cd3d52332188b24446ad4ce736c799ee5546b010). Transcribe at item 0 of the 12ap-RELANE brief
+  below, by transcribe_ruling.py, in the block after R867's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-TRACE final report, quoted; wrapped lines joined): "The lane of record
+    under T5 is 149 SLOW and 77 FAST of 226 rows."; "18 of the 46 rest only on reach
+    through other files' __main__ blocks and on matching the name main across files.
+    Neither runs when Run 7's command imports a module."; "Commit:
+    b767af1b2a72a5c28acf1d3631d64a19f06eebcf, parent e6f2d82"; "RESULT: PASS"; "Commit:
+    cd3d52332188b24446ad4ce736c799ee5546b010, parent b767af1; pushed, level, clean.";
+    "Reach then falls from 923 to 861 defs, and MEASURE from 789 to 495."; "I3: held.";
+    "E1: held."; "All 12 outputs validated with 0 problems and no unresolved target.";
+    "They agree on the lane for 195 of 202 rows."; "Ledger: 5c7a336" and "Ledger: 2350a9d".
+  READ (the architect's clone at origin main cd3d523): the two commits in a straight chain
+    on e6f2d82; the plan sha256
+    5a5161321bc43e4921193d2205b2ad4ec5af8f901c1976f473a9a714be88f795, 4357120 bytes, 27063
+    lines, last line "The decision log in this file ends at R867.";
+    12ap_TRACE/brief_12ap_TRACE.md equal to the architect's copy (8ee21203…80e6);
+    12ap_TRACE/12ap_TRACE.md d5c9779a…b866, lanes_12ap_trace.tsv 426221db…5491 and
+    reach_12ap_trace.py f848f0c8…207f at the report's hashes; reach_12ap_trace.py's
+    guard=True reading, "a non-seed file's `if __name__ == "__main__":` block is not
+    followed, and the name main resolves within its own file"; the architect's recount from
+    lanes_12ap_trace.tsv with the report's eighteen rows moved to FAST: 131 SLOW (41 / 18 /
+    72) and 95 FAST (28 / 15 / 52), by package P2 15 / 5, P3 7 / 7, P4 13 / 22, P5 15 / 9,
+    P6 12 / 0, P7 69 / 52.
+  READ (the PI's message stamped 2026-12-18 01:35 UTC, and the architect's two messages it
+    answers): his words in STATUS; the decisions as put, quoted in (b) and (c).
+  INFERRED: none that a clause below rests on.
+
+R868(a) — The 12ap-TRACE final report is accepted as printed: item 0 b767af1 (Block 265 by
+  the tool; r867.txt and the brief file at the architect's hashes; the 12ap_SORT.md
+  addendum, two lines; the rules files untouched), ledger 5c7a336; the read-out cd3d523,
+  nine files, none held out, ledger 2350a9d. CC's departures, its findings (4) 1 to 9, are
+  accepted as reported; none changes a lane. The count so far in 12ap: no stop; no pause;
+  two architect's errors (R866(f), finding 3; and this clause: the 12ap-TRACE brief's T2
+  followed every file's module level, its `if __name__ == "__main__":` block included, and
+  matched the name main across files, neither of which runs when a module is imported); two
+  departures of CC's (R866(f), finding 2; R867(b)).
+R868(b) — The reach rule, in the PI's word "B". As put:
+  ----- BEGIN the reach rule as put -----
+  - **A. Keep it as measured:** 149 slow. Safe but wrong: 18 rows wait in the slow lane for code Run 7 cannot reach that way.
+  - **B. Correct it:** other files' `__main__` blocks are not followed, and `main` matches only within its own file. The result is 131 slow. The reach program is changed to match, since the fast lane's diff check would use it.
+  I recommend B. *Confidence: high.* It is a fault in my definition, which Claude Code measured directly.
+  ----- END the reach rule as put -----
+  Ruled: the 12ap-TRACE brief's T2 holds with those two changes, and the lane list of
+  record is the one the brief below writes from the committed targets with that reach. 131
+  and 95 are the architect's reading; the brief's computed table governs.
+R868(c) — The slow lane, in the PI's words "B on S1, S2 and S3". As put, blank lines
+  dropped:
+  ----- BEGIN S1 to S3 as put -----
+  **S1. Opens and closeouts.**
+  - **A. Keep as now.** Open briefs run 600 to 1,100 lines and take 40 to 60 minutes plus the gate.
+  - **B. Script the mechanical checks and keep the engine checks.** The kept checks:
+    - the repository's state;
+    - the fingerprint;
+    - leftover processes;
+    - the scheduled jobs read against the expected nightly;
+    - the gate, with its hold and band.
+    These would no longer happen at every open:
+    - reading the twelve earlier briefs (7,029 lines);
+    - the recount and the row count, which move to package close;
+    - the between-session host readings, done by the script, which reports only differences.
+    It costs one tools change, validated first. It also gives up the second set of eyes on whatever the script checks.
+  I recommend B. *Confidence: moderately high.*
+  **S2. Rulings.**
+  - **A. Keep as now.** Every report is accepted by a ruling of about 200 lines, transcribed as a block.
+  - **B. A short dated line for a clean report.** It names the report's hashes and says it was accepted with nothing to decide. A full ruling is kept for any decision of yours, any stop, and any finding that needs a disposition. It costs a thinner decision log on clean days. Nothing you decide is lost.
+  I recommend B. *Confidence: moderate.* It changes how decisions are recorded, so you approve its exact words.
+  **S3. Units and sessions.**
+  - **A. Keep as now:** a read-only Phase A brief and a build brief for every unit, and a separate session for each.
+  - **B. Phase A once per package.** The package read-out (R607) stays. Each unit gets one brief: failing test first, then the fix, then the gate. A unit gets its own Phase A only if the package read left its mechanism unread. Several units run per session, and a session closes at the end of the day or the package. It costs fewer checkpoints for you, and a wrong brief can do more before a stop. The gate after every engine commit limits that.
+  I recommend B. *Confidence: moderate.*
+  **What stays in every option:** the live-database rules, the fingerprint, a full gate per engine commit, the band and hold, the held files, and full process for migrations 023 and 024, the freeze, the tag and Run 7.
+  ----- END S1 to S3 as put -----
+  Ruled: S1, S2 and S3 as B, in principle. "7,029 lines" is the architect's figure and a
+  reading.
+R868(d) — The rule text of both lanes, by R866(g) and R867(e) the PI's to approve word for
+  word, is put to him in the message that carries this ruling, and is not adopted here.
+  Until he approves it every standing rule reads as it does, R508, R597(e) and R607 among
+  them, and no fast-lane brief and no brief that works the slow lane by S1 to S3 is
+  written. The ruling that adopts the text names each clause it amends by id, from a read
+  of STANDING_RULES.md.
+R868(e) — Carried, and not ruled here: the rule text (d); the tools change S1 needs,
+  validated by its own brief; P1's read (R867(e), decision 3, A); the wording batch, first
+  of the fast lane once the text is adopted; and R866(h)'s items, unchanged.
+R868(f) — This ruling states no standing rule and changes none: the id list, the glosses
+  file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by
+  content. Next: the corrected lane list (the brief below), read-only, which stops for the
+  PI.

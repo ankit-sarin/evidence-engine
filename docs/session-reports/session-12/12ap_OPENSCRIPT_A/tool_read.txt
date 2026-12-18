@@ -1,0 +1,86 @@
+session_open_check.py at 791ccca: sha256 49acf8aad11dfcf4195bfbc05dae7a0836c17e22c3d132f04580fe685ac8b5e4, 181 lines
+SECTIONS: 14 repos, plan, fingerprint, hashes, pins, dbchecks, retention, probe_scratch, stage, nightly, health, ollama, temp_root, cc_sessions
+
+[repos] lines 38-46
+  keys: ['head', 'parent', 'path', 'status', 'worktrees']
+  commands: ['git fetch -q', 'git rev-parse HEAD', 'git rev-parse HEAD^', 'git status --porcelain', 'git rev-list --left-right', 'git worktree list']
+  rows: ["f'{name} HEAD'", "f'{name} parent'", "f'{name} status'", "f'{name} ahead/behind'", "f'{name} worktrees'"]
+  reads: []
+
+[plan] lines 49-52
+  keys: ['bytes', 'last_line', 'lines', 'path', 'sha256']
+  commands: []
+  rows: ["'plan sha256'", "'plan bytes'", "'plan lines'", "'plan last line'"]
+  reads: ["Path(v['path']).read_bytes()"]
+
+[fingerprint] lines 55-57
+  keys: ['db', 'record']
+  commands: ['PY -m engine.tools.db_fingerprint']
+  rows: ["'fingerprint'"]
+  reads: []
+
+[hashes] lines 60-62
+  keys: []
+  commands: []
+  rows: ["f'sha256 {p}'"]
+  reads: ['H(p)']
+
+[pins] lines 65-67
+  keys: ['codebook', 'reference', 'script', 'spec']
+  commands: ["PY v['script'] v['spec']"]
+  rows: ["'pin_tuples byte-identical'"]
+  reads: ["Path(v['reference']).read_text(encoding='utf-8')"]
+
+[dbchecks] lines 70-72
+  keys: ['reference', 'script']
+  commands: ["PY v['script']"]
+  rows: ["'dbchecks byte-identical'"]
+  reads: ["Path(v['reference']).read_text(encoding='utf-8')"]
+
+[retention] lines 75-86
+  keys: ['match', 'reference', 'root']
+  commands: []
+  rows: ["'retention MATCH / MISMATCH'"]
+  reads: ['H(q)', "open(v['reference'], encoding='utf-8')"]
+
+[probe_scratch] lines 89-100
+  keys: ['full_request_file_sha256', 'requests', 'requests_dir', 'requests_index', 'response_files', 'responses']
+  commands: []
+  rows: ["'probe requests equal'", "'probe responses files / name-equal / committed-equal'"]
+  reads: ['H(c)', "H(f'{R}/{k}.json')", "H(f'{d}/{f}')", "open(v['requests_index'])", 'os.listdir(d)']
+
+[stage] lines 103-104
+  keys: ['entries', 'path']
+  commands: []
+  rows: ["f'stage {v['path']}'"]
+  reads: ["os.listdir(os.path.expanduser(v['path']))"]
+
+[nightly] lines 107-124
+  keys: ['date', 'durations', 'expected', 'lock', 'log']
+  commands: ['journalctl -u ollama']
+  rows: ["'nightly collection line'", "'nightly summary line'", "'nightly exit-code line'", "'nightly durations file present'", "'nightly journal window loads'", "'nightly journal window lines'", '"the real lock file\'s mtime"']
+  reads: ["Path(v['durations']).stat()", "Path(v['expected']).read_text(encoding='utf-8')", "Path(v['log']).read_text(encoding='utf-8', errors='replace')", "os.stat(os.path.expanduser(v['lock']))"]
+
+[health] lines 127-131
+  keys: ['date', 'log', 'models']
+  commands: []
+  rows: ["'health log mtime date'", "f'health last {v['models']} models OK'"]
+  reads: ["open(p, encoding='utf-8', errors='replace')", 'os.stat(p)']
+
+[ollama] lines 134-142
+  keys: ['digests', 'host', 'nrestarts', 'tags', 'version']
+  commands: ['curl -s --max-time', 'systemctl show ollama']
+  rows: ["'ollama version'", "'ollama tags'", "'ollama ps'", "'ollama NRestarts'", "f'ollama digest {name}'"]
+  reads: []
+
+[temp_root] lines 145-147
+  keys: ['path']
+  commands: ['du -sb p']
+  rows: []
+  reads: ['os.listdir(p)']
+
+[cc_sessions] lines 150-171
+  keys: ['ids', 'window']
+  commands: ["ps -u os.environ['USER']"]
+  rows: ["f'processes of sessions {v['ids']} (started {v['window'][0]}..{v['wind"]
+  reads: ["open(f'/proc/{p}/stat')"]

@@ -1,0 +1,72 @@
+clause	steps it governs (process step: disposition)	SL1, by its words
+R102	open 2b: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R370	open 0b: KEEP; open 0h(v): KEEP; closeout 0(i): SCRIPT; closeout 2h: UNSURE; wrap /wrap step 2: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R514	closeout 1c: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R647(c)	open 0g: SCRIPT; closeout 2g: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R654(d)	open 0d: UNSURE; open 2f(i): UNSURE; closeout 0(ii): UNSURE; wrap /wrap step 4b: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R655(b)	open 1b: KEEP; open 3e(gate): KEEP; closeout 2a(ii): SCRIPT	left standing for its KEEP steps; moves into the script for its SCRIPT steps
+R658(b)	open 3b: SCRIPT	moves into the script: every step it governs is SCRIPT
+R660(b)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R660(c)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R661(e)	open 2f(i): UNSURE; closeout 1k: UNSURE; wrap /wrap step 4b: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R662(a)	closeout FORM: UNSURE; closeout 2g: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R662(e)	open 3b: SCRIPT; closeout 2a(v): SCRIPT	moves into the script: every step it governs is SCRIPT
+R663(b)	open 0d: UNSURE; closeout 0(ii): UNSURE	not settled: it governs a step whose disposition is UNSURE
+R664(b)	open 2b: UNSURE; closeout 1f-1g: UNSURE; closeout 1j: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R666(c)	closeout 2a(iv): SCRIPT	moves into the script: every step it governs is SCRIPT
+R672(f)	open 3c: PACKAGE; closeout 2c: PACKAGE	shapes open 3c, which SL1 removes from the open, and orders none of it: it goes with the step (to package close, or out with the re-read); for its other steps: moves to package close: every step it governs is PACKAGE
+R673(a)	open 2e: UNSURE; closeout 1j: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R675(b)	open 3b: SCRIPT; closeout 2a(v): SCRIPT	moves into the script: every step it governs is SCRIPT
+R676(d)	open 3f: SCRIPT	moves into the script: every step it governs is SCRIPT
+R678(f)	open 3c: PACKAGE; closeout 2c: PACKAGE	shapes open 3c, which SL1 removes from the open, and orders none of it: it goes with the step (to package close, or out with the re-read); for its other steps: moves to package close: every step it governs is PACKAGE
+R680(b)	open 2f(i): UNSURE; closeout 1k: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R680(c)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R683(b)	closeout FORM: UNSURE; closeout 2g: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R683(c)	open 3e(band): KEEP; closeout 2d: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R684(d)	closeout 2a(iv): SCRIPT	moves into the script: every step it governs is SCRIPT
+R684(e)	open 2a: UNSURE; closeout 1a: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R693(d)	open 0h(i): SCRIPT	moves into the script: every step it governs is SCRIPT
+R696(b)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R702(b)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R703(j)	open 3f: SCRIPT	moves into the script: every step it governs is SCRIPT
+R704(e)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R705(d)	open 2e: UNSURE; closeout 1j: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R706(e)	open 2f(i): UNSURE; open 4: UNSURE; closeout 1k: UNSURE; closeout 2h: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R711(c)	open 3b: SCRIPT; closeout 2a(iii): SCRIPT	moves into the script: every step it governs is SCRIPT
+R714(c)	open 3c: PACKAGE; closeout 1d: UNSURE; closeout 2c: PACKAGE	shapes open 3c, which SL1 removes from the open, and orders none of it: it goes with the step (to package close, or out with the re-read); for its other steps: not settled: it governs a step whose disposition is UNSURE
+R716(b)	closeout 1c: UNSURE; closeout 1f-1g: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R720(b)	closeout 1b: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R720(c)	open 2f(i): UNSURE; closeout 1k: UNSURE; closeout 2h: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R729(c)	closeout 1d: UNSURE; closeout 2g: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R731(b)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R731(c)	open 4: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R732(a)	closeout 1b: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R735(c)	closeout 1c: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R737(c)	open 0h(i): SCRIPT; open 1a: UNSURE; closeout 1b: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R738(b)	open 2a: UNSURE; closeout 1a: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R738(c)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R738(d)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R739(b)	open 2a: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R742(b)	open 0h(vi): SCRIPT; open 2e: UNSURE; open 3a: SCRIPT; closeout 1j: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R746(c)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R747(b)	open 0h(vi): SCRIPT; open 1a: UNSURE; open 1b: KEEP; open 2b: UNSURE; open 3a: SCRIPT; open 3b: SCRIPT; open 3c: PACKAGE; open 3d: PACKAGE; closeout 1b: UNSURE	would need amending when the script is adopted (R869(d)): it orders open 3c, open 3d, which SL1 removes from the open
+R749(b)	open 0a: KEEP; open 1a: UNSURE; open 1b: KEEP; open 3e(gate): KEEP; closeout 2b: SCRIPT; closeout 2e: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R751(c)	open 0c: SCRIPT; closeout 2g: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R751(e)	open 0g: SCRIPT; open 4: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R753(d)	open 0f: KEEP; open 3c: PACKAGE; closeout 1c: UNSURE	shapes open 3c, which SL1 removes from the open, and orders none of it: it goes with the step (to package close, or out with the re-read); for its other steps: not settled: it governs a step whose disposition is UNSURE
+R763(c)	open 2e: UNSURE; closeout 1j: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R766(b)	open 0i: SCRIPT; open 2c3: UNSURE; closeout 0(iii): SCRIPT; closeout 1h: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R772(c)	open 2e: UNSURE; closeout 1j: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R780(b)	open 2f(i): UNSURE; closeout 1k: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R783(d)	open 0b: KEEP; closeout 0(i): SCRIPT	left standing for its KEEP steps; moves into the script for its SCRIPT steps
+R784(g)	open FORM: DROP; open 0c: SCRIPT; open 2d: UNSURE; closeout FORM: UNSURE; closeout 1i: UNSURE	shapes open FORM, which SL1 removes from the open, and orders none of it: it goes with the step (to package close, or out with the re-read); for its other steps: not settled: it governs a step whose disposition is UNSURE
+R805(c)	open 0c: SCRIPT	moves into the script: every step it governs is SCRIPT
+R805(f)	open 3e(hold): KEEP	left standing: it governs kept steps only
+R808(d)	open 3e(gate): KEEP	left standing: it governs kept steps only
+R812(a)	open 0a: KEEP; open 0h(ii): SCRIPT; open 3e(hold): KEEP; open 3e(gate): KEEP	left standing for its KEEP steps; moves into the script for its SCRIPT steps
+R834(b)	open 0d: UNSURE; open 0e: SCRIPT; closeout 0(ii): UNSURE; closeout 2f: UNSURE; wrap R865(g): UNSURE	not settled: it governs a step whose disposition is UNSURE
+R864(a)	open 3e(band): KEEP; closeout 2d: UNSURE	not settled: it governs a step whose disposition is UNSURE
+R510	open 3d: PACKAGE; closeout 2c: PACKAGE	amended by R869(d) already ("Each close" reads as each package close)
+R539	closeout 2a(iii): SCRIPT	moves into the script: every step it governs is SCRIPT
+R541	closeout 1e: UNSURE; closeout 2c: PACKAGE	not settled: it governs a step whose disposition is UNSURE
+R543	closeout 1e: UNSURE	not settled: it governs a step whose disposition is UNSURE

@@ -1,0 +1,10 @@
+STANDING_RULES.md at 791ccca: 103 sections; quotes checked: 268, all found
+steps by process: {'open': 38, 'closeout': 29, 'wrap': 7} total 74
+open {'KEEP': 9, 'SCRIPT': 15, 'PACKAGE': 2, 'DROP': 1, 'UNSURE': 11}
+closeout {'KEEP': 1, 'SCRIPT': 10, 'PACKAGE': 1, 'UNSURE': 17}
+wrap {'UNSURE': 7}
+all: {'DROP': 1, 'KEEP': 10, 'SCRIPT': 25, 'UNSURE': 35, 'PACKAGE': 3}
+clauses cited: 71 of 103 ; not cited: ['R86', 'R656(b)', 'R656(d)', 'R658(c)', 'R667(e)', 'R676(c)', 'R679(b)', 'R697(b)', 'R700(c)', 'R705(c)', 'R707(a)', 'R722(a)', 'R723(a)', 'R724(a)', 'R725(b)', 'R725(c)', 'R727(a)', 'R730(c)', 'R732(d)', 'R733(a)', 'R736(c)', 'R746(d)', 'R750(c)', 'R752(d)', 'R756(b)', 'R869(b)', 'R869(c)', 'R869(d)', 'R25', 'R26', 'R71', 'R601']
+verdicts: {'shapes open FORM, which SL1 removes from the open, and orders none of it': 1, 'not settled': 38, 'left standing for its KEEP steps; moves into the script for its SCRIPT steps': 3, 'moves into the script': 11, 'shapes open 3c, which SL1 removes from the open, and orders none of it': 4, 'would need amending when the script is adopted': 1, 'amended by R869(d) already': 1, 'left standing': 12}
+would need amending: ['R747(b)']
+shape a removed step only: ['R784(g)', 'R753(d)', 'R672(f)', 'R678(f)', 'R714(c)']

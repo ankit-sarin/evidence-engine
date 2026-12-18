@@ -27356,3 +27356,65 @@ R870(d) — This ruling states no standing rule and changes none: the id list, t
 | 2026-12-18 | R870(a) — The 12ap-OPENSCRIPT-A final report is accepted as printed: item 0 791ccca (Block 267 by the tool; three Tier A lines and their glosses; STANDING_RULES.md regenerated, 103 clauses; the brief file), ledger 1cb77b8; the read-out 3b150d2, eight files, none held out, ledger 083e861. CC's departures, its findings 4 to 6, are accepted; none changes a count. Finding 1 is a reading: Block 267's header names the brief file only, as the architect's R2 gave it, though the commit also carries the rules-file change. R870(b) — A to J, in the PI's words "Ruled as recommended". As put, each on one line, the sub-items of D and I joined to their item: ----- BEGIN A to J as put ----- - **A. Item 0 and commits.** Transcribing the ruling, committing the brief file, check-and-commit, push and ledger stay in the brief, unchanged. They record the session's work; they are not checks. *Confidence: high.* - **B. "The repository's state" includes claude-config.** The script reads both repositories, including the classing of claude-config's commits and the lane lines, read-only. *Confidence: high.* - **C. The scheduled jobs.** The script reads both the health job and the nightly. Health is read against the day's mode: a light check Monday to Saturday, the full one on Sunday. The closeout keeps writing the expected-nightly file, as it does today. *Confidence: high.* - **D. Closeouts and the wrap.** A closeout's mechanical checks move into the script. Its record steps stay in the brief: the closure paragraph, the primer, the expected-values file and the band. `/wrap` is unchanged. It is claude-config's tool and serves every lane. *Confidence: moderately high.* - **E. The git fetch.** The brief runs the fetch, and the script only reads. The script then makes no git writes. *Confidence: high.* - **F. The live database.** The script runs both read-only instruments of record, the fingerprint and the database checks. Opens already run both today, so nothing changes in practice. I would word the "never" rule as: no connection to the live database except those two instruments, read-only. *Confidence: moderately high.* - **G. Where the kept checks run.** The mechanical ones run inside the script: the fingerprint, repository state, leftover processes and jobs. The gate stays beside it as its own step, with its hold and band. *Confidence: high.* - **H. The full record.** Each run writes its complete output to the session's scratch folder, uncommitted. Only the differences and the summary line go into the committed evidence. This keeps other lanes' process paths out of a public repository. *Confidence: moderately high.* - **I. Exit codes and inputs.** Exit 3 for a crash, separate from "differences found". The last close directory is named on the command line, not guessed. The brief supplies the five values above in one small file. *Confidence: high.* - **J. Validation before you adopt it.** The script runs beside the next ordinary open and beside the next closeout, and both are compared line by line. Every negative control must fail before either run. Then a ruling adopts the script and amends R747(b). *Confidence: moderate.* Opens and closeouts both fall under SL1, so both need proving. That costs one extra closeout run twice. ----- END A to J as put ----- In I, "the five values above" are the read-out's values a script cannot compute: the ruling file's hash, the HEAD the open expects, the block's metadata, the open's exceptions and the band of record. Ruled as contract terms for the script; none is a standing rule until the ruling that adopts the script (J) states it. R870(c) — The script is built under the brief below as a new tool beside session_open_check.py, which stays in force and unchanged (R747(b)); the open and the closeout are made by their forms until the adopting ruling. The script's controls run before its first use; its first runs on the box are readings and validate nothing. R870(d) — This ruling states no standing rule and changes none: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next: the build (the brief below), which stops for the PI; then P1's read; then the wording batch. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's words "Ruled as recommended" and the 12ap-OPENSCRIPT-A final report (item 0 791ccca; read-out 3b150d2) |
 
 The decision log in this file ends at R870.
+
+**Block 269.** *Transcribed 2026-12-18 (item 0 of the 12ap-OPENSCRIPT-C brief), in its own commit with the brief file it orders, in the R597(e) form:* ruling R871, made by PI on architect recommendation on 2026-12-18 UTC, during session 12ap, on the PI's words "fix brief" and the 12ap-OPENSCRIPT-B final report (item 0 `e301d9b59bb615720a873c3fd67d9a7786140b03`; build `b1a1f2c4e0aa03c020f0bcf35934b298d84b790c`). The 12ap-OPENSCRIPT-C brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ap-R871] — 12ap-OPENSCRIPT-B accepted; two faults of sl1_check.py
+  fixed under the brief below before any validation run (the claude-config classing and the
+  Ollama tag reading); one reading explained; the script not adopted; no standing rule
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  words "fix brief" and the 12ap-OPENSCRIPT-B final report (item 0
+  e301d9b59bb615720a873c3fd67d9a7786140b03; build
+  b1a1f2c4e0aa03c020f0bcf35934b298d84b790c). Transcribe at item 0 of the 12ap-OPENSCRIPT-C
+  brief below, by transcribe_ruling.py, in the block after R870's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-OPENSCRIPT-B final report, quoted; wrapped lines joined): "Item 0 is
+    e301d9b (ledger 0eb9f5f): R870 as Block 268, and the brief file."; "The build is
+    b1a1f2c (ledger 684f6b2): three new tools files and 12ap_OPENSCRIPT_B/."; "42 controls,
+    40 PASS, 2 RECORD, 0 UNPROVEN. The "never" scan found no hit."; "E1 held only in part.
+    The script compares the plan and the rules files with HEAD's own blobs, so the work
+    committed since 12ao_close/ prints no difference."; "ollama_reads.txt records only the
+    five lane digests, so the tag list always reads as "changed" against the twenty tags
+    the box serves. The digests themselves matched."; "Another lane's change to primer.md
+    (47ff20f) is classed with this lane's lane-line commit (4a87cd2).".
+  READ (the architect's clone at origin main b1a1f2c): the two commits in a straight chain
+    on 3b150d2; docs/session-reports/tools/sl1_check.py
+    (ad947279b62f158f39c16e5a0f82eeab926ee1aab43f00d056f9c0c8cc048a85, 524 lines): in
+    c_claude_config, "kind = "ledger rows" if files == ["PROJECT_LEDGER.md"] else "lane
+    lines / primer" if "primer.md" in files else "another change"", and a reading only for
+    "another change"; in c_ollama, the digest of each name in ollama_reads.txt compared,
+    then "r.reading("ollama", sorted(want), "ollama_reads.txt", sorted(tags)) if set(tags)
+    != set(want)".
+  READ (the PI's message stamped 2026-12-18 04:58 UTC, and the architect's message it
+    answers): his words in STATUS; the three findings and the fix as put.
+  INFERRED: none that a clause below rests on.
+
+R871(a) — The 12ap-OPENSCRIPT-B final report is accepted as printed: item 0 e301d9b, ledger
+  0eb9f5f; the build b1a1f2c, ledger 684f6b2; I3 held on the committed bytes. CC's
+  departures 1 to 6 are accepted. The two checks that would open the dgx-infra lane's files
+  stay out of the script, and an open keeps reading those values as its form does. This
+  report needed a fix, so it is accepted by this ruling and not by SL2's dated line, whose
+  form waits for the first clean report.
+R871(b) — Two faults are fixed before any validation run (R870(b), J), each with a control
+  that fails on the script at b1a1f2c and passes after the fix: (i) c_claude_config classes
+  a commit that touches primer.md as this lane's only when the commit's diff of primer.md
+  changes a line of this lane's lane lines, found by content from the close directory's
+  lane-line file (R834(b)); any other primer.md change is another lane's, printed as a
+  reading (R663(b)); (ii) c_ollama prints no reading for the set of tags the box serves:
+  the digest of each lane model ollama_reads.txt names is the check, a missing model reads
+  as a difference through its digest, and the count of tags served is a note.
+R871(c) — The report's finding 1 needs no fix. The script pins the plan and the rules files
+  to HEAD's blobs, and HEAD is pinned by the values file; what changed since the last close
+  is the item-0 check's to assert, as R870(b), A, leaves it.
+R871(d) — This ruling states no standing rule and changes none: the id list, the glosses
+  file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by
+  content. Next: the fix (the brief below), which stops for the PI; then P1's read.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-18 | R871(a) — The 12ap-OPENSCRIPT-B final report is accepted as printed: item 0 e301d9b, ledger 0eb9f5f; the build b1a1f2c, ledger 684f6b2; I3 held on the committed bytes. CC's departures 1 to 6 are accepted. The two checks that would open the dgx-infra lane's files stay out of the script, and an open keeps reading those values as its form does. This report needed a fix, so it is accepted by this ruling and not by SL2's dated line, whose form waits for the first clean report. R871(b) — Two faults are fixed before any validation run (R870(b), J), each with a control that fails on the script at b1a1f2c and passes after the fix: (i) c_claude_config classes a commit that touches primer.md as this lane's only when the commit's diff of primer.md changes a line of this lane's lane lines, found by content from the close directory's lane-line file (R834(b)); any other primer.md change is another lane's, printed as a reading (R663(b)); (ii) c_ollama prints no reading for the set of tags the box serves: the digest of each lane model ollama_reads.txt names is the check, a missing model reads as a difference through its digest, and the count of tags served is a note. R871(c) — The report's finding 1 needs no fix. The script pins the plan and the rules files to HEAD's blobs, and HEAD is pinned by the values file; what changed since the last close is the item-0 check's to assert, as R870(b), A, leaves it. R871(d) — This ruling states no standing rule and changes none: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next: the fix (the brief below), which stops for the PI; then P1's read. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's words "fix brief" and the 12ap-OPENSCRIPT-B final report (item 0 e301d9b; build b1a1f2c) |
+
+The decision log in this file ends at R871.

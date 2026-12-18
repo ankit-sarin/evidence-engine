@@ -1,0 +1,51 @@
+RULING [evidence-engine 12ap-R871] — 12ap-OPENSCRIPT-B accepted; two faults of sl1_check.py
+  fixed under the brief below before any validation run (the claude-config classing and the
+  Ollama tag reading); one reading explained; the script not adopted; no standing rule
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  words "fix brief" and the 12ap-OPENSCRIPT-B final report (item 0
+  e301d9b59bb615720a873c3fd67d9a7786140b03; build
+  b1a1f2c4e0aa03c020f0bcf35934b298d84b790c). Transcribe at item 0 of the 12ap-OPENSCRIPT-C
+  brief below, by transcribe_ruling.py, in the block after R870's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-OPENSCRIPT-B final report, quoted; wrapped lines joined): "Item 0 is
+    e301d9b (ledger 0eb9f5f): R870 as Block 268, and the brief file."; "The build is
+    b1a1f2c (ledger 684f6b2): three new tools files and 12ap_OPENSCRIPT_B/."; "42 controls,
+    40 PASS, 2 RECORD, 0 UNPROVEN. The "never" scan found no hit."; "E1 held only in part.
+    The script compares the plan and the rules files with HEAD's own blobs, so the work
+    committed since 12ao_close/ prints no difference."; "ollama_reads.txt records only the
+    five lane digests, so the tag list always reads as "changed" against the twenty tags
+    the box serves. The digests themselves matched."; "Another lane's change to primer.md
+    (47ff20f) is classed with this lane's lane-line commit (4a87cd2).".
+  READ (the architect's clone at origin main b1a1f2c): the two commits in a straight chain
+    on 3b150d2; docs/session-reports/tools/sl1_check.py
+    (ad947279b62f158f39c16e5a0f82eeab926ee1aab43f00d056f9c0c8cc048a85, 524 lines): in
+    c_claude_config, "kind = "ledger rows" if files == ["PROJECT_LEDGER.md"] else "lane
+    lines / primer" if "primer.md" in files else "another change"", and a reading only for
+    "another change"; in c_ollama, the digest of each name in ollama_reads.txt compared,
+    then "r.reading("ollama", sorted(want), "ollama_reads.txt", sorted(tags)) if set(tags)
+    != set(want)".
+  READ (the PI's message stamped 2026-12-18 04:58 UTC, and the architect's message it
+    answers): his words in STATUS; the three findings and the fix as put.
+  INFERRED: none that a clause below rests on.
+
+R871(a) — The 12ap-OPENSCRIPT-B final report is accepted as printed: item 0 e301d9b, ledger
+  0eb9f5f; the build b1a1f2c, ledger 684f6b2; I3 held on the committed bytes. CC's
+  departures 1 to 6 are accepted. The two checks that would open the dgx-infra lane's files
+  stay out of the script, and an open keeps reading those values as its form does. This
+  report needed a fix, so it is accepted by this ruling and not by SL2's dated line, whose
+  form waits for the first clean report.
+R871(b) — Two faults are fixed before any validation run (R870(b), J), each with a control
+  that fails on the script at b1a1f2c and passes after the fix: (i) c_claude_config classes
+  a commit that touches primer.md as this lane's only when the commit's diff of primer.md
+  changes a line of this lane's lane lines, found by content from the close directory's
+  lane-line file (R834(b)); any other primer.md change is another lane's, printed as a
+  reading (R663(b)); (ii) c_ollama prints no reading for the set of tags the box serves:
+  the digest of each lane model ollama_reads.txt names is the check, a missing model reads
+  as a difference through its digest, and the count of tags served is a note.
+R871(c) — The report's finding 1 needs no fix. The script pins the plan and the rules files
+  to HEAD's blobs, and HEAD is pinned by the values file; what changed since the last close
+  is the item-0 check's to assert, as R870(b), A, leaves it.
+R871(d) — This ruling states no standing rule and changes none: the id list, the glosses
+  file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by
+  content. Next: the fix (the brief below), which stops for the PI; then P1's read.

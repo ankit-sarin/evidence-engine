@@ -1,0 +1,7 @@
+# R510 for session 12ap: six-cell INT- rows at b44be72 (the 12ap-U42 evidence commit) and at 8282028 (12ap-CLOSE item 0); and R510 at P1's close (R876(c), R869(d))
+b44be72: 218; 8282028: 218; rows in 0 []; rows out 0 []
+no class or package move: True [] (leading digit of the Class cell and first token of the Owning-package cell compared, row by row)
+method: lines starting '| INT-' with six ' | '-separated cells, as 12ao_close/r510_12ao.txt's method line
+P1's close, at 8282028's dated units line: rows in 0 []; rows out 66 by recount_12ap_close.py, 66 by census_rows_12ap_sort.py's census mode; the two out-sets equal: True
+rows out by package and class (1 / 2 / 3): P1 64 (26 / 26 / 12); P7 2 (0 / 0 / 2)
+rows out: A-1, A-10, A-11, A-1N, A-4b, A-7, B-F14, B-F17, B9, C24, C28, C34, C49, C56, E-ROOT, E-TEST, E-UNITMAP, INT-ab12-1, INT-ai12-1, INT-ak12-1, INT-g12-1, INT-g12-4, INT-g12-6, INT-g12-7, INT-g6-1, INT-h12-2, INT-i12-1, INT-i12-10, INT-i12-11, INT-i12-12, INT-i12-2, INT-i12-3, INT-i12-31, INT-i12-38, INT-i12-4, INT-i12-45, INT-i12-5, INT-i12-6, INT-i12-69, INT-i12-7, INT-i12-71, INT-i12-73, INT-i12-8, INT-i12-9, INT-j12-17, INT-j12-18, INT-j12-19, INT-j12-31, INT-j12-32, INT-j12-33, INT-j12-51, INT-l12-1, INT-l12-12, INT-l12-14, INT-l12-18, INT-l12-2, INT-l12-20, INT-l12-25, INT-m12-1, INT-m12-2, INT-m12-4, INT-p12-2, INT-r12-1, INT-s12-1, INT-v12-1, INT-w12-1

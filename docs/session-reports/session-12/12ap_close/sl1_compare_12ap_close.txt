@@ -1,0 +1,73 @@
+# sl1_check.py (86ba16a0…) run once beside the 12ap closeout (R870(b) J, R876(d)), --close-dir 12ao_close, HEAD 8282028; its printed lines (sl1_printed_12ap_close.txt) compared line by line with the closeout's own steps; the record stays in scratch (R870(b) H)
+
+## (1) every line the script printed, classed
+- DIFF repo_state | expected engine tree diff from the close's HEAD f9f455e '' | source 12ao_close/diff_engine_since_*.txt header | found 'engine/core/locator.py …
+    a difference 2a found: U42 changed the engine tree at 300d3b6 (12ap_close/diff_engine_since_84339c2.txt, '4 files changed, 78 insertions(+), 6 deletions(-)'); the close directory's HEAD f9f455e is 7bfb5c8's tree
+- READING claude_config | was - (R663(b): another lane's primer change, this lane's lane lines untouched) | now 47ff20f ['primer.md']
+    a reading of committed work: another lane's primer change before 12ap, accepted at 12ap-OPEN (R866)
+- READING claude_config | was - (R663(b): another lane's primer change, this lane's lane lines untouched) | now 376e116 ['primer.md']
+    a reading of committed work: another lane's primer change in 12ap, accepted as found (R876(a))
+- READING regeneration | was - Selection: the id list: Tier A 96, Tier B 8, 104 of 2123 clauses in the log. (STANDING_RULES.md (the log's clause count moves with …
+    a reading of committed work: the log's clause count moved with Blocks 268 to 274
+- READING regeneration | was Named by: R517, R676(b), R682(b), R688(f), R691(b), R721(f), R728(b), R736(b), R763(b), R768(g), R770(g), R773(b), R781(j), R782(b), …
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R672(d), R678(d), R683(f), R691(d), R692(f), R693(b), R701(f), R702(b), R709(c), R709(f), R710(c), R717(a), R719(e), R726(b…
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: none. (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R874(b).
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R706(e), R716(a), R763(c), R769(a), R838(a), R852(a). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | …
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R748(e), R753(e), R765(h), R778(f), R783(g), R796(g), R803(g), R811(g), R816(g), R825(g), R833(g), R841(g), R870(b), R870(c…
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R755(a), R755(c), R763(b), R773(b), R782(b), R787(b), R789(b). (STANDING_RULES.md (R766(b): a 'Named by' line that only app…
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R765(f), R765(h), R766(d), R767(a), R769(a), R807(a), R826(a), R830(a), R838(a), R838(b), R852(a). (STANDING_RULES.md (R766…
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h). (STANDING_RULES.md (R766(b): a 'Named by' line that only app…
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R872(a). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R872(a), R876(d).
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R872(c). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R872(c), R873(e), R876(c).
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: none. (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R873(a).
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R540, R607, R632(a), R634(c), R635(a), R643(b), R648(e), R651(a), R659(d), R683(d), R692(d), R695(c), R698(g), R700(f), R70…
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- READING regeneration | was Named by: R558, R589, R590, R675(e), R694(c), R694(h). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named…
+    a reading of committed work: a 'Named by' line that only appends ids of R870 to R876 (R766(b)'s kind), from Blocks 268 to 274; STANDING_RULES.md is regenerated only when a ruling adds an id (R872(c) last)
+- DIFF diffs | expected git diff --stat 12f9437 HEAD (paths, counts, summary; graph bars aside) ['engine/cloud/base.py | 7', 'scripts/run_cloud_extraction.py | 46…
+    a difference 2a found: the same four files of U42 added to 12ao_close's diff from 12f9437 (12ap_close's files are written from 84339c2, the session's own base)
+- DIFF diffs | expected git diff --stat 977c499 HEAD (paths, counts, summary; graph bars aside) ['analysis/eval/elicit01/runner.py | 6', 'analysis/eval/run_captur…
+    a difference 2a found: U42's four files (12ap_close/diff_since_977c499.txt)
+- DIFF diffs | expected git diff --stat f4a5586 HEAD (paths, counts, summary; graph bars aside) ['analysis/eval/elicit01/runner.py | 6', 'analysis/eval/run_captur…
+    a difference 2a found: U42's four files (12ap_close/diff_since_f4a5586.txt)
+- DIFF nightly | expected 2026-12-18 collection line True | source 12ao_close/expected_nightly_20261217.md | found False
+    explained, D8: the 2026-12-18 nightly ran on 300d3b6's tree, so 12ao_close/expected_nightly_20261217.md (7bfb5c8's tree), the only one in --close-dir, does not govern it; 2b read it against U42's gate and it matched (12ap_close/nightly_20261218.txt)
+- DIFF nightly | expected 2026-12-18 summary line True | source 12ao_close/expected_nightly_20261217.md | found False
+    explained, D8: as the collection line; 3,828 passed against U42's gate
+- DIFF nightly | expected 2026-12-18 ids against collected_ids_12ao_close.txt: only-nightly / only-ref [0, 0] | source R655(b) | found [6, 0]
+    explained, D8: the six are U42's new ids (12ap_close/ids_vs_12ao_close.txt, only-12ap 6); against U42's ids the nightly is 0 / 0 (2b)
+- DIFF nightly | expected 2026-12-18 engine tree of the HEAD it ran on (8282028, reflog) equal to the close's True | source R749(b) | found False
+    explained, D8: the nightly ran on 8282028, whose engine tree is 300d3b6's (2b), the tree U42 landed
+- READING temp_root | was ['pytest-220', 'pytest-221', 'pytest-222', 'pytest-current'] (12ao_close/temp_root_close.txt (R647(c); a reading, never matched)) | now …
+    a reading (R647(c)): the pytest temp root rotated by the nightlies and gates since 12ao's close
+- SUMMARY checks run 25; differences 8; excused 0; readings changed 17; exit 1
+    the summary line
+
+## (2) every difference step 0 and 2a found, and whether the script printed it
+- step 0: HEAD, parent, clean, level, one worktree, the plan, the rules files, claude-config, fingerprint
+    closeout: no difference found; script: none printed (repo_state, plan, rules_files, claude_config, fingerprint MATCH in the record)
+- 2a: the engine tree changed since the close (diff_engine_since_84339c2.txt: 4 files changed, 78 insertions(+), 6 deletions(-))
+    closeout: a difference; script: printed: DIFF repo_state (engine tree) and DIFF diffs (three files)
+- 2a: the reference ids +6 (ids_vs_12ao_close.txt: only-12ap 6, only-12ao 0)
+    closeout: a difference; script: printed, through the nightly's ids [6, 0]
+- 2a: the tools changed since 84339c2 (diff_tools_since_84339c2.txt: 3 files changed, 825 insertions(+))
+    closeout: a difference; script: not printed: the script hashes the tools into its record only; 12ao_close/ holds no tools reference to compare with (a finding)
+- 2a: the held list gains the three files R866(f) holds out (held_files_close.txt: # count: 13 of 13 found where the rulings name them; the 10 of 12ao_close/held_files_close…)
+    closeout: a change of the list by ruling; script: not printed: the script reads the held list of --close-dir, 12ao_close's ten; the three enter the list only at this closeout (a finding)
+- 2a: the four band values, fingerprint, dbchecks, pins, codebook and spec, retention, Ollama digests
+    closeout: no difference found; script: none printed (MATCH in the record)
+- 2b: the 2026-12-18 health job (light check, no load) and nightly (matched against U42's gate)
+    closeout: no difference against the governing references; script: the health read matched; the nightly printed four differences, each the 7bfb5c8 file governing a 300d3b6 tree (explained, D8)
+
+lines printed 26; unexplained 0; differences the closeout found that the script did not print: 2 (the tools diff; the three R866(f) held files), both findings, neither a stop (D9)

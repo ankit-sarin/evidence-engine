@@ -1,0 +1,6 @@
+# git diff --stat 84339c2 HEAD -- engine tests scripts analysis review_specs, at 2026-12-18T16:53:08Z, HEAD 82820289960eba65568288e6e83d29f46c0a746e
+ engine/core/locator.py              | 16 +++++++++++++---
+ tests/test_audit_events.py          |  4 ++--
+ tests/test_locator.py               |  2 +-
+ tests/test_u42_locator_raw_exact.py | 62 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 78 insertions(+), 6 deletions(-)

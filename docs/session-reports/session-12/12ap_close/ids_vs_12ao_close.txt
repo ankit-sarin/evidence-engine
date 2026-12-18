@@ -1,0 +1,9 @@
+# collected_ids_12ap_close.txt (the U42 gate's, 3829) against 12ao_close/collected_ids_12ao_close.txt (3823); a set comparison, a match on the shared ids (D5, R876(a))
+only-12ap: 6; only-12ao: 0; shared 3823; net +6
+only-12ap by file: tests/test_u42_locator_raw_exact.py 6
+  only-12ap tests/test_u42_locator_raw_exact.py::test_a_snippet_cut_inside_a_glued_token_verbatim_in_the_text_is_exact
+  only-12ap tests/test_u42_locator_raw_exact.py::test_a_snippet_not_verbatim_is_found_by_the_normalised_and_fuzzy_paths_as_before
+  only-12ap tests/test_u42_locator_raw_exact.py::test_a_snippet_that_normalises_to_nothing_is_still_no_snippet
+  only-12ap tests/test_u42_locator_raw_exact.py::test_a_snippet_the_normalised_path_reports_exact_stays_exact
+  only-12ap tests/test_u42_locator_raw_exact.py::test_leading_and_trailing_whitespace_is_stripped_before_the_verbatim_check
+  only-12ap tests/test_u42_locator_raw_exact.py::test_locator_version_is_locator_1_2

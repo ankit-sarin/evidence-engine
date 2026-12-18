@@ -1,0 +1,5 @@
+# git diff --stat 84339c2 HEAD -- docs/session-reports/tools, at 2026-12-18T16:53:08Z, HEAD 82820289960eba65568288e6e83d29f46c0a746e
+ docs/session-reports/tools/sl1_check.py             | 530 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/session-reports/tools/sl1_check_controls.py    | 285 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/session-reports/tools/sl1_values_template.json |  10 +++
+ 3 files changed, 825 insertions(+)

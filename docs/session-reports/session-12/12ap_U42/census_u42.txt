@@ -1,0 +1,27 @@
+# 2a/2c census at 142c3a0, 2026-12-18T06:06:22Z: /usr/bin/grep over tests/, engine/, scripts/, analysis/ and the pin script
+## 'locator-1' anywhere
+tests/test_locator.py:78:    assert p["locator_version"] == L.LOCATOR_VERSION == "locator-1.1"   # U14, R675(f)
+tests/test_locator.py:258:# locator-1: every one is under 200 characters, so nothing about it may move.
+tests/test_audit_events.py:519:    LOCATOR_VERSION, which U14 made "locator-1.1"."""
+tests/test_audit_events.py:530:        ("locator@locator-1.1", "locator-1.1", "locator-1.1")
+engine/core/locator.py:34:"locator-1.1" is U14 (R675(f)); "locator-2" is the name R572 and R575 reserve.
+engine/core/locator.py:47:LOCATOR_VERSION = "locator-1.1"
+## LOCATOR_VERSION
+tests/test_locator.py:78:    assert p["locator_version"] == L.LOCATOR_VERSION == "locator-1.1"   # U14, R675(f)
+tests/test_audit_events.py:519:    LOCATOR_VERSION, which U14 made "locator-1.1"."""
+engine/agents/audit_events.py:63:from engine.core.locator import FUZZY_THRESHOLD, LOCATOR_VERSION, locate, locate_payload
+engine/agents/audit_events.py:71:LOCATOR_ACTOR = f"locator@{LOCATOR_VERSION}"
+engine/agents/audit_events.py:189:                             "locator_version": LOCATOR_VERSION})
+engine/agents/audit_events.py:266:                         "locator_version": LOCATOR_VERSION,
+engine/core/locator.py:31:`LOCATOR_VERSION` names this algorithm. Changing the normalisation, the window
+engine/core/locator.py:47:LOCATOR_VERSION = "locator-1.1"
+engine/core/locator.py:127:            "threshold": threshold, "locator_version": LOCATOR_VERSION,
+## files that import or call locate / normalize from engine.core.locator
+engine/agents/audit_events.py
+engine/agents/auditor.py
+tests/test_locator.py
+tests/test_u38_snippet_precheck.py
+tests/test_units_as_source_slices.py
+## locator in the pin script
+(none)
+## behaviour pins: the observer over the 33 test files that reach the auditor, the audit events or the locator, on the parent: 0 calls a raw-exact check would change (612 passed, 1 xfailed in 166.26s (0:02:46)); its negative control (2a_i3b.txt) wrote 1

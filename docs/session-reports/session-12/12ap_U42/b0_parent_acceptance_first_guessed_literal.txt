@@ -1,0 +1,92 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /home/ankitsarin/projects/evidence-engine/.venv/bin/python
+rootdir: /home/ankitsarin/projects/evidence-engine
+configfile: pyproject.toml
+plugins: Faker-40.4.0, anyio-4.12.1
+collecting ... collected 6 items
+
+tests/test_u42_locator_raw_exact.py::test_a_snippet_cut_inside_a_glued_token_verbatim_in_the_text_is_exact FAILED [ 16%]
+tests/test_u42_locator_raw_exact.py::test_leading_and_trailing_whitespace_is_stripped_before_the_verbatim_check FAILED [ 33%]
+tests/test_u42_locator_raw_exact.py::test_a_snippet_the_normalised_path_reports_exact_stays_exact PASSED [ 50%]
+tests/test_u42_locator_raw_exact.py::test_a_snippet_not_verbatim_is_found_by_the_normalised_and_fuzzy_paths_as_before FAILED [ 66%]
+tests/test_u42_locator_raw_exact.py::test_a_snippet_that_normalises_to_nothing_is_still_no_snippet PASSED [ 83%]
+tests/test_u42_locator_raw_exact.py::test_locator_version_is_locator_1_2 FAILED [100%]
+
+=================================== FAILURES ===================================
+____ test_a_snippet_cut_inside_a_glued_token_verbatim_in_the_text_is_exact _____
+
+    def test_a_snippet_cut_inside_a_glued_token_verbatim_in_the_text_is_exact():
+        """Case 1 (R873(d)): the row's own example, verbatim in the text, is EXACT with score 1.0."""
+        r = L.locate(TEXT, "tanner.a.")
+>       assert (r.located, r.kind, r.score, r.snippet_supplied, r.bridged) == (True, L.EXACT, 1.0, True, False)
+E       AssertionError: assert (True, 'fuzzy..., True, False) == (True, 'exact..., True, False)
+E         
+E         At index 1 diff: 'fuzzy' != 'exact'
+E         
+E         Full diff:
+E           (
+E               True,
+E         -     'exact',...
+E         
+E         ...Full output truncated (6 lines hidden), use '-vv' to show
+
+tests/test_u42_locator_raw_exact.py:21: AssertionError
+__ test_leading_and_trailing_whitespace_is_stripped_before_the_verbatim_check __
+
+    def test_leading_and_trailing_whitespace_is_stripped_before_the_verbatim_check():
+        """Case 2 (R873(d)): "stripped of leading and trailing whitespace": the same snippet with spaces and a
+        newline around it is EXACT."""
+        r = L.locate(TEXT, "  tanner.a.\n")
+>       assert (r.located, r.kind, r.score) == (True, L.EXACT, 1.0)
+E       AssertionError: assert (True, 'fuzzy...1764705882353) == (True, 'exact', 1.0)
+E         
+E         At index 1 diff: 'fuzzy' != 'exact'
+E         
+E         Full diff:
+E           (
+E               True,
+E         -     'exact',...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests/test_u42_locator_raw_exact.py:28: AssertionError
+_ test_a_snippet_not_verbatim_is_found_by_the_normalised_and_fuzzy_paths_as_before _
+
+    def test_a_snippet_not_verbatim_is_found_by_the_normalised_and_fuzzy_paths_as_before():
+        """Case 4, pin: a snippet that is not in the text verbatim goes through the normalised and fuzzy paths
+        unchanged: an edited quote stays FUZZY with the score it had at locator-1.1, and an unrelated one is
+        not located."""
+        r = L.locate(TEXT, "addressed to tanner.a.watts at the Department")
+        assert "addressed to tanner.a.watts at the Department" not in TEXT
+>       assert (r.located, r.kind, round(r.score, 4)) == (True, L.FUZZY, 0.9302)
+E       AssertionError: assert (False, 'none', 0.7609) == (True, 'fuzzy', 0.9302)
+E         
+E         At index 0 diff: False != True
+E         
+E         Full diff:
+E           (
+E         -     True,
+E         -     'fuzzy',...
+E         
+E         ...Full output truncated (5 lines hidden), use '-vv' to show
+
+tests/test_u42_locator_raw_exact.py:46: AssertionError
+_____________________ test_locator_version_is_locator_1_2 ______________________
+
+    def test_locator_version_is_locator_1_2():
+        """Case 6 (R873(d)): the version names the changed algorithm, and the payload carries it."""
+>       assert L.LOCATOR_VERSION == "locator-1.2"
+E       AssertionError: assert 'locator-1.1' == 'locator-1.2'
+E         
+E         - locator-1.2
+E         ?           ^
+E         + locator-1.1
+E         ?           ^
+
+tests/test_u42_locator_raw_exact.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_u42_locator_raw_exact.py::test_a_snippet_cut_inside_a_glued_token_verbatim_in_the_text_is_exact
+FAILED tests/test_u42_locator_raw_exact.py::test_leading_and_trailing_whitespace_is_stripped_before_the_verbatim_check
+FAILED tests/test_u42_locator_raw_exact.py::test_a_snippet_not_verbatim_is_found_by_the_normalised_and_fuzzy_paths_as_before
+FAILED tests/test_u42_locator_raw_exact.py::test_locator_version_is_locator_1_2
+========================= 4 failed, 2 passed in 0.14s ==========================

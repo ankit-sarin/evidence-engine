@@ -1,0 +1,7 @@
+# 2a I3, second run (the first file's text also held 'Tanner A.' unglued, so it matched for another reason), at 142c3a0, 2026-12-18T06:09:58Z
+locate(text, 'tanner.a.') -> kind fuzzy, score 0.9412, located True, bridged False; verbatim in text: True; normalised in normalised: False
+locate(text, 'tanner.a.watts@example.org') -> kind exact, score 1.0, located True, bridged False; verbatim in text: True; normalised in normalised: True
+locate(text, 'Department of Surgery') -> kind exact, score 1.0, located True, bridged False; verbatim in text: True; normalised in normalised: True
+locate(text, 'department  of surgery') -> kind exact, score 1.0, located True, bridged False; verbatim in text: False; normalised in normalised: True
+observer negative control: lines written by the planted calls: 1
+{"test": "control", "kind": "fuzzy", "score": 0.9411764705882353, "located": true, "snippet": "tanner.a."}

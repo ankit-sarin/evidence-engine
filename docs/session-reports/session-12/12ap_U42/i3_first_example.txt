@@ -1,0 +1,15 @@
+# 2a I3, at 142c3a0 (the parent of the edit), 2026-12-18T06:09:48Z
+(i)/(ii) locate(text, 'tanner.a.') -> kind exact, score 1.0, located True, bridged False; verbatim in text: True; normalised in normalised: True
+(i)/(ii) locate(text, 'tanner.a.watts@example.org') -> kind exact, score 1.0, located True, bridged False; verbatim in text: True; normalised in normalised: True
+(i)/(ii) locate(text, 'Department of Surgery') -> kind exact, score 1.0, located True, bridged False; verbatim in text: True; normalised in normalised: True
+(i)/(ii) locate(text, 'department  of surgery') -> kind exact, score 1.0, located True, bridged False; verbatim in text: False; normalised in normalised: True
+/bin/bash: line 24: /home/ankitsarin/scratch/12ap-u42/2a_i3_observer_control.jsonl: No such file or directory
+observer control: lines written by the planted calls:  (each a verbatim snippet the locator did not call EXACT)
+cat: /home/ankitsarin/scratch/12ap-u42/2a_i3_observer_control.jsonl: No such file or directory
+(i) the row's own example, quoted: A snippet that ends or starts inside such a token (`tanner.a.` cut from `tanner.
+(ii) the normalised path's EXACT return, locator.py:92-94:
+    if norm_snippet in norm_text:
+        # An exact match contains the snippet's ellipsis, if it has one.
+        return LocateResult(True, EXACT, 1.0, True, False)
+(iii) the pin script names no locator: 0 lines; R590: R590 — Rows 11 and 12 are fixed in P1 as a LOCATOR_VERSION bump of the existing locator, audit-side and outside the pin (R539).
+(iii) plan:3849: R590: the `LOCATOR_VERSION` bump, audit-side, outside the pin

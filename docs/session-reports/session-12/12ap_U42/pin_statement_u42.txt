@@ -1,0 +1,14 @@
+# 12ap-U42 2f, the pin (R608, R539), at the engine commit 300d3b65389cb2666f1e79bef74252ee060ac809, 2026-12-18T06:36:01Z
+R539's list, quoted from the plan: a change to what the elicited run sends (unit construction, prompts, format schemas, stage set) lands before the freeze smoke records the binding pin
+R590, quoted: R590 — Rows 11 and 12 are fixed in P1 as a LOCATOR_VERSION bump of the existing locator, audit-side and outside the pin (R539).
+## every file under engine/, scripts/ and analysis/ that imports the locator (/usr/bin/grep):
+engine/agents/auditor.py
+engine/agents/audit_events.py
+## the word "locator" in the elicitation, prompt, schema and stage modules: comments only, none an import —
+engine/elicitation/classes.py:52: left is `auditor.audit_span`'s, rewritten with the locator in slice 2.
+engine/agents/extractor.py:383:    snippet alone is the defect. No locating here; the audit stage's locator
+engine/agents/extractor.py:513:            # audit stage's locator judges it; it is never replaced with "".
+## the changed file:  1 file changed, 13 insertions(+), 3 deletions(-)
+## pins: 12l_U04/pin_tuples.py with both arguments, at the engine commit's tree, against 12ao_close/pin_tuples_close.json:
+byte-identical
+Statement: U42 changes engine/core/locator.py only; the locator is imported by engine/agents/audit_events.py and engine/agents/auditor.py, the audit stage, and by no module that builds units, prompts, format schemas or the stage set; no element of R539's list changes, and the pin tuples are byte-identical (R608: no pin effect).

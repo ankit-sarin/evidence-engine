@@ -1,0 +1,63 @@
+RULING [evidence-engine 12ap-R876] — 12ap-U42 accepted and its gate entered in the series;
+  INT-l12-12 CLOSED on U42; P1 closed, its fix units 41 of 41; R510 at P1's close; session
+  12ap closed by the brief below, SL1's script run beside it (R870(b), J); no standing rule
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  words "stop here and write the closeout brief" and the 12ap-U42 final report (item 0
+  142c3a08138e50b1bef824fd6b160a0a815250b7; engine
+  300d3b65389cb2666f1e79bef74252ee060ac809; evidence
+  b44be7224805739e891c54f0dc62671ddefc1396). Transcribe at item 0 of the 12ap-CLOSE brief
+  below, by transcribe_ruling.py, after R874 and R875.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-U42 final report, quoted; wrapped lines joined): "U42 has landed and
+    its gate is green."; "Unit gate-12ap_u42, launched by launch_gate.sh at 06:35:47 UTC,
+    with Linger=yes. The hold wasn't needed: the only other lane's process was a uvicorn
+    service."; "Counts: collected 3846 / 17 deselected / 3829 selected, giving 3,828
+    passed, 1 xfailed, exit 0."; "Ids: only-gate 6, U42's own; only-ref 0. So 0 / 0 after
+    accounting."; "Wall time: 1,130.74 s, inside 1000–1221 s (E2)."; "The pin. No element
+    of R539's list changes."; "Another lane committed to claude-config meanwhile: 376e116,
+    adding 15 lines to primer.md for the citation-audit project. This lane's lane lines are
+    intact (one run at line 43), so it's accepted as found under R663(b).".
+  READ (the architect's clone at origin main b44be72): the three commits in a straight
+    chain on b4b3c17; git diff --stat 142c3a0 300d3b6, "4 files changed, 78 insertions(+),
+    6 deletions(-)", engine/core/locator.py, tests/test_audit_events.py,
+    tests/test_locator.py and tests/test_u42_locator_raw_exact.py; the plan's last line
+    "The decision log in this file ends at R873."; the last dated units line, plan:954,
+    "P1's fix units 40, done 40".
+  READ (the PI's message stamped 2026-12-18 06:58 UTC, and the architect's message it
+    answers): his words in STATUS.
+  INFERRED: none that a clause below rests on.
+
+R876(a) — The 12ap-U42 final report is accepted as printed, by this ruling and not by a
+  dated line, because R864(a) has the ruling that accepts a gate's report state how the
+  gate enters the series: item 0 142c3a0, ledger 804b3ab; the engine commit 300d3b6, ledger
+  d6cd327; the evidence commit b44be72, ledger 5d4096e. U42 is landed at 300d3b6. The gate,
+  1130.74 s, enters the series as a standard gate with nothing beside it but the one
+  service its snapshots name, as R861(b) and R863(c) entered theirs. claude-config's
+  376e116 is another lane's and accepted as found (R663(b)). CC's findings and departures
+  are accepted as reported.
+R876(b) — INT-l12-12 (Class 3, P1) closes at the item 0 below, CLOSED on U42 (300d3b6), by
+  R514, its acceptance test tests/test_u42_locator_raw_exact.py, red on the parent and
+  green in the gate.
+R876(c) — P1 closes at the same item 0. Its fix units are 41 and 41 are landed: U01 to U12
+  and U14 to U42 (R853(c)'s count, U13 the rehearsal). Its 64 rows are CLOSED. From the
+  dated line that records the close, a CLOSED pre-tag row is no longer counted on the list
+  (R753(d)(ii)), and R510 for this package close (R869(d)) records the rows out, every row
+  CLOSED at that line, and the rows in, none. The figures are the new recount's, not this
+  ruling's.
+R876(d) — Session 12ap closes by the brief below, in the 12ao closeout's form (R869(c)):
+  the band computed under R864(a); a new expected-nightly file from U42's gate, the engine
+  tree being 300d3b6's; and SL1's script (sl1_check.py, 86ba16a0…) run beside the
+  closeout's own checks and compared line by line, the first of J's two validation runs.
+  The script is not adopted.
+R876(e) — The session's count by its rulings: two stops (R874, R875); no pause; three
+  architect's errors (R866(f) finding 3; R868(a); R874(a)); two departures of CC's (R866(f)
+  finding 2; R867(b)); one fault in CC's own check (R875(a)).
+R876(f) — Carried: INT-g12-1's decision, the PI's; the five pin rows and the one rehearsal
+  decision after them (R873(e)); R873(c)'s remainders; the wording batch, the first fast
+  package; J's second validation run at the next open, then the ruling that adopts the
+  script and amends R747(b); the architect's proposal on faults in a check's own mechanics;
+  and R866(h)'s items.
+R876(g) — This ruling states no standing rule and changes none: the id list, the glosses
+  file and STANDING_RULES.md are untouched at the item 0 that transcribes it. Next: the
+  closeout below, then the wrap ruling.

@@ -1,0 +1,25 @@
+RULING [evidence-engine 12ap-R875] — the 12ap-U42 stop at 2d is correct; the fault is in
+  CC's own check; its line filter corrected; resume at 2d's commit
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  words "yes too many mistakes and stops today" and CC's stop report at 12ap-U42 step 2d
+  (06:14 UTC). Not on disk: written by CC to ~/scratch/12ap-u42/r875.txt now, and
+  transcribed at the next item 0 after U42's report, after R874, in the form R737(c) names.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (CC's stop report, quoted; wrapped lines joined): "Its filter is l[:1] in
+    "+-"."; "So the list gained a trailing ''. Otherwise it is exactly the seven expected
+    lines"; "Item 0 is 142c3a0 (ledger 804b3ab), resumed on R874."; "HEAD is 142c3a0,
+    level. Four paths are staged".
+  INFERRED: none that a clause below rests on.
+
+R875(a) — The stop is correct (R705(d)). The fault is in CC's check
+  ~/scratch/12ap-u42/helpers/check_engine_u42.py: its filter kept the empty last line of
+  git's output.
+R875(b) — In that check exactly one expression changes, the filter `l[:1] in "+-"` to `l
+  and l[:1] in "+-"`, and nothing else; its diff against the stopped version is printed
+  whole; the dry run is repeated on the staged state as it stands; if it passes, the engine
+  commit runs on it and the brief resumes from there (the hold, the gate, the evidence, the
+  pushes), under its TIMING. Any other failure is a stop.
+R875(c) — CC's two corrections before its runs of record (the first I3 example, and case
+  4's score literal replaced by the parent's measured value) are accepted as reported. This
+  ruling states no standing rule and changes none.

@@ -718,7 +718,7 @@ Not rows, recorded here as ruled (R612(p): "Every other side finding takes the d
 
 | # | On disk (the unit report, quoted) | Class | Owning package | Governing ruling | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| INT-l12-12 | locator-1 can report a raw-exact snippet as `fuzzy`. `locator.normalize` replaces a period glued between two word characters with a space. A snippet that ends or starts inside such a token (`tanner.a.` cut from `tanner.a.watts@…`, where pysbd ended a sentence) normalises differently from the same characters inside the paper. 20 of 11,129 sampled pairs; all still located. | 3 | P1, closing with unit U14 | R613(a) | `12l_U01.md` "R509 findings", F1 (`engine/core/locator.py::normalize`; `12l_U01/corpus_check.json`, `locator_1_on_a_sample`). R613(a): "F1 (the locator reports some raw-exact snippets as fuzzy): new row, Class 3, P1, closing with U14." |
+| INT-l12-12 | locator-1 can report a raw-exact snippet as `fuzzy`. `locator.normalize` replaces a period glued between two word characters with a space. A snippet that ends or starts inside such a token (`tanner.a.` cut from `tanner.a.watts@…`, where pysbd ended a sentence) normalises differently from the same characters inside the paper. 20 of 11,129 sampled pairs; all still located. | 3 | P1, closing with unit U14 | R613(a) | `12l_U01.md` "R509 findings", F1 (`engine/core/locator.py::normalize`; `12l_U01/corpus_check.json`, `locator_1_on_a_sample`). R613(a): "F1 (the locator reports some raw-exact snippets as fuzzy): new row, Class 3, P1, closing with U14." *Note 2026-12-18 (12ap-CLOSE item 0, R876(b)):* **CLOSED** on U42 (`300d3b65389cb2666f1e79bef74252ee060ac809`), by R514: its acceptance test `tests/test_u42_locator_raw_exact.py`, red on the parent and green in the gate (`12ap_U42/`). Class and package unchanged. P1 closes at this item 0 (R876(c)). |
 | INT-l12-13 | pysbd ends a sentence at a line break. A hard-wrapped sentence is two units (unchanged behaviour, seen while writing the tests). Whether the parsed texts carry hard wraps inside sentences was not measured. | 3 | P7 | R613(c) | `12l_U01.md` "R509 findings", F3 (`analysis/provenance/segment.py`, pysbd 0.3.4). R613(c): "F3 (pysbd ends a sentence at a hard line break): new row, Class 3, P7." |
 
 **The pre-tag list, recounted 2026-10-11 (12l item 0, R613), by script from the plan** (`docs/session-reports/session-12/12l_R613/recount_12l_r613.py` → `recount_12l_r613.json`: the 12l-R612 count above as the baseline, reproduced by `recount_12l.py` on this file, and the two rows above). Baseline: 249 rows — Class 1 / 2 / 3 = 95 / 46 / 108, and 0 without a class. Deltas: 2 rows enter, both Class 3 (INT-l12-12 in P1, INT-l12-13 in P7); R613 moves no class. **Now 251 rows: Class 1 / 2 / 3 = 95 / 46 / 110, and 0 without a class.** **R510 (2026-10-11, 12l item 0, R613): rows in 2 (2 opened, 0 existing rows entering — Class 1 / 2 / 3 = 0 / 0 / 2), rows out 0.** The brief's expected total (the architect's arithmetic, I5) was 251 rows, 95 / 46 / 110, with P1 at 50 rows (26 / 16 / 8) and 35 units; the script gives the same. Counts by package and class (first-named package, as before): P1 26 / 16 / 8 (50); P2 12 / 7 / 1 (20); P3 10 / 2 / 2 (14); P4 24 / 10 / 0 (34); P5 15 / 8 / 0 (23); P6 8 / 2 / 0 (10); P7 0 / 1 / 99 (100). P1's fix units stay 35: INT-l12-12 closes with U14.
@@ -952,6 +952,8 @@ Not rows, recorded here as ruled (R612(p): "Every other side finding takes the d
 *Dated 2026-12-15 (12an-CLOSE item 0, R859(b)):* U35 landed at `43c0fa3`; INT-j12-33 (Class 2, P1) CLOSED on it and counted until P1 closes. P1's fix units 40, done 39 (by R853(c)'s count, every unit number but U13: the thirty-nine landed are U01–U12, U14–U35 and U37–U41; U36 is not landed). Rows 291 (95 / 59 / 137, 0 unclassed), measured on this plan by `recount_12ae_close.py`'s count, the method the 12am-CLOSE line names (run in a scratch clone, R673(b); it reads every section-L row after its table head, and exits 1 because its own expectation no longer holds); rows in 0, rows out 0.
 
 *Dated 2026-12-17 (12ao-CLOSE item 0, R863(b)):* U36 landed at `7bfb5c8`; INT-i12-10 (Class 1, conditional, P1) CLOSED on it and counted until P1 closes. P1's fix units 40, done 40 (by R853(c)'s count, every unit number but U13: all forty are landed, U01–U12 and U14–U41). Rows 292 (95 / 59 / 138, 0 unclassed), measured on this plan by `recount_12ae_close.py`'s count, the method the 12an-CLOSE line used (run in a scratch clone, R673(b); it reads every section-L row after its table head, and exits 1 because its own expectation no longer holds); rows in 1, rows out 0.
+
+*Dated 2026-12-18 (12ap-CLOSE item 0, R876(b), R876(c)):* U42 landed at `300d3b6`; INT-l12-12 (Class 3, P1) CLOSED on it. P1's fix units 41, done 41 (by R853(c)'s count, every unit number but U13: U01–U12 and U14–U42). P1 closed (R876(c)): its 64 rows CLOSED; from this line a CLOSED pre-tag row is no longer counted (R753(d)(ii)); R510 for P1's close is 12ap_close/r510_12ap.txt.
 
 **L (12w additions, R707).** *Opened 2026-10-25 (12w-CLOSE item 0) under R509, R707(e) and R708(b).* One row from INT-v12-1's Phase A read-out (`12w_V1A_q4_stopped.md`, `8659035`): `INT-w12-1` for its §Q3 census finding that a change made at a stage's call site after its shared builder returns is invisible to that stage's prompt hash, placed in its own table so that the 12v recount's bounds are unchanged. The text cell is R708's sentence (a), quoted unchanged (its line wrap joined); class and package are R707(e)'s; the evidence cell is R708(b)'s and R708(c)'s. Its fix is B's equality test extended to every hashed stage on the local run path, in U39 (R707(e)).
 
@@ -27592,3 +27594,159 @@ R873(f) — This ruling states no standing rule and changes none: the id list, t
 | 2026-12-18 | R873(a) — The 12ap-P1READ final report is accepted as printed: item 0 0192e88 (SL2's first dated line; Block 270; "A R872(a)" and the rules file regenerated, 104 clauses; the brief file), ledger 02cd56d; the read-out b4b3c17, seventeen files, none held out, ledger c303b77. CC's departures 1 to 4 are accepted; none changes a verdict. R873(b) — P1's close, in the PI's words "as recommended". As put, each item and table line on one line: ----- BEGIN decisions 1 to 5 as put ----- 1. **Mark the 25 closable rows CLOSED,** each with a note naming its test, at the next item 0. *Confidence: high.* Two readers, a program check of every quote and test, and a gate of record stand behind each. 2. **Close A-7** with a note that its remaining half is C56 in P7. *Confidence: high.* The same problem is already on the list. 3. **The six owed rows.** - **A.** P1 stays open until each is done. Some wait on P6's migration 023, the first live run, or the Anthropic comparison arm, so P1 would stay open for months. - **B.** P1 closes now. Each row's remaining item moves, with a note, to where it is already owed: \| Row \| Still owed \| Goes to \| \| --- \| --- \| --- \| \| B-F17 \| the pyproject read \| P7 \| \| INT-i12-5 \| attempt 1's path \| after the rehearsal \| \| INT-i12-69 \| its recorded form \| P6 with migration 023 \| \| INT-m12-2 \| its check \| the first live-tier run \| \| INT-w12-1 \| its arm \| the cloud work after the tag \| \| INT-g12-1 \| a decision of yours \| listed below \| I recommend B. *Confidence: moderately high.* Nothing owed is lost, and P1 stops blocking the counts. 4. **INT-l12-12.** One slow-lane unit: the locator is on Run 7's path. It gets a failing test, the fix and a gate. P1 closes when it lands. *Confidence: high.* 5. **The pin rows.** - Close INT-h12-2 by note: both readers agree its mechanism is refuted. - The other five stay slow. They must land before the freeze smoke (R539). - Whether the comparison rehearsal runs again is decided once, after the last of them lands, not row by row. *Confidence: moderate.* It turns five rehearsal decisions into one. ----- END decisions 1 to 5 as put ----- R873(c) — The marks, at the item 0 of the brief below, each a note in the closing form of record (the note on INT-i12-10, f9f455e), appended to the row's last cell, nothing else in the row changed: the 25 CLOSABLE rows of (READ) CLOSED by R514 on the unit that landed them, with the collected tests both reads name; A-7 CLOSED by R514 on its unit, its swallow at scripts/run_pipeline.py:181 C56's in P7; B-F17, INT-g12-1, INT-i12-5, INT-i12-69, INT-m12-2 and INT-w12-1 CLOSED by R514 ("capability beyond that test stays in its owning state"), each note naming its remainder and where it goes as decision 3's table does; INT-h12-2 CLOSED, its mechanism refuted at HEAD by both reads, U13 having run and closed. Thirty-three rows in all, each counted until P1 closes (R753(d)(ii)). The remainders are carried items from here: the pyproject read in P7; attempt 1's path after the rehearsal; INT-i12-69's recorded form with P6's Phase A and migration 023; INT-m12-2's check at the first live-tier run; INT-w12-1's arm with the cloud work after the tag; INT-g12-1's decision, the PI's. R873(d) — U42, a slow-lane unit under SL3, for INT-l12-12 (Class 3, P1), under the brief below: a failing test first, on the parent; then the fix: locate() reports EXACT, score 1.0, when the snippet as supplied, stripped of leading and trailing whitespace, occurs verbatim in the parsed text, before any normalised comparison; nothing else in normalize() or the fuzzy path changes; LOCATOR_VERSION becomes "locator-1.2", as locator.py:31 asks of a change to how a snippet is located and as R675(f) set "locator-1.1"; audit-side and outside the pin, as R590 records for U14's bump. This design is the architect's; the unit's read confirms it against the code before the edit and stops on a contradiction. Then the gate, and the evidence. R873(e) — P1 closes when U42 has landed: at the next item 0 after U42's report, INT-l12-12 is marked CLOSED on U42 and P1's close is recorded, with R510's counts by the recount chain (R869(d)); its form is that ruling's. The five pin rows of P7 that hold (INT-i12-41, INT-i12-42, INT-l12-4, INT-l12-13, INT-l12-17) are slow and land before the freeze smoke (R539); whether the comparison rehearsal runs again is decided once, after the last of them lands. R873(f) — This ruling states no standing rule and changes none: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next: the brief below, which stops for the PI after U42's evidence. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's words "as recommended" and the 12ap-P1READ final report (item 0 0192e88; read-out b4b3c17) |
 
 The decision log in this file ends at R873.
+
+**Block 272.** *Transcribed 2026-12-18 (item 0 of the 12ap-CLOSE brief), in its own commit with Blocks 273 and 274, the INT-l12-12 closing note, the dated units line recording P1's close and the brief file it orders, in the R597(e) form:* ruling R874, made by PI on architect recommendation on 2026-12-18 UTC, during session 12ap, on the PI's word "yes" and CC's stop report at 12ap-U42 step 1d (item 0 not yet committed; no engine edit). The 12ap-U42-RESUME resume that carried the ruling in substance, and the 12ap-CLOSE brief whose paste carried its text, are not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ap-R874] — the 12ap-U42 stop at 1d is correct; the error is the
+  architect's; the item-0 check's two carried assertions replaced; CC's note departures
+  accepted; resume at 1d
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  word "yes" and CC's stop report at 12ap-U42 step 1d (05:38 UTC). Not on disk: written by
+  CC to ~/scratch/12ap-u42/r874.txt now, and transcribed at the next item 0 after U42's
+  report, by transcribe_ruling.py, in the block after R873's, in the form R737(c) names for
+  a ruling first reaching disk through a later brief.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (CC's stop report, quoted; wrapped lines joined): "plan numstat '−' is 0". It
+    reads −33 here."; "It reads 27,485 + 142 ≠ 27,594."; "The staged plan is exactly HEAD's
+    with the 33 notes and Block 271, nothing else."; "By the sort's rule, rows carrying the
+    closing mark go 71 → 104, exactly the 33 noted rows."; "HEAD is b4b3c17, with five
+    paths staged and uncommitted".
+  READ (the 12ap-U42 brief, Section 2): 1d's model, "its check made from 0192e88's by
+    replacement", and I2, ""−" equal to 33".
+  INFERRED: none that a clause below rests on.
+
+R874(a) — The stop is correct (R705(d), R763(c)). The error is the architect's, the third
+  of 12ap: the brief named as the check's model an item 0 that removed no plan line while
+  its own I2 orders thirty-three removed, and set the two side by side nowhere.
+R874(b) — In ~/scratch/12ap-u42/helpers/check_item0_u42.py exactly two assertions change,
+  and nothing else: "plan numstat '−' is 0" becomes "the plan's '−' equals the number of
+  noted rows, 33"; "plan lines = prior + plus" becomes "plan lines = prior + plus − minus
+  (R673(a))". Its diff against the stopped version is printed whole; the dry run is
+  repeated on the staged state as it stands; if it passes, 1d's check && commit runs on it
+  and the brief resumes from there. Any other failure is a stop.
+R874(c) — CC's departures in composing the notes are accepted: every landing commit listed
+  for a unit that landed in more than one; a test cited twice named once; "no collected
+  test is named by either read" where neither read names one; INT-g12-1's and INT-i12-5's
+  remainders in the words CC chose.
+R874(d) — This ruling states no standing rule and changes none. The architect's practice
+  from here, not a rule: before a brief names a model for a check, each of the model's
+  assertions is set beside what the brief's own item 0 adds and removes.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-18 | R874(a) — The stop is correct (R705(d), R763(c)). The error is the architect's, the third of 12ap: the brief named as the check's model an item 0 that removed no plan line while its own I2 orders thirty-three removed, and set the two side by side nowhere. R874(b) — In ~/scratch/12ap-u42/helpers/check_item0_u42.py exactly two assertions change, and nothing else: "plan numstat '−' is 0" becomes "the plan's '−' equals the number of noted rows, 33"; "plan lines = prior + plus" becomes "plan lines = prior + plus − minus (R673(a))". Its diff against the stopped version is printed whole; the dry run is repeated on the staged state as it stands; if it passes, 1d's check && commit runs on it and the brief resumes from there. Any other failure is a stop. R874(c) — CC's departures in composing the notes are accepted: every landing commit listed for a unit that landed in more than one; a test cited twice named once; "no collected test is named by either read" where neither read names one; INT-g12-1's and INT-i12-5's remainders in the words CC chose. R874(d) — This ruling states no standing rule and changes none. The architect's practice from here, not a rule: before a brief names a model for a check, each of the model's assertions is set beside what the brief's own item 0 adds and removes. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's word "yes" and CC's stop report at 12ap-U42 step 1d |
+
+The decision log in this file ends at R874.
+
+**Block 273.** *Transcribed 2026-12-18 (item 0 of the 12ap-CLOSE brief), in its own commit with Blocks 272 and 274, the INT-l12-12 closing note, the dated units line recording P1's close and the brief file it orders, in the R597(e) form:* ruling R875, made by PI on architect recommendation on 2026-12-18 UTC, during session 12ap, on the PI's words "yes too many mistakes and stops today" and CC's stop report at 12ap-U42 step 2d (item 0 `142c3a08138e50b1bef824fd6b160a0a815250b7`; the engine change staged, not committed). The 12ap-U42-RESUME2 resume that carried the ruling in substance, and the 12ap-CLOSE brief whose paste carried its text, are not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ap-R875] — the 12ap-U42 stop at 2d is correct; the fault is in
+  CC's own check; its line filter corrected; resume at 2d's commit
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  words "yes too many mistakes and stops today" and CC's stop report at 12ap-U42 step 2d
+  (06:14 UTC). Not on disk: written by CC to ~/scratch/12ap-u42/r875.txt now, and
+  transcribed at the next item 0 after U42's report, after R874, in the form R737(c) names.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (CC's stop report, quoted; wrapped lines joined): "Its filter is l[:1] in
+    "+-"."; "So the list gained a trailing ''. Otherwise it is exactly the seven expected
+    lines"; "Item 0 is 142c3a0 (ledger 804b3ab), resumed on R874."; "HEAD is 142c3a0,
+    level. Four paths are staged".
+  INFERRED: none that a clause below rests on.
+
+R875(a) — The stop is correct (R705(d)). The fault is in CC's check
+  ~/scratch/12ap-u42/helpers/check_engine_u42.py: its filter kept the empty last line of
+  git's output.
+R875(b) — In that check exactly one expression changes, the filter `l[:1] in "+-"` to `l
+  and l[:1] in "+-"`, and nothing else; its diff against the stopped version is printed
+  whole; the dry run is repeated on the staged state as it stands; if it passes, the engine
+  commit runs on it and the brief resumes from there (the hold, the gate, the evidence, the
+  pushes), under its TIMING. Any other failure is a stop.
+R875(c) — CC's two corrections before its runs of record (the first I3 example, and case
+  4's score literal replaced by the parent's measured value) are accepted as reported. This
+  ruling states no standing rule and changes none.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-18 | R875(a) — The stop is correct (R705(d)). The fault is in CC's check ~/scratch/12ap-u42/helpers/check_engine_u42.py: its filter kept the empty last line of git's output. R875(b) — In that check exactly one expression changes, the filter `l[:1] in "+-"` to `l and l[:1] in "+-"`, and nothing else; its diff against the stopped version is printed whole; the dry run is repeated on the staged state as it stands; if it passes, the engine commit runs on it and the brief resumes from there (the hold, the gate, the evidence, the pushes), under its TIMING. Any other failure is a stop. R875(c) — CC's two corrections before its runs of record (the first I3 example, and case 4's score literal replaced by the parent's measured value) are accepted as reported. This ruling states no standing rule and changes none. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's words "yes too many mistakes and stops today" and CC's stop report at 12ap-U42 step 2d (item 0 142c3a0; the engine change staged, not committed) |
+
+The decision log in this file ends at R875.
+
+**Block 274.** *Transcribed 2026-12-18 (item 0 of the 12ap-CLOSE brief), in its own commit with Blocks 272 and 273, the INT-l12-12 closing note, the dated units line recording P1's close and the brief file it orders, in the R597(e) form:* ruling R876, made by PI on architect recommendation on 2026-12-18 UTC, during session 12ap, on the PI's words "stop here and write the closeout brief" and the 12ap-U42 final report (item 0 `142c3a08138e50b1bef824fd6b160a0a815250b7`; engine `300d3b65389cb2666f1e79bef74252ee060ac809`; evidence `b44be7224805739e891c54f0dc62671ddefc1396`). The 12ap-CLOSE brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ap-R876] — 12ap-U42 accepted and its gate entered in the series;
+  INT-l12-12 CLOSED on U42; P1 closed, its fix units 41 of 41; R510 at P1's close; session
+  12ap closed by the brief below, SL1's script run beside it (R870(b), J); no standing rule
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  words "stop here and write the closeout brief" and the 12ap-U42 final report (item 0
+  142c3a08138e50b1bef824fd6b160a0a815250b7; engine
+  300d3b65389cb2666f1e79bef74252ee060ac809; evidence
+  b44be7224805739e891c54f0dc62671ddefc1396). Transcribe at item 0 of the 12ap-CLOSE brief
+  below, by transcribe_ruling.py, after R874 and R875.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-U42 final report, quoted; wrapped lines joined): "U42 has landed and
+    its gate is green."; "Unit gate-12ap_u42, launched by launch_gate.sh at 06:35:47 UTC,
+    with Linger=yes. The hold wasn't needed: the only other lane's process was a uvicorn
+    service."; "Counts: collected 3846 / 17 deselected / 3829 selected, giving 3,828
+    passed, 1 xfailed, exit 0."; "Ids: only-gate 6, U42's own; only-ref 0. So 0 / 0 after
+    accounting."; "Wall time: 1,130.74 s, inside 1000–1221 s (E2)."; "The pin. No element
+    of R539's list changes."; "Another lane committed to claude-config meanwhile: 376e116,
+    adding 15 lines to primer.md for the citation-audit project. This lane's lane lines are
+    intact (one run at line 43), so it's accepted as found under R663(b).".
+  READ (the architect's clone at origin main b44be72): the three commits in a straight
+    chain on b4b3c17; git diff --stat 142c3a0 300d3b6, "4 files changed, 78 insertions(+),
+    6 deletions(-)", engine/core/locator.py, tests/test_audit_events.py,
+    tests/test_locator.py and tests/test_u42_locator_raw_exact.py; the plan's last line
+    "The decision log in this file ends at R873."; the last dated units line, plan:954,
+    "P1's fix units 40, done 40".
+  READ (the PI's message stamped 2026-12-18 06:58 UTC, and the architect's message it
+    answers): his words in STATUS.
+  INFERRED: none that a clause below rests on.
+
+R876(a) — The 12ap-U42 final report is accepted as printed, by this ruling and not by a
+  dated line, because R864(a) has the ruling that accepts a gate's report state how the
+  gate enters the series: item 0 142c3a0, ledger 804b3ab; the engine commit 300d3b6, ledger
+  d6cd327; the evidence commit b44be72, ledger 5d4096e. U42 is landed at 300d3b6. The gate,
+  1130.74 s, enters the series as a standard gate with nothing beside it but the one
+  service its snapshots name, as R861(b) and R863(c) entered theirs. claude-config's
+  376e116 is another lane's and accepted as found (R663(b)). CC's findings and departures
+  are accepted as reported.
+R876(b) — INT-l12-12 (Class 3, P1) closes at the item 0 below, CLOSED on U42 (300d3b6), by
+  R514, its acceptance test tests/test_u42_locator_raw_exact.py, red on the parent and
+  green in the gate.
+R876(c) — P1 closes at the same item 0. Its fix units are 41 and 41 are landed: U01 to U12
+  and U14 to U42 (R853(c)'s count, U13 the rehearsal). Its 64 rows are CLOSED. From the
+  dated line that records the close, a CLOSED pre-tag row is no longer counted on the list
+  (R753(d)(ii)), and R510 for this package close (R869(d)) records the rows out, every row
+  CLOSED at that line, and the rows in, none. The figures are the new recount's, not this
+  ruling's.
+R876(d) — Session 12ap closes by the brief below, in the 12ao closeout's form (R869(c)):
+  the band computed under R864(a); a new expected-nightly file from U42's gate, the engine
+  tree being 300d3b6's; and SL1's script (sl1_check.py, 86ba16a0…) run beside the
+  closeout's own checks and compared line by line, the first of J's two validation runs.
+  The script is not adopted.
+R876(e) — The session's count by its rulings: two stops (R874, R875); no pause; three
+  architect's errors (R866(f) finding 3; R868(a); R874(a)); two departures of CC's (R866(f)
+  finding 2; R867(b)); one fault in CC's own check (R875(a)).
+R876(f) — Carried: INT-g12-1's decision, the PI's; the five pin rows and the one rehearsal
+  decision after them (R873(e)); R873(c)'s remainders; the wording batch, the first fast
+  package; J's second validation run at the next open, then the ruling that adopts the
+  script and amends R747(b); the architect's proposal on faults in a check's own mechanics;
+  and R866(h)'s items.
+R876(g) — This ruling states no standing rule and changes none: the id list, the glosses
+  file and STANDING_RULES.md are untouched at the item 0 that transcribes it. Next: the
+  closeout below, then the wrap ruling.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-18 | R876(a) — The 12ap-U42 final report is accepted as printed, by this ruling and not by a dated line, because R864(a) has the ruling that accepts a gate's report state how the gate enters the series: item 0 142c3a0, ledger 804b3ab; the engine commit 300d3b6, ledger d6cd327; the evidence commit b44be72, ledger 5d4096e. U42 is landed at 300d3b6. The gate, 1130.74 s, enters the series as a standard gate with nothing beside it but the one service its snapshots name, as R861(b) and R863(c) entered theirs. claude-config's 376e116 is another lane's and accepted as found (R663(b)). CC's findings and departures are accepted as reported. R876(b) — INT-l12-12 (Class 3, P1) closes at the item 0 below, CLOSED on U42 (300d3b6), by R514, its acceptance test tests/test_u42_locator_raw_exact.py, red on the parent and green in the gate. R876(c) — P1 closes at the same item 0. Its fix units are 41 and 41 are landed: U01 to U12 and U14 to U42 (R853(c)'s count, U13 the rehearsal). Its 64 rows are CLOSED. From the dated line that records the close, a CLOSED pre-tag row is no longer counted on the list (R753(d)(ii)), and R510 for this package close (R869(d)) records the rows out, every row CLOSED at that line, and the rows in, none. The figures are the new recount's, not this ruling's. R876(d) — Session 12ap closes by the brief below, in the 12ao closeout's form (R869(c)): the band computed under R864(a); a new expected-nightly file from U42's gate, the engine tree being 300d3b6's; and SL1's script (sl1_check.py, 86ba16a0…) run beside the closeout's own checks and compared line by line, the first of J's two validation runs. The script is not adopted. R876(e) — The session's count by its rulings: two stops (R874, R875); no pause; three architect's errors (R866(f) finding 3; R868(a); R874(a)); two departures of CC's (R866(f) finding 2; R867(b)); one fault in CC's own check (R875(a)). R876(f) — Carried: INT-g12-1's decision, the PI's; the five pin rows and the one rehearsal decision after them (R873(e)); R873(c)'s remainders; the wording batch, the first fast package; J's second validation run at the next open, then the ruling that adopts the script and amends R747(b); the architect's proposal on faults in a check's own mechanics; and R866(h)'s items. R876(g) — This ruling states no standing rule and changes none: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it. Next: the closeout below, then the wrap ruling. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's words "stop here and write the closeout brief" and the 12ap-U42 final report (item 0 142c3a0; engine 300d3b6; evidence b44be72) |
+
+The decision log in this file ends at R876.

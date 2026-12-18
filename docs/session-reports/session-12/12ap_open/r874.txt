@@ -1,0 +1,35 @@
+RULING [evidence-engine 12ap-R874] — the 12ap-U42 stop at 1d is correct; the error is the
+  architect's; the item-0 check's two carried assertions replaced; CC's note departures
+  accepted; resume at 1d
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  word "yes" and CC's stop report at 12ap-U42 step 1d (05:38 UTC). Not on disk: written by
+  CC to ~/scratch/12ap-u42/r874.txt now, and transcribed at the next item 0 after U42's
+  report, by transcribe_ruling.py, in the block after R873's, in the form R737(c) names for
+  a ruling first reaching disk through a later brief.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (CC's stop report, quoted; wrapped lines joined): "plan numstat '−' is 0". It
+    reads −33 here."; "It reads 27,485 + 142 ≠ 27,594."; "The staged plan is exactly HEAD's
+    with the 33 notes and Block 271, nothing else."; "By the sort's rule, rows carrying the
+    closing mark go 71 → 104, exactly the 33 noted rows."; "HEAD is b4b3c17, with five
+    paths staged and uncommitted".
+  READ (the 12ap-U42 brief, Section 2): 1d's model, "its check made from 0192e88's by
+    replacement", and I2, ""−" equal to 33".
+  INFERRED: none that a clause below rests on.
+
+R874(a) — The stop is correct (R705(d), R763(c)). The error is the architect's, the third
+  of 12ap: the brief named as the check's model an item 0 that removed no plan line while
+  its own I2 orders thirty-three removed, and set the two side by side nowhere.
+R874(b) — In ~/scratch/12ap-u42/helpers/check_item0_u42.py exactly two assertions change,
+  and nothing else: "plan numstat '−' is 0" becomes "the plan's '−' equals the number of
+  noted rows, 33"; "plan lines = prior + plus" becomes "plan lines = prior + plus − minus
+  (R673(a))". Its diff against the stopped version is printed whole; the dry run is
+  repeated on the staged state as it stands; if it passes, 1d's check && commit runs on it
+  and the brief resumes from there. Any other failure is a stop.
+R874(c) — CC's departures in composing the notes are accepted: every landing commit listed
+  for a unit that landed in more than one; a test cited twice named once; "no collected
+  test is named by either read" where neither read names one; INT-g12-1's and INT-i12-5's
+  remainders in the words CC chose.
+R874(d) — This ruling states no standing rule and changes none. The architect's practice
+  from here, not a rule: before a brief names a model for a check, each of the model's
+  assertions is set beside what the brief's own item 0 adds and removes.

@@ -1,0 +1,10 @@
+{
+ "_about": "sl1_check.py --values: the five values only a brief can supply (R870(b) I; 12ap_OPENSCRIPT_A.md §2d). Every other expected value is read from a committed file of --close-dir or of the repository (R742(b)). Keys beginning with an underscore are comments and are not read.",
+ "expected_head": "<the 40-character HEAD the open expects>",
+ "expected_parent": "<its parent, 40 characters>",
+ "ruling": {"path": "<repository-relative path of the ruling file, e.g. docs/session-reports/session-12/12xx_open/rNNN.txt>", "sha256": "<the architect's independent hash, from the brief's Section 1 (R684(e))>"},
+ "block": {"number": 0, "metadata": {"_about": "the block's metadata as the open brief gives it: the keys transcribe_ruling.py reads (tag, transcribed, item, beside, made_by, made_date, session, report, report_short, sentence, prev_ends)"}},
+ "band": {"low": 0, "high": 0, "source": "<the wrap ruling that records the band, e.g. R865(b)>"},
+ "exceptions": [{"check": "<a check name, as the script prints it>", "reason": "<why the open brief excuses a difference in it>"}],
+ "paths": {"_about": "optional: host locations, each overriding the script's default (DEFAULT_PATHS); an open leaves this out"}
+}

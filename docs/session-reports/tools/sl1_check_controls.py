@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""The negative controls of sl1_check.py (12ap-OPENSCRIPT-B 2b; 12ap_OPENSCRIPT_A.md §2e as R870(b) rules it).
+
+usage, from the repository root:
+  sl1_check_controls.py --script <sl1_check.py> --values <values.json for today> --close-dir <last close directory> --work <empty directory under ~/scratch>
+
+Every fixture and copy is made under --work: copies of the close directory (named as the original, so the script finds it by name), local clones of
+the repository and of claude-config made there (git commands run only inside those clones), copies of logs, of the probe index and of the fingerprint
+record. Nothing outside --work is written; no database is written (the fingerprint control compares the live database, read-only, against a copy of the
+record with one table hash changed); the process control starts one process whose argv names the repository and stops it by its pid (R697(b)).
+
+For each check: a baseline run on an unplanted copy (its line printed), then the planted run, which must print the planted difference for that check by
+name. A planted run that prints no such line leaves its check UNPROVEN. Then: exit 2 (a missing --values), exit 2 (a --record outside ~/scratch), exit 3
+(a crash planted by SL1_CONTROLS=1 SL1_CONTROL_CRASH=<check>, an environment pair the script honours only together), an excused difference, and the
+"never" scan of the script's code (docstrings and comments left out). Writes <work>/controls.txt (the table) and prints it; exit 0 only if every
+control holds and the scan finds nothing.
+"""
+import argparse, ast, hashlib, io, json, os, re, shutil, signal, subprocess, sys, tokenize
+from pathlib import Path
+
+ap = argparse.ArgumentParser()
+for k in ("--script", "--values", "--close-dir", "--work"): ap.add_argument(k, required=True)
+a = ap.parse_args()
+REPO = Path.cwd().resolve(); S = Path(a.script).resolve(); CLOSE = Path(a.close_dir).resolve(); W = Path(a.work).expanduser().resolve()
+assert str(W).startswith(str(Path.home() / "scratch") + "/") and (not W.exists() or not any(W.iterdir())), "--work must be an empty directory under ~/scratch"
+W.mkdir(parents=True, exist_ok=True)
+BASE = json.loads(Path(a.values).read_text(encoding="utf-8")); ENV = {**os.environ, "GIT_OPTIONAL_LOCKS": "0"}
+rows = []; n = 0
+
+
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def git(*x, cwd): return subprocess.run(["git", *x], cwd=cwd, capture_output=True, text=True, check=True).stdout
+
+
+def fixture(name, edit=None):
+    d = W / name / CLOSE.name; shutil.copytree(CLOSE, d)
+    if edit: edit(d)
+    return d
+
+
+def values(name, change=None):
+    v = json.loads(json.dumps(BASE))
+    if change: change(v)
+    p = W / name / "values.json"; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(v, indent=1), encoding="utf-8"); return p
+
+
+def run(name, check, close, vals, repo=REPO, env=None, record=None):
+    rec = record or (W / name / f"record_{check}.txt")
+    r = subprocess.run([sys.executable, "-I", "-B", str(S), "--repo", str(repo), "--close-dir", str(close), "--values", str(vals), "--record", str(rec), "--only", check],
+                       capture_output=True, text=True, env={**os.environ, **(env or {})})
+    return r.returncode, r.stdout, rec
+
+
+def control(name, check, plant, want, close_edit=None, vals_change=None, repo=REPO, env=None, kind="DIFF", before_plant=None, setup=None):
+    """baseline (no plant) then the plant; PASS when the planted run prints a <kind> line for <check> that contains <want>"""
+    global n; n += 1
+    b_close = fixture(f"{name}_base", setup); b_vals = values(f"{name}_base")                   # the baseline: unplanted copy, today's values, the real repository
+    if getattr(vals_change, "paths_only", False): p_vals = values(name, lambda v: v.update({"paths": vals_change(v)}))
+    else: p_vals = values(name, vals_change)
+    rc0, out0, _ = run(f"{name}_base", check, b_close, b_vals)
+    p_close = fixture(name, (lambda d: (setup(d), close_edit(d))) if setup and close_edit else (setup or close_edit))
+    if before_plant: before_plant()
+    rc, out, rec = run(name, check, p_close, p_vals, repo=repo, env=env)
+    hit = [l for l in out.splitlines() if l.startswith(f"{kind} {check} |") and want in l]
+    base_hit = [l for l in out0.splitlines() if l.startswith(f"{kind} {check} |") and want in l]
+    ok = bool(hit) and not base_hit
+    rows.append((n, check, name, plant, (hit or [out.strip().splitlines()[-1] if out.strip() else f"rc {rc}"])[0], f"baseline rc {rc0}: {out0.strip().splitlines()[-1] if out0.strip() else ''}", "PASS" if ok else "UNPROVEN"))
+
+
+def paths(fn):
+    fn.paths_only = True; return fn
+
+
+def sub(p, old, new, count=1):
+    t = Path(p).read_text(encoding="utf-8"); assert t.count(old) >= 1, (p, old[:60]); Path(p).write_text(t.replace(old, new, count), encoding="utf-8")
+
+
+def clone(name, src):
+    d = W / name / "clone"; d.parent.mkdir(parents=True, exist_ok=True); git("clone", "-q", str(src), str(d), cwd=W); return d
+
+
+# ---- values
+control("values_ruling", "values", "the ruling file's sha256 in the values file changed", "sha256 of", vals_change=lambda v: v["ruling"].update({"sha256": "0" * 64}))
+control("values_band", "values", "the band of record 999–1221 in the values file", "band of record", vals_change=lambda v: v["band"].update({"low": 999}))
+control("values_block", "values", "the block metadata's report_short altered", "transcribe_ruling.py --check-plan",
+        vals_change=lambda v: v["block"]["metadata"].update({"report_short": v["block"]["metadata"]["report_short"] + " x"}))
+# ---- repo_state
+control("repo_head", "repo_state", "the expected HEAD changed in the values file", "HEAD", vals_change=lambda v: v.update({"expected_head": "0" * 40}))
+c = clone("repo_untracked", REPO); (c / "planted_untracked.txt").write_text("x\n")
+control("repo_untracked", "repo_state", "an untracked file in a clone", "planted_untracked.txt", repo=c)
+c = clone("repo_engine_commit", REPO); (c / "engine" / "planted_sl1_control.py").write_text("# planted\n"); git("add", "engine/planted_sl1_control.py", cwd=c)
+git("-c", "user.name=control", "-c", "user.email=control@localhost", "commit", "-q", "-m", "planted", cwd=c)
+control("repo_engine_commit", "repo_state", "a commit under engine/ in a clone (ahead 1, HEAD moved, engine tree changed)", "engine tree diff", repo=c)
+# ---- claude_config
+C = Path.home() / "claude-config"
+cc = clone("cc_lane_line", C); pr = cc / "primer.md"
+ll = sorted(CLOSE.glob("lane_line_*.txt"))[0]; first_plus = next(l[1:] for l in ll.read_text(encoding="utf-8").split("\n") if l.startswith("+"))
+sub(pr, first_plus, first_plus + " planted")
+control("cc_lane_line", "claude_config", "one lane line edited in a claude-config clone's primer.md", "lane lines", vals_change=paths(lambda v: {"claude_config": str(cc)}))
+cc2 = clone("cc_row_gone", C); led = cc2 / "PROJECT_LEDGER.md"; L = led.read_text(encoding="utf-8").split("\n")
+first = git("log", "--diff-filter=A", "--format=%h", "--", str(CLOSE.relative_to(REPO)), cwd=REPO).split()[-1]
+row = next(l for l in L if f"| {first} |" in l and "| evidence-engine |" in l); led.write_text("\n".join(x for x in L if x != row), encoding="utf-8")
+git("-c", "user.name=control", "-c", "user.email=control@localhost", "commit", "-q", "-am", "planted", cwd=cc2)
+control("cc_row_gone", "claude_config", f"this lane's ledger row for {first} removed by a commit in a claude-config clone", "ledger rows",
+        vals_change=paths(lambda v: {"claude_config": str(cc2)}))
+# ---- plan, rules files, regeneration
+c = clone("plan_line", REPO); (c / "docs/plan/ENGINE_REFACTOR_PLAN.md").open("a", encoding="utf-8").write("planted\n")
+control("plan_line", "plan", "a line appended to the plan in a clone, uncommitted", "plan", repo=c)
+c = clone("rules_ids", REPO); (c / "docs/plan/standing_rules_ids.txt").open("a", encoding="utf-8").write("# planted\n")
+control("rules_ids", "rules_files", "the id list edited in a clone, uncommitted", "Id list", repo=c)
+c = clone("regen_gloss", REPO); f = c / "docs/plan/STANDING_RULES.md"; t = f.read_text(encoding="utf-8")
+g = next(l for l in t.split("\n") if l.startswith("Gloss (CC's")); f.write_text(t.replace(g, g + " planted", 1), encoding="utf-8")
+git("-c", "user.name=control", "-c", "user.email=control@localhost", "commit", "-q", "-am", "planted", cwd=c)
+control("regen_gloss", "regeneration", "one gloss line of STANDING_RULES.md changed and committed in a clone", "differing lines", repo=c)
+# ---- the close directory's references
+control("diffs", "diffs", "one count of diff_since_977c499.txt changed (runner.py 6 -> 7)", "git diff --stat 977c499",
+        close_edit=lambda d: sub(d / "diff_since_977c499.txt", "runner.py         |   6 +-", "runner.py         |   7 +-", 1))
+control("codebook_spec", "codebook_spec", "one sha256 of codebook_spec_sha256.txt changed", "sha256",
+        close_edit=lambda d: sub(d / "codebook_spec_sha256.txt", "89dbfa91", "00000000"))
+fp_rec = re.search(r"compared against (\S+)", (CLOSE / "fingerprint_close.txt").read_text()).group(1); fpj = json.loads((REPO / fp_rec).read_text())
+k0 = sorted(fpj["tables"])[0]; fpj["tables"][k0]["sha256"] = "0" * 64; fpc = W / "fingerprint_record_planted.json"; fpc.write_text(json.dumps(fpj, indent=1))
+control("fingerprint", "fingerprint", f"a copy of the record with table {k0}'s sha256 changed (no database written)", "--compare",
+        close_edit=lambda d: sub(d / "fingerprint_close.txt", f"compared against {fp_rec}", f"compared against {fpc}"))
+control("dbchecks", "dbchecks", "one line of dbchecks_close.txt changed", "dbchecks.py",
+        close_edit=lambda d: Path(d / "dbchecks_close.txt").write_text("planted\n" + (d / "dbchecks_close.txt").read_text()))
+control("pins", "pins", "pin_tuples_close.json with one character changed", "pin_tuples",
+        close_edit=lambda d: sub(d / "pin_tuples_close.json", "{", "{ ", 1))
+control("retention", "retention", "one retention line's sha256 changed", "MATCH / MISMATCH",
+        close_edit=lambda d: sub(d / "retention_close.txt", "31bb0ef5", "00000000"))
+pidx = json.loads((REPO / "docs/session-reports/session-12/12v_U37R/requests_index.json").read_text()); k1 = sorted(pidx)[0]
+pidx[k1]["full_request_file_sha256"] = "0" * 64; pc = W / "requests_index_planted.json"; pc.write_text(json.dumps(pidx))
+control("probe_scratch", "probe_scratch", f"a copy of the probe index with {k1}'s hash changed", "requests equal",
+        vals_change=paths(lambda v: {"probe_index": str(pc)}))
+control("stage", "stage", "the stage line names one more entry", "entries",
+        close_edit=lambda d: sub(d / "retention_close.txt", "stage/: RESTORE.txt", "stage/: RESTORE.txt, PLANTED.txt"))
+control("held_files", "held_files", "one held file's sha256 changed in the list (the file itself hashed where it lies, not opened for content)", "sha256 / bytes / lines",
+        close_edit=lambda d: sub(d / "held_files_close.txt", "7fd1a172", "00000000"))
+(W / "empty_scratch").mkdir()
+control("clones", "clones", "the scratch root pointed at an empty directory", "clones", vals_change=paths(lambda v: {"scratch": str(W / "empty_scratch")}))
+# ---- leftovers: one planted process, stopped by its pid
+PROC = []
+def start(): PROC.append(subprocess.Popen(["bash", "-c", f"exec -a 'sl1-control-sleep {REPO}' sleep 300"], cwd=W))
+try:
+    control("leftovers_process", "leftovers", "a process started after the baseline, its argv naming the repository; stopped by its pid after the run", "sl1-control-sleep", before_plant=start)
+finally:
+    for p_ in PROC: os.kill(p_.pid, signal.SIGTERM); p_.wait(); rows[-1] = rows[-1][:3] + (rows[-1][3] + f" (pid {p_.pid}, stopped: rc {p_.returncode})",) + rows[-1][4:]
+TU = W / "transient_planted"; TU.mkdir(); (TU / "gate-sl1_control.service").write_text("# planted\n")
+control("leftovers_unit", "leftovers", "a gate-* unit file in a copy of the transient-unit directory", "gate-sl1_control.service",
+        vals_change=paths(lambda v: {"transient": str(TU)}))
+# ---- the jobs: the close directory's last read moved a day back, so the 2026-12-17 jobs are read again
+def back_a_day(d):
+    (d / "nightly_20261217.txt").rename(d / "nightly_20261216.txt"); (d / "health_job_20261217.txt").rename(d / "health_job_20261216.txt")
+control("nightly_collection", "nightly", "the expected-nightly file's collection count changed (last read moved to 2026-12-16)", "collection line",
+        setup=back_a_day, close_edit=lambda d: sub(d / "expected_nightly_20261217.md", "collected 3840 items", "collected 3841 items"))
+def ids_edit(d):
+    f = d / "collected_ids_12ao_close.txt"; L = f.read_text().split("\n"); L[0] = L[0] + "_planted"; f.write_text("\n".join(L))
+control("nightly_ids", "nightly", "one id of collected_ids_12ao_close.txt changed (one only-nightly, one only-ref)", "only-nightly / only-ref", setup=back_a_day, close_edit=ids_edit)
+NL = W / "nightly_logs"; NL.mkdir()
+for x in ("nightly_test_20261217.log", "nightly_durations_20261217.txt"): shutil.copy2(REPO / "logs" / x, NL / x)
+sub(NL / "nightly_test_20261217.log", "pytest exit code: 0", "pytest exit code: 1")
+control("nightly_exit", "nightly", "a copy of the 2026-12-17 log with its exit line changed", "exit-code line",
+        setup=back_a_day, vals_change=paths(lambda v: {"nightly_logs": str(NL)}))
+control("nightly_tree", "nightly", "the close's engine HEAD named as 12f9437, an older engine tree (last read moved back)", "engine tree of the HEAD it ran on",
+        setup=back_a_day, close_edit=lambda d: (sub(d / "diff_engine_since_12f9437.txt", "HEAD f9f455e10aeafc7ae6c0d418cdb3b15a6ff17032", "HEAD " + git("rev-parse", "12f9437", cwd=REPO).strip())))
+HL = W / "health_logs"; HL.mkdir(); shutil.copy2(Path.home() / "logs" / "ollama_health_20261217.log", HL / "ollama_health_20261217.log")
+sub(HL / "ollama_health_20261217.log", "Mode: light", "Mode: full")
+control("health_mode", "health", "a copy of the 2026-12-17 health log with its mode line changed", "mode",
+        setup=back_a_day, vals_change=paths(lambda v: {"health_logs": str(HL)}))
+HL2 = W / "health_logs_fail"; HL2.mkdir(); shutil.copy2(Path.home() / "logs" / "ollama_health_20261217.log", HL2 / "ollama_health_20261217.log")
+(HL2 / "ollama_health_20261217.log").open("a").write("qwen3:8b FAIL planted\n")
+control("health_fail", "health", "a FAIL line appended to a copy of the 2026-12-17 health log", "FAIL",
+        setup=back_a_day, vals_change=paths(lambda v: {"health_logs": str(HL2)}))
+# ---- Ollama, host, readings
+control("ollama_digest", "ollama", "one digest in ollama_reads.txt changed", "digest", close_edit=lambda d: sub(d / "ollama_reads.txt", "a418f583", "00000000"))
+control("ollama_version", "ollama", "the version in ollama_reads.txt changed", "version", close_edit=lambda d: sub(d / "ollama_reads.txt", '{"version": "0.21.0"}', '{"version": "0.0.0"}'))
+control("ollama_nrestarts", "ollama", "NRestarts in host_state_close.txt changed", "NRestarts", close_edit=lambda d: sub(d / "host_state_close.txt", "\nNRestarts=0\n", "\nNRestarts=9\n"))
+control("host_uname", "host", "the kernel release in host_state_close.txt changed", "uname -r", close_edit=lambda d: sub(d / "host_state_close.txt", "uname -r: ", "uname -r: planted-"))
+control("crontab", "crontab", "the health job's crontab line in host_state_close.txt changed", "crontab line", close_edit=lambda d: sub(d / "host_state_close.txt", "0 7 * * * /bin/bash", "5 7 * * * /bin/bash"))
+TR = W / "transient"; TR.mkdir()
+control("temp_root", "temp_root", "temp_root_close.txt lists another directory (a reading: printed as changed)", "was ['pytest-1']", kind="READING",
+        close_edit=lambda d: Path(d / "temp_root_close.txt").write_text("# planted\ndrwx------ 1 u u 1 2026-01-01 00:00:00 +0000 pytest-1\n"))
+# ---- record-only checks: no expected value exists; the control is that each writes its record line
+for chk in ("scratch_listing", "snapshot_timer"):
+    n += 1; rc, out, rec = run(f"record_{chk}", chk, fixture(f"record_{chk}"), values(f"record_{chk}"))
+    line = next((l for l in Path(rec).read_text().splitlines() if l.startswith(f"RECORD {chk} |")), "")
+    shown = line.split(": [")[0] + (" (the names in the record only: another lane's entry is counted, not named)" if ": [" in line else "")
+    rows.append((n, chk, f"record_{chk}", "none: a record-only reading (no expected value to plant)", shown[:200], f"rc {rc}", "RECORD" if line and rc == 0 else "UNPROVEN"))
+# ---- exit codes, the exception, the record's place
+n += 1; (W / "exit2").mkdir(); rc, out, _ = run("exit2", "plan", CLOSE, W / "no_such_values.json"); rows.append((n, "(exit 2)", "exit2", "--values names a missing file", out.strip().splitlines()[0], f"rc {rc}", "PASS" if rc == 2 and "--values" in out and "missing" in out else "UNPROVEN"))
+n += 1; rc, out, _ = run("exit2_record", "plan", CLOSE, values("exit2_record"), record=Path("/tmp/sl1_control_record_outside.txt"))
+rows.append((n, "(exit 2)", "exit2_record", "--record outside ~/scratch", out.strip().splitlines()[0], f"rc {rc}", "PASS" if rc == 2 and not Path("/tmp/sl1_control_record_outside.txt").exists() else "UNPROVEN"))
+n += 1; rc, out, rec = run("exit3", "plan", fixture("exit3"), values("exit3"), env={"SL1_CONTROLS": "1", "SL1_CONTROL_CRASH": "plan"})
+tb = "Traceback" in Path(rec).read_text(); rows.append((n, "(exit 3)", "exit3", "a crash planted in 'plan' by SL1_CONTROLS=1 SL1_CONTROL_CRASH=plan", out.strip().splitlines()[-1], f"rc {rc}; traceback in the record {tb}", "PASS" if rc == 3 and tb and "CRASH" in out else "UNPROVEN"))
+n += 1; rc, out, rec = run("exit3_one_flag", "plan", fixture("exit3_one_flag"), values("exit3_one_flag"), env={"SL1_CONTROL_CRASH": "plan"})
+rows.append((n, "(exit 3)", "exit3_one_flag", "SL1_CONTROL_CRASH alone, without SL1_CONTROLS=1: no crash", out.strip().splitlines()[-1], f"rc {rc}", "PASS" if rc != 3 else "UNPROVEN"))
+n += 1; rc, out, rec = run("excused", "codebook_spec", fixture("excused", lambda d: sub(d / "codebook_spec_sha256.txt", "89dbfa91", "00000000")),
+                           values("excused", lambda v: v.update({"exceptions": [{"check": "codebook_spec", "reason": "control: an excused difference"}]})))
+rows.append((n, "(exceptions)", "excused", "the codebook_spec plant, excused in the values file", next((l for l in out.splitlines() if l.startswith("EXCUSED")), out.strip()), f"rc {rc}",
+             "PASS" if rc == 0 and out.startswith("EXCUSED codebook_spec") else "UNPROVEN"))
+# ---- the "never" scan of the script's code: docstrings and comments left out
+src = S.read_text(encoding="utf-8"); tree = ast.parse(src); doc = set()
+for node in ast.walk(tree):
+    if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body and isinstance(node.body[0], ast.Expr) and isinstance(getattr(node.body[0], "value", None), ast.Constant) and isinstance(node.body[0].value.value, str):
+        doc.update(range(node.body[0].lineno, node.body[0].end_lineno + 1))
+code = {}
+for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+    if tok.type == tokenize.COMMENT or tok.start[0] in doc: continue
+    code.setdefault(tok.start[0], []).append(tok.string)
+code = {k: " ".join(v) for k, v in code.items()}
+WRITE = r"\b(fetch|commit|push|add|checkout|reset|merge|pull|gc|update-ref|tag|stash|rm|mv|clean|apply|am|rebase|cherry-pick|revert|init|clone|prune|repack)\b"
+RULES = [("git write verb", lambda l: re.search(r'(git\s*\(|"git"\s*,)', l) and re.search(r'"' + WRITE[2:-2] + r'"', l)),
+         ("git worktree add", lambda l: '"worktree"' in l and '"add"' in l),
+         ("sqlite connection", lambda l: re.search(r"\bsqlite3\b|\.connect\s*\(", l)),
+         ("review.db outside the fingerprint instrument", lambda l: "review.db" in l and "db_fingerprint" not in l),
+         ("Ollama POST or a body", lambda l: re.search(r'"POST"|method\s*=\s*"(?!GET)|urlopen\s*\([^)]*data\s*=|/api/(generate|chat|pull|create|delete|push|copy|embed)', l)),
+         ("delete", lambda l: re.search(r"\bunlink\b|\brmtree\b|os\s*\.\s*remove\b|\brmdir\b|\.rename\s*\(", l)),
+         ("sudo", lambda l: re.search(r'"sudo"', l)),
+         ("systemctl verb other than show", lambda l: '"systemctl"' in l and '"show"' not in l),
+         ("experiment lock taken", lambda l: re.search(r"\bflock\b|fcntl|lockf", l))]
+hits = [(name, k, code[k][:120]) for k in sorted(code) for name, f in RULES if f(code[k])]
+writes = [(k, code[k][:120]) for k in sorted(code) if re.search(r'write_text|\.open\s*\(|open\s*\([^)]*"w"', code[k])]
+TAB = ["# sl1_check.py negative controls (12ap-OPENSCRIPT-B 2b/2c); script sha256 " + sha(S), "n | check | control | planted difference | line the script printed | baseline | result"]
+TAB += [" | ".join(str(x) for x in r) for r in rows]
+TAB += ["", f"never scan of the script's code ({len(code)} code lines; docstrings and comments left out): {len(hits)} hit(s)"] + [f"  HIT {nm} at line {k}: {t}" for nm, k, t in hits]
+TAB += ["writes in the script's code, each to the --record path or beside it under ~/scratch (listed, not hits):"] + [f"  line {k}: {t}" for k, t in writes]
+res = [r[-1] for r in rows]
+TAB += ["", f"controls {len(rows)}: PASS {res.count('PASS')}, RECORD {res.count('RECORD')}, UNPROVEN {res.count('UNPROVEN')}; never-scan hits {len(hits)}"]
+(W / "controls.txt").write_text("\n".join(TAB) + "\n", encoding="utf-8"); print("\n".join(TAB))
+sys.exit(0 if not res.count("UNPROVEN") and not hits else 1)

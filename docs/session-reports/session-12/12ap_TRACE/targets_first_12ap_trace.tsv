@@ -1,0 +1,437 @@
+id	target	kind	reach	src	q
+B-F01	engine/parsers/pdf_parser.py::parse_pdf	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:988	tmp_path.rename(md_path)
+B-F01	engine/parsers/pdf_parser.py::parse_pdf	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:609	logger.info("Paper %d already parsed (v%d, same hash) — skipping", paper_id, version)
+B-F02	engine/core/database.py::ReviewDatabase.__init__	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/database.py:388	self._conn.executescript(_SCHEMA)
+B-F02	engine/core/database.py::ReviewDatabase._run_migrations	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/database.py:445	result = runner.run(self.db_path)
+B-F02	engine/migrations/runner.py::run	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/migrations/runner.py:277	fresh = (not existed_before) or (not have)
+B-F03	engine/utils/db_backup.py::_refuse_if_open	BEHAVIOUR	not REACHED	engine/utils/db_backup.py:177	probe.execute("COMMIT")
+B-F03	engine/utils/db_backup.py::restore	BEHAVIOUR	not REACHED	engine/utils/db_backup.py:227	_refuse_if_open(target_path)
+B-F05	engine/core/database.py::ReviewDatabase.add_papers	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/database.py:458	"""Bulk insert citations, skip duplicates by pmid. Returns count added."""
+B-F07	engine/exporters/methods_section.py::generate_methods_section	BEHAVIOUR	not REACHED	engine/exporters/methods_section.py:180	f"Concordance extraction was additionally performed by "
+B-F08	engine/search/openalex.py::search_openalex	BEHAVIOUR	not REACHED	engine/search/openalex.py:44	for page in _paginate_with_retry(works_query):
+B-F09	engine/exporters/__init__.py::export_all	BEHAVIOUR	not REACHED	engine/exporters/__init__.py:37	prisma_path = str(out / "prisma_flow.csv")
+B-F09	engine/exporters/evidence_table.py::export_evidence_excel	BEHAVIOUR	not REACHED	engine/exporters/evidence_table.py:226	for paper_id, field_name, arm_name, ev in iter_grid(
+B-F09	engine/exporters/docx_export.py::export_evidence_docx	BEHAVIOUR	not REACHED	engine/exporters/docx_export.py:101	base_cols = ["Study", "Year", "Journal"]
+B-F12	scripts/run_pipeline.py::run_pipeline	BEHAVIOUR	REACHED PATH	scripts/run_pipeline.py:114	if max_papers is not None and start_idx > STAGES.index("extract"):
+B-F12	scripts/run_pipeline.py::_stage_screen	BEHAVIOUR	not REACHED	scripts/run_pipeline.py:338	logger.info("Limiting screening to first %d of %d papers", limit, len(papers))
+B-F13	engine/agents/screener.py::run_screening	BEHAVIOUR	not REACHED	engine/agents/screener.py:193	db.add_screening_decision(pid, 1, d1.decision, d1.rationale, primary_model)
+B-F13	engine/agents/screener.py::run_verification	BEHAVIOUR	not REACHED	engine/agents/screener.py:284	db.add_verification_decision(
+B-F13	engine/core/database.py::ReviewDatabase.add_screening_decision	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/database.py:580	"""INSERT INTO abstract_screening_decisions
+B-F13	engine/core/database.py::ReviewDatabase.add_verification_decision	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/database.py:597	"""INSERT INTO abstract_verification_decisions
+B-F15	engine/exporters/review_workbook.py::_build_review_queue_sheet	BEHAVIOUR	not REACHED	engine/exporters/review_workbook.py:302	cell = ws.cell(row=row_idx, column=col_idx, value=value)
+B-F15	engine/exporters/evidence_table.py::export_evidence_excel	BEHAVIOUR	not REACHED	engine/exporters/evidence_table.py:195	for row in rows:
+B-F15	analysis/paper1/pi_audit_sampler.py::_write_adjudication_sheet	BEHAVIOUR	not REACHED	analysis/paper1/pi_audit_sampler.py:886	c = ws.cell(row=i, column=col, value=_sanitize_for_xlsx(val))
+B-F15	analysis/paper1/pi_audit_sampler_v2.py::_write_adjudication_sheet	BEHAVIOUR	not REACHED	analysis/paper1/pi_audit_sampler_v2.py:827	c = ws.cell(row=i, column=col, value=_xml_safe(val))
+B-F16	engine/tools/db_fingerprint.py::encode_cell	BEHAVIOUR	not REACHED	engine/tools/db_fingerprint.py:104	return "T:" + str(value)
+A-3	analysis/eval/parse01/sweep.py::main	BEHAVIOUR	not REACHED	analysis/eval/parse01/sweep.py:106	conn = sqlite3.connect(f"file:{db}?immutable=1", uri=True)
+A-3	analysis/eval/prime01.py::load_run6_traces	BEHAVIOUR	not REACHED	analysis/eval/prime01.py:169	conn = sqlite3.connect(f"file:{db_path}?immutable=1", uri=True)
+A-3	analysis/eval/prime01.py::load_run6_spans	BEHAVIOUR	not REACHED	analysis/eval/prime01.py:184	conn = sqlite3.connect(f"file:{db_path}?immutable=1", uri=True)
+A-3	analysis/eval/elicit01/manifest.py::build	BEHAVIOUR	not REACHED	analysis/eval/elicit01/manifest.py:63	conn = sqlite3.connect(f"file:{review_dir/'review.db'}?immutable=1", uri=True)
+A-3	analysis/eval/analyze_qualgap01.py::run6_spans	BEHAVIOUR	not REACHED	analysis/eval/analyze_qualgap01.py:111	conn = sqlite3.connect(f"file:{db_path}?immutable=1", uri=True)
+A-3	analysis/eval/analyze_qualgap01.py::run6_traces	BEHAVIOUR	not REACHED	analysis/eval/analyze_qualgap01.py:128	conn = sqlite3.connect(f"file:{db_path}?immutable=1", uri=True)
+A-4a	NONE	-	-	row	→ None needed; note only.
+A-5	NONE	-	-	row	→ None; a layering decision.
+A-6	engine/agents/ft_screener.py::run_ft_screening	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:357	logger.warning("Paper %d has no parsed text — marking FT_FLAGGED", pid)
+A-6	engine/agents/ft_screener.py::run_ft_verification	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:474	logger.warning("Paper %d has no parsed text — marking FT_FLAGGED", pid)
+A-6	engine/agents/screener.py::run_screening	BEHAVIOUR	not REACHED	engine/agents/screener.py:206	db.update_status(pid, "ABSTRACT_SCREEN_FLAGGED")
+A-6	engine/agents/screener.py::run_verification	BEHAVIOUR	not REACHED	engine/agents/screener.py:290	db.update_status(pid, "ABSTRACT_SCREEN_FLAGGED")
+A-8	engine/utils/ollama_client.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_client.py:132	# PROVISIONAL under CONST-PROV-01. Both ratios are tokens per character of
+A-9	NONE	-	-	row	Class 3, P7, as a recorded measurement with no code change.
+INT-g2-1	engine/search/openalex.py::_paginate_with_retry	BEHAVIOUR	not REACHED	engine/search/openalex.py:60	paginator = works_query.paginate(per_page=_PER_PAGE)
+INT-g3-1	engine/exporters/review_workbook.py::_build_review_queue_sheet	BEHAVIOUR	not REACHED	engine/exporters/review_workbook.py:302	cell = ws.cell(row=row_idx, column=col_idx, value=value)
+INT-g3-1	engine/exporters/evidence_table.py::export_evidence_excel	BEHAVIOUR	not REACHED	engine/exporters/evidence_table.py:195	for row in rows:
+INT-g3-1	engine/exporters/docx_export.py::export_evidence_docx	BEHAVIOUR	not REACHED	engine/exporters/docx_export.py:166	cell.text = str(val) if val else ""
+INT-g6-2	engine/acquisition/pdf_quality_import.py::import_dispositions	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/pdf_quality_import.py:241	SET status = 'PDF_EXCLUDED',
+INT-g6-2	engine/parsers/pdf_parser.py::parse_all_pdfs	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:1101	SET status = 'PDF_EXCLUDED',
+HK-RETIRE	scripts/advance_to_pdf_acquired.py::<module>	BEHAVIOUR	not REACHED	scripts/advance_to_pdf_acquired.py:2	Advance SCREENED_IN papers to PDF_ACQUIRED where a matching PDF exists on disk.
+HK-RETIRE	scripts/_pass2_eyeball.py::<module>	BEHAVIOUR	not REACHED	scripts/_pass2_eyeball.py:1	One-off: dump 28 UNSUPPORTED Pass 2 smoke verdicts as a markdown report.
+HK-RETIRE	scripts/backfill_authors.py::<module>	BEHAVIOUR	not REACHED	scripts/backfill_authors.py:1	Backfill missing author metadata for expanded-corpus papers.
+HK-RETIRE	engine/acquisition/manual_list.py::<module>	BEHAVIOUR	not REACHED	engine/acquisition/manual_list.py:1	DEPRECATED — Use pdf_quality_html.py --mode acquisition instead.
+HK-ROOTDB	NONE	-	-	row	Root-level `evidence_engine.db`, 0 B
+HK-12C	NONE	-	-	row	| HK-12C | The 12c notes |
+HK-ARCH	NONE	-	-	row	Architecture docs still describe the retired auditor
+HK-WITHMODEL	engine/core/effective_config.py::EffectiveConfig.with_model	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/effective_config.py:142	"""A caller-named model (the preflight target, a `model=` override)."""
+R501	scripts/run_pipeline.py::run_pipeline	BEHAVIOUR	REACHED PATH	scripts/run_pipeline.py:193	logger.error("BLOCKED: Audit review workflow incomplete.")
+INT-g12-2	engine/elicitation/pipeline.py::extract_paper_elicited	BEHAVIOUR	REACHED PATH	engine/elicitation/pipeline.py:448	persist_unit_map(unit_map, review_dir, unit_map_dir_name)
+INT-g12-3	engine/core/events.py::write_field_event	WORDING	REACHED PATH	engine/core/events.py:329	"""Append one `field_events` row and its against-set, or refuse.
+INT-g12-3	engine/core/effective.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:20	`payload_json.state_at_write` as telemetry a test asserts the derivation
+INT-g12-5	NONE	-	-	row	Class 3, P7, the mechanism recorded as a design fact.
+INT-g12-8	engine/agents/screener.py::screen_paper	BEHAVIOUR	not REACHED	engine/agents/screener.py:125	response = ollama_chat(messages=build_messages(paper, spec, role=role), **cfg.kwargs())
+INT-g12-9	UNKNOWN	-	-	row	The script that wrote the stored search files is not in the repository | why: the row states no fix and the script that wrote the files is not in the repository, so whether the fix is a recorded document or a change to the search stage cannot be named
+INT-h12-1	engine/core/effective.py::_classify_claim	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:438	{"located": located})
+INT-h12-2	NONE	-	-	row	Its mechanism ("a sentence in the prompt behind it") is refuted
+INT-i12-13	engine/validators/distribution_monitor.py::check_distribution	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:224	"status": "OK",
+INT-i12-14	engine/validators/distribution_monitor.py::check_distribution	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:229	counts = Counter(values)
+INT-i12-15	engine/core/review_spec.py::ReviewSpec	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/review_spec.py:785	"this threshold are flagged as LOW_YIELD for PI review."
+INT-i12-16	engine/validators/distribution_monitor.py::run_post_extraction_check	BEHAVIOUR	REACHED PATH	engine/validators/distribution_monitor.py:430	if population < 10:
+INT-i12-16	engine/validators/distribution_monitor.py::main	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:545	results = check_distribution(db_path, args.review, args.arm, codebook_path)
+INT-i12-16	scripts/run_pipeline.py::_distribution_check	BEHAVIOUR	REACHED PATH	scripts/run_pipeline.py:438	summary = run_post_extraction_check(
+INT-i12-16	engine/cloud/base.py::CloudExtractorBase.run_distribution_check	BEHAVIOUR	not REACHED	engine/cloud/base.py:834	return run_post_extraction_check(
+INT-i12-17	engine/parsers/parse_quality.py::compute_metrics	BEHAVIOUR	not REACHED	engine/parsers/parse_quality.py:299	"is_empty": not raw.strip(),
+INT-i12-17	engine/parsers/pdf_parser.py::parse_pdf	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:850	if not stripped or (is_reroute and len(stripped) < scanned_threshold):
+INT-i12-18	engine/parsers/font_audit.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/parsers/font_audit.py:105	_DESCENDANT = re.compile(r"/DescendantFonts\s*\[?\s*(\d+)\s+0\s+R")
+INT-i12-18	engine/parsers/font_audit.py::_font_objects	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/parsers/font_audit.py:290	m = _DESCENDANT.search(parent)
+INT-i12-18	engine/parsers/font_audit.py::audit	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/parsers/font_audit.py:499	if font not in sig_names:
+INT-i12-19	engine/parsers/pdf_parser.py::reparse_papers	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:1200	result = parse_pdf(pdf_path, pid, review_dir.name, db, spec=spec,
+INT-i12-19	engine/parsers/pdf_parser.py::parse_pdf	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:972	record_parsed_text(db._conn, paper_id=paper_id, path=md_path,
+INT-i12-20	engine/agents/ft_screener.py::run_ft_screening	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:395	if decision.decision == "FT_ELIGIBLE":
+INT-i12-20	engine/core/eligibility_render.py::with_reason_code_vocabulary	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/eligibility_render.py:298	out["properties"]["reason_code"]["description"] = (
+INT-i12-21	engine/search/openalex.py::search_openalex	BEHAVIOUR	not REACHED	engine/search/openalex.py:28	query_text = " ".join(spec.search_strategy.query_terms)
+INT-i12-21	engine/exporters/methods_section.py::generate_methods_section	BEHAVIOUR	not REACHED	engine/exporters/methods_section.py:180	f"using the following queries: {queries}. "
+INT-i12-22	engine/core/review_spec.py::Eligibility._check	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/review_spec.py:431	missing = [s for s in MODEL_STAGES if s not in self.stage_policies]
+INT-i12-23	scripts/run_pipeline.py::run_pipeline	BEHAVIOUR	REACHED PATH	scripts/run_pipeline.py:227	_finish_review_run(db, run_id, "failed", reason=rm.failure_reason(exc))
+INT-i12-24	engine/core/run_manifest.py::git_state	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:342	dirty = bool(_git("status", "--porcelain").stdout.strip())
+INT-i12-26	engine/core/events.py::write_field_event	BEHAVIOUR	REACHED PATH	engine/core/events.py:366	if not against_claims and not against_decisions:
+INT-i12-27	engine/core/events.py::write_field_event	BEHAVIOUR	REACHED PATH	engine/core/events.py:372	if event_type == "human_accepted" and len(live) > 1:
+INT-i12-27	engine/core/effective.py::effective_value	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:366	has_full_reviewer = governing is not None and governing.against_claims == live_set
+INT-i12-28	engine/core/effective.py::_governing_reviewer	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:286	for e in reversed(reviewer_events):
+INT-i12-28	engine/core/effective.py::effective_value	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:341	"exit": "a new decision against the current claim"})
+INT-i12-29	engine/core/run_manifest.py::open_run	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:756	if conn.in_transaction:
+INT-i12-29	engine/core/run_manifest.py::close_run	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:970	(_now(), status, reason, run_id))
+INT-i12-29	engine/core/run_manifest.py::record_call	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:1148	outcome, outcome_detail))
+INT-i12-30	engine/core/review_spec.py::Eligibility._check	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/review_spec.py:431	missing = [s for s in MODEL_STAGES if s not in self.stage_policies]
+INT-i12-32	engine/parsers/pdf_parser.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/parsers/pdf_parser.py:138	_REROUTE: dict[str, tuple[str, ...]] = {
+INT-i12-33	engine/parsers/pdf_parser.py::parse_pdf	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:696	if pages > ocr_max_pages:
+INT-i12-35	engine/agents/ft_screener.py::run_ft_screening	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:389	reason_codes=spec.eligibility.reason_codes(), commit=False,
+INT-i12-36	engine/acquisition/download.py::download_papers	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/download.py:364	WHERE status NOT IN {_TERMINAL}
+INT-i12-36	engine/acquisition/check_oa.py::check_oa_status	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/check_oa.py:72	WHERE status NOT IN {_TERMINAL}
+INT-i12-36	engine/acquisition/manual_list.py::generate_manual_list	BEHAVIOUR	not REACHED	engine/acquisition/manual_list.py:141	WHERE status NOT IN ('ABSTRACT_SCREENED_OUT', 'REJECTED', 'PDF_EXCLUDED', 'FT_SCREENED_OUT')
+INT-i12-37	engine/core/extraction_events.py::write_extraction_events	BEHAVIOUR	REACHED PATH	engine/core/extraction_events.py:730	attempt=1, outcome=TELEMETRY_OUTCOME_INPUT_EXCEEDS_CONTEXT,
+INT-i12-37	engine/core/extraction_events.py::outcome_for_exception	BEHAVIOUR	REACHED PATH	engine/core/extraction_events.py:527	return fail(code, telemetry={"model": exc.model, "done_reason": None,
+INT-i12-39	engine/elicitation/contracts.py::_resolve_indices	BEHAVIOUR	REACHED PATH	engine/elicitation/contracts.py:290	if not isinstance(raw, list):
+INT-i12-39	engine/elicitation/contracts.py::parse_container	BEHAVIOUR	REACHED PATH	engine/elicitation/contracts.py:243	return _entries(json.loads(text)), "direct"
+INT-i12-39	engine/elicitation/contracts.py::_entries	BEHAVIOUR	REACHED PATH	engine/elicitation/contracts.py:268	return [e for e in v if isinstance(e, dict)]
+INT-i12-40	engine/elicitation/prompts.py::build_pass2_priming_message	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/elicitation/prompts.py:279	"""The Pass-2 user message that replaces the free-form reasoning trace.
+INT-i12-41	engine/elicitation/prompts.py::build_feedback_block	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/elicitation/prompts.py:384	Deterministic by construction: fields in the response's own order, codes in
+INT-i12-41	engine/elicitation/prompts.py::build_feedback_block	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/elicitation/prompts.py:394	lines.append(f" you returned value: {_echo(rec.value, cap)!r}")
+INT-i12-41	engine/elicitation/pipeline.py::extract_paper_elicited	BEHAVIOUR	REACHED PATH	engine/elicitation/pipeline.py:440	tiers = {f["name"]: int(f.get("tier", 1)) for f in codebook["fields"]}
+INT-i12-42	engine/agents/models.py::EvidenceSpan.clamp_confidence	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE SCHEMA	engine/agents/models.py:25	return max(0.0, min(1.0, float(v)))
+INT-i12-42	engine/agents/models.py::EvidenceSpan	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE SCHEMA	engine/agents/models.py:15	Empty string if value is NOT_FOUND.
+INT-i12-44	engine/validators/distribution_monitor.py::check_distribution	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:208	codebook = load_codebook_beside(db_path)
+INT-i12-44	engine/validators/distribution_monitor.py::main	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:540	codebook_path = args.codebook or (data_dir / "extraction_codebook.yaml")
+INT-i12-46	engine/validators/distribution_monitor.py::assert_no_collapse	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:337	int(r["top_value_pct"] * r["total_non_null"]), r["total_non_null"],
+INT-i12-46	engine/validators/distribution_monitor.py::run_post_extraction_check	BEHAVIOUR	REACHED PATH	engine/validators/distribution_monitor.py:480	int(r["top_value_pct"] * r["total_non_null"]),
+INT-i12-46	engine/validators/distribution_monitor.py::_query_all_fields	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:135	`_query_values` keeps its signature for the tests and the two external
+INT-i12-46	engine/validators/distribution_monitor.py::main	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:527	help="Extraction arm (local, cloud arm name, human_X)"
+INT-i12-46	engine/validators/distribution_monitor.py::check_distribution	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:187	review_name: str,
+INT-i12-46	engine/validators/distribution_monitor.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/validators/distribution_monitor.py:21	import yaml
+INT-i12-46	engine/agents/auditor.py::audit_span	WORDING	not REACHED	engine/agents/auditor.py:170	# Empty snippet on a non-absence value
+INT-i12-47	engine/core/run_manifest.py::git_state	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:344	at_head = set(_git("tag", "--points-at", "HEAD").stdout.split())
+INT-i12-48	engine/core/effective_config.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/effective_config.py:21	With `spec=None` it resolves from the spec model's declared
+INT-i12-48	engine/core/effective_config.py::stage_config	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/effective_config.py:376	sources["format"] = "declared_default"
+INT-i12-49	engine/core/run_manifest.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:1152	_RUN_FIELD_NAMES: dict[int, frozenset[str]] = {}
+INT-i12-49	engine/core/run_manifest.py::open_run	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:763	_RUN_FIELD_NAMES[run_id] = frozenset(codebook.field_names)
+INT-i12-49	engine/core/run_manifest.py::active_field_names	BEHAVIOUR	REACHED PATH	engine/core/run_manifest.py:1200	return _RUN_FIELD_NAMES.get(run_id)
+INT-i12-50	engine/core/review_spec.py::load_review_spec	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/review_spec.py:989	raw = yaml.safe_load(f)
+INT-i12-50	engine/core/codebook.py::_parse	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/codebook.py:474	doc = yaml.safe_load(text)
+INT-i12-51	engine/core/codebook.py::_parse	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/codebook.py:497	sha256=hashlib.sha256(text.encode()).hexdigest(),
+INT-i12-52	engine/core/review_spec.py::ScreeningModels	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/review_spec.py:97	verification: str = Field(default="qwen3:32b"
+INT-i12-53	engine/core/review_paths.py::_validate_requested_id	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/review_paths.py:47	not re.match(REVIEW_ID_PATTERN, review_id)
+INT-i12-54	engine/core/effective.py::_classify_claim	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:434	is_sentinel = ev.value in sentinels
+INT-i12-54	engine/core/effective.py::iter_grid	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:595	sentinels = frozenset(codebook.absence_sentinels)
+INT-i12-55	engine/core/effective.py::corpus_id_sql	WORDING	not REACHED	engine/core/effective.py:552	The id list is materialised rather than expressed as a sub-select because the
+INT-i12-55	engine/core/effective.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:39	prevent. `load_absence_sentinels` reads them from the codebook that the caller
+INT-i12-55	engine/core/effective.py::load_absence_sentinels	BEHAVIOUR	not REACHED	engine/core/effective.py:129	def load_absence_sentinels(codebook_path: str | Path) -> frozenset[str]:
+INT-i12-55	engine/core/effective.py::classify_field_state	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:142	def classify_field_state(value, citations, event_type, *, sentinels=frozenset()):
+INT-i12-55	engine/core/effective.py::iter_grid	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:592	an upper bound on speed and must be re-measured after the freshman smoke run.
+INT-i12-56	engine/parsers/pdf_parser.py::parse_pdf	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:782	and parser_used in ("docling", "docling_sanitized")):
+INT-i12-56	engine/parsers/pdf_parser.py::parse_pdf	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:847	tried.add(parser_used)
+INT-i12-57	engine/parsers/font_audit.py::audit	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/parsers/font_audit.py:484	if o["name"] in sig_names and o["name"] not in programs:
+INT-i12-57	engine/parsers/font_audit.py::_font_rows	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/parsers/font_audit.py:693	prog = programs.get(name, {})
+INT-i12-58	engine/parsers/pdf_parser.py::verify_hashes	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/parsers/pdf_parser.py:1251	pdf_path = row["fta_pdf_path"] or row["pdf_local_path"]
+INT-i12-59	engine/parsers/pdf_parser.py::parse_all_pdfs	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:1037	stats = {"parsed": 0, "skipped_existing": 0, "failed": 0,
+INT-i12-59	engine/parsers/pdf_parser.py::parse_pdf	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:614	stored_parser = existing[1] or "docling"
+INT-i12-59	engine/parsers/pdf_parser.py::parse_all_pdfs	BEHAVIOUR	not REACHED	engine/parsers/pdf_parser.py:1082	pdf_path = str(pdf_candidates[0])
+INT-i12-60	engine/agents/extractor.py::_extract_selected	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:1230	outcome = record_failure(pid, exc, "extract_pass2")
+INT-i12-60	engine/agents/extractor.py::_extract_selected	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:1203	record_failure(pid, exc, "extract_pass1")
+INT-i12-60	engine/agents/extractor.py::record_selection_refusals	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:1088	pid, selection.arm, run_id, reason_code, "extract_pass1",
+INT-i12-61	engine/migrations/runner.py::discover	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/migrations/runner.py:152	m = _NUMBERED.match(path.name)
+INT-i12-61	engine/migrations/runner.py::check_drift	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/migrations/runner.py:195	for migration_id, path in discover():
+INT-i12-62	engine/acquisition/download.py::_download_via_mdpi	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/download.py:278	for suffix in ("/pdf", ""):
+INT-i12-62	engine/acquisition/download.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/download.py:34	USER_AGENT = "SurgicalEvidenceEngine/1.0 (mailto:axsarin@health.ucdavis.edu)"
+INT-i12-62	engine/search/openalex.py::<module>	BEHAVIOUR	REACHED PATH	engine/search/openalex.py:14	pyalex.config.email = "ankit.sarin@ucdavis.edu"
+INT-i12-62	engine/agents/screener.py::ScreeningDecision	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE SCHEMA	engine/agents/screener.py:32	confidence: float = Field(ge=0.0, le=1.0)
+INT-i12-62	engine/agents/screener.py::screen_paper	BEHAVIOUR	not REACHED	engine/agents/screener.py:108	pass_number: int,
+INT-i12-62	engine/agents/ft_screener.py::run_ft_screening	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:310	db: ReviewDatabase, spec: ReviewSpec, review_name: str = "", *, run_id: int,
+INT-i12-62	engine/agents/ft_screener.py::run_ft_verification	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:430	db: ReviewDatabase, spec: ReviewSpec, review_name: str = "", *, run_id: int,
+INT-i12-62	engine/search/openalex.py::_parse_work	BEHAVIOUR	not REACHED	engine/search/openalex.py:130	journal = None
+INT-i12-62	engine/search/dedup.py::deduplicate	WORDING	not REACHED	engine/search/dedup.py:36	Phase 2 — Fuzzy title match on unresolved records only (small set).
+INT-i12-63	scripts/run_pipeline.py::run_pipeline	BEHAVIOUR	REACHED PATH	scripts/run_pipeline.py:249	logger.info("PIPELINE COMPLETE in %.1fs", elapsed)
+INT-i12-63	scripts/run_pipeline.py::run_pipeline	BEHAVIOUR	REACHED PATH	scripts/run_pipeline.py:161	reason=rm.REASON_BLOCKED_ADJUDICATION)
+INT-i12-63	scripts/run_pipeline.py::main	BEHAVIOUR	REACHED PATH	scripts/run_pipeline.py:693	return 128 + signum
+INT-i12-64	scripts/run_pipeline.py::main	BEHAVIOUR	REACHED PATH	scripts/run_pipeline.py:618	maybe_background("pipeline", review_name=review_name)
+INT-i12-65	engine/utils/ollama_client.py::_check_input_was_read	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_client.py:457	if count is None:
+INT-i12-65	engine/utils/ollama_client.py::ollama_chat._finish	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_client.py:753	_record("completed", response=checked, note="; ".join(notes) or None)
+INT-i12-66	engine/utils/ollama_client.py::ollama_chat	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_client.py:838	except (httpx.TimeoutException, httpx.ConnectError) as exc:
+INT-i12-67	engine/core/extraction_events.py::outcome_for_exception	BEHAVIOUR	REACHED PATH	engine/core/extraction_events.py:536	return fail(PS.REASON_UNCLASSIFIED_ERROR)
+INT-i12-68	engine/agents/extractor.py::restart_ollama	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:775	if foreign_lock_held():
+INT-i12-70	engine/core/events.py::write_field_event	BEHAVIOUR	REACHED PATH	engine/core/events.py:378	if against_claims and against_claims < live:
+INT-i12-72	scripts/run_pipeline.py::_stage_search	BEHAVIOUR	not REACHED	scripts/run_pipeline.py:303	oa_cits = search_openalex(spec)
+INT-i12-74	engine/core/database.py::ReviewDatabase.__init__	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/database.py:377	root.mkdir(parents=True, exist_ok=True)
+INT-i12-75	UNKNOWN	-	-	row	`scripts/smoke_test_fixes.py` | why: scripts/smoke_test_fixes.py, the one file the fix would change, is not in the tree at HEAD
+INT-i12-77	analysis/paper1/human_import.py::store_human_extractions	BEHAVIOUR	not REACHED	analysis/paper1/human_import.py:239	def store_human_extractions(
+INT-i12-77	engine/adjudication/screening_adjudicator.py::_import_abstract_json	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:556	def _import_abstract_json(
+INT-i12-77	engine/adjudication/screening_adjudicator.py::_import_abstract_xlsx	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:769	def _import_abstract_xlsx(
+INT-i12-77	engine/adjudication/ft_screening_adjudicator.py::_import_ft_json	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:405	def _import_ft_json(
+INT-i12-77	engine/adjudication/ft_screening_adjudicator.py::_import_ft_xlsx	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:604	def _import_ft_xlsx(
+INT-i12-77	engine/acquisition/pdf_quality_import.py::import_dispositions	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/pdf_quality_import.py:143	def import_dispositions(
+INT-i12-78	engine/core/extraction_events.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/extraction_events.py:5	then nothing in the run path calls this module.
+INT-i12-79	engine/core/selection.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/selection.py:31	This is the only caller of `reuse_key` in the engine.
+INT-i12-79	engine/core/reuse_key.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/reuse_key.py:26	**Consumer: session 9.** Nothing calls this in session 8 (R92).
+INT-i12-80	engine/core/paper_state.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/paper_state.py:206	# `FileExistsError` (the R99 guard, `engine/parsers/pdf_parser.py`).
+INT-i12-81	engine/core/events.py::_refuse_claim_on_arm	WORDING	REACHED PATH	engine/core/events.py:256	return # the FK refuses an unknown arm, naming it
+INT-i12-82	engine/core/extraction_telemetry.py::record_call	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/extraction_telemetry.py:74	`outcome` is one of: 'stored', 'incomplete_retry', 'incomplete_exhausted',
+INT-i12-83	engine/core/completeness.py::_codebook_field_names	BEHAVIOUR	not REACHED	engine/core/completeness.py:132	def _codebook_field_names(codebook_path: str | Path) -> tuple[str, ...]:
+INT-i12-83	engine/core/completeness.py::enforce_terminal_states	WORDING	REACHED PATH	engine/core/completeness.py:284	would reach `evidence_spans.value` as an unrecognised token and be
+INT-i12-84	engine/core/effective.py::classify_field_state	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/effective.py:142	def classify_field_state(value, citations, event_type, *, sentinels=frozenset()):
+INT-i12-84	engine/core/events.py::write_field_event	BEHAVIOUR	REACHED PATH	engine/core/events.py:401	classify_field_state(value, [], event_type, sentinels=sentinels))
+INT-i12-84	engine/core/extraction_events.py::_supersede_old_text_claims	BEHAVIOUR	REACHED PATH	engine/core/extraction_events.py:560	extraction_uid=None, sentinels=frozenset()) -> list[dict]:
+INT-i12-84	engine/core/extraction_events.py::plan_extraction_events	BEHAVIOUR	REACHED PATH	engine/core/extraction_events.py:588	from_state: str | None, sentinels=frozenset(),
+INT-i12-84	engine/core/extraction_events.py::write_extraction_events	BEHAVIOUR	REACHED PATH	engine/core/extraction_events.py:670	def write_extraction_events(conn, outcome, *, sentinels=frozenset(),
+INT-i12-85	engine/agents/extractor.py::extract_paper	WORDING	REACHED PATH	engine/agents/extractor.py:587	stamps it on every claim lands (slice 2(c)); nothing reads it yet.
+INT-i12-86	engine/agents/extractor.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/agents/extractor.py:191	# _ollama_chat_with_retry is kept as a thin pass-through for internal callers.
+INT-i12-87	engine/agents/extractor.py::extract_paper_with_completeness	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:852	# The telemetry `arm` label has always been the extraction model's name.
+INT-i12-87	engine/agents/extractor.py::extract_paper	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:671	enforce_completeness(span_dicts, expected, paper_id=paper_id, arm=cfg1.model)
+INT-i12-88	engine/agents/extractor.py::build_extraction_prompt	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/agents/extractor.py:138	spec: ReviewSpec (used for field ordering and schema hash).
+INT-i12-89	engine/agents/extractor.py::_extract_selected	WORDING	REACHED PATH	engine/agents/extractor.py:1142	override must compare against its own review (MIGRATE R1).
+A16	engine/analysis/concordance.py::check_schema_parity	BEHAVIOUR	REACHED MEASURE	engine/analysis/concordance.py:186	if arm == "local":
+A16	engine/core/corpus.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/corpus.py:42	of which states are successes. Its forward closure from `FT_ELIGIBLE` is nine
+B12	NONE	-	-	row	*Three test copies of the status→eligibility map disagree.*
+B18	analysis/paper1/human_import.py::_normalize_value	BEHAVIOUR	not REACHED	analysis/paper1/human_import.py:63	if s == "" or s.upper() == "NR":
+C38	NONE	-	-	row	*Five 022 postconditions no test pins:*
+C48	engine/agents/ft_screener.py::ft_screen_paper	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:216	response, request_hash = ollama_chat(
+C48	engine/agents/ft_screener.py::ft_verify_paper	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:226	response, request_hash = ollama_chat(
+C48	engine/agents/ft_screener.py::run_ft_screening	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:375	decision, request_hash = ft_screen_paper(truncated, spec)
+C48	engine/agents/ft_screener.py::run_ft_verification	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:487	decision, request_hash = ft_verify_paper(truncated, spec)
+C50	engine/core/events.py::write_field_event	BEHAVIOUR	REACHED PATH	engine/core/events.py:497	conn.rollback()
+I20	NONE	-	-	row	the fix is named — patch `engine.utils.ollama_preflight.ollama.ps` as its sibling `test_passes_silently_on_success` does
+E-METHODS	engine/exporters/methods_section.py::generate_methods_section	BEHAVIOUR	not REACHED	engine/exporters/methods_section.py:174	f"reasoning-then-structured-output approach on {included_for_extraction} "
+A14	engine/agents/ft_screener.py::run_ft_screening	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:357	logger.warning("Paper %d has no parsed text — marking FT_FLAGGED", pid)
+A14	engine/agents/ft_screener.py::run_ft_verification	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:474	logger.warning("Paper %d has no parsed text — marking FT_FLAGGED", pid)
+A14	engine/agents/screener.py::run_screening	BEHAVIOUR	not REACHED	engine/agents/screener.py:206	db.update_status(pid, "ABSTRACT_SCREEN_FLAGGED")
+A14	engine/agents/screener.py::run_verification	BEHAVIOUR	not REACHED	engine/agents/screener.py:290	db.update_status(pid, "ABSTRACT_SCREEN_FLAGGED")
+C13	engine/core/corpus.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/corpus.py:3	This module has exactly one permitted consumer, and it is a migration.
+C45	engine/core/run_manifest.py::open_run	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:655	tup = pin_tuple(spec, name, resolved, codebook.semantic_hash, libs)
+J8	engine/agents/ft_screener.py::run_ft_verification	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:530	if decisions_written:
+J8	engine/agents/ft_screener.py::_complete_ft_stage	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/ft_screener.py:549	metadata=f"{stats['confirmed']} confirmed, {stats['flagged']} flagged",
+A2	engine/adjudication/screening_adjudicator.py::_apply_abstract_decisions	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:723	if paper_row and paper_row["status"] == "ABSTRACT_SCREEN_FLAGGED":
+B2	engine/analysis/scoring.py::_score_free_text	BEHAVIOUR	REACHED MEASURE	engine/analysis/scoring.py:181	if _contiguous_run(tok_b, tok_a):
+B2	engine/analysis/scoring.py::parse_number	BEHAVIOUR	REACHED MEASURE	engine/analysis/scoring.py:120	return value, ("%" if m.group("pct") else "")
+C12	engine/adjudication/schema.py::ensure_adjudication_table	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/schema.py:72	conn.executescript(_ADJUDICATION_TABLE)
+C37	engine/adjudication/workflow.py::ensure_workflow_table	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/workflow.py:136	conn.executescript(_WORKFLOW_STATE_TABLE)
+C37	engine/adjudication/import_extraction_entry.py::import_extraction_entry	BEHAVIOUR	not REACHED	engine/adjudication/import_extraction_entry.py:322	except Exception as exc:
+C37	engine/adjudication/import_screening_entry.py::import_screening_entry	BEHAVIOUR	not REACHED	engine/adjudication/import_screening_entry.py:180	except Exception as exc:
+C42	engine/adjudication/screening_adjudicator.py::_apply_abstract_decisions	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:723	if paper_row and paper_row["status"] == "ABSTRACT_SCREEN_FLAGGED":
+C47	engine/adjudication/import_extraction_entry.py::import_extraction_entry	BEHAVIOUR	not REACHED	engine/adjudication/import_extraction_entry.py:322	except Exception as exc:
+C47	engine/adjudication/import_screening_entry.py::import_screening_entry	BEHAVIOUR	not REACHED	engine/adjudication/import_screening_entry.py:180	except Exception as exc:
+G3	engine/analysis/normalize.py::_get_field_def	BEHAVIOUR	REACHED MEASURE	engine/analysis/normalize.py:77	return cb.view(field_name)
+G3	engine/analysis/report.py::_is_categorical	BEHAVIOUR	REACHED MEASURE	engine/analysis/report.py:165	return fd is not None and fd.type == "categorical"
+INT-j12-1	engine/analysis/concordance.py::load_arm	BEHAVIOUR	REACHED MEASURE	engine/analysis/concordance.py:104	if ev.value is None:
+INT-j12-1	engine/analysis/concordance.py::align_arms	BEHAVIOUR	REACHED MEASURE	engine/analysis/concordance.py:147	val_a = fields_a.get(fname)
+INT-j12-1	engine/analysis/scoring.py::_verdict	BEHAVIOUR	REACHED MEASURE	engine/analysis/scoring.py:207	if norm_a is None and norm_b is None:
+INT-j12-1	engine/analysis/metrics.py::_hashable	BEHAVIOUR	REACHED MEASURE	engine/analysis/metrics.py:98	if label is None:
+INT-j12-2	engine/analysis/concordance.py::align_arms	BEHAVIOUR	REACHED MEASURE	engine/analysis/concordance.py:134	shared = sorted(keys_a & keys_b)
+INT-j12-2	engine/analysis/concordance.py::run_concordance	BEHAVIOUR	REACHED MEASURE	engine/analysis/concordance.py:235	aligned, a_only, b_only = align_arms(data_a, data_b)
+INT-j12-3	engine/adjudication/abstract_adjudication_html.py::_query_abstract_flagged	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:106	if r["pass_number"] == 1:
+INT-j12-3	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:154	papers = _query_abstract_flagged(conn)
+INT-j12-3	engine/adjudication/screening_adjudicator.py::_collect_db_flagged	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:78	"flagged_by": "primary_disagreement" if not vrow else "verifier_exclude",
+INT-j12-4	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:642	document.addEventListener("keydown", function(e) {{
+INT-j12-5	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:519	function batchExclude(category) {{
+INT-j12-5	engine/adjudication/screening_adjudicator.py::_import_abstract_json	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:625	"category": "",
+INT-j12-6	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:214	abstract_display = p["abstract"][:400]
+INT-j12-6	engine/adjudication/ft_adjudication_html.py::_query_ft_flagged	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:101	"abstract": (p["abstract"] or "")[:300],
+INT-j12-6	engine/adjudication/ft_adjudication_html.py::generate_ft_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:158	<strong>Abstract:</strong> {_esc(p['abstract'])}
+INT-j12-7	engine/acquisition/verify_downloads.py::canonical_filename	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/verify_downloads.py:81	ee_part = ee_identifier or "EE-000"
+INT-j12-7	engine/acquisition/verify_downloads.py::verify_downloads	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/verify_downloads.py:262	actual_path = pdf_dir / canon
+INT-j12-8	engine/acquisition/verify_downloads.py::verify_downloads	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/verify_downloads.py:262	actual_path = pdf_dir / canon
+INT-j12-8	engine/acquisition/verify_downloads.py::_match_file_to_paper	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/verify_downloads.py:115	return ee_index[ee_id], "ee_prefixed"
+INT-j12-9	engine/acquisition/pdf_quality_check.py::_get_papers_to_check	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/pdf_quality_check.py:161	OR p.pdf_quality_check_status != 'AI_CHECKED')
+INT-j12-10	engine/acquisition/pdf_quality_html.py::generate_quality_html	BEHAVIOUR	not REACHED	engine/acquisition/pdf_quality_html.py:494	total_all = total_visible + finalized["confirmed"] + finalized["excluded"]
+INT-j12-12	engine/adjudication/workflow.py::advance_stage	BEHAVIOUR	not REACHED	engine/adjudication/workflow.py:333	complete_stage(conn, stage_name, metadata=note)
+INT-j12-13	engine/adjudication/screening_adjudicator.py::_import_abstract_xlsx._find_col	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:790	if c.lower() in header.lower():
+INT-j12-13	engine/adjudication/ft_screening_adjudicator.py::_import_ft_xlsx._find_col	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:641	if c.lower() in header.lower():
+INT-j12-14	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:477	const STORAGE_KEY = "abstract_adjudication_" + REVIEW;
+INT-j12-14	engine/adjudication/ft_adjudication_html.py::generate_ft_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:362	const STORAGE_KEY = "ft_adjudication_" + REVIEW;
+INT-j12-16	engine/search/pubmed.py::search_pubmed	BEHAVIOUR	not REACHED	engine/search/pubmed.py:33	pmids = _esearch(query)
+INT-j12-16	engine/search/pubmed.py::_esearch	BEHAVIOUR	not REACHED	engine/search/pubmed.py:104	total = int(result["Count"])
+INT-j12-20	engine/analysis/normalize.py::normalize_for_concordance	BEHAVIOUR	REACHED MEASURE	engine/analysis/normalize.py:167	if field_name in _MULTI_VALUE_FIELDS and ";" in checked:
+INT-j12-20	engine/analysis/metrics.py::_hashable	BEHAVIOUR	REACHED MEASURE	engine/analysis/metrics.py:100	if isinstance(label, (set, frozenset)):
+INT-j12-21	engine/adjudication/import_extraction_entry.py::import_extraction_entry	BEHAVIOUR	not REACHED	engine/adjudication/import_extraction_entry.py:283	run_id = rm.open_run(conn, spec, kind="import", stages=(),
+INT-j12-21	engine/adjudication/import_screening_entry.py::import_screening_entry	BEHAVIOUR	not REACHED	engine/adjudication/import_screening_entry.py:159	run_id = rm.open_run(conn, spec, kind="import", stages=(),
+INT-j12-22	engine/adjudication/screening_adjudicator.py::_apply_abstract_decisions	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:740	review_db._conn.commit()
+INT-j12-22	engine/adjudication/screening_adjudicator.py::_import_abstract_json	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:655	return _apply_abstract_decisions(review_db, parsed_rows)
+INT-j12-23	engine/adjudication/screening_adjudicator.py::_import_abstract_xlsx	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:822	if not title_val:
+INT-j12-23	engine/adjudication/ft_screening_adjudicator.py::_import_ft_xlsx	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:672	if not title_val:
+INT-j12-24	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:148	db_path = DATA_ROOT / review_name / "review.db"
+INT-j12-24	engine/adjudication/ft_adjudication_html.py::generate_ft_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:125	db_path = DATA_ROOT / review_name / "review.db"
+INT-j12-24	engine/adjudication/screening_adjudicator.py::export_adjudication_queue	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:305	if format == "html":
+INT-j12-24	engine/adjudication/ft_screening_adjudicator.py::export_ft_adjudication_queue	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:168	if format == "html":
+INT-j12-25	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:577	function restoreState() {{
+INT-j12-25	engine/adjudication/ft_adjudication_html.py::generate_ft_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:427	function restoreState() {{
+INT-j12-26	engine/acquisition/pdf_quality_html.py::generate_acquisition_html	BEHAVIOUR	not REACHED	engine/acquisition/pdf_quality_html.py:366	<option value="ACQUIRED">Acquired</option>
+INT-j12-27	engine/acquisition/check_oa.py::_query_unpaywall	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/check_oa.py:47	return {"oa_status": f"error:{exc}", "pdf_url": ""}
+INT-j12-27	engine/acquisition/check_oa.py::check_oa_status	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/check_oa.py:118	"""UPDATE papers SET oa_status = ?, pdf_url = ?, acquisition_date = ?
+INT-j12-28	engine/search/pubmed.py::_build_query	BEHAVIOUR	not REACHED	engine/search/pubmed.py:62	terms = " AND ".join(spec.search_strategy.query_terms)
+INT-j12-29	engine/utils/background.py::maybe_background	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/background.py:54	cmd_parts = [sys.executable] + sys.argv
+INT-j12-30	engine/utils/background.py::maybe_background	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/background.py:60	["tmux", "new-session", "-d", "-s", session_name, "bash", "-c", tmux_cmd],
+INT-j12-34	engine/exporters/docx_export.py::export_evidence_docx	BEHAVIOUR	not REACHED	engine/exporters/docx_export.py:156	study_label = f"{authors[0].split()[-1]} et al." if len(authors) > 1 else authors[0]
+INT-j12-35	engine/adjudication/import_extraction_entry.py::import_extraction_entry	BEHAVIOUR	not REACHED	engine/adjudication/import_extraction_entry.py:288	ptd.mkdir(exist_ok=True)
+INT-j12-36	engine/adjudication/import_extraction_entry.py::_load_document	BEHAVIOUR	not REACHED	engine/adjudication/import_extraction_entry.py:108	doc = json.loads(input_path.read_bytes())
+INT-j12-36	engine/adjudication/import_extraction_entry.py::import_extraction_entry	BEHAVIOUR	not REACHED	engine/adjudication/import_extraction_entry.py:276	inputs = {stored: hashlib.sha256(input_path.read_bytes()).hexdigest()}
+INT-j12-36	engine/adjudication/import_screening_entry.py::import_screening_entry	BEHAVIOUR	not REACHED	engine/adjudication/import_screening_entry.py:157	inputs = {stored: hashlib.sha256(input_path.read_bytes()).hexdigest()}
+INT-j12-37	engine/adjudication/ft_screening_adjudicator.py::_apply_ft_decisions	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:524	file_sha256 = hashlib.sha256(Path(input_path).read_bytes()).hexdigest()
+INT-j12-37	engine/adjudication/ft_screening_adjudicator.py::_apply_ft_decisions	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:586	rm.close_run(conn, run_id, "completed")
+INT-j12-37	engine/adjudication/ft_screening_adjudicator.py::_import_ft_json	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:460	title = row["title"] if row else ""
+INT-j12-38	engine/adjudication/screening_adjudicator.py::_apply_abstract_decisions	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:759	review_db._conn, "ABSTRACT_ADJUDICATION_COMPLETE",
+INT-j12-38	engine/adjudication/ft_screening_adjudicator.py::_apply_ft_decisions	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:571	if check_ft_adjudication_gate(review_db) == 0:
+INT-j12-38	engine/adjudication/screening_adjudicator.py::export_adjudication_queue	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:339	review_db._conn, "ABSTRACT_QUEUE_EXPORTED",
+INT-j12-39	engine/adjudication/screening_adjudicator.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/screening_adjudicator.py:28	EXPANDED_SEARCH_DIR = Path("data/surgical_autonomy/expanded_search")
+INT-j12-40	engine/adjudication/ft_screening_adjudicator.py::_write_ft_xlsx	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:279	f"import_ft_adjudication_decisions(db, '{output_path}')\n"
+INT-j12-40	engine/adjudication/ft_screening_adjudicator.py::_build_ft_reference_content	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:104	lines.extend(render.reason_code_block_lines(spec.eligibility))
+INT-j12-40	engine/adjudication/ft_screening_adjudicator.py::export_ft_adjudication_queue	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:144	review_spec=None,
+INT-j12-41	engine/adjudication/categorizer.py::categorize_paper	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/categorizer.py:110	text = (title + " " + (abstract or "")).lower()
+INT-j12-41	engine/adjudication/categorizer.py::_matches_category	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/categorizer.py:125	if re.search(pattern, text):
+INT-j12-41	engine/adjudication/categorizer.py::CategoryConfig.load	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/categorizer.py:58	"title_keywords": [kw.lower() for kw in spec.get("title_keywords", [])],
+INT-j12-42	engine/adjudication/ft_screening_adjudicator.py::_collect_ft_flagged	BEHAVIOUR	not REACHED	engine/adjudication/ft_screening_adjudicator.py:67	text_excerpt = md_path.read_text()[:500]
+INT-j12-43	engine/adjudication/ft_adjudication_html.py::_query_ft_flagged	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:103	"primary_decision": ft_row["decision"] if ft_row else "",
+INT-j12-43	engine/adjudication/ft_adjudication_html.py::generate_ft_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:164	<span class="field-label">Reason:</span> {_esc(p['primary_reason_code'])}
+INT-j12-44	engine/adjudication/abstract_adjudication_html.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:1	"""Generate self-contained HTML adjudication page for ABSTRACT_SCREEN_FLAGGED papers.
+INT-j12-44	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:144	"""Generate self-contained HTML for abstract screening adjudication.
+INT-j12-44	engine/adjudication/ft_adjudication_html.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:4	with embedded data, inline CSS/JS, localStorage draft support, and JSON export.
+INT-j12-44	engine/adjudication/ft_adjudication_html.py::generate_ft_adjudication_html	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:121	"""Generate self-contained HTML for FT screening adjudication.
+INT-j12-44	engine/adjudication/ft_adjudication_html.py::generate_ft_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:138	papers_json = json.dumps(papers, ensure_ascii=False)
+INT-j12-44	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:188	f'onclick="setFilter(\'cat_{cat_name}\')">{label} ({cnt})</button>\n'
+INT-j12-44	engine/adjudication/abstract_adjudication_html.py::generate_abstract_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:476	const REVIEW = "{review_name}";
+INT-j12-44	engine/adjudication/ft_adjudication_html.py::generate_ft_adjudication_html	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:361	const REVIEW = "{review_name}";
+INT-j12-44	engine/adjudication/abstract_adjudication_html.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:34	_CATEGORY_COLORS = {
+INT-j12-44	engine/adjudication/abstract_adjudication_html.py::_esc	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:50	return html_mod.escape(str(text)) if text else "\u2014"
+INT-j12-44	engine/adjudication/ft_adjudication_html.py::_esc	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:34	return html_mod.escape(str(text)) if text else "\u2014"
+INT-j12-44	engine/adjudication/abstract_adjudication_html.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:27	from engine.adjudication.categorizer import CategoryConfig, categorize_paper, load_config
+INT-j12-44	engine/adjudication/ft_adjudication_html.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/ft_adjudication_html.py:25	from engine.core.naming import review_artifact_filename, review_artifact_path
+INT-j12-44	engine/adjudication/abstract_adjudication_html.py::_query_abstract_flagged	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/abstract_adjudication_html.py:98	"FROM abstract_screening_decisions WHERE paper_id = ? ORDER BY pass_number",
+INT-j12-45	engine/acquisition/pdf_quality_html.py::_first_author	BEHAVIOUR	not REACHED	engine/acquisition/pdf_quality_html.py:105	first = authors.split(";")[0].split(",")[0].strip()
+INT-j12-45	engine/acquisition/pdf_quality_html.py::generate_quality_html	BEHAVIOUR	not REACHED	engine/acquisition/pdf_quality_html.py:581	Surgical Evidence Engine — Autonomy in Surgical Robotics
+INT-j12-45	engine/acquisition/pdf_quality_html.py::generate_quality_html	BEHAVIOUR	not REACHED	engine/acquisition/pdf_quality_html.py:653	const MODE = "{mode}";
+INT-j12-45	engine/acquisition/pdf_quality_html.py::_query_section1	WORDING	not REACHED	engine/acquisition/pdf_quality_html.py:38	Excludes already-finalized papers (PDF_EXCLUDED, HUMAN_CONFIRMED).
+INT-j12-45	engine/acquisition/pdf_quality_html.py::_query_section1	BEHAVIOUR	not REACHED	engine/acquisition/pdf_quality_html.py:43	LEFT JOIN full_text_assets ft ON ft.paper_id = p.id
+INT-j12-45	engine/acquisition/pdf_quality_check.py::_get_papers_to_check	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/pdf_quality_check.py:159	LEFT JOIN full_text_assets ft ON ft.paper_id = p.id
+INT-j12-45	engine/acquisition/pdf_quality_html.py::<module>	BEHAVIOUR	not REACHED	engine/acquisition/pdf_quality_html.py:229	const STORAGE_KEY = 'pdf_' + MODE + '_' + REVIEW;
+INT-j12-45	engine/acquisition/check_oa.py::check_oa_status	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/check_oa.py:60	email = spec.unpaywall_email or "axsarin@health.ucdavis.edu"
+INT-j12-45	engine/search/pubmed.py::<module>	BEHAVIOUR	REACHED PATH	engine/search/pubmed.py:14	Entrez.email = "ankit.sarin@ucdavis.edu"
+INT-j12-45	engine/search/pubmed.py::<module>	BEHAVIOUR	REACHED PATH	engine/search/pubmed.py:5	from xml.etree.ElementTree import Element
+INT-j12-45	engine/acquisition/verify_downloads.py::verify_downloads	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/verify_downloads.py:204	pdf_files = sorted(pdf_dir.glob("*.pdf"))
+INT-j12-45	engine/acquisition/verify_downloads.py::verify_downloads	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/verify_downloads.py:200	already_have_pdf = sum(1 for p in all_papers if p["download_status"] == "success")
+INT-j12-45	engine/acquisition/check_oa.py::check_oa_status	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/check_oa.py:157	with_pdf = sum(1 for s in ("gold", "hybrid", "bronze", "green")
+INT-j12-45	engine/acquisition/pdf_quality_check.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/pdf_quality_check.py:40	logging.basicConfig(level=logging.INFO, format="%(levelname)s:%(name)s: %(message)s")
+INT-j12-45	engine/acquisition/pdf_quality_check.py::main	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/pdf_quality_check.py:327	f" {r['ee_identifier']:<12} {r['language']:<12} "
+INT-j12-45	engine/acquisition/pdf_quality_import.py::import_dispositions	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/pdf_quality_import.py:237	db_detail = detail or entry.get("exclude_detail")
+INT-j12-45	engine/acquisition/pdf_quality_import.py::validate_disposition_json	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/pdf_quality_import.py:103	if not isinstance(pid, int):
+INT-j12-45	engine/acquisition/verify_downloads.py::verify_downloads	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/verify_downloads.py:257	old_path.rename(new_path)
+INT-j12-46	engine/utils/ollama_preflight.py::read_ollama_env	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_preflight.py:203	logger.warning("Could not read Ollama service environment: %s", exc)
+INT-j12-46	engine/utils/ollama_preflight.py::check_ollama_env	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_preflight.py:261	correctness_errors = _diff_env(env, _CORRECTNESS_ENV)
+INT-j12-47	engine/utils/background.py::maybe_background	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/background.py:57	tmux_cmd = f"{cmd_str} 2>&1 | tee {shlex.quote(str(log_path))}"
+INT-j12-48	engine/utils/ollama_preflight.py::check_model	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_preflight.py:72	wall_timeout=60.0,
+INT-j12-49	engine/utils/ollama_preflight.py::_get_model_vram_gb	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_preflight.py:47	if m.get("name", "").startswith(model_name.split(":")[0]):
+INT-j12-49	engine/utils/ollama_preflight.py::_model_name_matches	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_preflight.py:103	return loaded_base == requested_base or loaded_name.startswith(requested)
+INT-j12-49	engine/utils/ollama_preflight.py::main	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_preflight.py:329	result = preflight_check(args.models, timeout=args.timeout, spec=spec)
+INT-j12-50	engine/utils/progress.py::ProgressReporter.summary	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/progress.py:97	f"[{self.run_name}] COMPLETE",
+INT-j12-52	engine/cloud/base.py::CloudExtractorBase.extract_with_completeness	BEHAVIOUR	not REACHED	engine/cloud/base.py:768	outcome="stored" if check.complete else (
+INT-j12-53	engine/cloud/anthropic_extractor.py::AnthropicExtractor.extract_paper	BEHAVIOUR	not REACHED	engine/cloud/anthropic_extractor.py:124	if hasattr(usage, "thinking_tokens"):
+INT-j12-53	engine/cloud/openai_extractor.py::OpenAIExtractor.extract_paper	BEHAVIOUR	not REACHED	engine/cloud/openai_extractor.py:95	reasoning_content = getattr(
+INT-j12-54	engine/exporters/review_workbook.py::_build_review_queue_sheet	BEHAVIOUR	not REACHED	engine/exporters/review_workbook.py:326	dv.error = f"Value must be one of: {formula_list}"
+INT-j12-55	engine/exporters/review_workbook.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/exporters/review_workbook.py:23	{"key": "paper_id", "header": "Paper ID", "width": 10},
+INT-j12-55	engine/exporters/review_workbook.py::<module>	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/exporters/review_workbook.py:7	xlsx generation is retained for archival/reference exports only.
+INT-j12-55	engine/exporters/review_workbook.py::_build_review_queue_sheet	BEHAVIOUR	not REACHED	engine/exporters/review_workbook.py:301	value = value[:col_def.truncate]
+INT-j12-55	engine/exporters/review_workbook.py::_build_review_queue_sheet	BEHAVIOUR	not REACHED	engine/exporters/review_workbook.py:340	ws.conditional_formatting.add(
+INT-j12-55	engine/exporters/docx_export.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/exporters/docx_export.py:26	_MARKED_STATES = {
+INT-j12-55	engine/exporters/docx_export.py::export_evidence_docx	WORDING	not REACHED	engine/exporters/docx_export.py:70	failed is not silently absent. It cannot be shown as evidence either, so
+INT-j12-55	engine/exporters/docx_export.py::export_evidence_docx	BEHAVIOUR	not REACHED	engine/exporters/docx_export.py:166	cell.text = str(val) if val else ""
+INT-j12-56	engine/analysis/metrics.py::cohens_kappa	BEHAVIOUR	REACHED MEASURE	engine/analysis/metrics.py:162	se = math.sqrt(p_o * (1.0 - p_o) / (n * (1.0 - p_e) ** 2))
+INT-j12-57	engine/analysis/report.py::_write_summary_csv	BEHAVIOUR	REACHED MEASURE	engine/analysis/report.py:186	"pct_agreement", "kappa", "kappa_ci_lower", "kappa_ci_upper",
+INT-j12-57	engine/analysis/report.py::_write_html	BEHAVIOUR	REACHED MEASURE	engine/analysis/report.py:234	def _write_html(reports: list[ConcordanceReport], path: Path) -> None:
+INT-j12-57	engine/analysis/report.py::print_summary	BEHAVIOUR	REACHED MEASURE	engine/analysis/report.py:74	def print_summary(reports: list[ConcordanceReport]) -> None:
+INT-j12-57	engine/analysis/report.py::_short_arm	BEHAVIOUR	REACHED MEASURE	engine/analysis/report.py:63	return _MAP.get(arm, arm[:12])
+INT-j12-57	engine/analysis/concordance.py::_print_report	BEHAVIOUR	not REACHED	engine/analysis/concordance.py:293	def _print_report(report: ConcordanceReport) -> None:
+INT-j12-58	engine/analysis/concordance.py::_save_report	BEHAVIOUR	REACHED MEASURE	engine/analysis/concordance.py:336	fname = f"concordance_{report.arm_a}_vs_{report.arm_b}.json"
+INT-j12-58	engine/analysis/concordance.py::main	BEHAVIOUR	REACHED MEASURE	engine/analysis/concordance.py:387	output_dir = review_root / "analysis"
+INT-j12-58	engine/analysis/report.py::write_report	BEHAVIOUR	REACHED MEASURE	engine/analysis/report.py:175	_write_summary_csv(reports, output_dir / "concordance_summary.csv")
+INT-j12-59	engine/adjudication/workflow.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/workflow.py:75	export_adjudication_queue(review_db, output_path, review_name=<name>)
+INT-j12-59	engine/adjudication/workflow.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/workflow.py:95	export_ft_adjudication_queue, import_ft_adjudication_decisions
+INT-j12-59	engine/adjudication/screening_adjudicator.py::_write_xlsx	BEHAVIOUR	not REACHED	engine/adjudication/screening_adjudicator.py:496	wb = _load_wb(output_path)
+INT-l12-3	engine/core/run_manifest.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:117	LIBRARIES = ("ollama", "openai", "anthropic", "pysbd")
+INT-l12-4	engine/elicitation/contracts.py::_parse_steps	BEHAVIOUR	REACHED PATH	engine/elicitation/contracts.py:322	if not isinstance(raw, list):
+INT-l12-5	engine/elicitation/pipeline.py::extract_paper_elicited	WORDING	REACHED PATH	engine/elicitation/pipeline.py:485	`run_pass1` attached it to the exception (:145).
+INT-l12-6	engine/agents/auditor.py::audit_span	BEHAVIOUR	not REACHED	engine/agents/auditor.py:141	4-state outcome:
+INT-l12-7	engine/utils/ollama_preflight.py::check_model	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_preflight.py:72	wall_timeout=60.0,
+INT-l12-8	engine/core/events.py::_refuse_claim_on_arm	BEHAVIOUR	REACHED PATH	engine/core/events.py:276	f"claim refused: run {run_id} did not pin arm {arm!r}, so this write's "
+INT-l12-9	engine/core/codebook.py::load_codebook	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/codebook.py:425	cached = _CACHE.get(key)
+INT-l12-10	scripts/run_pipeline.py::<module>	BEHAVIOUR	REACHED PATH	scripts/run_pipeline.py:38	from engine.core.codebook import load_codebook_for
+INT-l12-11	engine/core/codebook.py::_parse	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/codebook.py:489	date=str(doc["date"]),
+INT-l12-13	UNKNOWN	-	-	row	Whether the parsed texts carry hard wraps inside sentences was not measured. | why: the row states no fix and leaves whether any is needed to an unmeasured property of the parsed texts
+INT-l12-15	engine/core/paper_state.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/paper_state.py:159	REASON_CONTEXT_CEILING_UNAVAILABLE = "context_ceiling_unavailable"
+INT-l12-16	engine/agents/extractor.py::_extract_selected	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:1267	papers_since_restart += 1
+INT-l12-17	engine/elicitation/contracts.py::check_entry	BEHAVIOUR	REACHED PATH	engine/elicitation/contracts.py:408	if not steps or any(not s.text for s in steps):
+INT-l12-17	engine/elicitation/prompts.py::_requirement	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/elicitation/prompts.py:366	f"a JUDGMENT field needs `{KEY_STEPS}`, not a bare value with a "
+INT-l12-19	engine/core/run_manifest.py::open_run	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/run_manifest.py:685	"pins": {k: v[1] for k, v in sorted(pins.items())},
+INT-l12-19	engine/core/run_manifest.py::bind_extraction_arm	BEHAVIOUR	REACHED PATH	engine/core/run_manifest.py:804	held = _RUN_ARM_TUPLES.get((_database_file(conn), run_id), {}).get(arm)
+INT-l12-21	engine/core/citation_guard.py::UncitedValueError	WORDING	REACHED PATH	engine/core/citation_guard.py:87	"""An extraction carries a value with no evidence behind it.
+INT-l12-22	engine/elicitation/pipeline.py::extract_paper_elicited	BEHAVIOUR	REACHED PATH	engine/elicitation/pipeline.py:649	_LAST_PASS2_TELEMETRY["n_contract_unmet"] = n_unmet
+INT-l12-22	engine/core/extraction_events.py::FieldOutcome	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/extraction_events.py:179	attempts: int = 1
+INT-l12-22	engine/core/extraction_events.py::_value	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/extraction_events.py:269	confidence=span.get("confidence"), attempts=attempts,
+INT-l12-22	engine/core/extraction_events.py::legacy_record	BEHAVIOUR	REACHED PATH	engine/core/extraction_events.py:306	fields.append(FieldOutcome(name, CONTRACT_UNMET, violation_codes=(DUPLICATE_FIELD,),
+INT-l12-22	engine/core/extraction_events.py::elicited_record	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/extraction_events.py:363	fields.append(FieldOutcome(name, DECLINED, attempts=attempts))
+INT-l12-23	engine/agents/extractor.py::extract_paper_with_completeness	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:939	extra=_LAST_PASS1_TELEMETRY.get("elicitation") or getattr(exc, "telemetry", None),
+INT-l12-23	engine/elicitation/contracts.py::check_response	BEHAVIOUR	REACHED PATH	engine/elicitation/contracts.py:448	raise DuplicateFieldError(paper_id=unit_map.paper_id, arm="",
+INT-l12-23	engine/elicitation/pipeline.py::extract_paper_elicited	BEHAVIOUR	REACHED PATH	engine/elicitation/pipeline.py:486	exc.arm = model_name
+INT-l12-23	engine/core/completeness.py::DuplicateFieldError	WORDING	REACHED PATH	engine/core/completeness.py:235	violation `DUPLICATE_FIELD` and the rest of the paper stores.
+INT-l12-24	engine/core/codebook.py::load_codebook	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/codebook.py:419	No identity check: the caller named a file and no review to check it
+INT-l12-24	engine/core/codebook.py::load_codebook_beside	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/codebook.py:441	return load_codebook(Path(db_path).parent / CODEBOOK_FILENAME)
+INT-l12-24	engine/core/codebook.py::load_codebook_beside	WORDING	REACHED PATH+RESCREEN+MEASURE	engine/core/codebook.py:438	check: the path came from the database's own location, which IS the review.
+INT-m12-3	NONE	-	-	row	`test_paper_366…`'s fixture copies live `review.db` with `shutil.copy2` (`tests/analysis/paper1/test_judge_pass2.py:478`)
+INT-m12-5	NONE	-	-	row	docs/architecture/modules.md is hand-written and nothing checks it against the tree
+INT-n12-1	engine/utils/ollama_preflight.py::main	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/utils/ollama_preflight.py:329	result = preflight_check(args.models, timeout=args.timeout, spec=spec)
+INT-p12-1	NONE	-	-	row	made by shutil.copy2(LIVE_DB, …) in test_codebook_staleness.py
+INT-q12-1	engine/elicitation/pipeline.py::extract_paper_elicited	BEHAVIOUR	REACHED PATH	engine/elicitation/pipeline.py:564	raise DuplicateFieldError(
+INT-q12-2	engine/core/completeness.py::enforce_completeness	BEHAVIOUR	REACHED PATH	engine/core/completeness.py:208	raise DuplicateFieldError(
+INT-q12-2	engine/agents/extractor.py::extract_paper	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:671	enforce_completeness(span_dicts, expected, paper_id=paper_id, arm=cfg1.model)
+INT-q12-3	engine/agents/extractor.py::extract_paper_with_completeness	BEHAVIOUR	REACHED PATH	engine/agents/extractor.py:927	spans_parsed=exc.n_stored if incomplete else None,
+INT-q12-3	engine/core/extraction_telemetry.py::record_call	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/extraction_telemetry.py:102	"missing_fields": list(missing_fields) if missing_fields else None,
+INT-ad12-1	scripts/backfill_authors.py::main	BEHAVIOUR	not REACHED	scripts/backfill_authors.py:98	db_path = f"data/{args.review}/review.db"
+INT-ad12-1	scripts/screen_expanded.py::main	BEHAVIOUR	not REACHED	scripts/screen_expanded.py:511	STAGING_DIR = Path(f"data/{review}/expanded_search")
+INT-ad12-1	scripts/_pass2_delta.py::<module>	BEHAVIOUR	not REACHED	scripts/_pass2_delta.py:13	DB = Path("data/surgical_autonomy/review.db")
+INT-ad12-1	scripts/_pass2_delta.py::<module>	BEHAVIOUR	not REACHED	scripts/_pass2_delta.py:16	PAIRS_CSV = Path("data/surgical_autonomy/exports/disagreement_pairs_3arm.csv")
+INT-ad12-1	scripts/_pass2_delta.py::<module>	BEHAVIOUR	not REACHED	scripts/_pass2_delta.py:17	OUT = Path("analysis/paper1/reports/pass2_smoke_fixed_delta.md")
+INT-ad12-1	scripts/_pass2_eyeball.py::<module>	BEHAVIOUR	not REACHED	scripts/_pass2_eyeball.py:15	DB = Path("data/surgical_autonomy/review.db")
+INT-ad12-1	scripts/_pass2_eyeball.py::<module>	BEHAVIOUR	not REACHED	scripts/_pass2_eyeball.py:17	PAIRS_CSV = Path("data/surgical_autonomy/exports/disagreement_pairs_3arm.csv")
+INT-ad12-1	scripts/_pass2_eyeball.py::<module>	BEHAVIOUR	not REACHED	scripts/_pass2_eyeball.py:18	OUT = Path("analysis/paper1/reports/pass2_smoke_unsupported_eyeball.md")
+INT-ad12-1	scripts/advance_to_pdf_acquired.py::main	BEHAVIOUR	not REACHED	scripts/advance_to_pdf_acquired.py:40	data_root = Path("data")
+INT-ad12-1	analysis/eval/elicit01/manifest.py::main	BEHAVIOUR	not REACHED	analysis/eval/elicit01/manifest.py:104	review_dir = Path("data/surgical_autonomy")
+INT-ad12-1	analysis/eval/parse01/flag.py::main	BEHAVIOUR	not REACHED	analysis/eval/parse01/flag.py:63	src = Path("data/surgical_autonomy/eval/parse01/sweep.jsonl")
+INT-ad12-1	analysis/eval/score_screen2f.py::<module>	BEHAVIOUR	not REACHED	analysis/eval/score_screen2f.py:41	DEFAULT_WORKBOOK = Path("data/surgical_autonomy/adjudication/specialty_rescreen_flagged_86.xlsx")
+INT-ad12-1	analysis/eval/screen2f_export.py::<module>	BEHAVIOUR	not REACHED	analysis/eval/screen2f_export.py:36	DEFAULT_DB = Path("data/surgical_autonomy/review.db")
+INT-ad12-1	analysis/eval/screen2f_export.py::<module>	BEHAVIOUR	not REACHED	analysis/eval/screen2f_export.py:37	DEFAULT_WORKBOOK = Path("data/surgical_autonomy/adjudication/specialty_rescreen_flagged_86.xlsx")
+INT-ad12-1	analysis/eval/screen2f_export.py::<module>	BEHAVIOUR	not REACHED	analysis/eval/screen2f_export.py:38	DEFAULT_JSONL = Path("data/surgical_autonomy/expanded_search/abstracts.jsonl")
+INT-ad12-1	analysis/eval/screen2f_export.py::<module>	BEHAVIOUR	not REACHED	analysis/eval/screen2f_export.py:39	DEFAULT_OUT = Path("docs/session-reports/screen-auth-2f-smoke")
+INT-ad12-1	analysis/paper1/judge_codebook_smoke.py::_build_parser	BEHAVIOUR	not REACHED	analysis/paper1/judge_codebook_smoke.py:1087	default=Path("artifacts/paper1/pi_audit"))
+INT-ad12-1	analysis/paper1/judge_codebook_smoke.py::_build_parser	BEHAVIOUR	not REACHED	analysis/paper1/judge_codebook_smoke.py:1090	p.add_argument("--out-dir", type=Path, default=Path("analysis/paper1/reports"))
+INT-ad12-1	analysis/paper1/judge_codebook_smoke.py::_build_parser	BEHAVIOUR	not REACHED	analysis/paper1/judge_codebook_smoke.py:1091	p.add_argument("--log-dir", type=Path, default=Path("analysis/paper1/logs"))
+INT-ad12-1	analysis/paper1/pass1_inspection.py::_build_arg_parser	BEHAVIOUR	not REACHED	analysis/paper1/pass1_inspection.py:568	default=Path("analysis/paper1/reports"))
+INT-ad12-1	analysis/paper1/pass2_branchB_report.py::_build_arg_parser	BEHAVIOUR	not REACHED	analysis/paper1/pass2_branchB_report.py:533	p.add_argument("--out-dir", type=Path, default=Path("artifacts/paper1"))
+INT-ad12-1	analysis/paper1/pass2_full.py::_build_arg_parser	BEHAVIOUR	not REACHED	analysis/paper1/pass2_full.py:698	default=Path("analysis/paper1/reports"))
+INT-ad12-1	analysis/paper1/pass2_full.py::_build_arg_parser	BEHAVIOUR	not REACHED	analysis/paper1/pass2_full.py:700	default=Path("analysis/paper1/logs"))
+INT-ad12-1	analysis/paper1/pass2_retry_single.py::_build_arg_parser	BEHAVIOUR	not REACHED	analysis/paper1/pass2_retry_single.py:129	default=Path("analysis/paper1/logs"))
+INT-ad12-1	analysis/paper1/pass2_smoke.py::_build_arg_parser	BEHAVIOUR	not REACHED	analysis/paper1/pass2_smoke.py:812	default=Path("analysis/paper1/reports"))
+INT-ad12-1	analysis/paper1/pass2_smoke.py::_build_arg_parser	BEHAVIOUR	not REACHED	analysis/paper1/pass2_smoke.py:814	default=Path("analysis/paper1/logs"))
+INT-ad12-1	analysis/paper1/pi_audit_sampler.py::_build_arg_parser	BEHAVIOUR	not REACHED	analysis/paper1/pi_audit_sampler.py:1325	default=Path("artifacts/paper1/pi_audit"))
+INT-ad12-1	analysis/paper1/pi_audit_sampler_v2.py::_build_arg_parser	BEHAVIOUR	not REACHED	analysis/paper1/pi_audit_sampler_v2.py:1158	default=Path("artifacts/paper1/pi_audit_v2"))
+INT-ad12-1	analysis/paper1/pi_audit_unblind.py::run	BEHAVIOUR	not REACHED	analysis/paper1/pi_audit_unblind.py:1002	default=Path("artifacts/paper1/pi_audit"),
+INT-ad12-1	engine/adjudication/screening_adjudicator.py::<module>	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/adjudication/screening_adjudicator.py:28	EXPANDED_SEARCH_DIR = Path("data/surgical_autonomy/expanded_search")
+INT-ad12-3	NONE	-	-	row	`tests/test_background.py:100` (`test_log_path_in_tmux_command`) takes `tmp_path`, does not use it
+INT-ae12-1	engine/core/effective_config.py::_block	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/core/effective_config.py:224	blk = getattr(spec, attr, None) if spec is not None else None
+INT-ae12-2	engine/cloud/openai_extractor.py::OpenAIExtractor.run	BEHAVIOUR	not REACHED	engine/cloud/openai_extractor.py:222	wait = 2 ** (attempt + 1)
+INT-ae12-2	engine/cloud/anthropic_extractor.py::AnthropicExtractor.run	BEHAVIOUR	not REACHED	engine/cloud/anthropic_extractor.py:227	wait = 2 ** (attempt + 1)
+INT-af12-1	analysis/paper1/export_disagreement_pairs.py::arms_in_scope	BEHAVIOUR	not REACHED	analysis/paper1/export_disagreement_pairs.py:70	unnameable = [a for a in arms if a not in ARM_VALUE_COLUMN]
+INT-af12-1	analysis/paper1/export_disagreement_pairs.py::<module>	BEHAVIOUR	not REACHED	analysis/paper1/export_disagreement_pairs.py:38	ARM_VALUE_COLUMN = {
+INT-ai12-2	engine/acquisition/pdf_quality_check.py::main	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/acquisition/pdf_quality_check.py:350	if stats.get("stopped"):
+INT-ak12-2	engine/cloud/openai_extractor.py::OpenAIExtractor.extract_paper	BEHAVIOUR	not REACHED	engine/cloud/openai_extractor.py:108	extracted_data = json.loads(content)
+INT-ao12-1	engine/agents/extractor.py::build_extraction_prompt	BEHAVIOUR	REACHED PATH+RESCREEN+MEASURE	engine/agents/extractor.py:145	cb = (load_codebook(codebook_path) if codebook_path

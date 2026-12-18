@@ -1,0 +1,36 @@
+You are a READER for a read-only trace of a defect list (evidence-engine, task 12ap-TRACE). Work in ~/projects/evidence-engine. Your folder is
+~/scratch/12ap-trace/work/<READ>_<BATCH>/ (the launch line names <READ> and <BATCH>). It holds input.json: your rows, each with its id, its line number in
+docs/plan/ENGINE_REFACTOR_PLAN.md and its text from that line.
+
+RULES. Read-only: change nothing in the repository, run no test, no pipeline, no script of the repository, import nothing from it, start no agent, call no
+model or network, run no git command that writes. Do not open anything under data/, any database, any .env, anything under ~/scratch other than your own folder
+and ~/scratch/12ap-trace/work/validate_targets.py, and nothing under docs/session-reports/session-12/12ap_SORT/ or docs/session-reports/session-12/12ap_TRACE/.
+Another reader answers the same rows on its own; do not look for its answers. Read code with sed, cat or /usr/bin/grep at HEAD. Do not guess.
+
+THE TASK, in the brief's words (T4). "A row's targets: the defs a minimal fix changes (the row's own stated fix where it states one), each as path::qualname
+with a kind, BEHAVIOUR (any executable line) or WORDING (a comment or a docstring only), each with the line it rests on; or NONE where the fix changes only
+tests or documents; or UNKNOWN."
+- Each row is one defect, as the plan's table holds it (cells separated by " | "; notes at the end are part of it). Its Evidence cell names an entry; read that
+  entry where you need it (docs/session-reports/session-12/12f_triage_rows.md, 12i_review_w1.md, 12j_review_w2.md, 12l_P1A/12l_P1A.md, or the read-out the
+  cell names; search them by the row's id or the row number given). Then read the code at HEAD as far as the targets need.
+- path is the file from the repository root; qualname is the def's dotted name inside the file (a method is Class.method, a nested function outer.inner).
+  Where the change is to a statement outside any def (a module-level constant, an import), write path::<module>. Where the fix adds a def that does not exist
+  yet, write the path and the name it would have; it will be listed as unresolved, which is expected.
+- UNKNOWN where the row and the code do not let you name the targets; say why in one clause.
+
+Every answer carries "src", either "row" (the quote is from the row's own text) or "<path>:<line>" at HEAD ("plan:<line>" for the plan), and "q", a VERBATIM
+fragment of 10 to 200 characters of that source. A target's quote is a line of the def it names, or the row's words that place it. Quotes are checked by a
+program against the source; do not paraphrase and do not add an ellipsis.
+
+OUTPUT. Append one JSON object per row, one per line, to ~/scratch/12ap-trace/work/<READ>_<BATCH>/output.jsonl AS YOU GO, a few rows at a time, using a
+quoted heredoc or a small python script of your own. Shapes:
+{"id":"...","targets":[{"t":"engine/x.py::Cls.meth","kind":"BEHAVIOUR","src":"engine/x.py:120","q":"..."}, ...]}
+{"id":"...","targets":"NONE","src":"row","q":"..."}
+{"id":"...","targets":"UNKNOWN","why":"...","src":"row","q":"..."}
+Optionally add "noticed": one clause, with path:line, if the row's finding looked already fixed, gone or mis-described at HEAD.
+When every row is written, run from the repository root:
+  python3 -B ~/scratch/12ap-trace/work/validate_targets.py ~/scratch/12ap-trace/work/<READ>_<BATCH>/input.json ~/scratch/12ap-trace/work/<READ>_<BATCH>/output.jsonl
+and correct your own lines until it prints 0 problem(s). Correct a wrong quote by finding the right line, never by changing an answer to fit a quote.
+
+REPORT BACK in under 120 words: the rows done, the validator's last line, and by id any row you noticed as fixed, gone or mis-described. Do not summarise your
+answers.

@@ -1,0 +1,98 @@
+RULING [evidence-engine 12ap-R873] — 12ap-P1READ accepted; P1's close ruled in the PI's
+  words "as recommended" (1 to 5 as put): 25 rows CLOSED on their tests, A-7 CLOSED with
+  its rest in C56, the six owed rows CLOSED by R514 with their rests carried, INT-h12-2
+  CLOSED as refuted; INT-l12-12 one slow-lane unit, U42; P1 closes when U42 lands; no
+  standing rule
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  words "as recommended" and the 12ap-P1READ final report (item 0
+  0192e88a6e9da18f9c1e7616c05679228c914a82; read-out
+  b4b3c17e5202650704c572d9af5e74665adbc526). Transcribe at item 0 of the 12ap-U42 brief
+  below, by transcribe_ruling.py, in the block after R872's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-P1READ final report, quoted; wrapped lines joined): "Item 0 is 0192e88
+    (ledger 02cd56d)."; "The read-out is b4b3c17 (ledger c303b77)."; "The two reads agree
+    on 32 of the 33. E2's reading held exactly."; "STILL-OPEN (1): INT-l12-12. U14 landed,
+    but the glued-period rule at engine/core/locator.py:67 is unchanged, and no collected
+    test covers it."; "DIFFER (1): A-7, CLOSABLE in one read and UNSURE in the other.";
+    "Five findings hold at HEAD. INT-h12-2's does not: its mechanism is refuted, and its
+    comparison rehearsal, U13, already ran and closed."; "Six OPEN rows are already
+    recorded closed elsewhere in the plan, but their cells carry no closing mark: A-1,
+    A-1N, INT-g12-7, INT-l12-14, INT-m12-1 and INT-m12-4 (plan:3332, 3346, 8830).".
+  READ (the architect's clone at origin main b4b3c17): the two commits in a straight chain
+    on 63eebce; verdicts_12ap_p1read.tsv
+    (f7ef273a5317e592da5068ca9a6942b13fe45f8d243b87b3f3d182bec101fe86), 39 ids, whose
+    verdict_of_record is CLOSABLE for A-1, A-1N, A-10, A-11, C34, E-TEST, E-UNITMAP,
+    INT-g12-4, INT-g12-7, INT-g6-1, INT-i12-1, INT-i12-2, INT-i12-3, INT-i12-38, INT-i12-4,
+    INT-i12-6, INT-i12-9, INT-l12-1, INT-l12-14, INT-l12-18, INT-l12-20, INT-l12-25,
+    INT-m12-1, INT-m12-4 and INT-p12-2; plan:721, INT-l12-12, Class 3, "P1, closing with
+    unit U14", "locator-1 can report a raw-exact snippet as `fuzzy`";
+    engine/core/locator.py (c4cde150…7392) :47 "LOCATOR_VERSION = "locator-1.1"", :54
+    "_PUNCT_GLUED_RE = re.compile(r"(?<=\w)\.(?=\w)")", :92 "if norm_snippet in
+    norm_text:", and :31, "`LOCATOR_VERSION` names this algorithm. Changing the
+    normalisation, the window"; plan:3849, "U14's Phase A — INT-i12-7 and INT-i12-8 (R590:
+    the `LOCATOR_VERSION` bump, audit-side, outside the pin)"; plan:3871, ""locator-1.1"
+    (R675(f))".
+  READ (the PI's message stamped 2026-12-18 05:27 UTC, and the architect's message it
+    answers): his words in STATUS; the five decisions as put, quoted in (b).
+  INFERRED: none that a clause below rests on.
+
+R873(a) — The 12ap-P1READ final report is accepted as printed: item 0 0192e88 (SL2's first
+  dated line; Block 270; "A R872(a)" and the rules file regenerated, 104 clauses; the brief
+  file), ledger 02cd56d; the read-out b4b3c17, seventeen files, none held out, ledger
+  c303b77. CC's departures 1 to 4 are accepted; none changes a verdict.
+R873(b) — P1's close, in the PI's words "as recommended". As put, each item and table line
+  on one line:
+  ----- BEGIN decisions 1 to 5 as put -----
+  1. **Mark the 25 closable rows CLOSED,** each with a note naming its test, at the next item 0. *Confidence: high.* Two readers, a program check of every quote and test, and a gate of record stand behind each.
+  2. **Close A-7** with a note that its remaining half is C56 in P7. *Confidence: high.* The same problem is already on the list.
+  3. **The six owed rows.**
+     - **A.** P1 stays open until each is done. Some wait on P6's migration 023, the first live run, or the Anthropic comparison arm, so P1 would stay open for months.
+     - **B.** P1 closes now. Each row's remaining item moves, with a note, to where it is already owed:
+  | Row | Still owed | Goes to |
+  | --- | --- | --- |
+  | B-F17 | the pyproject read | P7 |
+  | INT-i12-5 | attempt 1's path | after the rehearsal |
+  | INT-i12-69 | its recorded form | P6 with migration 023 |
+  | INT-m12-2 | its check | the first live-tier run |
+  | INT-w12-1 | its arm | the cloud work after the tag |
+  | INT-g12-1 | a decision of yours | listed below |
+     I recommend B. *Confidence: moderately high.* Nothing owed is lost, and P1 stops blocking the counts.
+  4. **INT-l12-12.** One slow-lane unit: the locator is on Run 7's path. It gets a failing test, the fix and a gate. P1 closes when it lands. *Confidence: high.*
+  5. **The pin rows.**
+     - Close INT-h12-2 by note: both readers agree its mechanism is refuted.
+     - The other five stay slow. They must land before the freeze smoke (R539).
+     - Whether the comparison rehearsal runs again is decided once, after the last of them lands, not row by row.
+     *Confidence: moderate.* It turns five rehearsal decisions into one.
+  ----- END decisions 1 to 5 as put -----
+R873(c) — The marks, at the item 0 of the brief below, each a note in the closing form of
+  record (the note on INT-i12-10, f9f455e), appended to the row's last cell, nothing else
+  in the row changed: the 25 CLOSABLE rows of (READ) CLOSED by R514 on the unit that landed
+  them, with the collected tests both reads name; A-7 CLOSED by R514 on its unit, its
+  swallow at scripts/run_pipeline.py:181 C56's in P7; B-F17, INT-g12-1, INT-i12-5,
+  INT-i12-69, INT-m12-2 and INT-w12-1 CLOSED by R514 ("capability beyond that test stays in
+  its owning state"), each note naming its remainder and where it goes as decision 3's
+  table does; INT-h12-2 CLOSED, its mechanism refuted at HEAD by both reads, U13 having run
+  and closed. Thirty-three rows in all, each counted until P1 closes (R753(d)(ii)). The
+  remainders are carried items from here: the pyproject read in P7; attempt 1's path after
+  the rehearsal; INT-i12-69's recorded form with P6's Phase A and migration 023;
+  INT-m12-2's check at the first live-tier run; INT-w12-1's arm with the cloud work after
+  the tag; INT-g12-1's decision, the PI's.
+R873(d) — U42, a slow-lane unit under SL3, for INT-l12-12 (Class 3, P1), under the brief
+  below: a failing test first, on the parent; then the fix: locate() reports EXACT, score
+  1.0, when the snippet as supplied, stripped of leading and trailing whitespace, occurs
+  verbatim in the parsed text, before any normalised comparison; nothing else in
+  normalize() or the fuzzy path changes; LOCATOR_VERSION becomes "locator-1.2", as
+  locator.py:31 asks of a change to how a snippet is located and as R675(f) set
+  "locator-1.1"; audit-side and outside the pin, as R590 records for U14's bump. This
+  design is the architect's; the unit's read confirms it against the code before the edit
+  and stops on a contradiction. Then the gate, and the evidence.
+R873(e) — P1 closes when U42 has landed: at the next item 0 after U42's report, INT-l12-12
+  is marked CLOSED on U42 and P1's close is recorded, with R510's counts by the recount
+  chain (R869(d)); its form is that ruling's. The five pin rows of P7 that hold
+  (INT-i12-41, INT-i12-42, INT-l12-4, INT-l12-13, INT-l12-17) are slow and land before the
+  freeze smoke (R539); whether the comparison rehearsal runs again is decided once, after
+  the last of them lands.
+R873(f) — This ruling states no standing rule and changes none: the id list, the glosses
+  file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by
+  content. Next: the brief below, which stops for the PI after U42's evidence.

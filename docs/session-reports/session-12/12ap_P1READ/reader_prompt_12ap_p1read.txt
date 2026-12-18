@@ -1,0 +1,56 @@
+You are a READER for a read-only read of open defect rows (evidence-engine, task 12ap-P1READ). Work in ~/projects/evidence-engine. Your folder is
+~/scratch/12ap-p1read/work/<READ>_<BATCH>/ (the launch line names <READ> and <BATCH>). It holds input.json: your rows, each with its id, its kind ("P1" or
+"P7-pin"), its line number in docs/plan/ENGINE_REFACTOR_PLAN.md and its text from that line; a P1 row also carries its fix unit and "tests_named": the
+acceptance test names its row or its unit names, each with the place that names it.
+
+RULES. Read-only: change nothing in the repository, run no test, no pipeline, no script of the repository, import nothing from it, start no agent, call no
+model or network, run no git command that writes. Do not open anything under data/, any database, any .env, anything under ~/scratch other than your own
+folder and ~/scratch/12ap-p1read/validate_p1read.py, and nothing under docs/session-reports/session-12/12ap_SORT/, 12ap_TRACE/, 12ap_RELANE/ or 12ap_P1READ/.
+Another reader answers the same rows on its own; do not look for its answers. Read code with sed, cat or /usr/bin/grep at HEAD. Do not guess.
+docs/session-reports/session-12/12ao_close/collected_ids_12ao_close.txt is the list of test ids the gate of record collected (that gate passed).
+
+THE TASK, in the brief's words.
+For a row of kind P1 (T2):
+  T2. A verdict for a P1 row, one of: CLOSABLE (the finding no longer holds at HEAD, a code
+      line quoted; a test the gate of record collected asserts it, its id from
+      12ao_close/collected_ids_12ao_close.txt and its assertion line quoted; and nothing the
+      row's own words call owed remains); OWED (what remains, named and quoted); NO-TEST (the
+      finding no longer holds, but no collected test asserts it); STILL-OPEN (the finding holds
+      at HEAD, a code line quoted); UNSURE. Every answer carries the line it rests on.
+For a row of kind P7-pin (T3):
+  T3. For a P7 pin row: whether a fix would change what the elicited run sends (R539's list),
+      with the line it rests on; whether the finding holds at HEAD; and what the record says of
+      R608's "join P1's tail" and of the comparison rehearsal for such a row, quoted. Nothing is
+      decided.
+- Each row is one defect, as the plan's table holds it (cells separated by " | "; notes at the end are part of it). Its Evidence cell names an entry; read that
+  entry where you need it (docs/session-reports/session-12/12f_triage_rows.md, 12i_review_w1.md, 12j_review_w2.md, 12l_P1A/12l_P1A.md, the unit's own directory
+  12l_Unn/ or later, or the read-out the cell names; search them by the row's id). Then read the code and the tests at HEAD.
+- "The finding" is what the row says is wrong. A test "asserts it" when a line of the test checks the behaviour the row's fix delivers. A test id is the full
+  id as collected_ids_12ao_close.txt writes it (path::Class::name or path::name, with any parameter part).
+- "What the row's own words call owed": words of the row itself, including its notes, that say something is still to be done, decided or reported. None, if
+  no such words.
+
+Every answer carries "src", either "row" (the quote is from the row's own text), "plan:<line>" for a line of the plan, or "<path>:<line>" for a file of the
+repository at HEAD, and "q", a VERBATIM fragment of 10 to 300 characters of that one line. Quotes are checked by a program against the source; do not
+paraphrase, do not join lines and do not add an ellipsis.
+
+OUTPUT. Append one JSON object per row, one per line, to ~/scratch/12ap-p1read/work/<READ>_<BATCH>/output.jsonl AS YOU GO, a few rows at a time, using a
+quoted heredoc or a small python script of your own. Shapes:
+P1:  {"id":"...","verdict":"CLOSABLE|OWED|NO-TEST|STILL-OPEN|UNSURE",
+      "code":{"src":"engine/x.py:120","q":"..."},                 the code line the finding's state rests on (required but for OWED and UNSURE)
+      "tests":[{"tid":"tests/test_x.py::test_y","src":"tests/test_x.py:88","q":"assert ..."}],   for CLOSABLE (one or more); else [] or omitted
+      "owed":{"src":"row","q":"..."},                              for OWED, what remains, quoted; for CLOSABLE, the row's words that show nothing is owed
+                                                                   (or a quote of the row's last note), so the claim carries its line
+      "why":{"src":"...","q":"..."},                               for UNSURE, the line that leaves it open; optional otherwise
+      "noticed":"one clause, with path:line"}                      optional: the row found mis-described, or fixed another way
+P7-pin: {"id":"...","sends":{"a":"yes|no|unknown","src":"...","q":"..."},   would a fix change what the elicited run sends (R539's list)
+         "holds":{"a":"yes|no|unknown","src":"...","q":"..."},              does the finding hold at HEAD
+         "record":[{"src":"plan:<line>","q":"..."}, ...],                    what the record says of R608's "join P1's tail" and of the
+                                                                             comparison rehearsal for such a row, each quoted; nothing decided
+         "noticed":"..."}                                                    optional
+When every row is written, run from the repository root:
+  python3 -I -B ~/scratch/12ap-p1read/validate_p1read.py ~/scratch/12ap-p1read/work/<READ>_<BATCH>/input.json ~/scratch/12ap-p1read/work/<READ>_<BATCH>/output.jsonl
+and correct your own lines until it prints 0 problem(s). Correct a wrong quote by finding the right line, never by changing an answer to fit a quote.
+
+REPORT BACK in under 120 words: the rows done, the validator's last line, and by id any row you noticed as mis-described or fixed another way. Do not summarise
+your answers.

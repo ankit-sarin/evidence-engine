@@ -1,0 +1,11 @@
+12ap-P1READ: instructions the readers are given that the brief does not state (CONTRADICTION HANDLING), written before the reads.
+1. Working definitions, beside T2's and T3's words: "the finding" is what the row says is wrong; a test "asserts it" when a line of the test checks the behaviour
+   the row's fix delivers; a test id is the full id as collected_ids_12ao_close.txt writes it; "what the row's own words call owed" is words of the row itself,
+   notes included, that say something is still to be done, decided or reported.
+2. A CLOSABLE answer quotes, as "owed", the row's words that show nothing is owed (or its last note), so that T2's third condition carries its line too.
+3. The test ids "the row or its unit names" are given as the sort's acceptance_tests_named cell for the row (names with the places that name them). No other
+   column of the sort is given: not collected_by_the_gate_of_record, named_but_not_collected, still_owed_by_its_own_words or any verdict.
+4. The output form (JSONL, one object per row, the shapes in the prompt), the validator and its 10-300 character quote rule, and the read-only rules: no test,
+   script or git write; nothing under data/, no database, no .env; no other scratch folder; nothing under 12ap_SORT/, 12ap_TRACE/, 12ap_RELANE/ or 12ap_P1READ/.
+5. The rows are read in four batches by unit (A: U12, U13, U39; B: U01, U03-U05; C: U02, U06-U11, U14; D: the six P7 rows), each by two agents, eight agents,
+   none reading a batch twice. Both reads are by agents of one model family, from the same words.

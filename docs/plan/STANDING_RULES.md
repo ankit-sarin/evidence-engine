@@ -3,9 +3,9 @@
 **Status: adopted under R754, selected by the committed id list.** A quoted clause is the rule's source; a figure, date, session condition or named commit inside it is that day's, and the current value is the "Expected values at session-N open" block's. A rule this file lacks is a rule a brief must restate. Clause text is the plan's, by script; only the lines headed "Gloss (CC's, not ruled):" are composed, and they rule nothing.
 
 - Generator: `docs/session-reports/tools/extract_rules.py`, sha256 `fc95e62a246a4571295a99180f61b93dd10fc11a528f98d4320dcb8bb82bd7f2`
-- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `46e0d25d9add3ab21265ec992d0f100b0f1abf8c7f23b757b7f956a08ec31ca7`
-- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `71413ed9beadc1d32d65b08201bdfaabea6f10a57456298ea8a83e1770c8c396`
-- Selection: the id list: Tier A 92, Tier B 8, 100 of 2081 clauses in the log.
+- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `127da2d8bfd0f6c4deb42952c76ccbf490ce675262e374da0aa7e89138434e22`
+- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `ba38af046970252308f403073046ac4cd8c7637d25dbda099c48679c6eda9f06`
+- Selection: the id list: Tier A 95, Tier B 8, 103 of 2112 clauses in the log.
 - "Named by" lists later clauses that carry the exact id; a range or a bare ruling number does not count.
 
 # Tier A — process rules
@@ -86,7 +86,7 @@ R654(d) — From this ruling on, "another lane's rows found uncommitted in PROJE
   lane's rows missing) stays a STOP.
 ```
 
-Named by: R662(c), R663(b), R672(d), R678(d), R683(f), R688(a), R692(f), R698(a), R698(f), R699(a), R700(a), R701(a), R701(f), R709(f), R719(e), R729(e), R737(e), R755(a), R765(a), R773(d), R827(c), R834(b), R835(f), R846(a).
+Named by: R662(c), R663(b), R672(d), R678(d), R683(f), R688(a), R692(f), R698(a), R698(f), R699(a), R700(a), R701(a), R701(f), R709(f), R719(e), R729(e), R737(e), R755(a), R765(a), R773(d), R827(c), R834(b), R835(f), R846(a), R866(a), R866(b), R867(a).
 
 Gloss (CC's, not ruled): Another lane's uncommitted ledger rows found at an open are committed by this lane's next ledger step and named; any other dirt in claude-config is a stop.
 
@@ -263,7 +263,7 @@ R663(b) — S2: claude-config 9aa59b3 is accepted as found. The ledger commit is
   non-row dirt, divergence). Item 0(c)'s note is written, naming 2466df3 and 9aa59b3.
 ```
 
-Named by: R672(d), R678(d), R683(f), R691(d), R692(f), R693(b), R701(f), R702(b), R709(c), R709(f), R710(c), R717(a), R719(e), R726(b), R729(e), R730(d), R737(e), R738(e), R751(d), R758(d), R779(c), R784(c), R797(c), R804(d), R806(d), R809(d), R810(c), R826(c), R834(b), R834(d), R835(f), R836(d), R842(e), R846(c), R862(a).
+Named by: R672(d), R678(d), R683(f), R691(d), R692(f), R693(b), R701(f), R702(b), R709(c), R709(f), R710(c), R717(a), R719(e), R726(b), R729(e), R730(d), R737(e), R738(e), R751(d), R758(d), R779(c), R784(c), R797(c), R804(d), R806(d), R809(d), R810(c), R826(c), R834(b), R834(d), R835(f), R836(d), R842(e), R846(c), R862(a), R866(b).
 
 Gloss (CC's, not ruled): Another lane's committed claude-config change that leaves this lane's rows and primer lines 41–45 intact is accepted as found, noted by hash and lane.
 
@@ -1207,7 +1207,7 @@ R749(b) — An open does not wait for a day's scheduled jobs. A brief is valid a
   … health job and … nightly" clause in timing only.
 ```
 
-Named by: R764(c), R767(d), R774(b), R782(f), R784(e), R795(e), R796(d), R812(a), R812(b), R812(d), R836(f), R842(f), R849(f), R854(e), R861(e).
+Named by: R764(c), R767(d), R774(b), R782(f), R784(e), R795(e), R796(d), R812(a), R812(b), R812(d), R836(f), R842(f), R849(f), R854(e), R861(e), R866(e).
 
 Gloss (CC's, not ruled): An open does not wait for a day's jobs; each job is read by the first brief after it runs, against its governing expected file, and a gate must exit before 07:00 UTC.
 
@@ -1338,7 +1338,7 @@ R766(b) — The 17 "Named by" lines are accepted: each only appends ids, no exis
   classification is written by the check into its own evidence file, never by eye.
 ```
 
-Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c).
+Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c), R866(d), R869(f).
 
 Gloss (CC's, not ruled): A regeneration of STANDING_RULES.md after new blocks moves its derived "Named by" lines; the pre-commit check classifies every changed line and allows only the three header lines, a new section for an id the list gained, and a "Named by" line that only appends ids.
 
@@ -1454,7 +1454,7 @@ R805(f) — The hold, the PI's ruling: "Yes". Rule from here: before a standard 
   confounded (R677(f)). A gate brief does not restate it.
 ```
 
-Named by: R807(a), R812(a), R812(b), R812(d), R862(e), R864(a).
+Named by: R807(a), R812(a), R812(b), R812(d), R862(e), R864(a), R866(c), R866(h).
 
 Gloss (CC's, not ruled): Before a standard gate is launched, a snapshot naming another lane's full test suite or an encode makes the launch wait for it: one wait, by pid, nothing signalled, bounded at sixty minutes and by the R86 clock; a launch at the bound is reported with the job named, its value enters the series as confounded (R677(f)), and a gate brief does not restate it.
 
@@ -1509,7 +1509,7 @@ R834(b) — The PI's ruling, in his word: "1". Rule from here, a standing rule (
   R833 alone and leaves the three rules files untouched, as its brief has it.
 ```
 
-Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g).
+Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d).
 
 Gloss (CC's, not ruled): In R654(d), R663(b) and every later clause, brief and wrap ruling of this lane, "primer.md lines 41–45" reads as this lane's lane lines in ~/claude-config/primer.md, the five lines the last wrap applied, found by content: one contiguous run, in order, each line byte-equal, the run present once; the line numbers they sit at are a reading (R805(c)); a change to any of the five, a missing line, a break in the run or a second copy of it stays a stop, and a wrap finds the five lines to replace by content, from the lane-line file's "−" lines, not by line number.
 
@@ -1540,9 +1540,87 @@ R864(a) — The band is cut from the last four standard gates on this host state
   of the mean selected; it is not adapted to.
 ```
 
-Named by: R865(a), R865(b), R865(c).
+Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h).
 
 Gloss (CC's, not ruled): R677(f) as amended: the band is ±10% of the mean of the last four standard gates on this host state that entered the series with nothing beside them, rounded inward, and a reading while there are fewer than four; a confounded gate stays in the series with its confounder recorded and does not enter the mean; the ruling that accepts a gate's report states once how it enters the series, from its hold snapshot, its two host snapshots and the temp root's listing after it; the closeout computes the band, with the figure from the last four standard gates of every kind beside it as a reading, and the wrap ruling records it and does not choose it.
+
+## R869(b)
+
+2026-12-18, session 12ap.
+
+```text
+R869(b) — From this ruling the fast lane is the text between the markers, adopted in the
+  PI's words as put. In it "I" is the architect and "you" is the PI; "the official lane
+  list" is the lane list of record named in (a); a unit is a candidate unit (unit_key)
+  until a package's Phase A confirms its units:
+  ----- BEGIN the fast lane as adopted -----
+  - **FL1. Which rows.** A row is fast only if the official lane list (12ap-RELANE) marks it fast. A fast row found to need slow handling moves to the slow lane. No row moves from slow to fast without a ruling.
+  - **FL2. How it runs.** One package per session, unattended, on a branch of the main checkout. The wording batch counts as one package. No live-database write, no migration, no model load. No slow-lane work runs at the same time.
+  - **FL3. Each row.** First a test that fails, committed, which proves the problem still exists. Then the fix, in one commit naming the row. A row whose test cannot be made to fail is left alone and reported. A wording row has no test.
+  - **FL4. The program check at the end.**
+    - The row's test fails before its fix and passes after.
+    - No working line changed in code Run 7 can reach, or in an answer-format class, as the official reach program measures it.
+    - The pin is unchanged.
+    - For a wording row: only comments, docstrings and documents changed.
+    A row that fails is taken off the branch and listed slow.
+  - **FL5. The suite.** One full test run on the branch, compared test by test with main's last green gate. Any new failure blocks the merge.
+  - **FL6. Review.** A second agent gets the diff and the row texts, but not the session's reasoning. For each row by name it answers three things: does the fix address the problem, does the test check it, and did anything else change. I read every Class 1 row's diff.
+  - **FL7. One ruling per package:** merge or not, on the report, the review and my reading. After a merge, one attended step marks the rows CLOSED and runs one gate on main.
+  - **FL8. Class 1 rows** enter the fast lane only after you have seen the first fast package's results.
+  - **FL9.** When a unit has rows in both lanes, the whole unit goes slow.
+  ----- END the fast lane as adopted -----
+```
+
+Named by: none.
+
+Gloss (CC's, not ruled): The fast lane, FL1 to FL9: only rows the lane list of record marks fast; one package per unattended session on a branch; a failing test first, then the fix, one commit a row; a program check, one suite run, a second agent's review and one ruling a package; Class 1 rows only after the first fast package's results; a unit with rows in both lanes goes slow.
+
+## R869(c)
+
+2026-12-18, session 12ap.
+
+```text
+R869(c) — From this ruling the slow lane is the text between the markers, adopted in the
+  PI's words as put. In it "you" is the PI. Until the script SL1 names is validated and
+  adopted by a ruling, an open is made as the last open was, by the 12ap-OPEN brief's form;
+  a clean report's dated line under SL2 takes its form and place from the ruling that first
+  uses it:
+  ----- BEGIN the slow lane as adopted -----
+  - **SL1. Opens and closeouts.** A validated script does the mechanical checks and prints only what differs from expected. The open brief carries the ruling to transcribe and any exceptions. These stay at every open:
+    - the fingerprint;
+    - the repository's state;
+    - leftover processes;
+    - the scheduled jobs read against the expected nightly;
+    - the gate, with its hold and band.
+    The recount and the row count happen at package close only. Earlier briefs are no longer re-read whole at each open.
+  - **SL2. Rulings.** A clean report is accepted by one dated line in the plan: the date, the session, the report's hashes, and "accepted; nothing to decide". A full ruling is written for any decision of yours, any stop, and any finding that needs a disposition.
+  - **SL3. Units.** The package Phase A reads every row once. Each unit then gets one brief: failing test, fix, gate. A unit gets its own Phase A only where the package read did not cover how it works. Several units run per session, and a session closes at the end of the day or of the package.
+  - **SL4. Unchanged:** the live-database rules, the fingerprint, a full gate after every engine commit, the band and hold, the held files, and full process for migrations 023 and 024, the freeze, the tag and Run 7.
+  ----- END the slow lane as adopted -----
+```
+
+Named by: none.
+
+Gloss (CC's, not ruled): The slow lane, SL1 to SL4: a validated script does an open's mechanical checks while the fingerprint, the repository's state, leftover processes, the jobs read and the gate stay; a clean report is accepted by one dated line; one Phase A a package, then one brief a unit; the live-database rules, the gate, the band and hold, the held files, the migrations, the freeze, the tag and Run 7 unchanged.
+
+## R869(d)
+
+2026-12-18, session 12ap.
+
+```text
+R869(d) — What (b) and (c) amend. R607's "one Phase A read-out per package covering every
+  row in it" stands for both lanes; its "one handoff per fix unit" stands for the slow
+  lane, and for the fast lane a package is one handoff. R508's full process for a Class 1
+  row, its Phase A per row and its ruling per row, stands for a SLOW row; for a FAST Class
+  1 row FL3 to FL8 take its place. In R510, "Each close" reads as each package close, a
+  fast package's included; a session close records no row count. R541 and R543 stand. Where
+  a clause of the rules file orders a step at every open that SL1 removes, it stands until
+  the ruling that adopts SL1's script names it and amends it.
+```
+
+Named by: none.
+
+Gloss (CC's, not ruled): R607(c)'s one handoff a unit holds for the slow lane and a fast package is one handoff; R508's per-row process holds for slow Class 1 rows and FL3 to FL8 replace it for fast ones; R510's close is a package close; an open's step SL1 removes stands until the ruling adopting SL1's script amends it.
 
 # Tier B — engine governance, pending the adoption ruling
 
@@ -1590,7 +1668,7 @@ Gloss (CC's, not ruled): No cloud extraction until sessions 8 and 9 land, and th
 R510 — **Y4.** "Each close records pre-tag rows in / out and counts by class."
 ```
 
-Named by: R540, R607, R632(a), R634(c), R635(a), R643(b), R648(e), R651(a), R659(d), R683(d), R692(d), R695(c), R698(g), R700(f), R705(e), R707(e), R720(e), R721(f), R728(e), R731(e), R736(e), R738(e), R747(b), R747(f), R751(a), R758(a), R763(f), R764(d), R767(a), R774(c), R779(a), R780(g), R781(i), R782(g), R784(a), R795(g), R796(g), R797(a), R803(g), R804(c), R811(g), R816(g), R827(a), R835(d), R863(d).
+Named by: R540, R607, R632(a), R634(c), R635(a), R643(b), R648(e), R651(a), R659(d), R683(d), R692(d), R695(c), R698(g), R700(f), R705(e), R707(e), R720(e), R721(f), R728(e), R731(e), R736(e), R738(e), R747(b), R747(f), R751(a), R758(a), R763(f), R764(d), R767(a), R774(c), R779(a), R780(g), R781(i), R782(g), R784(a), R795(g), R796(g), R797(a), R803(g), R804(c), R811(g), R816(g), R827(a), R835(d), R863(d), R869(d).
 
 Gloss (CC's, not ruled): Each close records pre-tag rows in and out and the counts by class.
 
@@ -1614,7 +1692,7 @@ Gloss (CC's, not ruled): Anything that changes what the elicited run sends lands
 R541 — **The 12f triage table, as amended by R537 and R538, is the pre-tag list.** Its outside and internal rows are opened as inventory section L; a finding after this ruling enters only with its class and package stated (R509). The finish line is this list closed.
 ```
 
-Named by: none.
+Named by: R869(d).
 
 Gloss (CC's, not ruled): The 12f triage table, as amended, is the pre-tag list, and a later finding enters only with its class and package stated.
 
@@ -1626,7 +1704,7 @@ Gloss (CC's, not ruled): The 12f triage table, as amended, is the pre-tag list, 
 R543 — **12g-OPEN.** E-TEST stays in P1 although it is Class 3: it is the acceptance test of the elicited path and lands with or immediately after INT-g6-1. A Class 3 item may ride with its subject; P7 holds the rest of the Class 3 batch.
 ```
 
-Named by: R609, R612, R624, R650(e).
+Named by: R609, R612, R624, R650(e), R869(d).
 
 Gloss (CC's, not ruled): A Class 3 item may ride with its subject, and P7 holds the rest of the Class 3 batch.
 

@@ -27168,3 +27168,119 @@ R868(f) — This ruling states no standing rule and changes none: the id list, t
 | 2026-12-18 | R868(a) — The 12ap-TRACE final report is accepted as printed: item 0 b767af1 (Block 265 by the tool; r867.txt and the brief file at the architect's hashes; the 12ap_SORT.md addendum, two lines; the rules files untouched), ledger 5c7a336; the read-out cd3d523, nine files, none held out, ledger 2350a9d. CC's departures, its findings (4) 1 to 9, are accepted as reported; none changes a lane. The count so far in 12ap: no stop; no pause; two architect's errors (R866(f), finding 3; and this clause: the 12ap-TRACE brief's T2 followed every file's module level, its `if __name__ == "__main__":` block included, and matched the name main across files, neither of which runs when a module is imported); two departures of CC's (R866(f), finding 2; R867(b)). R868(b) — The reach rule, in the PI's word "B". As put: ----- BEGIN the reach rule as put ----- - **A. Keep it as measured:** 149 slow. Safe but wrong: 18 rows wait in the slow lane for code Run 7 cannot reach that way. - **B. Correct it:** other files' `__main__` blocks are not followed, and `main` matches only within its own file. The result is 131 slow. The reach program is changed to match, since the fast lane's diff check would use it. I recommend B. *Confidence: high.* It is a fault in my definition, which Claude Code measured directly. ----- END the reach rule as put ----- Ruled: the 12ap-TRACE brief's T2 holds with those two changes, and the lane list of record is the one the brief below writes from the committed targets with that reach. 131 and 95 are the architect's reading; the brief's computed table governs. R868(c) — The slow lane, in the PI's words "B on S1, S2 and S3". As put, blank lines dropped: ----- BEGIN S1 to S3 as put ----- **S1. Opens and closeouts.** - **A. Keep as now.** Open briefs run 600 to 1,100 lines and take 40 to 60 minutes plus the gate. - **B. Script the mechanical checks and keep the engine checks.** The kept checks: - the repository's state; - the fingerprint; - leftover processes; - the scheduled jobs read against the expected nightly; - the gate, with its hold and band. These would no longer happen at every open: - reading the twelve earlier briefs (7,029 lines); - the recount and the row count, which move to package close; - the between-session host readings, done by the script, which reports only differences. It costs one tools change, validated first. It also gives up the second set of eyes on whatever the script checks. I recommend B. *Confidence: moderately high.* **S2. Rulings.** - **A. Keep as now.** Every report is accepted by a ruling of about 200 lines, transcribed as a block. - **B. A short dated line for a clean report.** It names the report's hashes and says it was accepted with nothing to decide. A full ruling is kept for any decision of yours, any stop, and any finding that needs a disposition. It costs a thinner decision log on clean days. Nothing you decide is lost. I recommend B. *Confidence: moderate.* It changes how decisions are recorded, so you approve its exact words. **S3. Units and sessions.** - **A. Keep as now:** a read-only Phase A brief and a build brief for every unit, and a separate session for each. - **B. Phase A once per package.** The package read-out (R607) stays. Each unit gets one brief: failing test first, then the fix, then the gate. A unit gets its own Phase A only if the package read left its mechanism unread. Several units run per session, and a session closes at the end of the day or the package. It costs fewer checkpoints for you, and a wrong brief can do more before a stop. The gate after every engine commit limits that. I recommend B. *Confidence: moderate.* **What stays in every option:** the live-database rules, the fingerprint, a full gate per engine commit, the band and hold, the held files, and full process for migrations 023 and 024, the freeze, the tag and Run 7. ----- END S1 to S3 as put ----- Ruled: S1, S2 and S3 as B, in principle. "7,029 lines" is the architect's figure and a reading. R868(d) — The rule text of both lanes, by R866(g) and R867(e) the PI's to approve word for word, is put to him in the message that carries this ruling, and is not adopted here. Until he approves it every standing rule reads as it does, R508, R597(e) and R607 among them, and no fast-lane brief and no brief that works the slow lane by S1 to S3 is written. The ruling that adopts the text names each clause it amends by id, from a read of STANDING_RULES.md. R868(e) — Carried, and not ruled here: the rule text (d); the tools change S1 needs, validated by its own brief; P1's read (R867(e), decision 3, A); the wording batch, first of the fast lane once the text is adopted; and R866(h)'s items, unchanged. R868(f) — This ruling states no standing rule and changes none: the id list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes it, asserted by content. Next: the corrected lane list (the brief below), read-only, which stops for the PI. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's words "B on the reach rule, and B on S1, S2 and S3" and the 12ap-TRACE final report (item 0 b767af1; read-out cd3d523) |
 
 The decision log in this file ends at R868.
+
+**Block 267.** *Transcribed 2026-12-18 (item 0 of the 12ap-OPENSCRIPT-A brief), in its own commit with the brief file it orders, in the R597(e) form:* ruling R869, made by PI on architect recommendation on 2026-12-18 UTC, during session 12ap, on the PI's words "approve FL1 to FL9, SL1 to SL4 and the "One task per handoff" wording as written" and the 12ap-RELANE final report (item 0 `82c39f2a7fa39d52fb3a4711fe5a5fe5b482e8a3`; read-out `7ebe5c421f9c643d103886d18d00fdc9c657998b`). The 12ap-OPENSCRIPT-A brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ap-R869] — 12ap-RELANE accepted; the lane list of record and the
+  reach program of record named; the rule text of both lanes adopted in the PI's words
+  "approve FL1 to FL9, SL1 to SL4 and the "One task per handoff" wording as written"
+  (R869(b) the fast lane, R869(c) the slow lane, R869(d) the clauses they amend); the two
+  split units slow by FL9; three ids into Tier A and the rules file regenerated; next, the
+  Phase A for SL1's script
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  words "approve FL1 to FL9, SL1 to SL4 and the "One task per handoff" wording as written"
+  and the 12ap-RELANE final report (item 0 82c39f2a7fa39d52fb3a4711fe5a5fe5b482e8a3;
+  read-out 7ebe5c421f9c643d103886d18d00fdc9c657998b). Transcribe at item 0 of the
+  12ap-OPENSCRIPT-A brief below, by transcribe_ruling.py, in the block after R868's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-RELANE final report, quoted; wrapped lines joined): "With the reach
+    rule corrected, the lane list of record is 131 SLOW and 95 FAST of 226 rows."; "Only
+    the eighteen rows of the 12ap-TRACE answer 7 changed lane, each from SLOW to FAST, and
+    no row that stayed SLOW changed its L."; "Commit:
+    82c39f2a7fa39d52fb3a4711fe5a5fe5b482e8a3, parent cd3d523, made by check && commit.";
+    "Ledger: 97d2175."; "Commit: 7ebe5c421f9c643d103886d18d00fdc9c657998b, parent 82c39f2;
+    pushed, level, clean."; "Ledger: 4d371b4."; "Controls: all eight hold";
+    "ollama-preflight-vram-and-env has INT-j12-49 SLOW and INT-n12-1 FAST".
+  READ (the architect's clone at origin main 7ebe5c4): the two commits in a straight chain
+    on cd3d523; the plan's last line "The decision log in this file ends at R868."; nothing
+    changed under engine, tests, scripts, analysis, review_specs, data or the rules files
+    since cd3d523; 12ap_RELANE/12ap_RELANE.md 57cf534e…3fab, lanes_12ap_relane.tsv
+    e7b7f32642a7f9097c3c08b7af5fcdf766d60dec70fc4ef878ecefc88b7c39b4 and
+    reach_12ap_relane.py 86cf600746feb1f22eeb3d70b9071efe4e5a041c9667fa35b8429f00d7f9e224
+    at the report's hashes; in lanes_12ap_relane.tsv, two candidate units with rows in both
+    lanes: P7 screeners-paper-id-run-calls, INT-g12-8 FAST and C48 SLOW; P7
+    ollama-preflight-vram-and-env, INT-j12-49 SLOW and INT-n12-1 FAST; STANDING_RULES.md's
+    section for R510, "Each close records pre-tag rows in / out and counts by class."; R508
+    and R607 are not among the file's one hundred sections.
+  READ (the PI's message stamped 2026-12-18 03:07 UTC, and the architect's two messages it
+    answers): his words in STATUS; the rule text as put, quoted in (b), (c) and (e).
+  INFERRED: none that a clause below rests on.
+
+R869(a) — The 12ap-RELANE final report is accepted as printed: item 0 82c39f2 (Block 266 by
+  the tool; r868.txt and the brief file at the architect's hashes; the rules files
+  untouched), ledger 97d2175; the read-out 7ebe5c4, nine files, none held out, ledger
+  4d371b4. E1 held. CC's departures, its findings (4) 5 to 9, are accepted as reported;
+  none changes a figure. The lane list of record is 12ap_RELANE/lanes_12ap_relane.tsv
+  (e7b7f32642a7f9097c3c08b7af5fcdf766d60dec70fc4ef878ecefc88b7c39b4), read with R869(b)'s
+  FL9, which makes INT-g12-8 and INT-n12-1 SLOW: 133 SLOW and 93 FAST of 226 rows, a
+  reading. The reach program of record, "the official reach program" of FL4, is
+  12ap_RELANE/reach_12ap_relane.py
+  (86cf600746feb1f22eeb3d70b9071efe4e5a041c9667fa35b8429f00d7f9e224) in its mode of record,
+  until a ruling adopts another.
+R869(b) — From this ruling the fast lane is the text between the markers, adopted in the
+  PI's words as put. In it "I" is the architect and "you" is the PI; "the official lane
+  list" is the lane list of record named in (a); a unit is a candidate unit (unit_key)
+  until a package's Phase A confirms its units:
+  ----- BEGIN the fast lane as adopted -----
+  - **FL1. Which rows.** A row is fast only if the official lane list (12ap-RELANE) marks it fast. A fast row found to need slow handling moves to the slow lane. No row moves from slow to fast without a ruling.
+  - **FL2. How it runs.** One package per session, unattended, on a branch of the main checkout. The wording batch counts as one package. No live-database write, no migration, no model load. No slow-lane work runs at the same time.
+  - **FL3. Each row.** First a test that fails, committed, which proves the problem still exists. Then the fix, in one commit naming the row. A row whose test cannot be made to fail is left alone and reported. A wording row has no test.
+  - **FL4. The program check at the end.**
+    - The row's test fails before its fix and passes after.
+    - No working line changed in code Run 7 can reach, or in an answer-format class, as the official reach program measures it.
+    - The pin is unchanged.
+    - For a wording row: only comments, docstrings and documents changed.
+    A row that fails is taken off the branch and listed slow.
+  - **FL5. The suite.** One full test run on the branch, compared test by test with main's last green gate. Any new failure blocks the merge.
+  - **FL6. Review.** A second agent gets the diff and the row texts, but not the session's reasoning. For each row by name it answers three things: does the fix address the problem, does the test check it, and did anything else change. I read every Class 1 row's diff.
+  - **FL7. One ruling per package:** merge or not, on the report, the review and my reading. After a merge, one attended step marks the rows CLOSED and runs one gate on main.
+  - **FL8. Class 1 rows** enter the fast lane only after you have seen the first fast package's results.
+  - **FL9.** When a unit has rows in both lanes, the whole unit goes slow.
+  ----- END the fast lane as adopted -----
+R869(c) — From this ruling the slow lane is the text between the markers, adopted in the
+  PI's words as put. In it "you" is the PI. Until the script SL1 names is validated and
+  adopted by a ruling, an open is made as the last open was, by the 12ap-OPEN brief's form;
+  a clean report's dated line under SL2 takes its form and place from the ruling that first
+  uses it:
+  ----- BEGIN the slow lane as adopted -----
+  - **SL1. Opens and closeouts.** A validated script does the mechanical checks and prints only what differs from expected. The open brief carries the ruling to transcribe and any exceptions. These stay at every open:
+    - the fingerprint;
+    - the repository's state;
+    - leftover processes;
+    - the scheduled jobs read against the expected nightly;
+    - the gate, with its hold and band.
+    The recount and the row count happen at package close only. Earlier briefs are no longer re-read whole at each open.
+  - **SL2. Rulings.** A clean report is accepted by one dated line in the plan: the date, the session, the report's hashes, and "accepted; nothing to decide". A full ruling is written for any decision of yours, any stop, and any finding that needs a disposition.
+  - **SL3. Units.** The package Phase A reads every row once. Each unit then gets one brief: failing test, fix, gate. A unit gets its own Phase A only where the package read did not cover how it works. Several units run per session, and a session closes at the end of the day or of the package.
+  - **SL4. Unchanged:** the live-database rules, the fingerprint, a full gate after every engine commit, the band and hold, the held files, and full process for migrations 023 and 024, the freeze, the tag and Run 7.
+  ----- END the slow lane as adopted -----
+R869(d) — What (b) and (c) amend. R607's "one Phase A read-out per package covering every
+  row in it" stands for both lanes; its "one handoff per fix unit" stands for the slow
+  lane, and for the fast lane a package is one handoff. R508's full process for a Class 1
+  row, its Phase A per row and its ruling per row, stands for a SLOW row; for a FAST Class
+  1 row FL3 to FL8 take its place. In R510, "Each close" reads as each package close, a
+  fast package's included; a session close records no row count. R541 and R543 stand. Where
+  a clause of the rules file orders a step at every open that SL1 removes, it stands until
+  the ruling that adopts SL1's script names it and amends it.
+R869(e) — The project instructions are the PI's text. As approved, their line "One task per
+  handoff with explicit verification checkpoint; never monolithic multi-task specs" reads,
+  in the architect's words as put: "one task per handoff, where a fast-lane package or a
+  slow-lane session's set of units counts as one task". The PI makes that edit himself; no
+  brief touches it.
+R869(f) — At the item 0 that transcribes this ruling, three lines are added to the id
+  list's Tier A, "A R869(b)", "A R869(c)" and "A R869(d)", with a gloss for each carried in
+  the brief below, and STANDING_RULES.md is regenerated by the command of record. Its
+  pre-commit check allows the three header lines, the three new sections and "Named by"
+  lines that only append ids, by R766(b); no section leaves the file.
+R869(g) — Carried: the Phase A for SL1's script (the brief below); P1's read (R867(e),
+  decision 3, A); the wording batch, the first fast package; and R866(h)'s items,
+  unchanged. Next: the brief below, read-only after its item 0, which stops for the PI.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-18 | R869(a) — The 12ap-RELANE final report is accepted as printed: item 0 82c39f2 (Block 266 by the tool; r868.txt and the brief file at the architect's hashes; the rules files untouched), ledger 97d2175; the read-out 7ebe5c4, nine files, none held out, ledger 4d371b4. E1 held. CC's departures, its findings (4) 5 to 9, are accepted as reported; none changes a figure. The lane list of record is 12ap_RELANE/lanes_12ap_relane.tsv (e7b7f32642a7f9097c3c08b7af5fcdf766d60dec70fc4ef878ecefc88b7c39b4), read with R869(b)'s FL9, which makes INT-g12-8 and INT-n12-1 SLOW: 133 SLOW and 93 FAST of 226 rows, a reading. The reach program of record, "the official reach program" of FL4, is 12ap_RELANE/reach_12ap_relane.py (86cf600746feb1f22eeb3d70b9071efe4e5a041c9667fa35b8429f00d7f9e224) in its mode of record, until a ruling adopts another. R869(b) — From this ruling the fast lane is the text between the markers, adopted in the PI's words as put. In it "I" is the architect and "you" is the PI; "the official lane list" is the lane list of record named in (a); a unit is a candidate unit (unit_key) until a package's Phase A confirms its units: ----- BEGIN the fast lane as adopted ----- - **FL1. Which rows.** A row is fast only if the official lane list (12ap-RELANE) marks it fast. A fast row found to need slow handling moves to the slow lane. No row moves from slow to fast without a ruling. - **FL2. How it runs.** One package per session, unattended, on a branch of the main checkout. The wording batch counts as one package. No live-database write, no migration, no model load. No slow-lane work runs at the same time. - **FL3. Each row.** First a test that fails, committed, which proves the problem still exists. Then the fix, in one commit naming the row. A row whose test cannot be made to fail is left alone and reported. A wording row has no test. - **FL4. The program check at the end.** - The row's test fails before its fix and passes after. - No working line changed in code Run 7 can reach, or in an answer-format class, as the official reach program measures it. - The pin is unchanged. - For a wording row: only comments, docstrings and documents changed. A row that fails is taken off the branch and listed slow. - **FL5. The suite.** One full test run on the branch, compared test by test with main's last green gate. Any new failure blocks the merge. - **FL6. Review.** A second agent gets the diff and the row texts, but not the session's reasoning. For each row by name it answers three things: does the fix address the problem, does the test check it, and did anything else change. I read every Class 1 row's diff. - **FL7. One ruling per package:** merge or not, on the report, the review and my reading. After a merge, one attended step marks the rows CLOSED and runs one gate on main. - **FL8. Class 1 rows** enter the fast lane only after you have seen the first fast package's results. - **FL9.** When a unit has rows in both lanes, the whole unit goes slow. ----- END the fast lane as adopted ----- R869(c) — From this ruling the slow lane is the text between the markers, adopted in the PI's words as put. In it "you" is the PI. Until the script SL1 names is validated and adopted by a ruling, an open is made as the last open was, by the 12ap-OPEN brief's form; a clean report's dated line under SL2 takes its form and place from the ruling that first uses it: ----- BEGIN the slow lane as adopted ----- - **SL1. Opens and closeouts.** A validated script does the mechanical checks and prints only what differs from expected. The open brief carries the ruling to transcribe and any exceptions. These stay at every open: - the fingerprint; - the repository's state; - leftover processes; - the scheduled jobs read against the expected nightly; - the gate, with its hold and band. The recount and the row count happen at package close only. Earlier briefs are no longer re-read whole at each open. - **SL2. Rulings.** A clean report is accepted by one dated line in the plan: the date, the session, the report's hashes, and "accepted; nothing to decide". A full ruling is written for any decision of yours, any stop, and any finding that needs a disposition. - **SL3. Units.** The package Phase A reads every row once. Each unit then gets one brief: failing test, fix, gate. A unit gets its own Phase A only where the package read did not cover how it works. Several units run per session, and a session closes at the end of the day or of the package. - **SL4. Unchanged:** the live-database rules, the fingerprint, a full gate after every engine commit, the band and hold, the held files, and full process for migrations 023 and 024, the freeze, the tag and Run 7. ----- END the slow lane as adopted ----- R869(d) — What (b) and (c) amend. R607's "one Phase A read-out per package covering every row in it" stands for both lanes; its "one handoff per fix unit" stands for the slow lane, and for the fast lane a package is one handoff. R508's full process for a Class 1 row, its Phase A per row and its ruling per row, stands for a SLOW row; for a FAST Class 1 row FL3 to FL8 take its place. In R510, "Each close" reads as each package close, a fast package's included; a session close records no row count. R541 and R543 stand. Where a clause of the rules file orders a step at every open that SL1 removes, it stands until the ruling that adopts SL1's script names it and amends it. R869(e) — The project instructions are the PI's text. As approved, their line "One task per handoff with explicit verification checkpoint; never monolithic multi-task specs" reads, in the architect's words as put: "one task per handoff, where a fast-lane package or a slow-lane session's set of units counts as one task". The PI makes that edit himself; no brief touches it. R869(f) — At the item 0 that transcribes this ruling, three lines are added to the id list's Tier A, "A R869(b)", "A R869(c)" and "A R869(d)", with a gloss for each carried in the brief below, and STANDING_RULES.md is regenerated by the command of record. Its pre-commit check allows the three header lines, the three new sections and "Named by" lines that only append ids, by R766(b); no section leaves the file. R869(g) — Carried: the Phase A for SL1's script (the brief below); P1's read (R867(e), decision 3, A); the wording batch, the first fast package; and R866(h)'s items, unchanged. Next: the brief below, read-only after its item 0, which stops for the PI. | PI, 2026-12-18, during session 12ap, on architect recommendation, on the PI's words "approve FL1 to FL9, SL1 to SL4 and the "One task per handoff" wording as written" and the 12ap-RELANE final report (item 0 82c39f2; read-out 7ebe5c4) |
+
+The decision log in this file ends at R869.

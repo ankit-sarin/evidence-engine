@@ -1,0 +1,75 @@
+RULING [evidence-engine 12aq-R881] — the 12aq-OPEN report accepted; its gate, 1151.70 s,
+  enters the series with nothing beside it; SL1's script run beside the open, and what is
+  still owed before the run counts as J's second; seven findings disposed of; no standing
+  rule
+STATUS: PI ruling, 2026-12-19 UTC, session 12aq, on architect recommendation, on the
+  12aq-OPEN final report (item 0 9275dc7cf341a1de76f772905c6b852e2a7c5aff; evidence
+  79e69bc9b13b0e6cd0b3dc51c2a2f2b51781418a). Transcribe at item 0 of the brief below by
+  transcribe_ruling.py, in the block after R880's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12aq-OPEN final report, quoted; wrapped lines joined): "I opened session
+    12aq with no stop."; "The gate is green at 1151.70 s, inside 1014–1238 s."; "It exited
+    1 on one expected difference (E16), all 22 of its printed lines are explained, and it
+    missed nothing the open found."; "Only two Section 2s were read whole: 12af's, which
+    holds the steps' text, and 12ap's, the direct form."; "0c: every value of R1–R10, R12,
+    R13 and R15 matches (0 differences)."; "no full suite and no encode beside the gate; no
+    other test runs; the launch was not made at the bound of a hold."; "Commits: 9275dc7,
+    ledger f38d96d, no foreign pending rows."; "Commits: 79e69bc, 29 files, +14,325 / −0,
+    pushed and level; ledger 61cea96.".
+  READ (the architect's clone at origin main 79e69bc9b13b0e6cd0b3dc51c2a2f2b51781418a): its
+    parent is 9275dc7cf341a1de76f772905c6b852e2a7c5aff, whose parent is e0175ee;
+    12aq_open/brief_12aq_OPEN.md is byte-identical to the architect's copy (sha256
+    efd34b60dbd8049fddc448013148d526d629bc22a88aec5610894ee9e2c139a1, 89131 bytes, 1091
+    lines), and the four ruling files to theirs; the plan is
+    7f40b1547787f049cf55990f5f708fc36ab4184e7bcebee618efdfbf3253c65c, 28268 lines, its last
+    line "The decision log in this file ends at R880."; in 12aq_open/gate_12aq_open/,
+    gate_wall.txt reads "wall: 1151.700773357 s" and gate.log "3828 passed, 17 deselected,
+    1 xfailed, 2 warnings in 1149.18s"; 12aq_open/hold_snapshot.txt reads "the hold
+    (R805(f)): not needed — no full test suite of another lane and no encode in the
+    snapshot above" and lists one process, another lane's uvicorn service, started
+    2026-12-17; each of the two host snapshots lists that process and no other under its
+    concurrent-jobs line; 12aq_open/sl1_compare_12aq_open.txt ends "lines printed 22;
+    unexplained 0; differences the open found that the script did not print: 0; lines
+    nothing explains: 0; exit 1, on E16 alone, as expected"; sl1_check.py and checklib.py
+    are at the two hashes of R880's READ.
+  INFERRED: none that a clause below rests on.
+
+R881(a) — The 12aq-OPEN open is accepted as committed: item 0 9275dc7 (Blocks 275 to 278,
+  the four ruling files, the lane-line copy, the brief file), ledger f38d96d; the evidence
+  79e69bc, ledger 61cea96. No stop. The carried values of E13 were found as carried, and
+  E15 and E16 held. The report names no error in the brief.
+R881(b) — The gate of 12aq-OPEN, 1151.70 s, is a standard gate inside the band of record
+  and enters this host state's series, its fourteenth, with nothing beside it (R864(a)): no
+  full test suite of another lane and no encode ran between its launch and its exit; no
+  other lane's test run did; it was not launched at the bound of a hold. The one process
+  its three snapshots name is a service of another lane that the snapshots of earlier clean
+  gates also name (R842(b), R876(a)), recorded beside it. This ruling enters the gate and
+  does not cut a band: the band for 12ar is the closeout's to compute.
+R881(c) — SL1's script ran once beside the open at the bytes R880(c) names, and the
+  comparison is committed: it printed every difference the open found and no line that is
+  not explained. That is the first half of what R880(c) asks. The run counts as J's second
+  only when the brief below has re-based the script's controls and every one of them has
+  failed as planted on those same bytes of sl1_check.py and checklib.py. Readings for the
+  adopting ruling: the values file takes one ruling file and one block, and item 0 carried
+  four; an exception excuses a whole check by name, so none was given.
+R881(d) — The report's findings, each disposed of, no row.
+  (1) The form files not all read whole: accepted. CC said so before step 0, as R835(d)
+    asks, and 0c matched every value. A reading for the adopting ruling: an open form
+    thirteen files deep is hash-verified and not read.
+  (2) cc_sessions carrying one session's id: a reading.
+  (3) A stopped process of another lane: a reading, told to the PI in the read-out. It is
+    not this lane's to stop.
+  (4) ~/scratch's top level two entries smaller, thirteen entries not of this lane gone: a
+    reading. The twenty-one rows of the held-files list read equal.
+  (5) The ledger helpers rewritten to read a diff through checklib's reader: accepted,
+    inside the brief's D14. They stay in ~/scratch/12aq-open/helpers/ for the census of
+    R878(b).
+  (6) CC's first width search in 3f matched one line only and was replaced before its
+    result was used: a fault in a check's own mechanics, CC's, caught by CC, no stop. It
+    joins the census of R878(b), the thirteenth of its kind since 2026-10-30.
+  (7) The checks given by path and hash and not quoted: accepted for this report. The files
+    are not removed.
+R881(e) — The count so far in 12aq is unchanged: one stop, R879's, CC's; three errors of
+  the architect's. This ruling states no standing rule and changes none. Next: the brief
+  below; then the adopting ruling, if (c) holds.

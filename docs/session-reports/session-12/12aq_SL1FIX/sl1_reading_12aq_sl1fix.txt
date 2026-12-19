@@ -1,0 +1,23 @@
+## 4a — the fixed script, --only nightly, --close-dir 12ao_close, alone
+DIFF nightly | expected 2026-12-18 engine tree of the HEAD it ran on (8282028, reflog) equal to a reference directory's | source R877(c); tried 12ao_close (f9f455e) | found none
+DIFF nightly | expected 2026-12-19 engine tree of the HEAD it ran on (9a66262, reflog) equal to a reference directory's | source R877(c); tried 12ao_close (f9f455e) | found none
+SUMMARY checks run 1; differences 2; excused 0; readings changed 0; exit 1
+exit 1
+
+## 4a — the fixed script, --only nightly, --close-dir 12ao_close --nightly-ref 12ap_close
+SUMMARY checks run 1; differences 0; excused 0; readings changed 0; exit 0
+exit 0
+
+## 4b — the unfixed script, --only claude_config, --close-dir 12ao_close
+READING claude_config | was - (R663(b): another lane's primer change, this lane's lane lines untouched) | now 47ff20f ['primer.md']
+READING claude_config | was - (R663(b): another lane's primer change, this lane's lane lines untouched) | now 376e116 ['primer.md']
+DIFF claude_config | expected the five lane lines of lane_line_12ao_r865.txt as one run in primer.md, once 1 | source R834(b) | found 0
+SUMMARY checks run 1; differences 1; excused 0; readings changed 2; exit 1
+exit 1
+
+## 4b — the fixed script, --only claude_config, --close-dir 12ao_close
+READING claude_config | was - (R663(b): another lane's primer change, this lane's lane lines untouched) | now 47ff20f ['primer.md']
+READING claude_config | was - (R663(b): another lane's primer change, this lane's lane lines untouched) | now 376e116 ['primer.md']
+DIFF claude_config | expected the five lane lines of lane_line_12ao_r865.txt as one run in primer.md, once 1 | source R834(b) | found 0
+SUMMARY checks run 1; differences 1; excused 0; readings changed 2; exit 1
+exit 1

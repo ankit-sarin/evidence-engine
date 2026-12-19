@@ -20,6 +20,8 @@ from pathlib import Path
 
 ap = argparse.ArgumentParser()
 for k in ("--script", "--values", "--close-dir", "--work"): ap.add_argument(k, required=True)
+ap.add_argument("--nightly-ref", help="a reference directory (12aq-SL1FIX T2) on another engine tree than --close-dir's, for the new nightly controls")
+ap.add_argument("--part", choices=("all", "new"), default="all", help="new: only the 12aq-SL1FIX controls, then the scan (3a)")
 a = ap.parse_args()
 REPO = Path.cwd().resolve(); S = Path(a.script).resolve(); CLOSE = Path(a.close_dir).resolve(); W = Path(a.work).expanduser().resolve()
 assert str(W).startswith(str(Path.home() / "scratch") + "/") and (not W.exists() or not any(W.iterdir())), "--work must be an empty directory under ~/scratch"
@@ -46,9 +48,9 @@ def values(name, change=None):
     p = W / name / "values.json"; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(v, indent=1), encoding="utf-8"); return p
 
 
-def run(name, check, close, vals, repo=REPO, env=None, record=None):
+def run(name, check, close, vals, repo=REPO, env=None, record=None, extra=()):
     rec = record or (W / name / f"record_{check}.txt")
-    r = subprocess.run([sys.executable, "-I", "-B", str(S), "--repo", str(repo), "--close-dir", str(close), "--values", str(vals), "--record", str(rec), "--only", check],
+    r = subprocess.run([sys.executable, "-I", "-B", str(S), "--repo", str(repo), "--close-dir", str(close), "--values", str(vals), "--record", str(rec), "--only", check, *extra],
                        capture_output=True, text=True, env={**os.environ, **(env or {})})
     return r.returncode, r.stdout, rec
 
@@ -79,6 +81,205 @@ def sub(p, old, new, count=1):
 
 def clone(name, src):
     d = W / name / "clone"; d.parent.mkdir(parents=True, exist_ok=True); git("clone", "-q", str(src), str(d), cwd=W); return d
+
+
+# ---- 12aq-SL1FIX 3a: the new controls (R877(c) and R878(b) step 1). Each builds its fixtures under --work from this file's arguments and the files it
+# reads; none holds a date, count, hash or file name of one close directory as a literal (R742(b)). They run alone with --part new.
+ENGINE_PATHS = ["engine", "tests", "scripts", "analysis", "review_specs"]
+NREF = Path(a.nightly_ref).resolve() if a.nightly_ref else None
+
+
+def rgit(*x):
+    """a read in the repository (GIT_OPTIONAL_LOCKS=0); its return code is kept"""
+    return subprocess.run(["git", "-C", str(REPO), *x], capture_output=True, text=True, env=ENV)
+
+
+def new_row(name, check, plant, fn):
+    global n; n += 1
+    try: ok, line, base = fn()
+    except Exception as e: ok, line, base = False, f"control could not be built: {type(e).__name__}: {str(e)[:200]}", "-"
+    rows.append((n, check, name, plant, line, base, "PASS" if ok else "UNPROVEN"))
+
+
+def newest(d, pat): return sorted(d.glob(pat))[-1]
+
+
+def dir_base(d):
+    m = re.search(r"HEAD ([0-9a-f]{40})", sorted(d.glob("diff_engine_since_*.txt"))[0].read_text(encoding="utf-8").split("\n")[0]); return m.group(1)
+
+
+def ran_on(log):
+    """the HEAD a nightly ran on, as the script finds it: the log's Run line and the reflog"""
+    import datetime as dt
+    m = re.search(r"^Run: (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) UTC", log.read_text(encoding="utf-8", errors="replace"), re.M)
+    if not m: return None
+    t0 = dt.datetime.fromisoformat(m.group(1))
+    for x in rgit("reflog", "--date=iso-strict", "--format=%H %gd").stdout.split("\n"):
+        if "{" in x and dt.datetime.fromisoformat(x.split("{")[1].rstrip("}")).astimezone(dt.timezone.utc).replace(tzinfo=None) <= t0: return x.split()[0]
+    return None
+
+
+def same_tree(x, y): return rgit("diff", "--quiet", x, y, "--", *ENGINE_PATHS).returncode == 0
+
+
+def last_read(d): return max(re.findall(r"nightly_(\d{8})\.txt", " ".join(p.name for p in d.iterdir())))
+
+
+def iso(d): return f"{d[:4]}-{d[4:6]}-{d[6:]}"
+
+
+def nightly_case(name, back=False):
+    """a fixture close directory (its last read moved one nightly back when back is set) and a logs directory holding the nightly before or at the
+    close's last read on the close's tree (when back) and the first nightly after it whose engine tree is --nightly-ref's and not the close's"""
+    if NREF is None: raise RuntimeError("no --nightly-ref given")
+    fc = fixture(name); last = last_read(fc); logs = REPO / "logs"; days = sorted(m.group(1) for f in logs.glob("nightly_test_*.log") if (m := re.match(r"nightly_test_(\d{8})\.log$", f.name)))
+    cb, rb = dir_base(CLOSE), dir_base(NREF)
+    d1 = next((d for d in days if d > last and (h := ran_on(logs / f"nightly_test_{d}.log")) and not same_tree(cb, h) and same_tree(rb, h)), None)
+    if not d1: raise RuntimeError(f"no nightly after {last} on --nightly-ref's engine tree and not the close's")
+    keep = [d1]
+    if back:
+        d0 = last; h0 = ran_on(logs / f"nightly_test_{d0}.log")
+        if not (h0 and same_tree(cb, h0)): raise RuntimeError("the close's last-read nightly is not on the close's engine tree")
+        prev = max(d for d in days if d < d0) if any(d < d0 for d in days) else str(int(d0) - 1)
+        (fc / f"nightly_{d0}.txt").rename(fc / f"nightly_{prev}.txt"); keep = [d0, d1]
+    NL = W / name / "logs"; NL.mkdir()
+    for d in keep:
+        for x in (f"nightly_test_{d}.log", f"nightly_durations_{d}.txt"): shutil.copy2(logs / x, NL / x)
+    return fc, NL, keep
+
+
+def nref_copy(name, edit=None):
+    d = W / name / "nightly_ref" / NREF.name; shutil.copytree(NREF, d)
+    if edit: edit(d)
+    return d
+
+
+def per_nightly(out, d): return [l for l in out.splitlines() if f"| expected {iso(d)} " in l]
+
+
+def N1():
+    fc, NL, (d1,) = nightly_case("N1")
+    rc, out, rec = run("N1", "nightly", fc, values("N1", lambda v: v.update({"paths": {"nightly_logs": str(NL)}})))
+    L = per_nightly(out, d1); cnames = (newest(fc, "expected_nightly_*.md").name, newest(fc, "collected_ids_*.txt").name)
+    c3 = [l for l in L if l.startswith("DIFF nightly |") and "equal to a reference directory's" in l and "tried" in l]
+    vs_close = [l for l in L if any(c in l for c in cnames)]
+    ok = len(L) == 1 and len(c3) == 1 and not vs_close
+    return ok, f"{iso(d1)}: lines {len(L)}, C3's {len(c3)}, against {fc.name}'s files {len(vs_close)}" + (f" | {L[0][:220]}" if L else f" | rc {rc}: {out.strip().splitlines()[-1] if out.strip() else ''}"), f"close {fc.name}, no --nightly-ref"
+
+
+def N2():
+    fc, NL, (d0, d1) = nightly_case("N2", back=True); rd = nref_copy("N2")
+    rc, out, rec = run("N2", "nightly", fc, values("N2", lambda v: v.update({"paths": {"nightly_logs": str(NL)}})), extra=["--nightly-ref", str(rd)])
+    R = Path(rec).read_text(encoding="utf-8") if Path(rec).is_file() else ""
+    L0, L1 = per_nightly(out, d0), per_nightly(out, d1)
+    c0 = f"{iso(d0)} read against {fc.name}" in R; c1 = f"{iso(d1)} read against {rd.name}" in R
+    ok = rc in (0, 1) and not L0 and not L1 and c0 and c1
+    return ok, (f"{iso(d0)}: lines {len(L0)}, read against {fc.name} {c0}; {iso(d1)}: lines {len(L1)}, read against {rd.name} {c1}"
+                + f" | rc {rc}: {(out.strip().splitlines() or [''])[-1][:160] if out.strip() else ''}"), f"--nightly-ref {rd.name}"
+
+
+def N3():
+    def edit(d):
+        f = newest(d, "expected_nightly_*.md"); t = f.read_text(encoding="utf-8")
+        m = re.search(r"^\| Collection line \| [^`]*`([^`]+)`", t, re.M); f.write_text(t.replace(f"`{m.group(1)}`", f"`{m.group(1)} planted`", 1), encoding="utf-8")
+    fc, NL, (d0, d1) = nightly_case("N3", back=True); rd = nref_copy("N3", edit); ef = newest(rd, "expected_nightly_*.md").name
+    rc, out, rec = run("N3", "nightly", fc, values("N3", lambda v: v.update({"paths": {"nightly_logs": str(NL)}})), extra=["--nightly-ref", str(rd)])
+    hit = [l for l in per_nightly(out, d1) if l.startswith(f"DIFF nightly | expected {iso(d1)} collection line") and f"source {rd.name}/{ef} |" in l]
+    return bool(hit) and rc == 1, (hit[0] if hit else f"rc {rc}: {out.strip()[:220]}"), f"{rd.name}/{ef}'s collection line changed"
+
+
+def N4():
+    rd = nref_copy("N4"); gone = newest(rd, "collected_ids_*.txt"); gone.unlink(); fc = fixture("N4")
+    rc, out, rec = run("N4", "nightly", fc, values("N4"), extra=["--nightly-ref", str(rd)])
+    hit = [l for l in out.splitlines() if l.startswith("REFUSED") and str(rd) in l and "collected_ids_" in l]
+    return rc == 2 and bool(hit), (hit[0] if hit else f"rc {rc}: {(out.strip() or '(no stdout)')[:120]}"), f"{rd.name} without {gone.name}"
+
+
+def cgit(c, *x): return git("-c", "user.name=control", "-c", "user.email=control@localhost", *x, cwd=c)
+
+
+def L1():
+    def build(name, remove):
+        cc = clone(name, C); led = cc / "PROJECT_LEDGER.md"; t = led.read_text(encoding="utf-8")
+        led.write_text(t + ("" if t.endswith("\n") else "\n") + "-- planted: a line that begins with two hyphens\n", encoding="utf-8"); cgit(cc, "commit", "-q", "-am", "planted setup")
+        L = led.read_text(encoding="utf-8").split("\n"); row = [l for l in L if l.startswith("| 20")][-1].split(" | "); row[3] = "planted"; row = " | ".join(row)
+        if remove: L = [l for l in L if not l.startswith("-- planted")]
+        L.insert(len(L) - 1, row); led.write_text("\n".join(L), encoding="utf-8"); return cc
+    want = "uncommitted ledger change is added rows only"
+    cb = build("L1_base", False); rc0, out0, _ = run("L1_base", "claude_config", fixture("L1_base"), values("L1_base", lambda v: v.update({"paths": {"claude_config": str(cb)}})))
+    cc = build("L1", True); rc, out, _ = run("L1", "claude_config", fixture("L1"), values("L1", lambda v: v.update({"paths": {"claude_config": str(cc)}})))
+    hit = [l for l in out.splitlines() if l.startswith("DIFF claude_config |") and want in l]; base_hit = [l for l in out0.splitlines() if want in l]
+    return bool(hit) and not base_hit, (hit[0] if hit else f"no '{want}' line; rc {rc}"), f"baseline (one row added, nothing removed) rc {rc0}: '{want}' lines {len(base_hit)}"
+
+
+def L2():
+    def build(name, hyphens):
+        fc = fixture(name); ll_ = sorted(fc.glob("lane_line_*.txt"))[0]; LL = ll_.read_text(encoding="utf-8").split("\n")
+        k = next(i for i, l in enumerate(LL) if l.startswith("+")); T = ("--" if hyphens else "") + LL[k][1:]
+        if hyphens: LL[k] = "+" + T; ll_.write_text("\n".join(LL), encoding="utf-8")
+        cc = clone(name, C); pr_ = cc / "primer.md"; P = pr_.read_text(encoding="utf-8").split("\n"); P.insert(1, T); pr_.write_text("\n".join(P), encoding="utf-8")
+        cgit(cc, "commit", "-q", "-am", "planted setup: the lane line in primer.md")
+        P = pr_.read_text(encoding="utf-8").split("\n"); P.remove(T); pr_.write_text("\n".join(P), encoding="utf-8"); cgit(cc, "commit", "-q", "-am", "planted: the lane line removed")
+        return fc, cc, git("rev-parse", "--short=7", "HEAD", cwd=cc).strip()
+    def classed(name, hyphens):
+        fc, cc, B = build(name, hyphens)
+        rc, out, rec = run(name, "claude_config", fc, values(name, lambda v: v.update({"paths": {"claude_config": str(cc)}})))
+        R = Path(rec).read_text(encoding="utf-8"); k = next((l for l in R.splitlines() if l.startswith(f"RECORD claude_config | {B} ")), "")
+        return B, f"{B} this lane's lane-line commit" in R, k
+    B0, ok0, _ = classed("L2_base", False); B, ok, k = classed("L2", True)
+    return ok and ok0, f"{B} classed this lane's lane-line commit {ok} | {k[:200]}", f"baseline (the same line without the two hyphens): {B0} classed this lane's {ok0}"
+
+
+def new_controls():
+    new_row("N1_no_ref", "nightly", "a nightly on --nightly-ref's engine tree, not the close's, read with --close-dir alone", N1)
+    new_row("N2_ref_named", "nightly", "the close's last read moved back one nightly; that nightly (the close's tree) and the next (--nightly-ref's tree), with --nightly-ref named", N2)
+    new_row("N3_ref_value", "nightly", "N2 with the collection line of --nightly-ref's expected-nightly file changed", N3)
+    new_row("N4_ref_missing", "(exit 2)", "--nightly-ref names a copy without its collected_ids_*.txt", N4)
+    new_row("L1_ledger_two_hyphens", "claude_config", "an uncommitted ledger change: one row added, a line beginning with two hyphens removed", L1)
+    new_row("L2_lane_line_two_hyphens", "claude_config", "a lane line beginning with two hyphens, removed from primer.md by a commit", L2)
+
+
+def finish():
+    """the "never" scan of the script's code and of checklib.py beside it (docstrings and comments left out), the table, the exit"""
+    scanned = [S] + ([S.parent / "checklib.py"] if (S.parent / "checklib.py").is_file() else [])
+    hits = []; writes = []; ncode = 0
+    for F in scanned:
+        src = F.read_text(encoding="utf-8"); tree = ast.parse(src); doc = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body and isinstance(node.body[0], ast.Expr) and isinstance(getattr(node.body[0], "value", None), ast.Constant) and isinstance(node.body[0].value.value, str):
+                doc.update(range(node.body[0].lineno, node.body[0].end_lineno + 1))
+        code = {}
+        for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+            if tok.type == tokenize.COMMENT or tok.start[0] in doc: continue
+            code.setdefault(tok.start[0], []).append(tok.string)
+        code = {k: " ".join(v) for k, v in code.items()}; ncode += len(code)
+        hits += [(f"{F.name}: {name}", k, code[k][:120]) for k in sorted(code) for name, f in RULES if f(code[k])]
+        writes += [(f"{F.name} line {k}", code[k][:120]) for k in sorted(code) if re.search(r'write_text|\.open\s*\(|open\s*\([^)]*"w"', code[k])]
+    TAB = ["# sl1_check.py negative controls (12ap-OPENSCRIPT-B 2b/2c; 12aq-SL1FIX 3a/3d); script sha256 " + sha(S)
+           + (f"; checklib.py sha256 {sha(S.parent / 'checklib.py')}" if len(scanned) > 1 else "; no checklib.py beside the script"),
+           "n | check | control | planted difference | line the script printed | baseline | result"]
+    TAB += [" | ".join(str(x) for x in r) for r in rows]
+    TAB += ["", f"never scan of {', '.join(F.name for F in scanned)} ({ncode} code lines; docstrings and comments left out): {len(hits)} hit(s)"] + [f"  HIT {nm} at line {k}: {t}" for nm, k, t in hits]
+    TAB += ["writes in the code scanned, each to the --record path or beside it under ~/scratch (listed, not hits):"] + [f"  {k}: {t}" for k, t in writes]
+    res = [r[-1] for r in rows]
+    TAB += ["", f"controls {len(rows)}: PASS {res.count('PASS')}, RECORD {res.count('RECORD')}, UNPROVEN {res.count('UNPROVEN')}; never-scan hits {len(hits)}"]
+    (W / "controls.txt").write_text("\n".join(TAB) + "\n", encoding="utf-8"); print("\n".join(TAB))
+    sys.exit(0 if not res.count("UNPROVEN") and not hits else 1)
+
+
+WRITE = r"\b(fetch|commit|push|add|checkout|reset|merge|pull|gc|update-ref|tag|stash|rm|mv|clean|apply|am|rebase|cherry-pick|revert|init|clone|prune|repack)\b"
+RULES = [("git write verb", lambda l: re.search(r'(git\s*\(|"git"\s*,)', l) and re.search(r'"' + WRITE[2:-2] + r'"', l)),
+         ("git worktree add", lambda l: '"worktree"' in l and '"add"' in l),
+         ("sqlite connection", lambda l: re.search(r"\bsqlite3\b|\.connect\s*\(", l)),
+         ("review.db outside the fingerprint instrument", lambda l: "review.db" in l and "db_fingerprint" not in l),
+         ("Ollama POST or a body", lambda l: re.search(r'"POST"|method\s*=\s*"(?!GET)|urlopen\s*\([^)]*data\s*=|/api/(generate|chat|pull|create|delete|push|copy|embed)', l)),
+         ("delete", lambda l: re.search(r"\bunlink\b|\brmtree\b|os\s*\.\s*remove\b|\brmdir\b|\.rename\s*\(", l)),
+         ("sudo", lambda l: re.search(r'"sudo"', l)),
+         ("systemctl verb other than show", lambda l: '"systemctl"' in l and '"show"' not in l),
+         ("experiment lock taken", lambda l: re.search(r"\bflock\b|fcntl|lockf", l))]
+C = Path.home() / "claude-config"
+if a.part == "new":
+    new_controls(); finish()
 
 
 # ---- values
@@ -253,33 +454,5 @@ n += 1; rc, out, rec = run("excused", "codebook_spec", fixture("excused", lambda
                            values("excused", lambda v: v.update({"exceptions": [{"check": "codebook_spec", "reason": "control: an excused difference"}]})))
 rows.append((n, "(exceptions)", "excused", "the codebook_spec plant, excused in the values file", next((l for l in out.splitlines() if l.startswith("EXCUSED")), out.strip()), f"rc {rc}",
              "PASS" if rc == 0 and out.startswith("EXCUSED codebook_spec") else "UNPROVEN"))
-# ---- the "never" scan of the script's code: docstrings and comments left out
-src = S.read_text(encoding="utf-8"); tree = ast.parse(src); doc = set()
-for node in ast.walk(tree):
-    if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body and isinstance(node.body[0], ast.Expr) and isinstance(getattr(node.body[0], "value", None), ast.Constant) and isinstance(node.body[0].value.value, str):
-        doc.update(range(node.body[0].lineno, node.body[0].end_lineno + 1))
-code = {}
-for tok in tokenize.generate_tokens(io.StringIO(src).readline):
-    if tok.type == tokenize.COMMENT or tok.start[0] in doc: continue
-    code.setdefault(tok.start[0], []).append(tok.string)
-code = {k: " ".join(v) for k, v in code.items()}
-WRITE = r"\b(fetch|commit|push|add|checkout|reset|merge|pull|gc|update-ref|tag|stash|rm|mv|clean|apply|am|rebase|cherry-pick|revert|init|clone|prune|repack)\b"
-RULES = [("git write verb", lambda l: re.search(r'(git\s*\(|"git"\s*,)', l) and re.search(r'"' + WRITE[2:-2] + r'"', l)),
-         ("git worktree add", lambda l: '"worktree"' in l and '"add"' in l),
-         ("sqlite connection", lambda l: re.search(r"\bsqlite3\b|\.connect\s*\(", l)),
-         ("review.db outside the fingerprint instrument", lambda l: "review.db" in l and "db_fingerprint" not in l),
-         ("Ollama POST or a body", lambda l: re.search(r'"POST"|method\s*=\s*"(?!GET)|urlopen\s*\([^)]*data\s*=|/api/(generate|chat|pull|create|delete|push|copy|embed)', l)),
-         ("delete", lambda l: re.search(r"\bunlink\b|\brmtree\b|os\s*\.\s*remove\b|\brmdir\b|\.rename\s*\(", l)),
-         ("sudo", lambda l: re.search(r'"sudo"', l)),
-         ("systemctl verb other than show", lambda l: '"systemctl"' in l and '"show"' not in l),
-         ("experiment lock taken", lambda l: re.search(r"\bflock\b|fcntl|lockf", l))]
-hits = [(name, k, code[k][:120]) for k in sorted(code) for name, f in RULES if f(code[k])]
-writes = [(k, code[k][:120]) for k in sorted(code) if re.search(r'write_text|\.open\s*\(|open\s*\([^)]*"w"', code[k])]
-TAB = ["# sl1_check.py negative controls (12ap-OPENSCRIPT-B 2b/2c); script sha256 " + sha(S), "n | check | control | planted difference | line the script printed | baseline | result"]
-TAB += [" | ".join(str(x) for x in r) for r in rows]
-TAB += ["", f"never scan of the script's code ({len(code)} code lines; docstrings and comments left out): {len(hits)} hit(s)"] + [f"  HIT {nm} at line {k}: {t}" for nm, k, t in hits]
-TAB += ["writes in the script's code, each to the --record path or beside it under ~/scratch (listed, not hits):"] + [f"  line {k}: {t}" for k, t in writes]
-res = [r[-1] for r in rows]
-TAB += ["", f"controls {len(rows)}: PASS {res.count('PASS')}, RECORD {res.count('RECORD')}, UNPROVEN {res.count('UNPROVEN')}; never-scan hits {len(hits)}"]
-(W / "controls.txt").write_text("\n".join(TAB) + "\n", encoding="utf-8"); print("\n".join(TAB))
-sys.exit(0 if not res.count("UNPROVEN") and not hits else 1)
+# ---- the new controls (12aq-SL1FIX 3a), then the "never" scan of the script and of checklib.py beside it, and the table
+new_controls(); finish()

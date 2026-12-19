@@ -4,6 +4,12 @@ closeout are made by their forms and session_open_check.py stays in force (R870(
 
 usage, from anywhere:
   sl1_check.py --repo <checkout> --close-dir <last close directory> --values <values.json> --record <full record path under ~/scratch> [--only a,b,...]
+               [--nightly-ref <directory> ...]
+
+--nightly-ref names a further reference directory, repeatable: one holding an expected_nightly_*.md, a collected_ids_*.txt and a
+diff_engine_since_*.txt whose first line names the HEAD its values were read at. Each nightly after --close-dir's last read is read against the first
+of --close-dir and the directories so named, in that order, whose engine tree is the tree of the HEAD the nightly ran on; a nightly whose tree is none
+of theirs is one difference and nothing more (R877(c), 12aq-SL1FIX C1-C4).
 
 It runs the mechanical checks of an open and a closeout (12ap-OPENSCRIPT-A §2a, every SCRIPT step, and the kept mechanical checks of R870(b) G: the
 fingerprint, the repository state of both repositories, leftover processes and units, the nightly and the health job, the database checks of record). The
@@ -24,7 +30,7 @@ to the live database but the fingerprint instrument and the database checks of r
 script and the lane-model list are the dgx-infra lane's and are not read); a held file hashed where it lies and its content never read into output; no
 lock taken; no sudo; no systemctl but show. sl1_check_controls.py scans this file for each of these.
 """
-import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, traceback, urllib.request
+import argparse, datetime as dt, hashlib, importlib.util, json, os, re, shutil, subprocess, sys, traceback, urllib.request
 from pathlib import Path
 
 HOME = Path.home()
@@ -123,9 +129,10 @@ def c_values(r):
     else: r.note("values", f"Block {b['number']} not in the plan yet; its metadata is carried for item 0")
 
 
-def engine_base(r):
-    m = re.search(r"HEAD ([0-9a-f]{40})", r.cf(next(f.name for f in sorted(r.close.glob("diff_engine_since_*.txt")))))
-    if not m: raise Refused("no 'HEAD <sha>' in the close directory's diff_engine_since_*.txt")
+def engine_base(r, d=None):
+    d = d or r.close
+    m = re.search(r"HEAD ([0-9a-f]{40})", (d / next(f.name for f in sorted(d.glob("diff_engine_since_*.txt")))).read_text(encoding="utf-8", errors="replace"))
+    if not m: raise Refused("no 'HEAD <sha>' in " + ("the close directory's" if d == r.close else f"{d.name}'s") + " diff_engine_since_*.txt")
     return m.group(1)
 
 
@@ -145,6 +152,14 @@ def c_repo_state(r):
 def ledger_rows(text): return [l for l in text.splitlines() if l.startswith("| 20")]
 
 
+def changed_lines(text):
+    """a diff's removed and added lines, each with its sign, read by checklib.py's diff reader beside this file (R878(b)); a refusal of the reader
+    raises, and the run ends as a crash (exit 3), never as a pass"""
+    spec = importlib.util.spec_from_file_location("checklib", Path(__file__).resolve().parent / "checklib.py")
+    lib = importlib.util.module_from_spec(spec); spec.loader.exec_module(lib)
+    return [s + l for f in lib.read_diff(text) for s, L in (("-", f.removed), ("+", f.added)) for l in L]
+
+
 def c_claude_config(r):
     C = Path(r.P["claude_config"]).expanduser(); g = lambda *a: r.git(*a, repo=C)
     ab = g("rev-list", "--left-right", "--count", "HEAD...origin/main").stdout.split()
@@ -153,7 +168,7 @@ def c_claude_config(r):
     other = [l for l in st if l[3:] != "PROJECT_LEDGER.md"]
     r.eq("claude_config", "status but the ledger", [], "R654(d) (R862(a)'s reading of clean)", other)
     if any(l[3:] == "PROJECT_LEDGER.md" for l in st):
-        dl = [l for l in g("diff", "--", "PROJECT_LEDGER.md").stdout.splitlines() if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+        dl = changed_lines(g("diff", "--", "PROJECT_LEDGER.md").stdout)
         bad = [l for l in dl if not (l.startswith("+| 20"))]
         r.eq("claude_config", "uncommitted ledger change is added rows only", [], "R654(d)", bad)
         r.note("claude_config", f"pending rows by lane: {sorted({l.split(' | ')[1] for l in dl if ' | ' in l})}")
@@ -179,7 +194,7 @@ def c_claude_config(r):
         lanes = sorted({l.split(" | ")[1] for l in g("show", "--format=", c, "--", "PROJECT_LEDGER.md").stdout.splitlines() if l.startswith("+| 20")})
         if files == ["PROJECT_LEDGER.md"]: kind = "ledger rows"
         elif "primer.md" in files:
-            ch = [l[1:] for l in g("show", "--format=", c, "--", "primer.md").stdout.splitlines() if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+            ch = [l[1:] for l in changed_lines(g("show", "--format=", c, "--", "primer.md").stdout)]
             kind = "this lane's lane-line commit" if any(l in lane for l in ch) else "another lane's primer change"
         else: kind = "another change"
         r.note("claude_config", f"{c[:7]} {kind}: files {files}; row lanes {lanes}; {g('log', '-1', '--format=%s', c).stdout.strip()[:100]}")
@@ -367,37 +382,58 @@ def day_files(r, prefix):
     return ds[-1] if ds else None
 
 
+REF_KINDS = ("expected_nightly_*.md", "collected_ids_*.txt", "diff_engine_since_*.txt")
+
+
+def ref_dirs(r):
+    """the reference directories (12aq-SL1FIX T2, C1): --close-dir, then each --nightly-ref in the order given"""
+    return [r.close] + [Path(x).resolve() for x in (r.a.nightly_ref or [])]
+
+
 def c_nightly(r):
     last = day_files(r, "nightly")
     if not last: raise Refused("the close directory has no nightly_<date>.txt read")
     logs = r.rp(r.P["nightly_logs"]); new = sorted(m.group(1) for f in logs.glob("nightly_test_*.log") if (m := re.match(r"nightly_test_(\d{8})\.log$", f.name)) and m.group(1) > last)
     r.note("nightly", f"last read {last}; logs after it: {new}")
-    exp = sorted(r.close.glob("expected_nightly_*.md"))
-    if not exp: raise Refused("the close directory has no expected_nightly_*.md")
-    md = exp[-1].read_text(encoding="utf-8"); cells = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^\| ([^|]+?) \| (.+?) \| [^|]* \|$", md, flags=re.M)}
-    tick = lambda k: re.search(r"`([^`]+)`", cells[k]).group(1)
-    ids_ref = sorted(r.close.glob("collected_ids_*.txt"))
-    if not ids_ref: raise Refused("the close directory has no collected_ids_*.txt")
-    ref = set(ids_ref[-1].read_text(encoding="utf-8").split("\n")) - {""}; src = f"{r.close.name}/{exp[-1].name}"; base = engine_base(r)
+    refs = []
+    for d in ref_dirs(r):
+        exp = sorted(d.glob("expected_nightly_*.md"))
+        who = "the close directory" if d == r.close else d.name
+        if not exp: raise Refused(f"{who} has no expected_nightly_*.md")
+        ids_ref = sorted(d.glob("collected_ids_*.txt"))
+        if not ids_ref: raise Refused(f"{who} has no collected_ids_*.txt")
+        md = exp[-1].read_text(encoding="utf-8"); cells = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^\| ([^|]+?) \| (.+?) \| [^|]* \|$", md, flags=re.M)}
+        refs.append({"dir": d, "cells": cells, "ids_name": ids_ref[-1].name, "ref": set(ids_ref[-1].read_text(encoding="utf-8").split("\n")) - {""},
+                     "src": f"{d.name}/{exp[-1].name}", "base": engine_base(r, d)})
+    tick = lambda c, k: re.search(r"`([^`]+)`", c[k]).group(1)
+    refl = r.git("reflog", "--date=iso-strict", "--format=%H %gd").stdout.split("\n")
+    moves = [(x.split()[0], x.split("{")[1].rstrip("}")) for x in refl if "{" in x]
     for d in new:
         log = (logs / f"nightly_test_{d}.log").read_text(encoding="utf-8", errors="replace"); D = f"{d[:4]}-{d[4:6]}-{d[6:]}"
-        r.eq("nightly", f"{D} collection line", True, src, tick("Collection line") in log)
-        r.eq("nightly", f"{D} summary line", True, src, tick("Summary line") in log)
-        r.eq("nightly", f"{D} exit-code line last", tick("Exit-code line"), src, log.rstrip().split("\n")[-1])
+        run = re.search(r"^Run: (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) UTC", log, re.M); ran = None
+        if run:
+            t0 = run.group(1)
+            before = [h for h, t in moves if dt.datetime.fromisoformat(t).astimezone(dt.timezone.utc).replace(tzinfo=None) <= dt.datetime.fromisoformat(t0)]
+            ran = before[0] if before else None
+        hits = [x for x in refs if ran and r.git("diff", "--quiet", x["base"], ran, "--", *ENGINE_PATHS).returncode == 0]
+        if not hits:   # C3: one difference for that nightly, and nothing more
+            tried = ", ".join(f"{x['dir'].name} ({x['base'][:7]})" for x in refs)
+            r.diff("nightly", f"{D} engine tree of the HEAD it ran on ({(ran or '?')[:7]}, reflog) equal to a reference directory's", f"R877(c); tried {tried}",
+                   "none" if ran else "the HEAD it ran on not found (no Run line, or no reflog entry before it)")
+            continue
+        x = hits[0]; cells, ref, src = x["cells"], x["ref"], x["src"]
+        r.note("nightly", f"{D} read against {x['dir'].name} (the engine tree of {ran[:7]}); other reference directories whose tree also matched: {[y['dir'].name for y in hits[1:]]}")
+        r.eq("nightly", f"{D} collection line", True, src, tick(cells, "Collection line") in log)
+        r.eq("nightly", f"{D} summary line", True, src, tick(cells, "Summary line") in log)
+        r.eq("nightly", f"{D} exit-code line last", tick(cells, "Exit-code line"), src, log.rstrip().split("\n")[-1])
         du = logs / f"nightly_durations_{d}.txt"; r.eq("nightly", f"{D} durations file present", True, src, du.is_file() and du.stat().st_size > 0)
         ids = {m.group(1) for m in re.finditer(r"^(tests/\S.*?::.*?)(?: (?:PASSED|FAILED|XFAIL|XPASS|SKIPPED|ERROR)\b.*)?$", log, re.M)}
-        r.eq("nightly", f"{D} ids against {ids_ref[-1].name}: only-nightly / only-ref", [0, 0], "R655(b)", [len(ids - ref), len(ref - ids)])
+        r.eq("nightly", f"{D} ids against {x['ids_name']}: only-nightly / only-ref", [0, 0], "R655(b)", [len(ids - ref), len(ref - ids)])
         a, b = re.search(r"(\d\d:\d\d)–(\d\d:\d\d)", next(k for k in cells if k.startswith("Ollama journal"))).groups()
         j = r.sh("journalctl", "-u", "ollama", "--utc", "--since", f"{D} {a}:00", "--until", f"{D} {b}:00", "--no-pager", "-q").stdout
         r.eq("nightly", f"{D} model loads in the journal {a}–{b}", 0, src, len([l for l in j.splitlines() if re.search(r"llama_context|starting runner|POST", l)]))
-        run = re.search(r"^Run: (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) UTC", log, re.M)
-        if run:
-            t0 = run.group(1); refl = r.git("reflog", "--date=iso-strict", "--format=%H %gd").stdout.split("\n")
-            moves = [(x.split()[0], x.split("{")[1].rstrip("}")) for x in refl if "{" in x]
-            before = [h for h, t in moves if dt.datetime.fromisoformat(t).astimezone(dt.timezone.utc).replace(tzinfo=None) <= dt.datetime.fromisoformat(t0)]
-            ran = before[0] if before else None
-            same = ran and r.git("diff", "--quiet", base, ran, "--", *ENGINE_PATHS).returncode == 0
-            r.eq("nightly", f"{D} engine tree of the HEAD it ran on ({(ran or '?')[:7]}, reflog) equal to the close's", True, "R749(b)", bool(same))
+        r.eq("nightly", f"{D} engine tree of the HEAD it ran on ({ran[:7]}, reflog) equal to {x['dir'].name}'s", True, "R749(b)", True)
+    cells, src = refs[0]["cells"], refs[0]["src"]   # C4: the lock-file line stays --close-dir's
     lock_key = next(k for k in cells if "lock file" in k)
     want = re.search(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d", cells[lock_key]).group(0)
     r.eq("nightly", "the real lock file's mtime (stat only)", want, src, dt.datetime.fromtimestamp(os.stat(r.P["lock"]).st_mtime, dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"))
@@ -487,6 +523,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     for k in ("--repo", "--close-dir", "--values", "--record"): ap.add_argument(k, required=True)
     ap.add_argument("--only", default=",".join(CHECKS))
+    ap.add_argument("--nightly-ref", action="append", default=[], help="a further reference directory for the nightly read (repeatable)")
     a = ap.parse_args()
     rec = Path(a.record).expanduser().resolve(); scr = Path(DEFAULT_PATHS["scratch"]).resolve()
     if not str(rec).startswith(str(scr) + "/"):
@@ -506,6 +543,11 @@ def main():
         for g_ in NEEDED:
             n_ = len(list(r.close.glob(g_)))
             if n_ == 0 or (g_ == "lane_line_*.txt" and n_ != 1): raise Refused(f"the close directory holds {n_} file(s) {g_}")
+        for d_ in a.nightly_ref:
+            q_ = Path(d_).resolve()
+            if not q_.is_dir(): raise Refused(f"--nightly-ref {q_} is not a directory")
+            for g_ in REF_KINDS:
+                if not list(q_.glob(g_)): raise Refused(f"--nightly-ref {q_} holds no {g_}")
         only = [c for c in a.only.split(",") if c]
         bad = [c for c in only if c not in FN]
         if bad: raise Refused(f"unknown check(s) {bad}")

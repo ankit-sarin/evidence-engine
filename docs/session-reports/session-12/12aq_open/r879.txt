@@ -1,0 +1,80 @@
+RULING [evidence-engine 12aq-R879] — the 12aq-SL1FIX stop before the step-5 commit:
+  correct; the fault is CC's, in its own commit check; the corrected check accepted on
+  stated terms; the chain run again on the eight staged paths; readings; two errors of the
+  architect's in the brief; no standing rule
+STATUS: PI ruling, 2026-12-19 UTC, session 12aq, on architect recommendation, on the
+  12aq-SL1FIX stop report. Not on disk: written by CC to ~/scratch/12aq-sl1fix/r879.txt
+  now, and transcribed at item 0 of 12aq-OPEN, by transcribe_ruling.py, in the block after
+  R878's, in the form R737(c) names for a ruling first reaching disk through a later brief.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12aq-SL1FIX stop report, quoted; wrapped lines joined): "Item 0 is
+    committed and pushed. The eight step-5 paths are staged and not committed, and the
+    database fingerprint compares IDENTICAL."; "One assertion of 17 in check_step5.py:
+    "staged sl1_check.py is the bytes controls_12aq_sl1fix.txt names". It searches the
+    table's first line for sl1_check.py sha256 <hash>, but that line says script sha256
+    6a361bbf…."; "The other 16 assertions passed."; "F1, F2 and F3 differ from numstat in
+    14, 2 and 4 of 14 rows; the reader is EQUAL in all 14."; "All six fail on the unfixed
+    script and pass on the fixed one."; "Controls 1–6 give the same outcomes on both
+    scripts."; "The committed controls file stops at control 7 (E1)."; "over the staged
+    files it held nothing out".
+  READ (the architect's clone at origin main 74df889d8a5bc55966d315820c6d107f24854866): the
+    item-0 commit, child of 9a66262b3f3d057789c2560583fead87a2f3bdfd, one path added,
+    12aq_SL1FIX/brief_12aq_SL1FIX.md, byte-identical to the architect's copy (sha256
+    ab5c8a2dc93d8d60e503dddfe70df3dca2e6c58cc81dd4925cad36a030a34fb0, 36297 bytes, 446
+    lines); in sl1_check.py at 9a66262, :127, engine_base takes "next(f.name for f in
+    sorted(r.close.glob("diff_engine_since_*.txt")))", the first by name; in
+    controls_12ap_openscript_c.txt, the line the brief's R4 quoted is the second-to-last.
+  INFERRED — BLOCKING (verified by the corrected check of (b); false = STOP, nothing
+    committed): the staged sl1_check.py's sha256 is the one the first line of
+    controls_12aq_sl1fix.txt names for the script, as the report reads it ("The staged
+    sl1_check.py is 6a361bbf…, the same hash the table gives."), and the index holds the
+    eight paths as they stood at the stop. The architect has read none of the eight: they
+    are staged on the box and not at origin.
+
+R879(a) — The stop is correct (R705(d), R763(c)): nothing was committed on a failed check.
+  The fault is CC's and lies in its own commit check: check_step5.py looked in the table's
+  first line for a label that the table, which CC had also written, does not carry. On the
+  report's evidence the staged work is not at fault. The brief's design is the architect's
+  and made the fault possible: it had the check take a hash out of a table's first line and
+  left that line's wording open. The count so far in 12aq: one stop, this one, CC's; two
+  errors of the architect's, in (c)(i), which stopped nothing.
+R879(b) — The corrected check is accepted on these terms. Its one failing assertion reads
+  the script's sha256 from the first line of controls_12aq_sl1fix.txt under the label that
+  line carries, and compares it with the sha256 of the staged sl1_check.py. No other line
+  of check_step5.py changes. The diff of the corrected check against the stopped one is
+  printed whole, and the stopped check is kept under its own name. One dry run; then the
+  chain, <check> && <commit>, one line, on the eight staged paths as they stand: nothing is
+  restaged, regenerated or edited first. Then the brief's step 5 to its end: fingerprint
+  --compare before the push; push; level; --compare after; the ledger row. A failure or a
+  crash of the corrected check = STOP, nothing committed. The clock is read by date -u
+  first; inside a day's window, or within fifteen minutes of its opening, hold and say so.
+R879(c) — Readings and dispositions, no row.
+  (i) Two errors of the architect's in the brief, found by CC, stopping nothing. R4 said
+    the table "ends" with a line that is its second-to-last. T2 said "the newest by name,
+    as today" of a file that engine_base takes first by name. The code and the record
+    governed, as the brief has it. R1's nine files are the tracked ones; the box's tools/
+    also holds an ignored __pycache__/, which a clone cannot show.
+  (ii) CC's departures are accepted as reported: the SORT passages and the --part argument
+    named after their steps and not before; controls 1 to 6 judged again from their records
+    by two scratch helpers, reconstruct_3b.py and merge_controls.py, which stay in
+    ~/scratch/12aq-sl1fix/ and are not removed; engine_base's first-by-name kept; the order
+    of a nightly's checks in the record; a log with no Run line given C3's line, which C3
+    orders; the script's changes beyond C5's two places (one import, engine_base's
+    parameter, three helpers, the refusal for a named directory), accepted on the report's
+    description as what C1 to C5 need; the new controls' own copy of the rule for the HEAD
+    a nightly ran on; the reader's corrected message; the diffs given by path in the report
+    and whole in the read-out.
+  (iii) The architect reads both diffs whole from origin before the 12aq-OPEN brief is
+    written. A finding there is a new brief's and does not reopen this commit.
+  (iv) Carried to step 2 of R878(b): F1 also counts a diff's file headers; .splitlines()
+    also splits at a form feed, which no case of 2a covers; and this stop's kind, a value
+    read out of a line of a table by a pattern.
+  (v) E1 is confirmed: the committed controls file stops at control 7 today, and controls 8
+    to 44 were reached on neither script. What it needs before it can run against
+    12ap_close/ is listed in the read-out. Whether it is re-based before J's second run is
+    the PI's to rule, and is put to him beside this ruling.
+R879(d) — This ruling states no standing rule and changes none. After the step-5 commit and
+  its ledger row, report as the brief's FINAL REPORT FORMAT has its item (5), with the
+  corrected check's diff, and stop. Do not use the script for an open. Do not start
+  12aq-OPEN.

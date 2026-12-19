@@ -1,0 +1,63 @@
+RULING [evidence-engine 12aq-R878] — faults in a check's own mechanics, ruled in the PI's
+  words "B, and step 1 ride in the `sl1_check.py` fix brief": a small shared library of
+  tested check operations, in two steps; step 1 in the fix brief below, beside R877(c)'s
+  fix; a full checker decided on a census, not now; no standing rule
+STATUS: PI ruling, 2026-12-19 UTC, session 12aq, on architect recommendation, on the PI's
+  words "B, and step 1 ride in the `sl1_check.py` fix brief" and the architect's proposal
+  of the same day on faults in a check's own mechanics (R876(f), R877(d)). Not on disk:
+  written by CC to ~/scratch/12aq-sl1fix/r878.txt at step 1 of the brief below, and
+  transcribed at item 0 of 12aq-OPEN, by transcribe_ruling.py, in the block after R877's,
+  in the form R737(c) names for a ruling first reaching disk through a later brief.
+
+ASSUMPTIONS IN THIS RULING:
+  READ (the architect's clone at origin main 9a66262b3f3d057789c2560583fead87a2f3bdfd): in
+    the plan, R763's "check_notes.py hit IndexError on an empty diff line", R830's "The
+    line before it filters diff lines with l[:1] in "+-", and the empty string passes that
+    test", R844's "the filter l[:1] in "+-" is true for an empty string, so the diff
+    output's trailing empty line was counted as a changed line." and R875's "Its filter is
+    l[:1] in "+-"."; in 12am_close/check_item0_close_r1.py, "MINUS = lambda l:
+    l.startswith("-") and not l.startswith("---")"; in
+    docs/session-reports/tools/sl1_check.py
+    (86ba16a02bc69f24508065be122b00cb3da24910eecdd9b5f74d744c81cb9b2b), at :156 and at
+    :182, "if l[:1] in "+-" and l[:3] not in ("+++", "---")".
+  READ (the PI's message stamped 2026-12-19 18:50 UTC, and the architect's message it
+    answers): his words in STATUS; the options and the two recommendations as put, quoted
+    in (a).
+  INFERRED — BLOCKING (verified by the brief below before its fix; false = STOP): the box
+    reproduces what the architect measured in its own workspace and not on the box (git
+    2.43.0, a scratch repository; three lines removed by git's own numstat, two of them
+    beginning with two hyphens; the 12am filter and sl1_check.py's filter each found one):
+    a removed line that begins with two hyphens is counted by numstat and found by neither
+    filter.
+
+R878(a) — The PI's ruling, in his words "B, and step 1 ride in the `sl1_check.py` fix
+  brief". As put, each option and each recommendation on one line, the sub-items of B
+  joined to their item:
+  ----- BEGIN the options and the two recommendations as put -----
+  - **A. Leave it.** Cautions plus §8 rule 9. It costs nothing now. The stop rate continues and the fail-open filter stays.
+  - **B. A small shared library with controls.** One tools file holds the operations that have failed: reading a diff's added and removed lines from the diff's own section headers, not from each line's first character; "the staged set is exactly this list" and "these files are unchanged"; the line-count sum, and finding a row after lines are inserted above it; per-commit values from a values file, as SL1's script takes them. Each brief's check is still written for that brief, but reads a diff only through the library. The cost is step 1 in the fix brief, then one read-only census and one build brief after the open, then a one-line standing rule for your approval. You give up two things: a wrong assertion chosen for a brief (R874's kind) can still happen, and a library fault would hit every brief at once.
+  - **C. A full checker.** The brief declares what its item 0 adds and removes, and a fixed tool checks it. This removes R874's kind too. I estimate a build comparable to SL1's script, with two validation runs and a tools change whenever item 0 gains an element. Its form has changed at least three times since late October 2026 (R769(b), R777(b), R872(a)).
+  **I recommend B.** This is narrower than the shared check I named at the wrap, and I reverse that. The recent check scripts sit in scratch on the box and I have not read them, so I cannot say how many shapes an item 0 takes. The census answers that, and C is decided on it. *Confidence: high for B over A; moderate for B over C.*
+  **I also recommend step 1 rides in the fix brief.** It would carry the diff reader, its controls, and `sl1_check.py`'s two filters moved to it, beside R877(c)'s fix. R871(b) fixed the script's known faults before its validation runs, and this is a known fault found before J's second run. It widens R877(c)'s one fix, so it is yours to allow. It stays one tools task with no gate. *Confidence: moderately high.*
+  ----- END the options and the two recommendations as put -----
+  In it "I" is the architect and "you" is the PI.
+R878(b) — B, as ruled, in two steps. Step 1, under the brief below: a new tools file,
+  docs/session-reports/tools/checklib.py, holding one operation, the diff reader, which
+  takes a unified diff's text and gives each file's removed and added lines by the counts
+  in the diff's own hunk headers; its controls, checklib_controls.py, in which each filter
+  of record gives a count that differs from git's own numstat on a known bad input and the
+  reader gives numstat's count on every input; and sl1_check.py's two diff filters, both in
+  c_claude_config, moved to the reader, each with a control. Step 2, after 12aq-OPEN: one
+  read-only census of the item-0 and tree checks of record, those in scratch included; then
+  one build brief for the other operations (a) names; then the standing-rule line, put to
+  the PI in words. Whether a full checker (C) is built is decided on that census.
+R878(c) — R877(c) is widened by this much and no further: its one fix brief carries step 1
+  beside the expected-nightly fix, both before J's second run, each fault with a control
+  that fails before its fix, as R871(b) had it. It stays one tools task: no engine change,
+  no gate, no adoption.
+R878(d) — Until step 2 has landed and a ruling has adopted it, a brief's check is written
+  as its form has it; a brief may order its own check to read a diff through the reader, as
+  a term of that brief only. This ruling states no standing rule and changes none: the id
+  list, the glosses file and STANDING_RULES.md are untouched at the item 0 that transcribes
+  it, asserted by content. The architect's rules are unchanged. Next: the brief below,
+  which stops for the PI; then 12aq-OPEN.

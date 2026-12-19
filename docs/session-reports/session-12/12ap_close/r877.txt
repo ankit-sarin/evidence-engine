@@ -1,0 +1,77 @@
+RULING [evidence-engine 12ap-R877] — wrap ruling: closeout accepted; the band for 12aq
+  recorded, 1014–1238 s, as the closeout computed it under R864(a); no stop in the
+  closeout; readings; one fix to sl1_check.py carried before J's second run; no standing
+  rule; lane line approved on its checks and applied; close now
+STATUS: PI ruling, 2026-12-18 UTC, session 12ap, on architect recommendation, on the PI's
+  word "wrap" and the 12ap-CLOSE final report (item 0
+  82820289960eba65568288e6e83d29f46c0a746e; closeout
+  9a66262b3f3d057789c2560583fead87a2f3bdfd). Transcribe at item 0 of 12aq-OPEN by
+  transcribe_ruling.py, in the block after R876's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ap-CLOSE final report, quoted; wrapped lines joined): "Nothing hit a
+    stop."; "Commit: 82820289960eba65568288e6e83d29f46c0a746e, ledger 8ab2052. The item-0
+    check passed."; "Commit: 9a66262b3f3d057789c2560583fead87a2f3bdfd, child of 8282028,
+    ledger 66c478e."; "Its sha256 is
+    0b70cd9867ee14be4a54d61bce0fc17f2a69ed7715712f98dc1c3664b3a58485, 4,497,608 B, 27,935
+    lines."; "It matched U42's gate line for line: 3,828 passed, 1138.17 s, ids 0 / 0.";
+    "rows out 66: P1's 64 plus INT-j12-51 and INT-h12-2;"; "226 rows left, Class 1 / 2 / 3
+    = 69 / 33 / 124;"; "2d band (E1 matched): 1014–1238 s, from a mean of 1125.581 s.";
+    "drafted in scratch as ~/scratch/12ap-close/lane_line_12ap.txt (009d6e2b…)."; "It
+    exited 1: 8 differences, 17 readings changed, 26 lines printed. Every line is
+    explained; none is unexplained."; "The script judges each nightly against the one
+    expected file in --close-dir.".
+  READ (the architect's clone at origin main 9a66262): the two commits in a straight chain
+    on b44be72; the plan's sha256 0b70cd9867ee14be…, last line "The decision log in this
+    file ends at R876."; 12ap_close/ holding twenty-nine files.
+  INFERRED — BLOCKING (verified before R877(e) is carried out; false = STOP, nothing
+    applied): the lane-line file is the one the closeout drafted, and its text meets (e)'s
+    checks. The architect has not read that file; it lies in scratch.
+
+R877(a) — The 12ap-CLOSE closeout is accepted as committed: item 0 8282028 (Blocks 272 to
+  274; INT-l12-12 CLOSED; the dated units line recording P1's close; the brief file),
+  ledger 8ab2052; the closeout 9a66262 (the closure and the 12aq expected-values block;
+  12ap_close/'s files; the new recount, 66 out, 0 in, 226 left; the band computation; the
+  new expected-nightly file; SL1's script run beside and compared), ledger 66c478e. E1 to
+  E3 held. CC's departures 1 to 3 are accepted.
+R877(b) — The band for session 12aq is recorded: 1014–1238 s, as the closeout computed it
+  under R864(a): ±10% of the mean, 1125.581 s, of the last four standard gates on this host
+  state that entered the series with nothing beside them, 1114.38 (R859(c)), 1114.82
+  (R861(b)), 1142.38 (R863(c)) and 1130.74 s (R876(a)), rounded inward. This ruling records
+  the band and does not choose it.
+R877(c) — The count for session 12ap stands as R876(e) has it; the closeout added no stop,
+  no pause and no architect's error. SL1's first validation run (J): every line the script
+  printed is explained; its two misses are readings that the 12ap close directory now
+  resolves (a tools reference and thirteen held files); its fault is that it reads every
+  nightly against the one expected-nightly file of --close-dir. Before J's second run, one
+  fix brief makes the script choose the expected-nightly file whose engine tree is the
+  nightly's, with a control that fails before the fix.
+R877(d) — Carried to 12aq and the plan: the sl1_check.py fix of (c); J's second run beside
+  12aq-OPEN, then the adopting ruling and R747(b)'s amendment; the wording batch, the first
+  fast package; the five pin rows and the one rehearsal decision after them; INT-g12-1's
+  decision, the PI's; R873(c)'s remainders; the architect's proposal on faults in a check's
+  own mechanics; R866(h)'s items; the 2026-12-19 and later nightlies against
+  12ap_close/expected_nightly_20261218.md while the engine tree is 300d3b6's.
+R877(e) — The lane line (~/scratch/12ap-close/lane_line_12ap.txt) is approved as drafted,
+  on these checks, each run on the file and printed: its sha256 begins 009d6e2b and equals
+  the one the closeout recorded; it has ten lines, five that begin "−" and five that begin
+  "+"; its five "−" lines equal this lane's five lane lines in ~/claude-config/primer.md,
+  found by content as one run (R834(b)); its "+" lines hold each of 9a66262, R876, U42,
+  "41", "P1", "226", 1014–1238 and 12aq-OPEN; the file is printed whole. Any check false =
+  STOP before anything is applied, and report what stands. Otherwise apply it as R865(g)
+  applied its own: the five "−" lines replaced by the five "+" lines in primer.md, applied
+  from the file; primer.md committed with any uncommitted hook row, the staged names
+  printed first (R846(b)); push; level. The clock is read by date -u first; inside the
+  day's window (R812(a)), hold and say so.
+R877(f) — 12aq-OPEN checks claude-config at the commit the wrap leaves, level and clean as
+  R862(a) reads "clean", the lane lines found by content. Its item 0 writes this ruling as
+  the next block (Block 275) and copies the applied lane-line file into 12ap_close/ with
+  r877.txt beside it. It is made by 12ap_open/brief_12ap_OPEN.md's form, against "Expected
+  values at session-12aq open", its band line read with (b), with sl1_check.py run beside
+  it once fixed (J). This ruling states no standing rule.
+R877(g) — Session 12ap closes now. After R877(e) has landed, run /wrap; this ruling
+  authorizes /wrap's own commits and pushes and nothing else. The project primer and the
+  global primer record the session as the lane line states it. Lane status: closed clean;
+  next, the sl1_check.py fix, then 12aq-OPEN. Report the lane-line checks, the lane-line
+  commit's hash and parent, the wrap's verdict, and the archive command to be run after
+  /exit.

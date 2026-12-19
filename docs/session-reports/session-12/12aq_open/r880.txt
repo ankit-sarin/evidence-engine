@@ -1,0 +1,69 @@
+RULING [evidence-engine 12aq-R880] — the 12aq-SL1FIX fix accepted as committed; J's second
+  run, ruled in the PI's words "Run beside 12aq-OPEN as planned, and re-base the controls
+  right after the open."; the architect's reading of the diffs; one error of the
+  architect's in R878's STATUS; no standing rule
+STATUS: PI ruling, 2026-12-19 UTC, session 12aq, on architect recommendation, on the PI's
+  words "Run beside 12aq-OPEN as planned, and re-base the controls right after the open."
+  and the 12aq-SL1FIX final report (item 0 74df889d8a5bc55966d315820c6d107f24854866; the
+  fix e0175ee795d0b01ac943a6f4c0d080a0be770e37). Transcribe at item 0 of 12aq-OPEN by
+  transcribe_ruling.py, in the block after R879's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12aq-SL1FIX final report, made after R879, quoted; wrapped lines joined):
+    "I committed and pushed the step-5 work as e0175ee, under R879(b)."; "the corrected
+    check passed 17 of 17 before the commit"; "The fix changed two lines, not one.";
+    "claude-config 7532482 "ledger: rows through 2026-12-19T21:03:02Z", one row
+    (e0175ee),"; "My first fingerprint compare before the push named venv/ instead of
+    .venv/, so it never ran (rc 127) and read nothing.".
+  READ (the architect's clone at origin main e0175ee795d0b01ac943a6f4c0d080a0be770e37):
+    that commit is the child of 74df889d8a5bc55966d315820c6d107f24854866 and changes eight
+    paths, two modified and six added; of docs/session-reports/tools/, the plan and the
+    five engine paths, only sl1_check.py, sl1_check_controls.py, checklib.py and
+    checklib_controls.py differ from 9a66262; sl1_check.py is
+    6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162 and checklib.py
+    2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1; both diffs read
+    whole; controls_12aq_sl1fix.txt reads "new controls 6: unfixed PASS 0, UNPROVEN 6;
+    fixed PASS 6, UNPROVEN 0" and checklib_controls_12aq_sl1fix.txt "checklib controls:
+    HOLD".
+  READ (the PI's message stamped 2026-12-19 21:04 UTC, and the architect's message it
+    answers): his words in STATUS; the three options and the recommendation as put, quoted
+    in (b).
+  INFERRED: none that a clause below rests on.
+
+R880(a) — The 12aq-SL1FIX final report is accepted as committed: the fix e0175ee, ledger
+  7532482. CC's departure is accepted: two lines of the check changed where R879(b) named
+  one assertion, and both lines are that assertion's. The first fingerprint compare, which
+  named venv/ and never ran, is a reading (R656(d)); the compare of record ran before the
+  push. The architect has read both diffs whole from origin, as R879(c)(iii) orders: the
+  script's changes are what the brief's C1 to C5 name, and no finding needs a brief. One
+  reading, carried to the brief of (c): for a nightly whose reference was chosen, the
+  script's tree line now compares True with True and can no longer differ; the choice by
+  tree makes that comparison before it.
+R880(b) — J's second run: the PI's ruling, in his words "Run beside 12aq-OPEN as planned,
+  and re-base the controls right after the open.". As put, each on one line:
+  ----- BEGIN the three options and the recommendation as put -----
+  1. **Run beside 12aq-OPEN as planned, and re-base the controls right after the open.** The run counts as J's second only if every control then fails as planted on the same script bytes. If the script has to change, the open run is repeated at 12ar-OPEN. This relaxes J from "before the run" to "before adoption" and costs one tools brief after the open.
+  2. **Re-base the controls before the open.** This keeps J to the letter. It puts a second tools brief ahead of a session that is not yet opened and verified, and it must work on a scratch copy, because `12ap_close` gets its lane-line file only at the open's item 0.
+  3. **Run the script at 12aq-OPEN as a reading only.** J's open run moves to 12ar-OPEN. This keeps J to the letter and adoption slips a session.
+  I recommend 1. *Confidence: moderately high.*
+  ----- END the three options and the recommendation as put -----
+R880(c) — What (b) orders. sl1_check.py and checklib.py, at the two hashes of this ruling's
+  READ, are run beside 12aq-OPEN with --close-dir 12ap_close, and the printed lines are
+  compared line by line with the open's own steps. Right after the open, one tools brief
+  re-bases the script's controls, so that each takes its fixtures from its arguments and
+  the files it reads, and runs every one of them. The open's run counts as J's second only
+  if every control then fails as planted on those same bytes of the two files. If either
+  file has to change first, the open run is repeated at 12ar-OPEN. For this run only,
+  R870(b) J's "before either run" reads "before the adopting ruling". The adopting ruling
+  waits for that brief's report.
+R880(d) — An error of the architect's, stopping nothing: the STATUS of R878 and of R879
+  each names for its block the form R737(c) gives a ruling whose text first reached disk
+  through a later brief's paste. Neither ruling is such a one. Each was written to scratch
+  from its own paste, R878's with the 12aq-SL1FIX brief and R879's with that brief's
+  resume, and no resume carried either in substance. Blocks 276 and 277 are transcribed in
+  the form of a ruling followed in its paste by a brief, as Blocks 275 and 278 are: the
+  12aq-OPEN brief, whose Section 1 carries the four texts. The texts of R878 and R879 are
+  not edited (R102). The count so far in 12aq: one stop, R879's, CC's; three errors of the
+  architect's, R879(c)(i)'s two and this one.
+R880(e) — This ruling states no standing rule and changes none. Next: 12aq-OPEN, below;
+  then the brief of (c).

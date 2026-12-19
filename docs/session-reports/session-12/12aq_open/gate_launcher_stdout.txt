@@ -1,0 +1,17 @@
+Running as unit: gate-12aq_open.service; invocation ID: 0b6574274d6f479197301896aa7cdcc7
+2026-12-19T22:01:40.023100355Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12aq_open --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12aq-open/gate_12aq_open/run_gate.sh /home/ankitsarin/scratch/12aq-open/gate_12aq_open 12aq_open docs/session-reports/session-12/12ap_close/collected_ids_12ap_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt 
+● gate-12aq_open.service - /usr/bin/bash /home/ankitsarin/scratch/12aq-open/gate_12aq_open/run_gate.sh /home/ankitsarin/scratch/12aq-open/gate_12aq_open 12aq_open docs/session-reports/session-12/12ap_close/collected_ids_12ap_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12aq_open.service; transient)
+  Transient: yes
+     Active: active (running) since Sat 2026-12-19 22:01:40 UTC; 6ms ago
+   Main PID: 1494095 (bash)
+      Tasks: 2 (limit: 153552)
+     Memory: 2.0M (peak: 2.2M)
+        CPU: 5ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12aq_open.service
+             ├─1494095 /usr/bin/bash /home/ankitsarin/scratch/12aq-open/gate_12aq_open/run_gate.sh /home/ankitsarin/scratch/12aq-open/gate_12aq_open 12aq_open docs/session-reports/session-12/12ap_close/collected_ids_12ap_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt
+             └─1494141 "[bash]"
+
+Dec 19 22:01:40 spark-59e4 systemd[2837]: Started gate-12aq_open.service - /usr/bin/bash /home/ankitsarin/scratch/12aq-open/gate_12aq_open/run_gate.sh /home/ankitsarin/scratch/12aq-open/gate_12aq_open 12aq_open docs/session-reports/session-12/12ap_close/collected_ids_12ap_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt.
+Linger=yes

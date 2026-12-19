@@ -1,0 +1,21 @@
+-- lines
+12:collecting ... collected 3846 items / 17 deselected / 3829 selected
+6785:=== 3828 passed, 17 deselected, 1 xfailed, 2 warnings in 1132.55s (0:18:52) ====
+6787:pytest exit code: 0
+last line: pytest exit code: 0
+durations: 2928 lines, 325069 B
+-- journal ollama 09:00–09:25
+-- No entries --
+-- warnings
+3844:=============================== warnings summary ===============================
+3846:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+3850:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+-- the HEAD it ran on (read at 12aq-OPEN): log Run line; reflog: HEAD@ last move before the run, and the first after it
+Run: 2026-12-19 09:00:01 UTC
+9a66262 HEAD@{2026-12-18 17:03:51 +0000}: commit: docs(session-reports): 12ap-CLOSE — the closeout: the 12ap closure and the expected values at session-12aq open; 12ap_close/ (R876(d))
+next move: 74df889 HEAD@{2026-12-19 19:35:14 +0000}: commit: docs(session-reports): 12aq-SL1FIX item 0 — the brief file, as pasted (R878 not transcribed; R877 first at 12aq-OPEN)
+so the 2026-12-19 09:00:01 UTC run read 9a66262's tree; git diff --stat 300d3b6 9a66262 -- engine tests scripts analysis review_specs: (empty) (I3)
+-- lock
+2026-07-27 23:22:08.906609268 +0000 /home/ankitsarin/.ollama_experiment.lock
+-- governed by 12ap_close/expected_nightly_20261218.md, U42's gate (R10, D7): 'collected 3846 items / 17 deselected / 3829 selected', '3828 passed, 17 deselected, 1 xfailed, 2 warnings', 'pytest exit code: 0' last; ids against 12ap_close/collected_ids_12ap_close.txt (3829 ids)
+-- match: collection True; summary True; exit-last True; durations True; journal-empty True; lock True; ids True; head True

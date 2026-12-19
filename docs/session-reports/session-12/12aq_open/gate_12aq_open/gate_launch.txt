@@ -1,0 +1,2 @@
+2026-12-19T22:01:40.055796289Z
+run_gate.sh /home/ankitsarin/scratch/12aq-open/gate_12aq_open 12aq_open docs/session-reports/session-12/12ap_close/collected_ids_12ap_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt 

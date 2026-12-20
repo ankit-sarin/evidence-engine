@@ -1,0 +1,49 @@
+# sl1_check.py (6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162) with checklib.py (2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1), each hashed straight before the run (2026-12-20T17:40:07Z) against R883(c)'s pinned values, run once beside the 12aq closeout (R883(b) clause 6, R870(b) J; D9), --close-dir 12ap_close, no --nightly-ref, HEAD f6ab0d4 (the item-0 commit); exit 1; DIFF 1, EXCUSED 0, READING 8; its printed lines (sl1_printed_12aq_close.txt) compared line by line with the closeout's own steps 0, 2a and 2b; the record and the values file stay in scratch (R870(b) H)
+
+## (1) every line the script printed, classed
+- READING claude_config | was - (R663(b): another lane's primer change, this lane's lane lines untouched) | now 75d2275 ['primer.md']
+    a reading of committed work: 75d2275 is another lane's change to claude-config's primer.md, this lane's five lines untouched, accepted under R663(b) by R882(c)(v); the one commit since 8eed0cb, b76829b, is that lane's ledger rows only, classed at step 0 (0_precheck.txt)
+- READING regeneration | was - Selection: the id list: Tier A 98, Tier B 8, 106 of 2178 clauses in the log. (STANDING_RULES.md (the log's clause count moves with  …
+    a reading of committed work: the log's clause count moved, 2178 -> 2183, with Block 282 (R884's five clauses) at this item 0; the script's regenerated file differs from HEAD's STANDING_RULES.md by pairs 6 HEADER 2 NAMED_BY 4 (2e2_regen_verify.txt), R766(b)'s kinds only; the closeout regenerates nothing (no id is added, D1)
+- READING regeneration | was Named by: R372, R465, R575, R640(c), R653(a), R656(a), R656(b), R659(f), R678(b), R679(d), R720(b), R729(c), R730(b), R747(c), R757(d …
+    a reading of committed work: a 'Named by' line that only appends an id of R884's, from Block 282 (R766(b)'s kind), verified by computation over the script's regenerated file against HEAD's (2e2_regen_verify.txt)
+- READING regeneration | was Named by: none. (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R884(a).
+    a reading of committed work: a 'Named by' line that only appends an id of R884's, from Block 282 (R766(b)'s kind), verified by computation over the script's regenerated file against HEAD's (2e2_regen_verify.txt)
+- READING regeneration | was Named by: none. (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R884(e).
+    a reading of committed work: a 'Named by' line that only appends an id of R884's, from Block 282 (R766(b)'s kind), verified by computation over the script's regenerated file against HEAD's (2e2_regen_verify.txt)
+- READING regeneration | was Named by: none. (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R884(e).
+    a reading of committed work: a 'Named by' line that only appends an id of R884's, from Block 282 (R766(b)'s kind), verified by computation over the script's regenerated file against HEAD's (2e2_regen_verify.txt)
+- DIFF diffs | expected git diff --stat 84339c2 HEAD (paths, counts, summary; graph bars aside) ['docs/session-reports/tools/sl1_check.py | 530', 'docs/session-re …
+    a difference 2a found (D11, E4): the tools changed since 12ap_close/diff_tools_since_84339c2.txt was written; 12aq's tools commits, 74df889 and e0175ee (12aq-SL1FIX: checklib.py and checklib_controls.py added, sl1_check.py fixed) and 78286b0 (12aq-CTRL: sl1_check_controls.py re-based), and nothing else; 12aq_close/diff_tools_since_9a66262.txt: 4 files changed, 837 insertions(+), 173 deletions(-)
+- READING host | was 3 (host_state_close.txt (NV_ERR_NO_MEMORY this boot)) | now 4
+    a reading 2a found: one more NV_ERR_NO_MEMORY line this boot, 2026-12-20T07:04:24Z, inside the Sunday health sweep's window (12aq_close/nvrm_this_boot_20261220.txt; 12aq_close/health_job_20261220.txt, one NVRM line in its window); no reboot, the boot id and the service start unchanged
+- READING temp_root | was ['pytest-231', 'pytest-234', 'pytest-338', 'pytest-339', 'pytest-340', 'pytest-current'] (12ap_close/temp_root_close.txt (R647(c); a rea …
+    a reading (R647(c)) 2a also recorded: the pytest temp root rotated with the nightlies of 2026-12-19 and 2026-12-20 and the gate of 12aq-OPEN (12aq_close/temp_root_close.txt); recorded, never matched
+- SUMMARY checks run 25; differences 1; excused 0; readings changed 8; exit 1
+    the summary line
+
+## (2) every difference steps 0, 2a and 2b found, and whether the script printed it
+- step 0: HEAD, parent, chain, clean, level, one worktree, the plan, the rules files, the pinned hashes, fingerprint
+    closeout: no difference found; script: none printed (repo_state, plan, rules_files, fingerprint MATCH in the record)
+- step 0: claude-config one commit past 8eed0cb, b76829b, another lane's ledger rows only; the five lane lines one run
+    closeout: a reading, accepted under R663(b); script: not printed as such: the script reads primer.md commits (READING claude_config 75d2275) and the ledger's own rows (MATCH); b76829b touches neither
+- 2a: the engine tree unchanged since 9a66262 (diff_engine_since_9a66262.txt (empty)) and since 300d3b6
+    closeout: no difference; script: none printed (MATCH diffs from 84339c2, 977c499 and f4a5586 against 12ap_close's files)
+- 2a: the tools changed since 9a66262 (diff_tools_since_9a66262.txt: 4 files changed, 837 insertions(+), 173 deletions(-))
+    closeout: a difference, explained by 12aq's tools commits (D11); script: printed: DIFF diffs (from 84339c2, the reference's base)
+- 2a: the reference ids (ids_vs_12ap_close.txt: only-12aq 0, only-12ap 0)
+    closeout: no difference (E3); script: none printed (the nightly's ids against collected_ids_12ap_close.txt [0, 0], MATCH)
+- 2a: NV_ERR_NO_MEMORY this boot 4 against 12ap_close's 3
+    closeout: a reading; script: printed: READING host
+- 2a: the temp root
+    closeout: a reading; script: printed: READING temp_root
+- 2a: the four band values, dbchecks, pins, codebook and spec, retention 23 / 0, the probe scratch, the stage, Ollama's digests, service start and MainPID, the held files 13 of 13 at 12ap_close's values
+    closeout: no difference found; script: none printed (MATCH in the record)
+- 2a: beside the held list, two files of ~/scratch/12aq-open/ that carry held files' names and are not committed (lane_models_read.txt, 3e_beside.txt), added by R884(d)
+    closeout: an addition by ruling, not a difference against a reference; script: not printed: the script hashes the held rows of 12ap_close/held_files_close.txt, which these are not; from 12ar-OPEN 12aq_close/'s list carries them beside its rows
+- 2b: the 2026-12-20 health job (a full sweep, 20 of 20, no FAIL) and nightly (matched line for line against 12ap_close/expected_nightly_20261218.md on e89c761, tree equal to 300d3b6's, ids 0 / 0)
+    closeout: no difference; script: none printed (health full, 0 FAIL; nightly MATCH in the record)
+- 2c: D7's recount, byte-equal to 12ap_close/recount_12ap_close.json
+    closeout: no difference (E2); script: not a check of the script's (a recount is made at package close only, R883(b) clause 7)
+
+lines printed 10; unexplained 0; differences the closeout found that the script did not print: 0; lines nothing explains: 0; exit 1, on E4's one DIFF alone, as expected

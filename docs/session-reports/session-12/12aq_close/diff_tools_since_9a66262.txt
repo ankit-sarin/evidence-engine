@@ -1,0 +1,6 @@
+# git diff --stat 9a66262 HEAD -- docs/session-reports/tools, at 2026-12-20T17:37:27Z, HEAD f6ab0d4f5a2115224a0d017f0e4959c73ffd830b
+ docs/session-reports/tools/checklib.py           | 105 ++++++++++++++++++++++
+ docs/session-reports/tools/checklib_controls.py  | 124 ++++++++++++++++++++++++++
+ docs/session-reports/tools/sl1_check.py          |  92 +++++++++++++------
+ docs/session-reports/tools/sl1_check_controls.py | 689 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------------------
+ 4 files changed, 837 insertions(+), 173 deletions(-)

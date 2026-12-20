@@ -1,0 +1,15 @@
+# sl1_check.py (6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162) with checklib.py (2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1), each hashed straight before the run (2a, 2026-12-20T20:21Z) against R883(c)'s pinned values, run once after the 12ar-OPEN item 0 (96ec82e2a0e4051827b1279ae9b464839ff98845), 2026-12-20T20:21:13Z.
+# command, from the repository root: .venv/bin/python docs/session-reports/tools/sl1_check.py --repo /home/ankitsarin/projects/evidence-engine --close-dir docs/session-reports/session-12/12aq_close --values /home/ankitsarin/scratch/12ar-open/sl1_values_12ar_open.json --record /home/ankitsarin/scratch/12ar-open/sl1_record_12ar_open.txt > sl1_printed_12ar_open.txt
+# exit status 1; lines printed 2; DIFF 1, EXCUSED 0, READING 0 (counted from sl1_printed_12ar_open.txt); stderr empty
+
+## (1) every line the script printed, classed
+- DIFF diffs | expected git diff --stat 9a66262 HEAD (paths, counts, summary; graph bars aside) ['(empty)'] | source 12aq_close/diff_engine_since_9a66262.txt | found []
+    P1, predicted by the 12ar-OPEN brief (R5) and by R886(c): the reference file's form against its reader. The file's body is the line "(empty)" and the script compares it with the lines git prints, of which there are none. Proved beside at 2c: git diff --stat 9a66262b3f3d057789c2560583fead87a2f3bdfd HEAD -- engine tests scripts analysis review_specs prints 0 bytes; git diff --quiet 300d3b65389cb2666f1e79bef74252ee060ac809 HEAD on the same five paths exits 0. The engine tree is unchanged.
+- SUMMARY checks run 25; differences 1; excused 0; readings changed 0; exit 1
+    P6, the summary line; exit 1 on P1 alone.
+
+## (2) predictions not printed
+- P2: none printed. claude-config has two commits after the closeout's ledger commit 4d3fd99, e56ad87 (this lane's lane-line commit, primer.md, the lane lines only) and 45ec2e1 (this lane's ledger row for 96ec82e). The record carries both as RECORD lines; neither is another lane's change.
+- P3: not printed. The predicted temp_root READING line is printed only when the root has moved; the record's line reads "READING temp_root | unchanged | ['pytest-360', 'pytest-361', 'pytest-362', 'pytest-current']". This is a finding against the brief's prediction, and no stop condition applies.
+- P4: not printed; the NV_ERR_NO_MEMORY count is unchanged at 4 (record: "READING host | unchanged | 4").
+- P5: not printed; nothing is resident (record: "READING ollama | unchanged | []").

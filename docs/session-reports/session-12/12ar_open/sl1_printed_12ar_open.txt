@@ -1,0 +1,2 @@
+DIFF diffs | expected git diff --stat 9a66262 HEAD (paths, counts, summary; graph bars aside) ['(empty)'] | source 12aq_close/diff_engine_since_9a66262.txt | found []
+SUMMARY checks run 25; differences 1; excused 0; readings changed 0; exit 1

@@ -1,0 +1,51 @@
+RULING [evidence-engine 12ar-R886] — the 12ar-OPEN stop at step 1a: correct; the fault is
+  CC's, a transcription fault in its one write of r885.txt; the file cleared as R739(b)
+  orders and written once more; item 0 resumes at 1a; the report's 0c lines are readings;
+  one error of the architect's recorded; no standing rule
+STATUS: PI ruling, 2026-12-20 UTC, session 12ar, on architect recommendation, on the
+  12ar-OPEN stop report (step 1a; nothing committed). Not on disk: written by CC to
+  ~/scratch/12ar-open/r886.txt now, and transcribed by transcribe_ruling.py at item 0 of
+  the brief that follows 12ar-OPEN, in the block after R885's, not at 12ar-OPEN's item 0.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ar-OPEN stop report, quoted; wrapped lines joined): "Nothing is committed
+    and nothing is staged."; "the written file's sha256 is
+    c3de81f33734ba70cb356681d316a9706ba2941f93b58e247a49a3f167e30902, 8,645 bytes and 104
+    lines."; "It stays on disk as the only change to the tree: ??
+    docs/session-reports/session-12/12aq_close/r885.txt."; "The new directory
+    ~/scratch/12ar-open/ holds only fingerprint_open.txt and regen_at_head.md."; "The step 0
+    pre-check held throughout.".
+  READ (docs/plan/STANDING_RULES.md in the architect's clone at origin main
+    54f0b002cc7671d7fadfe5187093d080aa837568): R739(b), "The mismatched file is not edited
+    and not deleted: it is moved by its path to" a scratch path, "its sha256 verified
+    there", then "written once more" from the brief's Section 1 "and hashed immediately; a
+    second mismatch is a stop."
+  INFERRED — BLOCKING (verified before (b)'s move; false = STOP, nothing moved): the
+    untracked file is still the one the report hashed, and the tree holds no other change.
+  INFERRED — expectation (report a mismatch, continue): the CC session keeps its own
+    transcript on disk, and the 12ar-OPEN paste can be read from it by a program.
+
+R886(a) — The stop is correct (R738(b)): the file was hashed straight after its one write
+  and not edited to reach a match. The fault is CC's: the text it wrote departs from
+  Section 1 in R885(g)'s last lines. Nothing was staged or committed, and step 0 stands as
+  reported. The count so far in 12ar: one stop, this one, CC's.
+R886(b) — The file is cleared as R739(b) orders, not removed. It is moved by its path to
+  ~/scratch/12ar-open/r885_first_write.txt and its sha256 verified there against the one
+  the report gives. 12aq_close/r885.txt is then written once more from the 12ar-OPEN
+  brief's Section 1 and hashed straight after against that section's hash. A second
+  mismatch is a stop, and that file is then left where it lies. The write may be made by a
+  program that copies the lines between the two markers out of the session's own
+  transcript of the paste, if such a file is found; reading it is allowed, changing it is
+  not, and the report says which way the write was made. The moved file is never staged.
+R886(c) — Readings, no row. The report's 0c lines are as CC reads them: the Ollama reads
+  before the launch and after the exit are the launcher's; the database checks, retention
+  and the pins are the script's; inventory --check and the no-marker collection are not run
+  at this open, because the engine tree is proved unchanged and R883(b)'s clause 2 does not
+  list them. One error of the architect's, found by its own dry run and stopping nothing:
+  the 12aq-CLOSE brief had the closeout write the line "(empty)" into
+  12aq_close/diff_engine_since_9a66262.txt without setting that file beside the script's
+  reader, which is the 12ar-OPEN brief's R5 and P1. The 12ar closeout's brief writes such a
+  file with its header alone.
+R886(d) — After (b), the 12ar-OPEN brief resumes at 1b and runs to its end as written. Its
+  1f brief file is written from the 12ar-OPEN paste, not from the block that carries this
+  ruling. This ruling states no standing rule and changes none.

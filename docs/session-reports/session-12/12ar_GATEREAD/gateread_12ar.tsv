@@ -1,0 +1,49 @@
+kind	name	source	evidence	start_utc	end_utc	wall_s	selected	durations_sum_s	j_started_before_end
+gate	G-861b	R861(b)	docs/session-reports/session-12/12ao_open/gate_12ao_open	2026-12-16T06:15:12Z	2026-12-16T06:33:47Z	1114.82	3789	1087.88	False
+gate	G-863c	R863(c)	docs/session-reports/session-12/12ao_U36B/gate_u36b	2026-12-17T00:05:58Z	2026-12-17T00:25:01Z	1142.38	3823	1106.23	False
+gate	G-876a	R876(a)	docs/session-reports/session-12/12ap_U42/gate_u42	2026-12-18T06:35:47Z	2026-12-18T06:54:38Z	1130.74	3829	1094.99	False
+gate	W1	R881(b)	docs/session-reports/session-12/12aq_open/gate_12aq_open	2026-12-19T22:01:40Z	2026-12-19T22:20:51Z	1151.70	3829	1114.93	True
+gate	W3	12ar-OPEN	docs/session-reports/session-12/12ar_open/gate_12ar_open	2026-12-20T20:22:03Z	2026-12-20T20:41:27Z	1163.77	3829	1128.03	True
+nightly	W0	logs/nightly_test_20261219.log	logs/nightly_durations_20261219.txt	2026-12-19T09:00:01Z	2026-12-19T09:18:56Z	1132.55	3829	1098.99	False
+nightly	W2	logs/nightly_test_20261220.log	logs/nightly_durations_20261220.txt	2026-12-20T09:00:01Z	2026-12-20T09:22:11Z	1327.61	3829	1285.34	True
+kind	test_id	diff_s	W1_s	W3_s	G861b_s	G863c_s	G876a_s	spread_three_s	note
+test	tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[lack-anthropic]	+0.41	0.99	0.90	0.00	0.70	0.91	0.91	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[dry_run]	+0.29	0.77	0.68	0.00	0.66	0.66	0.66	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[show_progress]	+0.28	0.74	0.78	0.00	0.71	0.74	0.74	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_cloud_prompt_is_built_from_the_codebook_the_manifest_hashed[anthropic]	+0.27	0.78	0.75	0.00	0.75	0.74	0.75	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_cloud_prompt_is_built_from_the_codebook_the_manifest_hashed[openai]	+0.27	0.77	0.75	0.00	0.74	0.74	0.74	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[extra-anthropic]	+0.26	0.74	0.74	0.00	0.70	0.73	0.73	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_pin_r235s_layout_is_not_refused[dry_run]	+0.26	0.75	0.78	0.00	0.77	0.75	0.77	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_pin_a_byte_equal_copy_gives_the_tracked_files_prompts_and_hash[anthropic]	+0.26	0.72	0.74	0.00	0.71	0.71	0.71	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_the_prompt_names_the_fields_of_the_codebook_beside_the_database[extra-openai]	+0.26	0.77	0.72	0.00	0.74	0.73	0.74	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_a_review_under_its_own_id_with_no_data_directory_is_extracted[openai]	+0.26	0.70	0.73	0.00	0.68	0.70	0.70	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_pin_a_byte_equal_copy_gives_the_tracked_files_prompts_and_hash[openai]	+0.26	0.74	0.73	0.00	0.72	0.72	0.72	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_refuses_a_codebook_that_declares_another_review[anthropic]	+0.25	0.68	0.69	0.00	0.65	0.65	0.65	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_pin_load_codebook_returns_the_constructors_object[anthropic]	+0.25	0.73	0.74	0.00	0.73	0.72	0.73	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_refuses_a_codebook_that_declares_another_review[openai]	+0.25	0.68	0.69	0.00	0.67	0.64	0.67	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_raises_the_loaders_error_for_a_codebook_it_refuses[dry_run]	+0.25	0.68	0.73	0.00	0.70	0.68	0.70	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_raises_the_loaders_error_for_a_codebook_it_refuses[show_progress]	+0.25	0.68	0.73	0.00	0.70	0.68	0.70	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_pin_run_arm_raises_the_loaders_error_with_no_codebook_beside_the_database[openai]	+0.25	0.68	0.67	0.00	0.65	0.64	0.65	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_pin_load_codebook_returns_the_constructors_object[openai]	+0.24	0.74	0.70	0.00	0.70	0.73	0.73	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_a_read_path_refuses_a_codebook_that_declares_another_review[show_progress]	+0.24	0.68	0.68	0.00	0.67	0.66	0.67	all ids, absent = 0
+test	tests/test_u36_cloud_prompt_codebook.py::test_a_review_under_its_own_id_with_no_data_directory_is_extracted[anthropic]	+0.23	0.70	0.70	0.00	0.70	0.70	0.70	all ids, absent = 0
+test_common	tests/test_parse_quality.py::test_metrics_reproduce_the_phase1_sweep_row[415]	-0.16	27.63	27.36	27.70	27.98	27.27	0.71	ids in all five gates
+test_common	tests/test_exporters.py::test_evidence_excel_sheets	+0.15	0.94	1.10	0.88	0.86	0.86	0.02	ids in all five gates
+test_common	tests/test_extraction_events.py::test_d24_t2_a_failed_reextraction_supersedes_every_old_text_claim	+0.14	0.64	0.93	0.64	0.64	0.67	0.03	ids in all five gates
+test_common	tests/test_run_manifest.py::test_a_dirty_tree_is_refused	+0.13	0.68	0.81	0.62	0.62	0.62	0.00	ids in all five gates
+test_common	tests/test_u17_cross_lineage.py::test_t2_an_auditor_identical_to_the_extractor_is_refused	+0.12	0.67	0.81	0.65	0.62	0.58	0.07	ids in all five gates
+test_common	tests/test_u32_cloud_transports_agree.py::test_both_transports_store_the_same_response_identically[A_empty_string_with_a_snippet]	+0.11	1.46	1.49	1.40	1.34	1.34	0.06	ids in all five gates
+test_common	tests/test_run_pipeline_closes.py::test_a_completed_audit_review_lets_the_run_export	+0.11	0.80	0.81	0.71	0.69	0.70	0.02	ids in all five gates
+test_common	tests/test_u32_cloud_transports_agree.py::test_both_transports_store_the_same_response_identically[D_json_null]	+0.10	1.43	1.50	1.38	1.36	1.34	0.04	ids in all five gates
+test_common	tests/test_run_pipeline_starts.py::test_a_start_that_screens_declares_and_sends_the_screening_preflight[screen]	+0.10	0.83	0.77	0.70	0.70	0.70	0.00	ids in all five gates
+test_common	tests/analysis/paper1/test_judge_cli.py::TestArgParsing::test_pairs_csv_still_works_and_warns_that_it_is_legacy	+0.10	0.69	0.99	0.75	0.75	0.72	0.03	ids in all five gates
+test_common	tests/test_extraction_events.py::test_t7_each_a14_refusal_is_extraction_failed_with_its_code[exc2]	+0.10	0.65	0.83	0.63	0.64	0.65	0.02	ids in all five gates
+test_common	tests/test_extraction_run_link.py::test_t3_a_digest_disagreeing_with_the_pin_refuses_before_selection	+0.10	0.68	0.81	0.65	0.63	0.66	0.03	ids in all five gates
+test_common	tests/test_u18_digest_per_call.py::test_u18_the_digest_check_reads_through_the_run_digest_fn	+0.10	0.81	0.66	0.64	0.64	0.63	0.01	ids in all five gates
+test_common	tests/test_ft_screening.py::TestFTDecisionDB::test_ft_verification_decisions_table_exists	+0.10	0.63	0.79	0.59	0.65	0.60	0.06	ids in all five gates
+test_common	tests/test_run_manifest.py::test_an_untagged_head_is_allowed_with_engine_state_null	+0.10	0.66	0.80	0.62	0.63	0.65	0.03	ids in all five gates
+test_common	tests/test_u35_cloud_opt_in.py::test_a_constructor_on_a_path_that_does_not_exist_creates_no_file[anthropic]	+0.10	0.66	0.84	0.65	0.66	0.65	0.01	ids in all five gates
+test_common	tests/test_extraction_events.py::test_d24_t4_a_first_extraction_plans_no_superseded_event	+0.10	0.68	0.80	0.64	0.63	0.66	0.03	ids in all five gates
+test_common	tests/test_cloud_extraction.py::TestCloudExtractorBase::test_parse_response_bare_list	+0.09	0.25	0.41	0.24	0.23	0.24	0.01	ids in all five gates
+test_common	tests/test_floor_and_stored_attempt.py::test_an_empty_pass1_on_both_attempts_fails_the_paper_counts_and_is_selected_again[not-json]	-0.09	0.68	0.70	0.79	0.86	0.70	0.16	ids in all five gates
+test_common	tests/test_u30_cloud_interrupt.py::test_4_a_signal_interrupt_closes_interrupted_with_its_reason[SIGTERM]	+0.09	0.82	0.72	0.69	0.67	0.67	0.02	ids in all five gates

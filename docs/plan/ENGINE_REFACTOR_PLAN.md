@@ -28784,3 +28784,120 @@ R884(e) — Session 12aq is closed by the brief below, made by the 12ap closeout
 | 2026-12-20 | R884(a) — The 12aq-CENSUS final report is accepted as committed: item 0 ba8436b, ledger 1c0101e; the read-out e89c761, ledger 8eed0cb. CC's departures are accepted as reported. That a reader wrote its helper files outside ~/scratch/12aq-census/ is a reading against R658(c); the files are left where they are. R884(b) — The faults. The table of 12aq_CENSUS/12aq_CENSUS.md, twenty faults in nineteen rulings, is the list of record from here for a fault in a check's own mechanics. The ordinals written in R881(d)(6), R882(c)(vi) and R883(e) were the architect's count and stay as written (R102). R884(c) — The PI's ruling, in his words "1 eight-operation scope". As put, each on one line, the eight operations joined to the line that names them: ----- BEGIN the three options, the recommendation and the scope as put ----- 1. **Finish the library, and decide on a full checker later.** One tools brief adds the operations that carried faults, each with a control that must fail. Each brief's check is still written by hand, but only from tested parts. The full-checker question comes back to you after about ten item 0s have used the library. 2. **Finish the library and build the declared item-0 checker now.** The brief would declare what its item 0 adds, and a fixed tool would check it. This removes hand-written item-0 checks. It needs a second build and two side-by-side validation runs, and it would rest on counts nobody has verified cell by cell. 3. **Build nothing more.** Keep the stricter check terms I used this session as practice only. The 71 fail-open checks stay as the models that future checks get copied from. I recommend 1. *Confidence: high for 1 over 3; moderate for 1 over 2.* The census makes the full checker look more feasible than I expected, because ten element kinds is a small vocabulary. It would be built from the library's parts anyway, so option 1 is on the path to it. **Scope I would propose for option 1.** Eight operations, not the twelve Claude Code listed: the staged set, with each file's status; nothing else changed, with ignored files a stated choice; files unchanged, by blob id; append-only and one-line insertion, by bytes; lines of a kind counted before and after; a row found by its content; a labelled value read from a file; a path or literal scan with an explicit boundary rule. The other four are rarer and can wait. ----- END the three options, the recommendation and the scope as put ----- In it "I" is the architect and "you" is the PI. What it orders: one tools brief, the first task of 12ar after its open, adds the eight operations to docs/session-reports/tools/checklib.py, each with a control in checklib_controls.py that fails on a known bad input before the operation counts as proven. The scan takes the held files' paths from the list of record and opens none of them. A full checker is not built; the question is put to the PI again when about ten item 0s have used the library. This is step 2 of R878(b), its build; the standing-rule line follows the build and is put to the PI in words. R884(d) — Held files, from the census's findings 4 and 5, told to the PI beside this ruling. On the readers' reading, four checks of record, the 12ak closeout's and two unit checks of 12ak among them, opened held files to build their search strings. Nothing in the census shows a held file's content committed; the architect has not verified that. R847(e) and R863(g) stand, and no check opens a held file. The files of ~/scratch/12aq-open/ that carry held files' names and are not committed are listed beside the held-files list at this closeout, hashed where they lie and not opened; those of that name that 12aq-OPEN committed are public and are not held. R884(e) — Session 12aq is closed by the brief below, made by the 12ap closeout's form with SL1's script beside it at the pinned bytes (R883(b), clause 6). The count for the session: two stops, R879's and R882's, each on a check of CC's own, and no pause; five errors of the architect's (R879(c)(i), two; R880(d); R882(a); R883(c)); three faults in a check's own mechanics, CC's (R879, R881(d)(6), R882); no engine change, no unit landed, no row moved. This ruling states no standing rule and changes none. The wrap ruling follows the closeout's report. | PI, 2026-12-20, during session 12aq, on architect recommendation, on the PI's words "1 eight-operation scope" and "12aq closeout brief now, with R884 in its item 0" and the 12aq-CENSUS final report (item 0 ba8436b; read-out e89c761) |
 
 The decision log in this file ends at R884.
+
+**Block 283.** *Transcribed 2026-12-20 (item 0 of the 12ar-OPEN brief), in its own commit with the id and gloss, the regenerated rules file, the lane-line copy and the brief file it orders, in the R597(e) form:* ruling R885, made by PI on architect recommendation on 2026-12-20 UTC, during session 12aq, on the PI's words "Adopt it as the closeout's check. Write wrap" and the 12aq-CLOSE final report (item 0 `f6ab0d4f5a2115224a0d017f0e4959c73ffd830b`; closeout `54f0b002cc7671d7fadfe5187093d080aa837568`). The 12ar-OPEN brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12aq-R885] — wrap ruling: closeout accepted; the band for 12ar
+  recorded, 1022–1248 s, as the closeout computed it under R864(a); SL1's script adopted as
+  a closeout's check, in the PI's words "Adopt it as the closeout's check.", a standing
+  rule; no stop in the closeout; readings; lane line approved on its checks and applied;
+  close now
+STATUS: PI ruling, 2026-12-20 UTC, session 12aq, on architect recommendation, on the PI's
+  words "Adopt it as the closeout's check. Write wrap" and the 12aq-CLOSE final report
+  (item 0 f6ab0d4f5a2115224a0d017f0e4959c73ffd830b; closeout
+  54f0b002cc7671d7fadfe5187093d080aa837568). Transcribe at item 0 of 12ar-OPEN by
+  transcribe_ruling.py, in the block after R884's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12aq-CLOSE final report, quoted; wrapped lines joined): "Session 12aq is
+    closed. Item 0 is f6ab0d4 and the closeout is 54f0b00, both pushed and level, with
+    ledgers 9dd5714 and 4d3fd99."; "Every blocking check held and every expectation (E1–E4)
+    matched."; "exit 0, and the JSON is byte-equal to recount_12ap_close.json"; "inward
+    1022–1248 s. E1 holds."; "Exit 1; DIFF 1, EXCUSED 0, READING 8; 10 lines. E4 holds.";
+    "The script missed no difference the closeout's steps found, and no line is
+    unexplained."; "Lane line, ~/scratch/12aq-close/lane_line_12aq.txt (981957f5…5aa2,
+    11,541 B, 10 lines).".
+  READ (the architect's clone at origin main 54f0b002cc7671d7fadfe5187093d080aa837568): the
+    two commits in a straight chain on e89c761; 12aq_CLOSE/brief_12aq_CLOSE.md and
+    12aq_open/r884.txt byte-identical to the architect's copies; the plan's sha256
+    749acbe4c7f827452785f5881d476800825b2b1aaa759f0c8216fe9f03e976e4, 28786 lines, last
+    line "The decision log in this file ends at R884."; 12aq_close/ holding twenty-six
+    files, one of every kind sl1_check.py asks of a close directory but the lane-line file;
+    its band_computation.txt reading "rounded inward: 1022–1248 s"; its
+    sl1_compare_12aq_close.txt ending "lines printed 10; unexplained 0; differences the
+    closeout found that the script did not print: 0; lines nothing explains: 0; exit 1, on
+    E4's one DIFF alone, as expected"; sl1_check.py and checklib.py at the hashes R883(c)
+    pins; no engine path changed since 300d3b6.
+  READ (the PI's message stamped 2026-12-20 17:50 UTC, and the architect's message it
+    answers): his words in STATUS; the three options, the recommendation and the clause as
+    put, quoted in (c).
+  INFERRED — BLOCKING (verified before R885(e) is carried out; false = STOP, nothing
+    applied): the lane-line file is the one the closeout drafted, and its text meets (e)'s
+    checks. The architect has read its "+" lines as the report prints them and has not read
+    the file; it lies in scratch.
+
+R885(a) — The 12aq-CLOSE closeout is accepted as committed: item 0 f6ab0d4 (Block 282; the
+  brief file), ledger 9dd5714; the closeout 54f0b00 (the closure and the 12ar
+  expected-values block; 12aq_close/'s twenty-six files; the band computation; the recount
+  read again, byte-equal, no row moved; SL1's script run beside and compared), ledger
+  4d3fd99. E1 to E4 held. CC's departures 3 to 5 are accepted. The count for session 12aq
+  stands as R884(e) has it; the closeout added no stop, no pause and no architect's error.
+R885(b) — The band for session 12ar is recorded: 1022–1248 s, as the closeout computed it
+  under R864(a): ±10% of the mean, 1134.910 s, of the last four standard gates on this host
+  state that entered the series with nothing beside them, 1114.82 (R861(b)), 1142.38
+  (R863(c)), 1130.74 (R876(a)) and 1151.70 s (R881(b)), rounded inward. This ruling records
+  the band and does not choose it.
+R885(c) — The script at closeouts: the PI's ruling, in his words "Adopt it as the
+  closeout's check.". As put, each on one line:
+  ----- BEGIN the three options and the recommendation as put -----
+  1. **Adopt it as the closeout's check.** The script replaces the closeout's pre-check and its comparisons against the last close. The brief still orders everything that is written. Closeout briefs get somewhat shorter.
+  2. **Do not adopt it for closeouts.** Closeouts stay on the long form and the script is not run.
+  3. **Decide after one more side-by-side run**, at the 12ar closeout.
+  I recommend 1. *Confidence: moderately high.* It has now run beside two closeouts and missed nothing either time. Only this second run was on the pinned bytes.
+  ----- END the three options and the recommendation as put -----
+  From this ruling the text between the markers below is a standing rule, as put and
+  approved, on one line. It is the eighth clause of the rule R883(b) states; "the pinned
+  bytes" are R883(c)'s; with it R883(b)'s clause 6 is met and no longer orders a run
+  beside.
+  ----- BEGIN clause 8 as approved -----
+  **8. Adopted for closeouts, for what it checks.** From the 12ar closeout, a closeout's pre-check and its comparisons against the last close directory are made by `sl1_check.py` at the pinned bytes, run once after item 0. The closeout brief still orders everything that is written: the new close directory's files, the band, the closure and expected-values blocks, and the lane line. Clauses 3, 4 and 5 apply to this run as to an open's.
+  ----- END clause 8 as approved -----
+  At the item 0 that transcribes this ruling, "A R885(c)" is added to the id list's Tier A
+  after "A R883(c)", with a gloss carried in that brief, and STANDING_RULES.md is
+  regenerated by the command of record, its check allowing R766(b)'s three kinds of changed
+  line and no other. No other standing rule changes.
+R885(d) — Readings, and what is carried to 12ar and the plan. Readings: a fourth
+  NV_ERR_NO_MEMORY line this boot, at 2026-12-20 07:04:24 UTC in the Sunday sweep's window;
+  the 2026-12-20 nightly a line-for-line match at 1327.61 s, the longest on this host
+  state, with no load in its window. Carried: 12ar-OPEN by the script (R883(b)); then the
+  check library's eight operations (R884(c)) and the standing-rule line after them; the
+  full-checker question after about ten item 0s; the wording batch, the first fast package;
+  the five pin rows and the one rehearsal decision after them; INT-g12-1's decision, the
+  PI's; R873(c)'s remainders; R866(h)'s items; the held files' backup, the dgx-infra lane's
+  change or the PI's; the nightlies from 2026-12-21 on against
+  12aq_close/expected_nightly_20261218.md while the engine tree is 300d3b6's.
+R885(e) — The lane line (~/scratch/12aq-close/lane_line_12aq.txt) is approved as drafted,
+  on these checks, each run on the file and printed: its sha256 begins 981957f5 and equals
+  the one the closeout recorded; it has ten lines, five that begin "−" and five that begin
+  "+"; its five "−" lines equal this lane's five lane lines in ~/claude-config/primer.md,
+  found by content as one run (R834(b)); its "+" lines hold each of 54f0b00, R884, "41",
+  "P1", "226", 1022–1248, 12ar-OPEN and 6a361bbf; the file is printed whole. Any check
+  false = STOP before anything is applied, and report what stands. Otherwise apply it as
+  R877(e) applied its own: the five "−" lines replaced by the five "+" lines in primer.md,
+  applied from the file; primer.md committed with any uncommitted hook row, the staged
+  names printed first (R846(b)); push; level. The line was drafted before (c) and says the
+  script is not yet adopted for closeouts and carries a ruling on it; it is applied as
+  drafted, and (c) governs. The clock is read by date -u first; inside the day's window
+  (R812(a)), hold and say so.
+R885(f) — 12ar-OPEN checks claude-config at the commit the wrap leaves, level and clean as
+  R862(a) reads "clean", the lane lines found by content. Its item 0 writes this ruling as
+  the next block (Block 283), makes (c)'s change to the rules files, and copies the applied
+  lane-line file into 12aq_close/ with r885.txt beside it. It is made by sl1_check.py at
+  the pinned bytes with --close-dir 12aq_close (R883(b)), against "Expected values at
+  session-12ar open", its band line read with (b); its brief is written in full for its own
+  steps (R883(e)).
+R885(g) — Session 12aq closes now. After R885(e) has landed, run /wrap; this ruling
+  authorizes /wrap's own commits and pushes and nothing else. The project primer and the
+  global primer record the session as the lane line states it, and the project primer's
+  12aq section adds one sentence: by R885(c) the script is also a closeout's check from the
+  12ar closeout. Lane status: closed clean; next, 12ar-OPEN. Report the lane-line checks,
+  the lane-line commit's full hash and its parent's, the lane-line file's sha256 and bytes,
+  the wrap's verdict, and the archive command to be run after /exit.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-20 | R885(a) — The 12aq-CLOSE closeout is accepted as committed: item 0 f6ab0d4 (Block 282; the brief file), ledger 9dd5714; the closeout 54f0b00 (the closure and the 12ar expected-values block; 12aq_close/'s twenty-six files; the band computation; the recount read again, byte-equal, no row moved; SL1's script run beside and compared), ledger 4d3fd99. E1 to E4 held. CC's departures 3 to 5 are accepted. The count for session 12aq stands as R884(e) has it; the closeout added no stop, no pause and no architect's error. R885(b) — The band for session 12ar is recorded: 1022–1248 s, as the closeout computed it under R864(a): ±10% of the mean, 1134.910 s, of the last four standard gates on this host state that entered the series with nothing beside them, 1114.82 (R861(b)), 1142.38 (R863(c)), 1130.74 (R876(a)) and 1151.70 s (R881(b)), rounded inward. This ruling records the band and does not choose it. R885(c) — The script at closeouts: the PI's ruling, in his words "Adopt it as the closeout's check.". As put, each on one line: ----- BEGIN the three options and the recommendation as put ----- 1. **Adopt it as the closeout's check.** The script replaces the closeout's pre-check and its comparisons against the last close. The brief still orders everything that is written. Closeout briefs get somewhat shorter. 2. **Do not adopt it for closeouts.** Closeouts stay on the long form and the script is not run. 3. **Decide after one more side-by-side run**, at the 12ar closeout. I recommend 1. *Confidence: moderately high.* It has now run beside two closeouts and missed nothing either time. Only this second run was on the pinned bytes. ----- END the three options and the recommendation as put ----- From this ruling the text between the markers below is a standing rule, as put and approved, on one line. It is the eighth clause of the rule R883(b) states; "the pinned bytes" are R883(c)'s; with it R883(b)'s clause 6 is met and no longer orders a run beside. ----- BEGIN clause 8 as approved ----- **8. Adopted for closeouts, for what it checks.** From the 12ar closeout, a closeout's pre-check and its comparisons against the last close directory are made by `sl1_check.py` at the pinned bytes, run once after item 0. The closeout brief still orders everything that is written: the new close directory's files, the band, the closure and expected-values blocks, and the lane line. Clauses 3, 4 and 5 apply to this run as to an open's. ----- END clause 8 as approved ----- At the item 0 that transcribes this ruling, "A R885(c)" is added to the id list's Tier A after "A R883(c)", with a gloss carried in that brief, and STANDING_RULES.md is regenerated by the command of record, its check allowing R766(b)'s three kinds of changed line and no other. No other standing rule changes. R885(d) — Readings, and what is carried to 12ar and the plan. Readings: a fourth NV_ERR_NO_MEMORY line this boot, at 2026-12-20 07:04:24 UTC in the Sunday sweep's window; the 2026-12-20 nightly a line-for-line match at 1327.61 s, the longest on this host state, with no load in its window. Carried: 12ar-OPEN by the script (R883(b)); then the check library's eight operations (R884(c)) and the standing-rule line after them; the full-checker question after about ten item 0s; the wording batch, the first fast package; the five pin rows and the one rehearsal decision after them; INT-g12-1's decision, the PI's; R873(c)'s remainders; R866(h)'s items; the held files' backup, the dgx-infra lane's change or the PI's; the nightlies from 2026-12-21 on against 12aq_close/expected_nightly_20261218.md while the engine tree is 300d3b6's. R885(e) — The lane line (~/scratch/12aq-close/lane_line_12aq.txt) is approved as drafted, on these checks, each run on the file and printed: its sha256 begins 981957f5 and equals the one the closeout recorded; it has ten lines, five that begin "−" and five that begin "+"; its five "−" lines equal this lane's five lane lines in ~/claude-config/primer.md, found by content as one run (R834(b)); its "+" lines hold each of 54f0b00, R884, "41", "P1", "226", 1022–1248, 12ar-OPEN and 6a361bbf; the file is printed whole. Any check false = STOP before anything is applied, and report what stands. Otherwise apply it as R877(e) applied its own: the five "−" lines replaced by the five "+" lines in primer.md, applied from the file; primer.md committed with any uncommitted hook row, the staged names printed first (R846(b)); push; level. The line was drafted before (c) and says the script is not yet adopted for closeouts and carries a ruling on it; it is applied as drafted, and (c) governs. The clock is read by date -u first; inside the day's window (R812(a)), hold and say so. R885(f) — 12ar-OPEN checks claude-config at the commit the wrap leaves, level and clean as R862(a) reads "clean", the lane lines found by content. Its item 0 writes this ruling as the next block (Block 283), makes (c)'s change to the rules files, and copies the applied lane-line file into 12aq_close/ with r885.txt beside it. It is made by sl1_check.py at the pinned bytes with --close-dir 12aq_close (R883(b)), against "Expected values at session-12ar open", its band line read with (b); its brief is written in full for its own steps (R883(e)). R885(g) — Session 12aq closes now. After R885(e) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it, and the project primer's 12aq section adds one sentence: by R885(c) the script is also a closeout's check from the 12ar closeout. Lane status: closed clean; next, 12ar-OPEN. Report the lane-line checks, the lane-line commit's full hash and its parent's, the lane-line file's sha256 and bytes, the wrap's verdict, and the archive command to be run after /exit. | PI, 2026-12-20, during session 12aq, on architect recommendation, on the PI's words "Adopt it as the closeout's check. Write wrap" and the 12aq-CLOSE final report (item 0 f6ab0d4; closeout 54f0b00) |
+
+The decision log in this file ends at R885.

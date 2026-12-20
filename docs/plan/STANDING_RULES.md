@@ -3,9 +3,9 @@
 **Status: adopted under R754, selected by the committed id list.** A quoted clause is the rule's source; a figure, date, session condition or named commit inside it is that day's, and the current value is the "Expected values at session-N open" block's. A rule this file lacks is a rule a brief must restate. Clause text is the plan's, by script; only the lines headed "Gloss (CC's, not ruled):" are composed, and they rule nothing.
 
 - Generator: `docs/session-reports/tools/extract_rules.py`, sha256 `fc95e62a246a4571295a99180f61b93dd10fc11a528f98d4320dcb8bb82bd7f2`
-- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `ccdbc7b02ba15b2bf0cd2ff5ded79ef925154cc5c81106d1b3626855b900a804`
-- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `2cd87752188c228be3603cdf0f1fd4d027f330afbc9135e43aeb66cceb885fbb`
-- Selection: the id list: Tier A 98, Tier B 8, 106 of 2178 clauses in the log.
+- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `62772cc7de3c802b8bd4ece0439b7af4bdb8110969ed046a3ca3a725c4cd92c4`
+- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `7541f6655949c83ef89a0972873df590b079f511c66f9a57d64dedf010988320`
+- Selection: the id list: Tier A 99, Tier B 8, 107 of 2190 clauses in the log.
 - "Named by" lists later clauses that carry the exact id; a range or a bare ruling number does not count.
 
 # Tier A — process rules
@@ -30,7 +30,7 @@ Gloss (CC's, not ruled): The window with no live write to review.db is 07:00–1
 R102 — The in-place authority-cell edit on R90–R94 is accepted once, as the record of their confirmation; decision-log rows otherwise remain append-only.
 ```
 
-Named by: R372, R465, R575, R640(c), R653(a), R656(a), R656(b), R659(f), R678(b), R679(d), R720(b), R729(c), R730(b), R747(c), R757(d), R764(a), R777(a), R778(d), R779(d), R812(b), R880(d), R883(c), R883(d).
+Named by: R372, R465, R575, R640(c), R653(a), R656(a), R656(b), R659(f), R678(b), R679(d), R720(b), R729(c), R730(b), R747(c), R757(d), R764(a), R777(a), R778(d), R779(d), R812(b), R880(d), R883(c), R883(d), R884(b).
 
 Gloss (CC's, not ruled): Decision-log rows are append-only; the one in-place edit on R90–R94 is not a precedent.
 
@@ -161,7 +161,7 @@ R658(c) — The refused `rm -rf /tmp/pytest-of-ankitsarin`: nothing ran, and it 
   step with the PI's ruling. No row.
 ```
 
-Named by: none.
+Named by: R884(a).
 
 Gloss (CC's, not ruled): No helper command deletes anything outside the session's scratch without its own named, PI-ruled step.
 
@@ -1338,7 +1338,7 @@ R766(b) — The 17 "Named by" lines are accepted: each only appends ids, no exis
   classification is written by the check into its own evidence file, never by eye.
 ```
 
-Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c), R866(d), R869(f), R872(c), R883(d).
+Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c), R866(d), R869(f), R872(c), R883(d), R885(c).
 
 Gloss (CC's, not ruled): A regeneration of STANDING_RULES.md after new blocks moves its derived "Named by" lines; the pre-commit check classifies every changed line and allows only the three header lines, a new section for an id the list gained, and a "Named by" line that only appends ids.
 
@@ -1487,7 +1487,7 @@ R812(a) — Rule from here, a standing rule, the PI's ruling in his words: "From
   the gate hold of R805(f), its "R86 clock", is the opening of the day's window.
 ```
 
-Named by: R813(a), R813(b), R877(e).
+Named by: R813(a), R813(b), R877(e), R885(e).
 
 Gloss (CC's, not ruled): From session 12ah the no-live-write window is 09:00–10:35 UTC Monday to Saturday and 07:00–10:35 UTC on Sunday, by UTC day; a brief is valid outside the day's window, a gate exits before the day's window opens, and the clock that bounds R805(f)'s gate hold is that opening; this amends R86 and R749(b) in timing only.
 
@@ -1509,7 +1509,7 @@ R834(b) — The PI's ruling, in his word: "1". Rule from here, a standing rule (
   R833 alone and leaves the three rules files untouched, as its brief has it.
 ```
 
-Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b), R877(e).
+Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b), R877(e), R885(e).
 
 Gloss (CC's, not ruled): In R654(d), R663(b) and every later clause, brief and wrap ruling of this lane, "primer.md lines 41–45" reads as this lane's lane lines in ~/claude-config/primer.md, the five lines the last wrap applied, found by content: one contiguous run, in order, each line byte-equal, the run present once; the line numbers they sit at are a reading (R805(c)); a change to any of the five, a missing line, a break in the run or a second copy of it stays a stop, and a wrap finds the five lines to replace by content, from the lane-line file's "−" lines, not by line number.
 
@@ -1540,7 +1540,7 @@ R864(a) — The band is cut from the last four standard gates on this host state
   of the mean selected; it is not adapted to.
 ```
 
-Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h), R876(a), R876(d), R877(b), R881(b).
+Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h), R876(a), R876(d), R877(b), R881(b), R885(b).
 
 Gloss (CC's, not ruled): R677(f) as amended: the band is ±10% of the mean of the last four standard gates on this host state that entered the series with nothing beside them, rounded inward, and a reading while there are fewer than four; a confounded gate stays in the series with its confounder recorded and does not enter the mean; the ruling that accepts a gate's report states once how it enters the series, from its hold snapshot, its two host snapshots and the temp root's listing after it; the closeout computes the band, with the figure from the last four standard gates of every kind beside it as a reading, and the wrap ruling records it and does not choose it.
 
@@ -1677,7 +1677,7 @@ R883(b) — The PI's rulings. On adoption, "1", of these as put, each on one lin
   ----- END the seven clauses as approved -----
 ```
 
-Named by: none.
+Named by: R884(e), R885(c), R885(d), R885(f).
 
 Gloss (CC's, not ruled): SL1's script is adopted for opens from 12ar-OPEN: sl1_check.py with checklib.py makes an open's mechanical checks, once, after item 0, and session_open_check.py and the re-reading of earlier briefs stop; the brief keeps the rulings, item 0 and its check, the fetch, commits, pushes and ledger rows, the values file's five values, the gate and the evidence commit; every printed line is explained, and an unpredicted difference, a crash or a refusal is a stop; the two files are pinned by hash, and a change to either suspends adoption until every control fails as planted on the new bytes and a ruling names the new hashes; no exception goes in the values file; closeouts are not yet adopted; R747(b), R749(b) and R869(c) are read with it.
 
@@ -1696,9 +1696,39 @@ R883(c) — A standing rule with (b), correcting an error of the architect's in 
   the architect's, this the fifth.
 ```
 
-Named by: none.
+Named by: R884(e), R885(c).
 
 Gloss (CC's, not ruled): The bytes R883(b)'s clause 4 pins are sl1_check.py 6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162 and checklib.py 2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1; the clause's shortened form of the first hash is mistyped, and the full hash governs.
+
+## R885(c)
+
+2026-12-20, session 12aq.
+
+```text
+R885(c) — The script at closeouts: the PI's ruling, in his words "Adopt it as the
+  closeout's check.". As put, each on one line:
+  ----- BEGIN the three options and the recommendation as put -----
+  1. **Adopt it as the closeout's check.** The script replaces the closeout's pre-check and its comparisons against the last close. The brief still orders everything that is written. Closeout briefs get somewhat shorter.
+  2. **Do not adopt it for closeouts.** Closeouts stay on the long form and the script is not run.
+  3. **Decide after one more side-by-side run**, at the 12ar closeout.
+  I recommend 1. *Confidence: moderately high.* It has now run beside two closeouts and missed nothing either time. Only this second run was on the pinned bytes.
+  ----- END the three options and the recommendation as put -----
+  From this ruling the text between the markers below is a standing rule, as put and
+  approved, on one line. It is the eighth clause of the rule R883(b) states; "the pinned
+  bytes" are R883(c)'s; with it R883(b)'s clause 6 is met and no longer orders a run
+  beside.
+  ----- BEGIN clause 8 as approved -----
+  **8. Adopted for closeouts, for what it checks.** From the 12ar closeout, a closeout's pre-check and its comparisons against the last close directory are made by `sl1_check.py` at the pinned bytes, run once after item 0. The closeout brief still orders everything that is written: the new close directory's files, the band, the closure and expected-values blocks, and the lane line. Clauses 3, 4 and 5 apply to this run as to an open's.
+  ----- END clause 8 as approved -----
+  At the item 0 that transcribes this ruling, "A R885(c)" is added to the id list's Tier A
+  after "A R883(c)", with a gloss carried in that brief, and STANDING_RULES.md is
+  regenerated by the command of record, its check allowing R766(b)'s three kinds of changed
+  line and no other. No other standing rule changes.
+```
+
+Named by: none.
+
+Gloss (CC's, not ruled): SL1's script is adopted for closeouts from the 12ar closeout, as the eighth clause of the rule R883(b) states: a closeout's pre-check and its comparisons against the last close directory are made by sl1_check.py at the bytes R883(c) pins, run once after item 0; the closeout brief still orders everything that is written (the new close directory's files, the band, the closure and expected-values blocks, the lane line); clauses 3, 4 and 5 of R883(b) apply to that run as to an open's; R883(b)'s clause 6 is met and no longer orders a run beside.
 
 # Tier B — engine governance, pending the adoption ruling
 

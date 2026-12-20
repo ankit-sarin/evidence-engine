@@ -3,9 +3,9 @@
 **Status: adopted under R754, selected by the committed id list.** A quoted clause is the rule's source; a figure, date, session condition or named commit inside it is that day's, and the current value is the "Expected values at session-N open" block's. A rule this file lacks is a rule a brief must restate. Clause text is the plan's, by script; only the lines headed "Gloss (CC's, not ruled):" are composed, and they rule nothing.
 
 - Generator: `docs/session-reports/tools/extract_rules.py`, sha256 `fc95e62a246a4571295a99180f61b93dd10fc11a528f98d4320dcb8bb82bd7f2`
-- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `fbd802f7d17accaccd4d83d8813797c8bfc38d15acd5fc85ff99815d493aafc0`
-- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `dc5a8cfeac329cec864f0cf0fc750fd57ef0671521106059e2011141f59d9a16`
-- Selection: the id list: Tier A 96, Tier B 8, 104 of 2123 clauses in the log.
+- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `ccdbc7b02ba15b2bf0cd2ff5ded79ef925154cc5c81106d1b3626855b900a804`
+- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `2cd87752188c228be3603cdf0f1fd4d027f330afbc9135e43aeb66cceb885fbb`
+- Selection: the id list: Tier A 98, Tier B 8, 106 of 2178 clauses in the log.
 - "Named by" lists later clauses that carry the exact id; a range or a bare ruling number does not count.
 
 # Tier A — process rules
@@ -30,7 +30,7 @@ Gloss (CC's, not ruled): The window with no live write to review.db is 07:00–1
 R102 — The in-place authority-cell edit on R90–R94 is accepted once, as the record of their confirmation; decision-log rows otherwise remain append-only.
 ```
 
-Named by: R372, R465, R575, R640(c), R653(a), R656(a), R656(b), R659(f), R678(b), R679(d), R720(b), R729(c), R730(b), R747(c), R757(d), R764(a), R777(a), R778(d), R779(d), R812(b).
+Named by: R372, R465, R575, R640(c), R653(a), R656(a), R656(b), R659(f), R678(b), R679(d), R720(b), R729(c), R730(b), R747(c), R757(d), R764(a), R777(a), R778(d), R779(d), R812(b), R880(d), R883(c), R883(d).
 
 Gloss (CC's, not ruled): Decision-log rows are append-only; the one in-place edit on R90–R94 is not a precedent.
 
@@ -54,7 +54,7 @@ Gloss (CC's, not ruled): Sessions close pushed and measured at origin; the earli
 R514 — **A finding is closed when its own acceptance test passes** (the test in the original assessment or in `12f_triage_rows.md`). Capability work beyond that test stays in its owning state. Clarifies R512; does not narrow it. Applied: B-F13's run and configuration identity stays in S4 (junior); B-F10's terminal-state writer stays D20's.
 ```
 
-Named by: R517, R676(b), R682(b), R688(f), R691(b), R721(f), R728(b), R736(b), R763(b), R768(g), R770(g), R773(b), R781(j), R782(b), R785(f), R787(b), R789(b), R793(b), R799(c), R801(c), R845(b).
+Named by: R517, R676(b), R682(b), R688(f), R691(b), R721(f), R728(b), R736(b), R763(b), R768(g), R770(g), R773(b), R781(j), R782(b), R785(f), R787(b), R789(b), R793(b), R799(c), R801(c), R845(b), R873(c), R876(b).
 
 Gloss (CC's, not ruled): A finding closes when its own acceptance test passes, and capability beyond that test stays in its owning state.
 
@@ -129,7 +129,7 @@ R656(d) — The interpreter is .venv/bin/python; the first fingerprint attempt's
   .venv/bin/python for every repository script. No row.
 ```
 
-Named by: none.
+Named by: R880(a), R882(c).
 
 Gloss (CC's, not ruled): Briefs name .venv/bin/python for every repository script.
 
@@ -263,7 +263,7 @@ R663(b) — S2: claude-config 9aa59b3 is accepted as found. The ledger commit is
   non-row dirt, divergence). Item 0(c)'s note is written, naming 2466df3 and 9aa59b3.
 ```
 
-Named by: R672(d), R678(d), R683(f), R691(d), R692(f), R693(b), R701(f), R702(b), R709(c), R709(f), R710(c), R717(a), R719(e), R726(b), R729(e), R730(d), R737(e), R738(e), R751(d), R758(d), R779(c), R784(c), R797(c), R804(d), R806(d), R809(d), R810(c), R826(c), R834(b), R834(d), R835(f), R836(d), R842(e), R846(c), R862(a), R866(b), R871(b).
+Named by: R672(d), R678(d), R683(f), R691(d), R692(f), R693(b), R701(f), R702(b), R709(c), R709(f), R710(c), R717(a), R719(e), R726(b), R729(e), R730(d), R737(e), R738(e), R751(d), R758(d), R779(c), R784(c), R797(c), R804(d), R806(d), R809(d), R810(c), R826(c), R834(b), R834(d), R835(f), R836(d), R842(e), R846(c), R862(a), R866(b), R871(b), R876(a), R882(c).
 
 Gloss (CC's, not ruled): Another lane's committed claude-config change that leaves this lane's rows and primer lines 41–45 intact is accepted as found, noted by hash and lane.
 
@@ -349,7 +349,7 @@ R673(a) — The 2(d) clause "line count = 7,168 + the '+' count" was an architec
   7,230). The stop was correct, at the earliest point that left both repositories clean.
 ```
 
-Named by: none.
+Named by: R874(b).
 
 Gloss (CC's, not ruled): A plan commit's line count is the prior count plus its plus lines minus its minus lines.
 
@@ -666,7 +666,7 @@ R705(d) — The tree check: the first version failed and was revised before the 
   at fault; the revised check is proposed in the report and run only under a ruling.
 ```
 
-Named by: R706(e), R716(a), R763(c), R769(a), R838(a), R852(a).
+Named by: R706(e), R716(a), R763(c), R769(a), R838(a), R852(a), R874(a), R875(a), R879(a).
 
 Gloss (CC's, not ruled): A failing check is a stop even if the check is what's wrong; a revised check runs only under a ruling.
 
@@ -1063,7 +1063,7 @@ R737(c) — Readings and notes, no row: Block 133's header sentence (finding 1) 
   copy only, with Block 127's addendum naming it.
 ```
 
-Named by: R742(a).
+Named by: R742(a), R880(d).
 
 Gloss (CC's, not ruled): Block 133's header sentence is the form for a ruling first reaching disk through a later brief, and the health log's day is read by mtime and tail; the clause also carries dated readings.
 
@@ -1186,7 +1186,7 @@ R747(b) — transcribe_ruling.py is accepted for every block from here. session_
   is reported as the wrapper's (finding 8).
 ```
 
-Named by: R748(e), R753(e), R765(h), R778(f), R783(g), R796(g), R803(g), R811(g), R816(g), R825(g), R833(g), R841(g), R870(b), R870(c).
+Named by: R748(e), R753(e), R765(h), R778(f), R783(g), R796(g), R803(g), R811(g), R816(g), R825(g), R833(g), R841(g), R870(b), R870(c), R876(f), R877(d), R883(b), R883(d).
 
 Gloss (CC's, not ruled): The tools in force and their limits: transcribe_ruling.py for every block, session_open_check.py for what it checks, the gate wrapper pending its first full gate.
 
@@ -1207,7 +1207,7 @@ R749(b) — An open does not wait for a day's scheduled jobs. A brief is valid a
   … health job and … nightly" clause in timing only.
 ```
 
-Named by: R764(c), R767(d), R774(b), R782(f), R784(e), R795(e), R796(d), R812(a), R812(b), R812(d), R836(f), R842(f), R849(f), R854(e), R861(e), R866(e).
+Named by: R764(c), R767(d), R774(b), R782(f), R784(e), R795(e), R796(d), R812(a), R812(b), R812(d), R836(f), R842(f), R849(f), R854(e), R861(e), R866(e), R883(b), R883(d).
 
 Gloss (CC's, not ruled): An open does not wait for a day's jobs; each job is read by the first brief after it runs, against its governing expected file, and a gate must exit before 07:00 UTC.
 
@@ -1289,7 +1289,7 @@ R753(d) — Three rules carried only by citations are stated here, so the file c
   2d's; the list file carries it under a "#" line until then.
 ```
 
-Named by: R755(a), R755(c), R763(b), R773(b), R782(b), R787(b), R789(b).
+Named by: R755(a), R755(c), R763(b), R773(b), R782(b), R787(b), R789(b), R873(c), R876(c).
 
 Gloss (CC's, not ruled): The model-load stop is R696(b)'s, a closed pre-tag row is counted until P1 closes, and an open's pre-check reads the process table and tmux for the named archived sessions, stopping only on a survivor of this lane.
 
@@ -1321,7 +1321,7 @@ R763(c) — Finding 50: the notes after the gate, in U20's form, is the record's
   the check is corrected and re-run, under a ruling; this once stands.
 ```
 
-Named by: R765(f), R765(h), R766(d), R767(a), R769(a), R807(a), R826(a), R830(a), R838(a), R838(b), R852(a).
+Named by: R765(f), R765(h), R766(d), R767(a), R769(a), R807(a), R826(a), R830(a), R838(a), R838(b), R852(a), R874(a), R879(a).
 
 Gloss (CC's, not ruled): A check that crashes is a check that failed: the crash is reported before the check is corrected and re-run, under a ruling; the clause's other items are dated.
 
@@ -1338,7 +1338,7 @@ R766(b) — The 17 "Named by" lines are accepted: each only appends ids, no exis
   classification is written by the check into its own evidence file, never by eye.
 ```
 
-Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c), R866(d), R869(f), R872(c).
+Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c), R866(d), R869(f), R872(c), R883(d).
 
 Gloss (CC's, not ruled): A regeneration of STANDING_RULES.md after new blocks moves its derived "Named by" lines; the pre-commit check classifies every changed line and allows only the three header lines, a new section for an id the list gained, and a "Named by" line that only appends ids.
 
@@ -1487,7 +1487,7 @@ R812(a) — Rule from here, a standing rule, the PI's ruling in his words: "From
   the gate hold of R805(f), its "R86 clock", is the opening of the day's window.
 ```
 
-Named by: R813(a), R813(b).
+Named by: R813(a), R813(b), R877(e).
 
 Gloss (CC's, not ruled): From session 12ah the no-live-write window is 09:00–10:35 UTC Monday to Saturday and 07:00–10:35 UTC on Sunday, by UTC day; a brief is valid outside the day's window, a gate exits before the day's window opens, and the clock that bounds R805(f)'s gate hold is that opening; this amends R86 and R749(b) in timing only.
 
@@ -1509,7 +1509,7 @@ R834(b) — The PI's ruling, in his word: "1". Rule from here, a standing rule (
   R833 alone and leaves the three rules files untouched, as its brief has it.
 ```
 
-Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b).
+Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b), R877(e).
 
 Gloss (CC's, not ruled): In R654(d), R663(b) and every later clause, brief and wrap ruling of this lane, "primer.md lines 41–45" reads as this lane's lane lines in ~/claude-config/primer.md, the five lines the last wrap applied, found by content: one contiguous run, in order, each line byte-equal, the run present once; the line numbers they sit at are a reading (R805(c)); a change to any of the five, a missing line, a break in the run or a second copy of it stays a stop, and a wrap finds the five lines to replace by content, from the lane-line file's "−" lines, not by line number.
 
@@ -1540,7 +1540,7 @@ R864(a) — The band is cut from the last four standard gates on this host state
   of the mean selected; it is not adapted to.
 ```
 
-Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h).
+Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h), R876(a), R876(d), R877(b), R881(b).
 
 Gloss (CC's, not ruled): R677(f) as amended: the band is ±10% of the mean of the last four standard gates on this host state that entered the series with nothing beside them, rounded inward, and a reading while there are fewer than four; a confounded gate stays in the series with its confounder recorded and does not enter the mean; the ruling that accepts a gate's report states once how it enters the series, from its hold snapshot, its two host snapshots and the temp root's listing after it; the closeout computes the band, with the figure from the last four standard gates of every kind beside it as a reading, and the wrap ruling records it and does not choose it.
 
@@ -1599,7 +1599,7 @@ R869(c) — From this ruling the slow lane is the text between the markers, adop
   ----- END the slow lane as adopted -----
 ```
 
-Named by: R872(a).
+Named by: R872(a), R876(d), R883(b), R883(d).
 
 Gloss (CC's, not ruled): The slow lane, SL1 to SL4: a validated script does an open's mechanical checks while the fingerprint, the repository's state, leftover processes, the jobs read and the gate stay; a clean report is accepted by one dated line; one Phase A a package, then one brief a unit; the live-database rules, the gate, the band and hold, the held files, the migrations, the freeze, the tag and Run 7 unchanged.
 
@@ -1618,7 +1618,7 @@ R869(d) — What (b) and (c) amend. R607's "one Phase A read-out per package cov
   the ruling that adopts SL1's script names it and amends it.
 ```
 
-Named by: R872(c).
+Named by: R872(c), R873(e), R876(c).
 
 Gloss (CC's, not ruled): R607(c)'s one handoff a unit holds for the slow lane and a fast package is one handoff; R508's per-row process holds for slow Class 1 rows and FL3 to FL8 replace it for fast ones; R510's close is a package close; an open's step SL1 removes stands until the ruling adopting SL1's script amends it.
 
@@ -1647,9 +1647,58 @@ R872(a) — SL2's dated line. As put:
   inserted first and the block appended after it.
 ```
 
-Named by: none.
+Named by: R873(a), R878(a), R883(d).
 
 Gloss (CC's, not ruled): A clean report (no stop, no finding for the PI, no departure that changes a figure, by the architect's read-out) is accepted by one line, "*Dated line, no note (R869(c), SL2), <date>, session <s>:* the <report> final report (<commits, full hashes>) is accepted; nothing to decide.", inserted by the next item 0 just above the plan's last line, one line added, none removed, before any block that item 0 appends.
+
+## R883(b)
+
+2026-12-20, session 12aq.
+
+```text
+R883(b) — The PI's rulings. On adoption, "1", of these as put, each on one line:
+  ----- BEGIN the three options and the recommendation as put -----
+  1. **Adopt for opens now; adopt for closeouts after one more side-by-side run.** The 12ar open is made by the script, with a short brief. The 12aq closeout is made the long way once more, with the script beside it on the current bytes. This costs one more long closeout.
+  2. **Adopt for both now.** This is the fastest route to short sessions. The risk is that the first closeout made by the script alone runs on bytes never compared against a closeout.
+  3. **Hold adoption and fix two known limits first.** The script checks only one ruling per open, and an exception silences a whole check. Fixing them changes the script, so both validation runs and the controls would have to be repeated.
+  I recommend 1. *Confidence: moderately high.* The two limits in option 3 do not need a script change. The adopting ruling can say that exceptions are not used, and that extra rulings stay with the item-0 check, which remains in the brief either way.
+  ----- END the three options and the recommendation as put -----
+  On the wording, "approved". From this ruling the text between the markers below is a
+  standing rule, in the PI's word as put, each clause on one line, the sub-items of 7
+  joined to their item:
+  ----- BEGIN the seven clauses as approved -----
+  1. **Adopted for opens.** From 12ar-OPEN, an open's mechanical checks are made by `sl1_check.py` with `checklib.py` beside it. The script runs once, after item 0, with the last close directory named and a values file written from the brief. `session_open_check.py` is no longer run at an open, and earlier briefs are not re-read.
+  2. **What the open brief still carries.** The rulings to transcribe; item 0 with its own check; the fetch, commits, pushes and ledger rows; the five values of the values file; the gate with its hold and band; and the evidence commit.
+  3. **Reading the script's output.** Every line the script prints is explained in the report. A difference the brief did not predict is a stop before the gate. A crash or a refusal by the script is a stop.
+  4. **Pinned bytes.** The script is adopted at `sl1_check.py` `6a361bbf…2162` and `checklib.py` `2e414c87…b9ab1`. The open hashes both before the run, and a mismatch is a stop. A change to either file suspends adoption until every control has failed as planted on the new bytes and a ruling names the new hashes. The controls are not run at each open.
+  5. **Two limits, handled by rule.** No exception is given in the values file, because an exception excuses a whole check; an expected difference is predicted in the brief instead. The script checks one ruling and one block, so any further ruling in an item 0 is checked by item 0's own check.
+  6. **Closeouts are not yet adopted.** The 12aq closeout is made by the 12ap closeout's form, with the script beside it at the pinned bytes and compared line by line. A ruling then adopts it for closeouts or does not.
+  7. **What this amends.** R747(b): the nightly's ids and the health job's read are the script's at an open; the recount and the row count are made at package close only. R749(b): "as an explicit step" reads "by the script at an open". R869(c): its "until the script is validated and adopted" is met for opens.
+  ----- END the seven clauses as approved -----
+```
+
+Named by: none.
+
+Gloss (CC's, not ruled): SL1's script is adopted for opens from 12ar-OPEN: sl1_check.py with checklib.py makes an open's mechanical checks, once, after item 0, and session_open_check.py and the re-reading of earlier briefs stop; the brief keeps the rulings, item 0 and its check, the fetch, commits, pushes and ledger rows, the values file's five values, the gate and the evidence commit; every printed line is explained, and an unpredicted difference, a crash or a refusal is a stop; the two files are pinned by hash, and a change to either suspends adoption until every control fails as planted on the new bytes and a ruling names the new hashes; no exception goes in the values file; closeouts are not yet adopted; R747(b), R749(b) and R869(c) are read with it.
+
+## R883(c)
+
+2026-12-20, session 12aq.
+
+```text
+R883(c) — A standing rule with (b), correcting an error of the architect's in it. Clause 4
+  as put shortens the hash of sl1_check.py to an ending the hash does not have: the
+  architect typed it and did not read it from a line. The text as put is not edited (R102).
+  The bytes adopted are these, in full, read from origin at 78286b0, and they govern clause
+  4: sl1_check.py sha256 6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162;
+  checklib.py sha256 2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1. The
+  PI is told of it beside this ruling. The count so far in 12aq: two stops; five errors of
+  the architect's, this the fifth.
+```
+
+Named by: none.
+
+Gloss (CC's, not ruled): The bytes R883(b)'s clause 4 pins are sl1_check.py 6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162 and checklib.py 2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1; the clause's shortened form of the first hash is mistyped, and the full hash governs.
 
 # Tier B — engine governance, pending the adoption ruling
 
@@ -1697,7 +1746,7 @@ Gloss (CC's, not ruled): No cloud extraction until sessions 8 and 9 land, and th
 R510 — **Y4.** "Each close records pre-tag rows in / out and counts by class."
 ```
 
-Named by: R540, R607, R632(a), R634(c), R635(a), R643(b), R648(e), R651(a), R659(d), R683(d), R692(d), R695(c), R698(g), R700(f), R705(e), R707(e), R720(e), R721(f), R728(e), R731(e), R736(e), R738(e), R747(b), R747(f), R751(a), R758(a), R763(f), R764(d), R767(a), R774(c), R779(a), R780(g), R781(i), R782(g), R784(a), R795(g), R796(g), R797(a), R803(g), R804(c), R811(g), R816(g), R827(a), R835(d), R863(d), R869(d).
+Named by: R540, R607, R632(a), R634(c), R635(a), R643(b), R648(e), R651(a), R659(d), R683(d), R692(d), R695(c), R698(g), R700(f), R705(e), R707(e), R720(e), R721(f), R728(e), R731(e), R736(e), R738(e), R747(b), R747(f), R751(a), R758(a), R763(f), R764(d), R767(a), R774(c), R779(a), R780(g), R781(i), R782(g), R784(a), R795(g), R796(g), R797(a), R803(g), R804(c), R811(g), R816(g), R827(a), R835(d), R863(d), R869(d), R873(e), R876(c).
 
 Gloss (CC's, not ruled): Each close records pre-tag rows in and out and the counts by class.
 
@@ -1709,7 +1758,7 @@ Gloss (CC's, not ruled): Each close records pre-tag rows in and out and the coun
 R539 — **The pin is the ordering constraint:** a change to what the elicited run sends (unit construction, prompts, format schemas, stage set) lands before the freeze smoke records the binding pin. Audit-side changes (locator, verdicts) are outside the pin and may be re-run on Run 7.
 ```
 
-Named by: R558, R589, R590, R675(e), R694(c), R694(h).
+Named by: R558, R589, R590, R675(e), R694(c), R694(h), R873(b), R873(e).
 
 Gloss (CC's, not ruled): Anything that changes what the elicited run sends lands before the freeze smoke records the binding pin; audit-side changes are outside the pin.
 

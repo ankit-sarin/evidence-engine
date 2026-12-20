@@ -1,0 +1,82 @@
+RULING [evidence-engine 12aq-R883] — SL1's script adopted for opens, in the PI's words "1"
+  and "approved"; the adopting text a standing rule; closeouts not yet adopted; the
+  12aq-CTRL final report accepted and J's second run met; one error of the architect's in
+  the text as put, corrected in (c)
+STATUS: PI ruling, 2026-12-20 UTC, session 12aq, on architect recommendation, on the PI's
+  words "1" and "approved" and the 12aq-CTRL final report (item 0
+  4dcc97eda89c6f62a7f0ad9a42d315584b8d0fb2; step 6
+  78286b00a2cc8f68f0f35573d0370cdffb7e9398). Transcribe at item 0 of the brief below by
+  transcribe_ruling.py, in the block after R882's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12aq-CTRL final report, made after R882, quoted; wrapped lines joined):
+    "Step 6 is committed and pushed, after R882's corrected literal scan cleared its
+    controls"; "Every control held on R2's two hashes: the forty-four gave 42 PASS and 2
+    RECORD, the six gave 6 PASS, and none was UNPROVEN."; "The working copy did not change,
+    so I didn't run them again."; "expected 12; found 12; not found []; rc 0"; "expected 4;
+    found 4; rc 0"; "hits 0; rc 0"; "Fingerprint: IDENTICAL before and after the push.".
+  READ (the architect's clone at origin main 78286b00a2cc8f68f0f35573d0370cdffb7e9398):
+    that commit is the child of 4dcc97eda89c6f62a7f0ad9a42d315584b8d0fb2 and changes three
+    paths; sl1_check.py is 6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162
+    and checklib.py 2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1, each
+    as it was at e0175ee; sl1_check_controls.py is
+    035a2195090b0a77c86fa6a35898ca1a9a760a723082f11bb54353cd6751f77c;
+    12aq_CTRL/controls_12aq_ctrl.txt ends "controls 50: the forty-four (4a_r1) PASS 42,
+    RECORD 2, UNPROVEN 0; the six (4b_r1) PASS 6, RECORD 0, UNPROVEN 0; never-scan hits 0
+    and 0; each part run once, so no earlier run's UNPROVEN row"; in the controls file the
+    rule by which control() counts a PASS is as it was, and what changed beside it is the
+    baseline column; 12ap_close/sl1_compare_12ap_close.txt names the script of the
+    closeout's run as 86ba16a0….
+  READ (the PI's messages stamped 2026-12-20 03:50 UTC and 04:14 UTC, and the architect's
+    messages they answer): "1" and "approved"; the three options and the recommendation as
+    put, and the seven clauses as put, quoted in (b).
+  INFERRED: none that a clause below rests on.
+
+R883(a) — The 12aq-CTRL final report is accepted as committed: item 0 4dcc97e, ledger
+  cf33cea; step 6 78286b0, ledger 2bd98861. CC's departures 6 to 9 are accepted as
+  reported. The condition of R880(c) is met: every control failed as planted on the bytes
+  of sl1_check.py and checklib.py that ran beside 12aq-OPEN, and that run is J's second.
+  J's first, beside the 12ap closeout, ran on the script's earlier bytes, before R877(c)'s
+  fix.
+R883(b) — The PI's rulings. On adoption, "1", of these as put, each on one line:
+  ----- BEGIN the three options and the recommendation as put -----
+  1. **Adopt for opens now; adopt for closeouts after one more side-by-side run.** The 12ar open is made by the script, with a short brief. The 12aq closeout is made the long way once more, with the script beside it on the current bytes. This costs one more long closeout.
+  2. **Adopt for both now.** This is the fastest route to short sessions. The risk is that the first closeout made by the script alone runs on bytes never compared against a closeout.
+  3. **Hold adoption and fix two known limits first.** The script checks only one ruling per open, and an exception silences a whole check. Fixing them changes the script, so both validation runs and the controls would have to be repeated.
+  I recommend 1. *Confidence: moderately high.* The two limits in option 3 do not need a script change. The adopting ruling can say that exceptions are not used, and that extra rulings stay with the item-0 check, which remains in the brief either way.
+  ----- END the three options and the recommendation as put -----
+  On the wording, "approved". From this ruling the text between the markers below is a
+  standing rule, in the PI's word as put, each clause on one line, the sub-items of 7
+  joined to their item:
+  ----- BEGIN the seven clauses as approved -----
+  1. **Adopted for opens.** From 12ar-OPEN, an open's mechanical checks are made by `sl1_check.py` with `checklib.py` beside it. The script runs once, after item 0, with the last close directory named and a values file written from the brief. `session_open_check.py` is no longer run at an open, and earlier briefs are not re-read.
+  2. **What the open brief still carries.** The rulings to transcribe; item 0 with its own check; the fetch, commits, pushes and ledger rows; the five values of the values file; the gate with its hold and band; and the evidence commit.
+  3. **Reading the script's output.** Every line the script prints is explained in the report. A difference the brief did not predict is a stop before the gate. A crash or a refusal by the script is a stop.
+  4. **Pinned bytes.** The script is adopted at `sl1_check.py` `6a361bbf…2162` and `checklib.py` `2e414c87…b9ab1`. The open hashes both before the run, and a mismatch is a stop. A change to either file suspends adoption until every control has failed as planted on the new bytes and a ruling names the new hashes. The controls are not run at each open.
+  5. **Two limits, handled by rule.** No exception is given in the values file, because an exception excuses a whole check; an expected difference is predicted in the brief instead. The script checks one ruling and one block, so any further ruling in an item 0 is checked by item 0's own check.
+  6. **Closeouts are not yet adopted.** The 12aq closeout is made by the 12ap closeout's form, with the script beside it at the pinned bytes and compared line by line. A ruling then adopts it for closeouts or does not.
+  7. **What this amends.** R747(b): the nightly's ids and the health job's read are the script's at an open; the recount and the row count are made at package close only. R749(b): "as an explicit step" reads "by the script at an open". R869(c): its "until the script is validated and adopted" is met for opens.
+  ----- END the seven clauses as approved -----
+R883(c) — A standing rule with (b), correcting an error of the architect's in it. Clause 4
+  as put shortens the hash of sl1_check.py to an ending the hash does not have: the
+  architect typed it and did not read it from a line. The text as put is not edited (R102).
+  The bytes adopted are these, in full, read from origin at 78286b0, and they govern clause
+  4: sl1_check.py sha256 6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162;
+  checklib.py sha256 2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1. The
+  PI is told of it beside this ruling. The count so far in 12aq: two stops; five errors of
+  the architect's, this the fifth.
+R883(d) — How (b) and (c) enter the rules file. At the item 0 that transcribes this ruling,
+  "A R883(b)" and "A R883(c)" are added to the id list's Tier A after "A R872(a)", with the
+  two glosses carried in the brief below, and STANDING_RULES.md is regenerated by the
+  command of record; its check allows R766(b)'s three kinds of changed line and no other.
+  The clauses that clause 7 amends, R747(b), R749(b) and R869(c), stay in the file as they
+  are written (R102); where one of them and R883(b) differ, R883(b) is the later rule and
+  governs. No other standing rule changes.
+R883(e) — Terms that follow from (b), task terms and no standing rule. The 12ar-OPEN brief
+  is written in full for its own steps and names no chain of earlier open briefs as its
+  form. The 12aq closeout's brief names the 12ap closeout's brief as its form and runs the
+  script beside it (clause 6). Carried: the six newer controls need two reference
+  directories on different engine trees; step 2 of R878(b), the census, is next in the
+  tools work, with the fourteen faults of record.
+R883(f) — Next: the brief below, which stops for the PI. Then the session's remaining work
+  as the plan lists it, or its close, as the PI says.

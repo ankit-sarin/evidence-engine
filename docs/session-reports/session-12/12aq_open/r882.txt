@@ -1,0 +1,80 @@
+RULING [evidence-engine 12aq-R882] — the 12aq-CTRL stop before step 6: correct; every
+  control held on the script's bytes; the fault is in the literal scan, CC's program on a
+  loose term of the brief's; the corrected scan accepted on stated terms; the label kept by
+  regen_gloss accepted; step 6 then run; no standing rule
+STATUS: PI ruling, 2026-12-20 UTC, session 12aq, on architect recommendation, on the
+  12aq-CTRL stop report (item 0 4dcc97eda89c6f62a7f0ad9a42d315584b8d0fb2; step 6 not made).
+  Not on disk: written by CC to ~/scratch/12aq-ctrl/r882.txt now, and transcribed by
+  transcribe_ruling.py at the next item 0, in the block after R881's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12aq-CTRL stop report, quoted; wrapped lines joined): "Every control held
+    on R2's two hashes: the forty-four gave 42 PASS and 2 RECORD, the six gave 6 PASS, no
+    control was UNPROVEN, and the never scan had no hit."; "it found 11 of HEAD's 12
+    literals and missed 12ao_close."; "In HEAD's file that name only occurs inside
+    collected_ids_12ao_close.txt"; "On HEAD's file it found all 12 literals."; "On the
+    working copy it found 0 hits."; "the scan of record (2b1f20b6…) is unchanged."; "The
+    working copy is ~/scratch/12aq-ctrl/sl1_check_controls.py, 035a2195…, 678 lines.";
+    "extract_rules.py:139 writes that label; sl1_check.py does not read by it."; "Nothing
+    is staged; the tree is clean at 4dcc97e.".
+  READ (the architect's clone at origin main 4dcc97eda89c6f62a7f0ad9a42d315584b8d0fb2): the
+    item-0 commit, child of 79e69bc9b13b0e6cd0b3dc51c2a2f2b51781418a, three paths, 86 lines
+    added to the plan, whose last line is "The decision log in this file ends at R881.";
+    12aq_CTRL/brief_12aq_CTRL.md and 12aq_open/r881.txt byte-identical to the architect's
+    copies; in sl1_check_controls.py there, the name 12ao_close occurs on two lines and
+    only inside collected_ids_12ao_close.txt; extract_rules.py writes each gloss line with
+    the words "Gloss (CC's, not ruled): " before it.
+  INFERRED — BLOCKING (verified by (b)'s runs; false = STOP, nothing committed): the scan
+    with its one boundary corrected finds all twelve of HEAD's literals and none in the
+    working copy, as the report's reading has it, and the working copy and the two script
+    files are the bytes the runs of step 4 used. The architect has read neither the scan
+    nor the working copy: both lie in scratch.
+
+R882(a) — The stop is correct: a negative control that does not find what was planted
+  leaves its check unproven, and nothing was committed on it. The controls themselves are
+  not in question: all fifty held on the two hashes of the brief's R2. The fault is in the
+  literal scan. CC's pattern took a directory's name only where a word boundary stands on
+  both sides, and none stands between an underscore and a digit. The brief's term is the
+  architect's and was loose: it said "no token is" a name of that form, and the name of
+  record stands inside a longer file name. The control the brief ordered caught it. The
+  count so far in 12aq: two stops, R879's and this one, each on a check of CC's own; four
+  errors of the architect's, this term the fourth.
+R882(b) — The corrected scan is accepted on these terms. It is the scan of record with one
+  change: a name of the form 12xx_close or 12xx_open is found wherever no letter and no
+  digit stands directly before or after it, as the report's reading has it. No other line
+  changes. Its diff against the scan of record is printed whole, and the scan of record is
+  kept under its own name. Then, in order: (i) the sha256 of the working copy, of
+  sl1_check.py and of checklib.py, each equal to the one step 4's table names; (ii) the
+  negative control over HEAD's sl1_check_controls.py, which must find each of the twelve;
+  (iii) one more control, a file made in scratch that holds one literal of each of the four
+  forms, each standing inside a longer file name and joined to it by an underscore, of
+  which the scan must find all four; (iv) the scan over the working copy, which must find
+  none, or a hit is handled as step 5 has it. (ii) or (iii) short of all = STOP, nothing
+  committed. Step 4 is not run again unless the working copy changes. Then the brief's step
+  6 to its end, the read-out telling this stop with both scans' results. The clock is read
+  by date -u first; the brief's TIMING holds.
+R882(c) — Readings and dispositions, no row.
+  (i) regen_gloss keeps the label that begins its gloss line: accepted. The brief's C1 lets
+    a label stay when a file's format fixes it and names the script as its reader; this one
+    is fixed by extract_rules.py, which writes the file, and it belongs to no close
+    directory and no day. It is listed in the read-out beside the six labels the script
+    reads by, with the line of extract_rules.py that writes it.
+  (ii) The values a control invents for its own plant, which the inventory found and the
+    brief's R4 did not list (the zeros, the planted file names, the date and directory name
+    of temp_root's planted file, the model name in health_fail's planted line), are not
+    literals of a close directory or a day and may stay. The read-out lists those kept.
+  (iii) The inventory's control column is given exactly in the read-out, as the report says
+    it would be.
+  (iv) The stray sed in the item-0 ledger command, which wrote nothing: a reading
+    (R656(d)).
+  (v) claude-config one commit past 61cea96, another lane's change to primer.md, this
+    lane's lane lines still one run: acceptable under R663(b), as the report reads it.
+  (vi) Carried to step 2 of R878(b): this stop's kind, a pattern's word boundary beside an
+    underscore; the fourteenth fault in a check's own mechanics since 2026-10-30.
+R882(d) — When step 6 has landed, the condition of R880(c) and R881(c) is met on the
+  record: every control failed as planted on the bytes of sl1_check.py and checklib.py that
+  ran beside 12aq-OPEN, and that run is J's second. Adoption is not made by this ruling:
+  the adopting ruling amends standing rules and is put to the PI in words. This ruling
+  states no standing rule and changes none. After the step-6 commit and its ledger row,
+  report as the brief's FINAL REPORT FORMAT has its items (5) to (8), with the corrected
+  scan's diff, and stop. Do not use the script for an open. Do not start another brief.

@@ -28537,3 +28537,91 @@ R883(f) — Next: the brief below, which stops for the PI. Then the session's re
 
 *Dated line, no note (R869(c), SL2), 2026-12-20, session 12aq:* the 12aq-ADOPT final report (item 0 `9713322ba90528aa243c48a94ed97a9c00a08af5`) is accepted; nothing to decide.
 The decision log in this file ends at R883.
+
+**Block 282.** *Transcribed 2026-12-20 (item 0 of the 12aq-CLOSE brief), in its own commit with the brief file it orders, in the R597(e) form:* ruling R884, made by PI on architect recommendation on 2026-12-20 UTC, during session 12aq, on the PI's words "1 eight-operation scope" and "12aq closeout brief now, with R884 in its item 0" and the 12aq-CENSUS final report (item 0 `ba8436ba000519f4af26fea0bd55ad29bf8b47db`; read-out `e89c761fa44e7a9ecbafaa752441b2b2a3b5e85e`). The 12aq-CLOSE brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12aq-R884] — the 12aq-CENSUS report accepted; its faults table the
+  list of record; the check library finished in one tools brief of eight operations, in the
+  PI's words "1 eight-operation scope"; a full checker not built now; what the census found
+  of held files; session 12aq closed by the brief below; no standing rule
+STATUS: PI ruling, 2026-12-20 UTC, session 12aq, on architect recommendation, on the PI's
+  words "1 eight-operation scope" and "12aq closeout brief now, with R884 in its item 0"
+  and the 12aq-CENSUS final report (item 0 ba8436ba000519f4af26fea0bd55ad29bf8b47db;
+  read-out e89c761fa44e7a9ecbafaa752441b2b2a3b5e85e). Transcribe at item 0 of the brief
+  below by transcribe_ruling.py, in the block after R883's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12aq-CENSUS final report, quoted; wrapped lines joined): "No check of
+    record was run, repaired or moved. No held file was opened"; "All fourteen E1 ids are
+    confirmed from their rulings' own text"; "R838 holds two faults, so on this reading
+    there are 20 faults in 19 rulings."; "Files: 295 in 105 directories, 11 committed and
+    284 in scratch, with 265 distinct contents."; "Negative controls: 223 files have none,
+    21 have one inside the file, and 51 in another file."; "98 item-0 commits from 12aa to
+    today fall into 42 combinations."; "five reader agents and a faults reader filled the
+    rows. I checked their structure and the step-2 quotes, not every cell."; "Reader 1
+    wrote a helper and batch files in the session's /tmp scratchpad, outside
+    ~/scratch/12aq-census/.".
+  READ (the architect's clone at origin main e89c761fa44e7a9ecbafaa752441b2b2a3b5e85e):
+    that commit is the child of ba8436ba000519f4af26fea0bd55ad29bf8b47db, whose parent is
+    9713322; 12aq_CENSUS/brief_12aq_CENSUS.md is the brief as pasted;
+    12aq_CENSUS/12aq_CENSUS.md, 481 lines, read in its faults table, its table of ways, its
+    reading and its findings: "19 rows. Of the fourteen E1 rulings, 14 are confirmed from
+    their own text and 0 corrected."; its table of ways gives 71 files that read a diff's
+    removed lines by the filter R878's ASSUMPTIONS name and one that uses checklib's
+    reader, and 180 files whose test for untracked files leaves ignored files unseen; its
+    finding 4 begins "Some checks of record opened held files to build their search
+    strings."; its finding 5 names four file names in ~/scratch/12aq-open/.
+  READ (the PI's messages stamped 2026-12-20 05:42 UTC and 05:43 UTC, and the architect's
+    message the first answers): his words in STATUS; the three options, the recommendation
+    and the scope as put, quoted in (c).
+  INFERRED: none that a clause below rests on. The counts of the census's table of ways are
+    its readers' readings, as the report says, and no clause rests on one of them as exact.
+
+R884(a) — The 12aq-CENSUS final report is accepted as committed: item 0 ba8436b, ledger
+  1c0101e; the read-out e89c761, ledger 8eed0cb. CC's departures are accepted as reported.
+  That a reader wrote its helper files outside ~/scratch/12aq-census/ is a reading against
+  R658(c); the files are left where they are.
+R884(b) — The faults. The table of 12aq_CENSUS/12aq_CENSUS.md, twenty faults in nineteen
+  rulings, is the list of record from here for a fault in a check's own mechanics. The
+  ordinals written in R881(d)(6), R882(c)(vi) and R883(e) were the architect's count and
+  stay as written (R102).
+R884(c) — The PI's ruling, in his words "1 eight-operation scope". As put, each on one
+  line, the eight operations joined to the line that names them:
+  ----- BEGIN the three options, the recommendation and the scope as put -----
+  1. **Finish the library, and decide on a full checker later.** One tools brief adds the operations that carried faults, each with a control that must fail. Each brief's check is still written by hand, but only from tested parts. The full-checker question comes back to you after about ten item 0s have used the library.
+  2. **Finish the library and build the declared item-0 checker now.** The brief would declare what its item 0 adds, and a fixed tool would check it. This removes hand-written item-0 checks. It needs a second build and two side-by-side validation runs, and it would rest on counts nobody has verified cell by cell.
+  3. **Build nothing more.** Keep the stricter check terms I used this session as practice only. The 71 fail-open checks stay as the models that future checks get copied from.
+  I recommend 1. *Confidence: high for 1 over 3; moderate for 1 over 2.* The census makes the full checker look more feasible than I expected, because ten element kinds is a small vocabulary. It would be built from the library's parts anyway, so option 1 is on the path to it.
+  **Scope I would propose for option 1.** Eight operations, not the twelve Claude Code listed: the staged set, with each file's status; nothing else changed, with ignored files a stated choice; files unchanged, by blob id; append-only and one-line insertion, by bytes; lines of a kind counted before and after; a row found by its content; a labelled value read from a file; a path or literal scan with an explicit boundary rule. The other four are rarer and can wait.
+  ----- END the three options, the recommendation and the scope as put -----
+  In it "I" is the architect and "you" is the PI. What it orders: one tools brief, the
+  first task of 12ar after its open, adds the eight operations to
+  docs/session-reports/tools/checklib.py, each with a control in checklib_controls.py that
+  fails on a known bad input before the operation counts as proven. The scan takes the held
+  files' paths from the list of record and opens none of them. A full checker is not built;
+  the question is put to the PI again when about ten item 0s have used the library. This is
+  step 2 of R878(b), its build; the standing-rule line follows the build and is put to the
+  PI in words.
+R884(d) — Held files, from the census's findings 4 and 5, told to the PI beside this
+  ruling. On the readers' reading, four checks of record, the 12ak closeout's and two unit
+  checks of 12ak among them, opened held files to build their search strings. Nothing in
+  the census shows a held file's content committed; the architect has not verified that.
+  R847(e) and R863(g) stand, and no check opens a held file. The files of
+  ~/scratch/12aq-open/ that carry held files' names and are not committed are listed beside
+  the held-files list at this closeout, hashed where they lie and not opened; those of that
+  name that 12aq-OPEN committed are public and are not held.
+R884(e) — Session 12aq is closed by the brief below, made by the 12ap closeout's form with
+  SL1's script beside it at the pinned bytes (R883(b), clause 6). The count for the
+  session: two stops, R879's and R882's, each on a check of CC's own, and no pause; five
+  errors of the architect's (R879(c)(i), two; R880(d); R882(a); R883(c)); three faults in a
+  check's own mechanics, CC's (R879, R881(d)(6), R882); no engine change, no unit landed,
+  no row moved. This ruling states no standing rule and changes none. The wrap ruling
+  follows the closeout's report.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-20 | R884(a) — The 12aq-CENSUS final report is accepted as committed: item 0 ba8436b, ledger 1c0101e; the read-out e89c761, ledger 8eed0cb. CC's departures are accepted as reported. That a reader wrote its helper files outside ~/scratch/12aq-census/ is a reading against R658(c); the files are left where they are. R884(b) — The faults. The table of 12aq_CENSUS/12aq_CENSUS.md, twenty faults in nineteen rulings, is the list of record from here for a fault in a check's own mechanics. The ordinals written in R881(d)(6), R882(c)(vi) and R883(e) were the architect's count and stay as written (R102). R884(c) — The PI's ruling, in his words "1 eight-operation scope". As put, each on one line, the eight operations joined to the line that names them: ----- BEGIN the three options, the recommendation and the scope as put ----- 1. **Finish the library, and decide on a full checker later.** One tools brief adds the operations that carried faults, each with a control that must fail. Each brief's check is still written by hand, but only from tested parts. The full-checker question comes back to you after about ten item 0s have used the library. 2. **Finish the library and build the declared item-0 checker now.** The brief would declare what its item 0 adds, and a fixed tool would check it. This removes hand-written item-0 checks. It needs a second build and two side-by-side validation runs, and it would rest on counts nobody has verified cell by cell. 3. **Build nothing more.** Keep the stricter check terms I used this session as practice only. The 71 fail-open checks stay as the models that future checks get copied from. I recommend 1. *Confidence: high for 1 over 3; moderate for 1 over 2.* The census makes the full checker look more feasible than I expected, because ten element kinds is a small vocabulary. It would be built from the library's parts anyway, so option 1 is on the path to it. **Scope I would propose for option 1.** Eight operations, not the twelve Claude Code listed: the staged set, with each file's status; nothing else changed, with ignored files a stated choice; files unchanged, by blob id; append-only and one-line insertion, by bytes; lines of a kind counted before and after; a row found by its content; a labelled value read from a file; a path or literal scan with an explicit boundary rule. The other four are rarer and can wait. ----- END the three options, the recommendation and the scope as put ----- In it "I" is the architect and "you" is the PI. What it orders: one tools brief, the first task of 12ar after its open, adds the eight operations to docs/session-reports/tools/checklib.py, each with a control in checklib_controls.py that fails on a known bad input before the operation counts as proven. The scan takes the held files' paths from the list of record and opens none of them. A full checker is not built; the question is put to the PI again when about ten item 0s have used the library. This is step 2 of R878(b), its build; the standing-rule line follows the build and is put to the PI in words. R884(d) — Held files, from the census's findings 4 and 5, told to the PI beside this ruling. On the readers' reading, four checks of record, the 12ak closeout's and two unit checks of 12ak among them, opened held files to build their search strings. Nothing in the census shows a held file's content committed; the architect has not verified that. R847(e) and R863(g) stand, and no check opens a held file. The files of ~/scratch/12aq-open/ that carry held files' names and are not committed are listed beside the held-files list at this closeout, hashed where they lie and not opened; those of that name that 12aq-OPEN committed are public and are not held. R884(e) — Session 12aq is closed by the brief below, made by the 12ap closeout's form with SL1's script beside it at the pinned bytes (R883(b), clause 6). The count for the session: two stops, R879's and R882's, each on a check of CC's own, and no pause; five errors of the architect's (R879(c)(i), two; R880(d); R882(a); R883(c)); three faults in a check's own mechanics, CC's (R879, R881(d)(6), R882); no engine change, no unit landed, no row moved. This ruling states no standing rule and changes none. The wrap ruling follows the closeout's report. | PI, 2026-12-20, during session 12aq, on architect recommendation, on the PI's words "1 eight-operation scope" and "12aq closeout brief now, with R884 in its item 0" and the 12aq-CENSUS final report (item 0 ba8436b; read-out e89c761) |
+
+The decision log in this file ends at R884.

@@ -1,0 +1,91 @@
+RULING [evidence-engine 12ar-R887] — the 12ar-OPEN and 12ar-GATEREAD final reports accepted;
+  the gates of 12aq-OPEN and 12ar-OPEN both enter the series as confounded, in the PI's word
+  "1", R881(b)'s entry amended; the band in force for the rest of 12ar recorded, 1014–1238
+  s; readings; three errors of the architect's so far in 12ar; no standing rule
+STATUS: PI ruling, 2026-12-21 UTC, session 12ar, on architect recommendation, on the PI's
+  words "Read first, rule after. A small read-only brief now, then one ruling for both
+  gates" and "1", and the 12ar-OPEN and 12ar-GATEREAD final reports (12ar-OPEN item 0
+  96ec82e2a0e4051827b1279ae9b464839ff98845, evidence
+  e01930c00b686acec1617eaabae8652051243653; 12ar-GATEREAD item 0
+  26c5fd1c007479438c1a3ee86a3caf454486c27d, read-out
+  a649dedaa14f4e83f3187fe4d7360ca0f46d0476). Transcribe at item 0 of the brief below, in
+  the block after R886's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ar-OPEN final report, quoted; wrapped lines joined): "The gate is green
+    and inside the band, at 1163.77 s."; "item 0 is
+    96ec82e2a0e4051827b1279ae9b464839ff98845 (parent 54f0b00)"; "Its ledger commit is
+    45ec2e1336d15b0c5826355f6dbbdcb4b9b83cf5"; "Commits:
+    e01930c00b686acec1617eaabae8652051243653 (parent 96ec82e), and its ledger commit
+    dab0abdfe6517059288e1a8d25f3bfab94ecc156."
+  MEASURED (the 12ar-GATEREAD final report, quoted): "Commit:
+    26c5fd1c007479438c1a3ee86a3caf454486c27d (parent e01930c)"; "Ledger commit
+    b767b7d48f56dbfe0ded7137238ac08f54939445"; "Commits:
+    a649dedaa14f4e83f3187fe4d7360ca0f46d0476 (parent 26c5fd1), with ledger commit
+    e6098d5fd2aada58e8c82d1efd204ff30ce1c622."
+  READ (the architect's clone at origin main a649dedaa14f4e83f3187fe4d7360ca0f46d0476):
+    12ar_open/brief_12ar_OPEN.md, 12ar_open/r886.txt and
+    12ar_GATEREAD/brief_12ar_GATEREAD.md byte-identical to the architect's copies; in
+    12ar_GATEREAD/12ar_GATEREAD.md, "J is one process, alive from 2026-12-19T21:08:07Z to
+    this read, so its start lies before the ends of W1, W2 and W3 and after the end of W0."
+    and "The mean of the three is 1085.87 s, and their spread (largest less smallest) is
+    11.02 s. W1 is +12.84 s above that mean, and W3 is +25.82 s."; in
+    12ap_close/band_computation.txt, "inputs under R864(a) (the last four standard gates on
+    this host state that entered the series with nothing beside them, each as the ruling
+    that accepted its report entered it; each read from its gate_wall.txt at full
+    precision): 1114.38 (R859(c)); 1114.82 (R861(b)); 1142.38 (R863(c)); 1130.74
+    (R876(a))", "mean 1125.581 s; x0.9 1013.023; x1.1 1238.139" and "rounded inward:
+    1014–1238 s"; in docs/session-reports/tools/sl1_check.py, the check that compares the
+    values file's band with the line "rounded inward" of the close directory's
+    band_computation.txt.
+  READ (the PI's messages stamped 2026-12-20 21:17 UTC and 2026-12-21 01:59 UTC, and the
+    architect's messages they answer): his words in STATUS; the three options and the
+    recommendation as put, quoted in (b).
+
+R887(a) — The 12ar-OPEN final report is accepted as committed: item 0 96ec82e (Block 283;
+  "A R885(c)" with its gloss, the rules file regenerated to 107 clauses; r885.txt and the
+  lane-line copy; the brief file), ledger 45ec2e1; the evidence e01930c (the script's one
+  run at the pinned bytes, one difference, the one predicted; the gate; twenty-three
+  files, none held out), ledger dab0abd. Its finding 1 is an error of the architect's: the
+  brief predicted a temp_root line the script prints only when the root has moved. Its
+  finding 3 is accepted: the texts a brief carries between markers, and the brief file,
+  are written by a program from the session's transcript of the paste, and a brief may
+  order it. Findings 4, 5 and 6 are accepted as reported.
+R887(b) — The two gates: the PI's ruling, in his word "1". As put, each on one line:
+  ----- BEGIN the three options and the recommendation as put -----
+  1. **Both confounded.** Each stays in the series with the job named and leaves the mean. The 12aq-OPEN gate's earlier entry as clean (R881(b)) is amended by the new ruling; the old block is not edited. The 12ar band is recomputed on the box without it. By my arithmetic from the plan's series it returns to 1014–1238 s, the figure the 12ap closeout recorded, and both gates are still inside it.
+  2. **Only the 12ar-OPEN gate confounded.** R881(b) and the 1022–1248 s band stand. The cost is that the same job beside two gates is treated two ways, on the argument that 12.84 s is within the clean gates' own spread.
+  3. **Neither confounded.** The job is recorded beside both and both enter the mean. The cost is that the band's mean then carries a one-way push of 13–26 s.
+  I recommend 1. *Confidence: moderately high.* The rule sorts by what ran beside a gate, not by how large the effect was, and the same job ran beside both. Nothing is re-run and no gate fails either band.
+  ----- END the three options and the recommendation as put -----
+  The gate of 12ar-OPEN, 1163.77 s, is a standard gate and enters this host state's
+  series, its fifteenth, as confounded: J, a batch job of another lane that the read-out
+  12ar_GATEREAD/12ar_GATEREAD.md describes, ran through its whole window. The gate of
+  12aq-OPEN, 1151.70 s, stays the fourteenth and is confounded from this ruling, by the
+  same job; R881(b)'s "with nothing beside it" is amended by this clause, and Block 279 is
+  not edited (R102). Neither enters a mean. This is a case R864(a)'s lines did not settle,
+  ruled for these two gates and for a gate that J, or a job of J's kind, runs through; it
+  adds no line to R864(a).
+R887(c) — The band in force for the rest of session 12ar is 1014–1238 s. With (b), the
+  last four standard gates on this host state that entered the series with nothing beside
+  them are the four of 12ap_close/band_computation.txt, and its committed lines, quoted
+  above, are the computation under R864(a); nothing is computed again. This clause records
+  the band and does not choose it. Both gates of (b) are inside it. R885(b)'s 1022–1248 s
+  is superseded as the band in force and stays as recorded: 12aq_close/band_computation.txt
+  is not edited, and where sl1_check.py compares a values file's band with that file's
+  line, the value to supply is still that line's.
+R887(d) — The 12ar-GATEREAD final report is accepted as committed: item 0 26c5fd1 (Block
+  284; r886.txt; the brief file), ledger b767b7d; the read-out a649ded, ledger e6098d5.
+  Its finding 1 is an error of the architect's: the brief placed the nightly logs under
+  ~/logs, and they are in the repository's own ignored logs/ directory. Findings 2 to 5
+  are accepted. Finding 6 is a reading: the disk traffic of the 2026-12-20 nightly's
+  window and of the 12ar-OPEN gate's is not attributed.
+R887(e) — Carried. To the tools list, with the launcher's snapshots: the gate's snapshots
+  list a process only where its command line holds one of five words or it is among the
+  first lines of top, and J was in neither list before a gate; until that is changed, a
+  brief that launches a gate carries its own read of long-running jobs of other lanes.
+  For the PI with that change: whether R864(a) names this kind of job, in his words. To
+  the cross-lane items and Run 7's confounder statement: a job of J's kind beside a run.
+  The 12ar closeout's band_computation.txt lists the series with both gates of (b) as
+  confounded. The count for session 12ar so far: one stop (R886(a)); three errors of the
+  architect's (R886(c); (a); (d)). This ruling states no standing rule and changes none.

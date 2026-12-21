@@ -29064,4 +29064,83 @@ R887(e) — Carried. To the tools list, with the launcher's snapshots: the gate'
 | --- | --- | --- |
 | 2026-12-21 | R887(a) — The 12ar-OPEN final report is accepted as committed: item 0 96ec82e (Block 283; "A R885(c)" with its gloss, the rules file regenerated to 107 clauses; r885.txt and the lane-line copy; the brief file), ledger 45ec2e1; the evidence e01930c (the script's one run at the pinned bytes, one difference, the one predicted; the gate; twenty-three files, none held out), ledger dab0abd. Its finding 1 is an error of the architect's: the brief predicted a temp_root line the script prints only when the root has moved. Its finding 3 is accepted: the texts a brief carries between markers, and the brief file, are written by a program from the session's transcript of the paste, and a brief may order it. Findings 4, 5 and 6 are accepted as reported. R887(b) — The two gates: the PI's ruling, in his word "1". As put, each on one line: ----- BEGIN the three options and the recommendation as put ----- 1. **Both confounded.** Each stays in the series with the job named and leaves the mean. The 12aq-OPEN gate's earlier entry as clean (R881(b)) is amended by the new ruling; the old block is not edited. The 12ar band is recomputed on the box without it. By my arithmetic from the plan's series it returns to 1014–1238 s, the figure the 12ap closeout recorded, and both gates are still inside it. 2. **Only the 12ar-OPEN gate confounded.** R881(b) and the 1022–1248 s band stand. The cost is that the same job beside two gates is treated two ways, on the argument that 12.84 s is within the clean gates' own spread. 3. **Neither confounded.** The job is recorded beside both and both enter the mean. The cost is that the band's mean then carries a one-way push of 13–26 s. I recommend 1. *Confidence: moderately high.* The rule sorts by what ran beside a gate, not by how large the effect was, and the same job ran beside both. Nothing is re-run and no gate fails either band. ----- END the three options and the recommendation as put ----- The gate of 12ar-OPEN, 1163.77 s, is a standard gate and enters this host state's series, its fifteenth, as confounded: J, a batch job of another lane that the read-out 12ar_GATEREAD/12ar_GATEREAD.md describes, ran through its whole window. The gate of 12aq-OPEN, 1151.70 s, stays the fourteenth and is confounded from this ruling, by the same job; R881(b)'s "with nothing beside it" is amended by this clause, and Block 279 is not edited (R102). Neither enters a mean. This is a case R864(a)'s lines did not settle, ruled for these two gates and for a gate that J, or a job of J's kind, runs through; it adds no line to R864(a). R887(c) — The band in force for the rest of session 12ar is 1014–1238 s. With (b), the last four standard gates on this host state that entered the series with nothing beside them are the four of 12ap_close/band_computation.txt, and its committed lines, quoted above, are the computation under R864(a); nothing is computed again. This clause records the band and does not choose it. Both gates of (b) are inside it. R885(b)'s 1022–1248 s is superseded as the band in force and stays as recorded: 12aq_close/band_computation.txt is not edited, and where sl1_check.py compares a values file's band with that file's line, the value to supply is still that line's. R887(d) — The 12ar-GATEREAD final report is accepted as committed: item 0 26c5fd1 (Block 284; r886.txt; the brief file), ledger b767b7d; the read-out a649ded, ledger e6098d5. Its finding 1 is an error of the architect's: the brief placed the nightly logs under ~/logs, and they are in the repository's own ignored logs/ directory. Findings 2 to 5 are accepted. Finding 6 is a reading: the disk traffic of the 2026-12-20 nightly's window and of the 12ar-OPEN gate's is not attributed. R887(e) — Carried. To the tools list, with the launcher's snapshots: the gate's snapshots list a process only where its command line holds one of five words or it is among the first lines of top, and J was in neither list before a gate; until that is changed, a brief that launches a gate carries its own read of long-running jobs of other lanes. For the PI with that change: whether R864(a) names this kind of job, in his words. To the cross-lane items and Run 7's confounder statement: a job of J's kind beside a run. The 12ar closeout's band_computation.txt lists the series with both gates of (b) as confounded. The count for session 12ar so far: one stop (R886(a)); three errors of the architect's (R886(c); (a); (d)). This ruling states no standing rule and changes none. | PI, 2026-12-21, during session 12ar, on architect recommendation, on the PI's words "Read first, rule after. A small read-only brief now, then one ruling for both gates" and "1", and the 12ar-OPEN and 12ar-GATEREAD final reports (12ar-OPEN item 0 96ec82e, evidence e01930c; 12ar-GATEREAD item 0 26c5fd1, read-out a649ded) |
 
+*Dated line, no note (R869(c), SL2), 2026-12-21, session 12ar:* the 12ar-CHECKLIB final report (item 0 `a8da8dd8765ae67e48086d99fc50e5bd4ebfe786`; build `b0b73f9fceff3a79947bd98e921a0887558c8f1f`) is accepted; nothing to decide.
 The decision log in this file ends at R887.
+
+**Block 286.** *Transcribed 2026-12-21 (item 0 of the 12ar-CTRL brief), in its own commit with the dated line, r888.txt and the brief file it orders, in the R597(e) form:* ruling R888, made by PI on architect recommendation on 2026-12-21 UTC, during session 12ar, on the 12ar-CHECKLIB stop report (item 0 `a8da8dd8765ae67e48086d99fc50e5bd4ebfe786`; step 4 crashed, steps 5 and 6 not made). The 12ar-CTRL brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ar-R888] — the 12ar-CHECKLIB stop at step 4: correct; the fault
+  is CC's, in one control's own case; the corrected control approved as proposed, on two
+  conditions; the built tools put back from scratch; step 4 run again, then steps 5 and 6;
+  CC's readings of the contract accepted; no standing rule
+STATUS: PI ruling, 2026-12-21 UTC, session 12ar, on architect recommendation, on the
+  12ar-CHECKLIB stop report (item 0 a8da8dd8765ae67e48086d99fc50e5bd4ebfe786; step 4
+  crashed, steps 5 and 6 not made). Not on disk: written by CC to
+  ~/scratch/12ar-checklib/r888.txt now, and transcribed by transcribe_ruling.py at item 0
+  of the brief that follows 12ar-CHECKLIB, in the block after R887's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ar-CHECKLIB stop report, quoted; wrapped lines joined): "I stopped
+    12ar-CHECKLIB at step 4: the step-4 controls run crashed."; "AttributeError: 'tuple'
+    object has no attribute 'holds'"; "Cause, in the control: the real-list row passes
+    held_paths through answer(), which reads .holds. But held_paths returns the tuple of
+    paths by contract."; "Commit: a8da8dd8765ae67e48086d99fc50e5bd4ebfe786 (parent
+    a649ded)"; "Ledger: 289da8ac18c64fc0ac7eb4bb760d8bf2840bd054"; "I saved both built
+    tools to ~/scratch/12ar-checklib/built_at_stop/ and restored checklib.py and
+    checklib_controls.py to HEAD's bytes. Both repositories are clean and level with
+    origin."; "in built_at_stop/checklib.py, 1a9cd014…c396, 32,249 B, 525 lines";
+    "checklib_controls.py: 6460ff18…cc28, 42,520 B, 554 lines";
+    "(~/scratch/12ar-checklib/controls_before_12ar_checklib.txt, f4659197…576a, 133
+    lines)"; and the correction as proposed, its two lines: "try: g2 = ("holds",
+    hp(str(REAL)))" and "except checklib.CheckRefused as e: g2 = ("refused", str(e))".
+  READ (the architect's clone at origin main a8da8dd8765ae67e48086d99fc50e5bd4ebfe786):
+    its parent a649dedaa14f4e83f3187fe4d7360ca0f46d0476; 12ar_CHECKLIB/brief_12ar_CHECKLIB.md
+    and 12ar_open/r887.txt byte-identical to the architect's copies; checklib.py at
+    2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1, the pinned bytes.
+  INFERRED — BLOCKING (verified before (b) is carried out; false = STOP, nothing put
+    back): the two files in built_at_stop/ are the ones the report hashed, and both
+    repositories are as the report left them.
+  INFERRED — expectation (report a mismatch, continue): the corrected controls file, run
+    on HEAD's library, writes the step-2 table byte for byte as before.
+
+R888(a) — The stop is correct (R705(d), R763(c)): a control that crashes is a control that
+  failed, and it was not corrected without a ruling. The fault is CC's, in the controls'
+  own case for the list of record, not in the library. Item 0 stands as committed
+  (a8da8dd, Block 285; ledger 289da8a). No commit has changed checklib.py, so the script's
+  adoption is not suspended yet. The count for session 12ar so far: two stops, both CC's
+  (R886(a) and this one); three errors of the architect's (R887(e)).
+R888(b) — The correction is approved as proposed, on two conditions. First: it changes
+  only the lines that build and print the row for the list of record; no other row, no
+  planted value and no verdict rule changes, and the whole diff against
+  built_at_stop/checklib_controls.py is quoted in the report. If any other line must
+  change for that row to run, that is a stop before any run. Second: the corrected file is
+  first run on HEAD's library, on a new empty --work, and its table is set beside the
+  step-2 table of record; a difference in any line but that row's is a stop. That run's
+  table is the one step 6 commits as controls_before_12ar_checklib.txt. The files are put
+  back by copy from built_at_stop/, each hashed there first against the report's value and
+  hashed again in place; built_at_stop/ is not edited.
+R888(c) — Then the 12ar-CHECKLIB brief resumes at step 4 and runs to its end as written,
+  on a new empty --work. Before the run of record, the corrected file may be run once on
+  the built library in scratch to see that it reaches its last line; that run is
+  reported, and a crash in it is a stop like any other. A second crash, or an operation
+  UNPROVEN, is a stop with nothing committed, and the two tools are again restored to
+  HEAD's bytes with the built ones kept in scratch.
+R888(d) — CC's readings of the contract are accepted, each to be stated in the operation's
+  docstring and in the read-out: O2 allows a declared path that is untracked, missing
+  staging being O1's to find; O3 takes the ignored-files choice as a required argument
+  and refuses a symbolic link, an unmerged path and a declared directory that is empty at
+  the revision; O4's append holds where an old text with no last newline is ended by the
+  new text before its lines; O8's whole-components rule counts a dot, an underscore, a
+  hyphen and a tilde as a component's own characters. The cases marked "(added by CC)"
+  stand. Departure 2, the tools restored to HEAD's bytes at the stop, is accepted and is
+  the form for a stop inside a build. Finding 3 is a reading: the list of record is a
+  committed file, and no listed path was opened, listed or hashed. This ruling states no
+  standing rule and changes none.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-21 | R888(a) — The stop is correct (R705(d), R763(c)): a control that crashes is a control that failed, and it was not corrected without a ruling. The fault is CC's, in the controls' own case for the list of record, not in the library. Item 0 stands as committed (a8da8dd, Block 285; ledger 289da8a). No commit has changed checklib.py, so the script's adoption is not suspended yet. The count for session 12ar so far: two stops, both CC's (R886(a) and this one); three errors of the architect's (R887(e)). R888(b) — The correction is approved as proposed, on two conditions. First: it changes only the lines that build and print the row for the list of record; no other row, no planted value and no verdict rule changes, and the whole diff against built_at_stop/checklib_controls.py is quoted in the report. If any other line must change for that row to run, that is a stop before any run. Second: the corrected file is first run on HEAD's library, on a new empty --work, and its table is set beside the step-2 table of record; a difference in any line but that row's is a stop. That run's table is the one step 6 commits as controls_before_12ar_checklib.txt. The files are put back by copy from built_at_stop/, each hashed there first against the report's value and hashed again in place; built_at_stop/ is not edited. R888(c) — Then the 12ar-CHECKLIB brief resumes at step 4 and runs to its end as written, on a new empty --work. Before the run of record, the corrected file may be run once on the built library in scratch to see that it reaches its last line; that run is reported, and a crash in it is a stop like any other. A second crash, or an operation UNPROVEN, is a stop with nothing committed, and the two tools are again restored to HEAD's bytes with the built ones kept in scratch. R888(d) — CC's readings of the contract are accepted, each to be stated in the operation's docstring and in the read-out: O2 allows a declared path that is untracked, missing staging being O1's to find; O3 takes the ignored-files choice as a required argument and refuses a symbolic link, an unmerged path and a declared directory that is empty at the revision; O4's append holds where an old text with no last newline is ended by the new text before its lines; O8's whole-components rule counts a dot, an underscore, a hyphen and a tilde as a component's own characters. The cases marked "(added by CC)" stand. Departure 2, the tools restored to HEAD's bytes at the stop, is accepted and is the form for a stop inside a build. Finding 3 is a reading: the list of record is a committed file, and no listed path was opened, listed or hashed. This ruling states no standing rule and changes none. | PI, 2026-12-21, during session 12ar, on architect recommendation, on the 12ar-CHECKLIB stop report (item 0 a8da8dd; step 4 crashed, steps 5 and 6 not made) |
+
+The decision log in this file ends at R888.

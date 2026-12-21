@@ -1,0 +1,29 @@
+RULING [evidence-engine 12as-R894] — the 12as-GATEREAD-R2 stop upheld; R893(c)'s kinds
+  gain the bare English word; the read-out committed as written
+STATUS: PI ruling, 2026-12-21 UTC, session 12as, on architect recommendation, on the
+  12as-GATEREAD-R2 stop report (nothing committed; HEAD
+  400b7a629b4f10734ed3563a6d1ee0bb55b4e094). Transcribe at the next item 0 by
+  transcribe_ruling.py, in the block after R893's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12as-GATEREAD-R2 stop report, quoted; wrapped lines joined):
+    "Check 1 held"; "Check 2 held"; "Check 3 did not hold.";
+    "The two tokens at lines 124 and 153: a bare English word, which is none of the five kinds.";
+    "It is in no committed file."
+  INFERRED — BLOCKING (verified before (a) is carried out; false = STOP, nothing
+    committed): the two tokens are one ordinary English word that names no path, project,
+    unit or file of any lane. The architect has not read the read-out.
+
+R894(a) — The stop is correct: a token fitted none of R893(c)'s kinds, and CC held the
+  commit. The cause is the architect's, the third error of session 12as: R893(c) wrote
+  "an English word with punctuation attached" where the stop report's own list held a
+  word with none. R893(c)'s kinds gain one: an ordinary English word with nothing
+  attached, which names no path, project, unit or file of any lane. Such a token is
+  printed whole. With the two tokens so classed and printed, and the other eleven as the
+  stop report classed them, R893(c) is carried out from its copy-back on: the read-out
+  copied back to 12as_GATEREAD/12as_GATEREAD.md and hashed equal to
+  271c7b7dbe99bbe8a6d0c96143e0025ea1d7f6f909c2642e90a3d3a5d3b86613; the 12as-GATEREAD
+  brief's step-3 check, commit, push, fingerprint and ledger row. Checks 1 and 2 stand as
+  measured and are not run again unless a file has changed. The count for session 12as so
+  far: two stops, each on a term of the architect's; three errors of the architect's. This
+  ruling states no standing rule and changes none.

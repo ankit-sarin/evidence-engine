@@ -29625,4 +29625,143 @@ R892(g) — Session 12ar closes now. After R892(e) has landed, run /wrap; this r
 | --- | --- | --- |
 | 2026-12-21 | R892(a) — The 12ar-CLOSE closeout is accepted as committed: item 0 d0ebd19 (SL2's dated line for the 12ar-ADOPT final report; Block 289; r891.txt; the brief file), ledger 1719464; the closeout af3c881 (the closure and the 12as expected-values block; 12ar_close/'s twenty-five files; the band computation; the script's run of record, exit 1 on the two differences predicted and on nothing else; the rehearsal, exit 0), ledger 908800d. X1 to X5 held. It is the first closeout made by sl1_check.py (R885(c)), and it made no recount (R883(b), clause 7). The count for session 12ar stands as R891(c) has it, four stops and five errors of the architect's; the closeout added no stop, no pause and no architect's error. R892(b) — The band for session 12as is recorded: 1014–1238 s, as the closeout computed it under R864(a): ±10% of the mean, 1125.581 s, of the last four standard gates on this host state that entered the series with nothing beside them, 1114.38 (R859(c)), 1114.82 (R861(b)), 1142.38 (R863(c)) and 1130.74 s (R876(a)), rounded inward. The series has fifteen members, six confounded, 1151.70 and 1163.77 among them (R887(b)). This ruling records the band and does not choose it. R892(c) — The architect's calls in the closeout brief, made without a ruling, are accepted. The durations a gate is set against are 12ap_close/durations_12ap_u42.txt, the file of the last gate that entered the series with nothing beside it, until a gate enters it so again. The rehearsal, the script reading a scratch copy of the new close directory before the commit, was that closeout's only; whether a closeout brief orders it again is the brief's to say, and it is never the run of record. The jobs a closeout reads are those its script's run read. ~/scratch/12ar-gateread/job_detail.txt is listed beside the held files, by path and hash. CC's findings 1 to 3 are readings: the health job's journal window of 2026-12-21 holds seven read-only requests of the closeout's own beside the job's three. Its departures 4 to 8 are accepted: the 12ar scratch directories named without backticks in the Scratch bullet; the helpers made from 12aq's by replacement; the two counterparts not written, with their reasons; the resumes recorded by their rulings' blocks; the scratch work kept. R892(d) — A reading, no standing rule of this file. On the architect's five errors of 12ar, the PI approved a rule for the architect, in his words "I approve the rule in item 2 if this was not in place already."; it was not in place. As put: "Before issuing a brief, the architect runs each of its check terms on the architect's own dry run of the commit, and says which it could not run." It enters the architect's rules in the unified plan at this wrap. The 12ar-CLOSE brief was the first issued under it. R892(e) — The lane line (~/scratch/12ar-close/lane_line_12ar.txt) is approved as drafted, on these checks, each run on the file and printed: its sha256 is 9dab0257c396df83ea2904647ae70fcb9a33d2934c2331f4bb20a59afe2090b6; it has ten lines, five that begin with the ASCII hyphen and five that begin "+"; its five hyphen lines, each without that first character, equal this lane's five lane lines in ~/claude-config/primer.md, found by content as one run, present once (R834(b)); its "+" lines hold each of af3c881, R891, "41", "P1", "226", 1014–1238, 12as-OPEN and db57a2c3; the file is printed whole. Any check false = STOP before anything is applied, and report what stands. Otherwise apply it as R885(e) applied its own: the five lane lines replaced by the five "+" lines, each without its first character, in primer.md, applied from the file; primer.md committed with any uncommitted hook row, the staged names printed first (R846(b)); push; level. The clock is read by date -u first; inside the day's window (R812(a)), or within 15 minutes of its opening, hold and say so. R892(f) — 12as-OPEN checks claude-config at the commit the wrap leaves, level and clean as R862(a) reads "clean", the lane lines found by content. Its item 0 writes this ruling as the next block (Block 290) and copies the applied lane-line file into 12ar_close/ with r892.txt beside it; this ruling changes no rules file. It is made by sl1_check.py at R890(b)'s pinned bytes with --close-dir 12ar_close (R883(b)), against "Expected values at session-12as open", its band line read with (b); its item-0 check is written from the library (R890(c)); its brief is written in full for its own steps, as 12ar-OPEN's was, and, while the launcher's snapshots are as they are, carries its own read of long-running jobs of other lanes before the gate (R887(e)). Then the wording batch, the first fast package (R890(e)). R892(g) — Session 12ar closes now. After R892(e) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12as-OPEN. Report the lane-line checks, the lane-line commit's full hash and its parent's, the lane-line file's sha256 and bytes, the wrap's verdict, and the archive command to be run after /exit. | PI, 2026-12-21, during session 12ar, on architect recommendation, on the PI's words "Close 12ar tonight." and the 12ar-CLOSE final report (item 0 d0ebd19; closeout af3c881) |
 
+*Dated line, no note (R869(c), SL2), 2026-12-21, session 12as:* the 12as-GATEREAD-R3 final report (read-out `c9b52068218a49985902676c2ea1df8326cfd2c2`) is accepted; nothing to decide.
 The decision log in this file ends at R892.
+
+**Block 291.** *Transcribed 2026-12-21 (item 0 of the 12as-WBREAD brief), in its own commit with Block 292, the dated line, r893.txt, r894.txt and the brief file it orders, in the R597(e) form:* ruling R893, made by PI on architect recommendation on 2026-12-21 UTC, during session 12as, on the PI's words "confounded (option 1)," and the 12as-OPEN final report (item 0 `995fe4483e7f1c027d8a4d4e735e8f3d521f1eaf`; evidence `76aa2ef592fc8b9f715a6dfef9c30d2337b564af`) and the 12as-GATEREAD stop report (item 0 `400b7a629b4f10734ed3563a6d1ee0bb55b4e094`; step 3 not committed). The 12as-WBREAD brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12as-R893] — the 12as-OPEN report accepted; its gate, 1207.10 s,
+  enters the series as confounded, in the PI's words; the 12as-GATEREAD stop upheld and its
+  scan re-scoped; the read-out committed as written on (c)'s checks
+STATUS: PI ruling, 2026-12-21 UTC, session 12as, on architect recommendation, on the PI's
+  words "confounded (option 1)," and on the 12as-OPEN final report (item 0
+  995fe4483e7f1c027d8a4d4e735e8f3d521f1eaf; evidence
+  76aa2ef592fc8b9f715a6dfef9c30d2337b564af) and the 12as-GATEREAD stop report (item 0
+  400b7a629b4f10734ed3563a6d1ee0bb55b4e094; step 3 not committed). Transcribe at the next
+  item 0 by transcribe_ruling.py, in the block after R892's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12as-OPEN final report, quoted; wrapped lines joined):
+    "It exited 0: 0 DIFF, 0 EXCUSED, 9 READING lines.";
+    "Wall time: 1,207.10 s, inside 1,014–1,238 s."; "Ledger: commit 33256e8";
+    "Ledger commit af2d4bd."; "The needle count is 23, not 24".
+  MEASURED (the 12as-GATEREAD stop report, quoted; wrapped lines joined):
+    "The four processes were another lane's batch jobs; none was this session's own.";
+    "20 diagnostic units of another lane started in the window.";
+    "the other lane's diagnostic units, 2169.8 s from the reads and journal (1.74 cores)";
+    "J's unit was stopped at 21:45:35, 5 min 55 s before the launch.";
+    "No full suite of another lane and no encode appear in the record; 0 s of other lanes' test runs.";
+    "The launch was not at the bound of a hold.";
+    "2893 phases in both, +75.36 s"; "For 12ar-OPEN the sum is +33.15 s.";
+    "The read-out (~/scratch/12as-gateread/12as_GATEREAD.md, 271c7b7d…6613, 15,696 B, 171 lines)";
+    "193 needles (23 from the list, plus process_detail tokens) gave 279 hits: 266 readings and 13 not held.";
+    "All 13 are generic tokens from process_detail.txt, none from the needle list".
+  READ (the architect's clone of origin main at 400b7a629b4f10734ed3563a6d1ee0bb55b4e094):
+    its parent 76aa2ef592fc8b9f715a6dfef9c30d2337b564af;
+    12as_GATEREAD/brief_12as_GATEREAD.md and 12as_open/brief_12as_OPEN.md byte-identical to
+    the architect's copies; 12as_GATEREAD/ holding the brief file alone;
+    12as_open/gate_12as_open/gate_wall.txt reading "wall: 1207.100389431 s".
+  READ (the PI's message stamped 2026-12-21 22:59 UTC, and the architect's message it
+    answers): his words in STATUS; the two options and the recommendation as put, in (b).
+  INFERRED — BLOCKING (verified before (c) is carried out; false = STOP, nothing
+    committed): the read-out in scratch is the file the stop report measured, and each of
+    the thirteen tokens is of a kind (c) names. The architect has not read the read-out or
+    the tokens; the report describes them.
+
+R893(a) — The 12as-OPEN final report is accepted as committed: item 0 995fe44 (Block 290;
+  r892.txt and the lane-line copy; the brief file), ledger 33256e8; the evidence 76aa2ef
+  (the script's one run at the pinned bytes, exit 0, no difference; the read of long jobs;
+  the gate; twenty-four files, none held out), ledger af2d4bd. Its findings 1 to 5 are
+  readings; the needle list holds 23 lines, and the 24 of the brief's E1 was carried from
+  an earlier report. One error of the architect's, the first of session 12as: the brief's
+  3a listed a process seen in one read only if it was more than 15 minutes old, so a
+  young process beside the gate was not listed.
+R893(b) — The gate: the PI's ruling, in his words "confounded (option 1),". As put, each
+  on one line:
+  ----- BEGIN the two options and the recommendation as put -----
+  1. **Confounded.** It stays in the series as the sixteenth, with the batch series named by kind, and stays out of the mean. The band remains 1,014–1,238 s. The cost is that seven of sixteen gates are then confounded, and the band rests on gates from 14 to 18 December.
+  2. **Clean.** It enters the mean, which becomes 1,148.76 s, and the closeout's band would be about 1,034–1,263 s. The cost is that the mean absorbs a push from 1.74 cores of someone else's load, and the same kind of load is treated differently from J.
+  I recommend 1. *Confidence: high.* You sorted J by what ran beside the gate, not by the size of the effect, and this load was more than twice J's. Nothing is re-run under either option.
+  ----- END the two options and the recommendation as put -----
+  The gate of 12as-OPEN, 1207.10 s, is a standard gate and enters this host state's
+  series, its sixteenth, as confounded: a series of batch units of another lane, twenty
+  of them started inside its window, ran beside it from before its launch to after its
+  exit, as the 12as-GATEREAD read-out describes. It does not enter a mean. The band in
+  force stays 1014–1238 s (R892(b)). The series has sixteen members, seven confounded.
+  R864(a)'s three tests are met and its lines did not settle this case; it is ruled for
+  this gate and adds no line to R864(a).
+R893(c) — The 12as-GATEREAD stop is correct: the brief's read found tokens the record does
+  not hold, and CC held the commit. The cause is the architect's, the second error of
+  session 12as: the brief made every string of process_detail.txt longer than three
+  characters a needle, ordinary words and times among them. The read is re-scoped for
+  this commit. The read-out is committed as written when all of these hold, each printed:
+  its sha256 in scratch is the one the stop report printed, beginning 271c7b7d and ending
+  6613, at 15,696 bytes and 171 lines; no needle of the list of 23 has a hit whose whole
+  token the record does not hold, read from the evidence the stop's read wrote; and each
+  of the thirteen tokens, printed whole, is one of these kinds: a time or a date; a
+  duration; an English word with punctuation attached; the name of a unit of the system
+  manager, not of a user manager; the word tailscaled with punctuation attached. A token
+  of any other kind, or one that names a path, a project, a unit or a file of another
+  lane = STOP, nothing committed, the token not printed. Otherwise the read-out is copied
+  back to 12as_GATEREAD/12as_GATEREAD.md, hashed equal, and step 3 of the 12as-GATEREAD
+  brief is made as written from its check on: O1, O2, the control, the commit, the push,
+  the fingerprint, the ledger row. process_detail.txt stays in scratch and is listed
+  beside the held files at the closeout, by path and hash.
+R893(d) — Readings, and what is carried. CC's finding 1 of the stop report is a reading and
+  goes to the tools list with the launcher's snapshots: the 3a read marked every
+  descendant of this session's ancestors as this session's, the login's editor server
+  among them. Its departure 3, the unstaged read-out moved to scratch, is accepted.
+  Finding 4 is a reading. Carried to the PI, with the launcher change: whether R864(a)
+  names a series of batch jobs of another lane, in his words. Carried to the cross-lane
+  items and Run 7's confounder statement: another lane's batch series beside a run, and
+  the two memory kills inside that lane's own units. The count for session 12as so far:
+  one stop, this one, on a term of the architect's; two errors of the architect's ((a);
+  (c)). This ruling states no standing rule and changes none.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-21 | R893(a) — The 12as-OPEN final report is accepted as committed: item 0 995fe44 (Block 290; r892.txt and the lane-line copy; the brief file), ledger 33256e8; the evidence 76aa2ef (the script's one run at the pinned bytes, exit 0, no difference; the read of long jobs; the gate; twenty-four files, none held out), ledger af2d4bd. Its findings 1 to 5 are readings; the needle list holds 23 lines, and the 24 of the brief's E1 was carried from an earlier report. One error of the architect's, the first of session 12as: the brief's 3a listed a process seen in one read only if it was more than 15 minutes old, so a young process beside the gate was not listed. R893(b) — The gate: the PI's ruling, in his words "confounded (option 1),". As put, each on one line: ----- BEGIN the two options and the recommendation as put ----- 1. **Confounded.** It stays in the series as the sixteenth, with the batch series named by kind, and stays out of the mean. The band remains 1,014–1,238 s. The cost is that seven of sixteen gates are then confounded, and the band rests on gates from 14 to 18 December. 2. **Clean.** It enters the mean, which becomes 1,148.76 s, and the closeout's band would be about 1,034–1,263 s. The cost is that the mean absorbs a push from 1.74 cores of someone else's load, and the same kind of load is treated differently from J. I recommend 1. *Confidence: high.* You sorted J by what ran beside the gate, not by the size of the effect, and this load was more than twice J's. Nothing is re-run under either option. ----- END the two options and the recommendation as put ----- The gate of 12as-OPEN, 1207.10 s, is a standard gate and enters this host state's series, its sixteenth, as confounded: a series of batch units of another lane, twenty of them started inside its window, ran beside it from before its launch to after its exit, as the 12as-GATEREAD read-out describes. It does not enter a mean. The band in force stays 1014–1238 s (R892(b)). The series has sixteen members, seven confounded. R864(a)'s three tests are met and its lines did not settle this case; it is ruled for this gate and adds no line to R864(a). R893(c) — The 12as-GATEREAD stop is correct: the brief's read found tokens the record does not hold, and CC held the commit. The cause is the architect's, the second error of session 12as: the brief made every string of process_detail.txt longer than three characters a needle, ordinary words and times among them. The read is re-scoped for this commit. The read-out is committed as written when all of these hold, each printed: its sha256 in scratch is the one the stop report printed, beginning 271c7b7d and ending 6613, at 15,696 bytes and 171 lines; no needle of the list of 23 has a hit whose whole token the record does not hold, read from the evidence the stop's read wrote; and each of the thirteen tokens, printed whole, is one of these kinds: a time or a date; a duration; an English word with punctuation attached; the name of a unit of the system manager, not of a user manager; the word tailscaled with punctuation attached. A token of any other kind, or one that names a path, a project, a unit or a file of another lane = STOP, nothing committed, the token not printed. Otherwise the read-out is copied back to 12as_GATEREAD/12as_GATEREAD.md, hashed equal, and step 3 of the 12as-GATEREAD brief is made as written from its check on: O1, O2, the control, the commit, the push, the fingerprint, the ledger row. process_detail.txt stays in scratch and is listed beside the held files at the closeout, by path and hash. R893(d) — Readings, and what is carried. CC's finding 1 of the stop report is a reading and goes to the tools list with the launcher's snapshots: the 3a read marked every descendant of this session's ancestors as this session's, the login's editor server among them. Its departure 3, the unstaged read-out moved to scratch, is accepted. Finding 4 is a reading. Carried to the PI, with the launcher change: whether R864(a) names a series of batch jobs of another lane, in his words. Carried to the cross-lane items and Run 7's confounder statement: another lane's batch series beside a run, and the two memory kills inside that lane's own units. The count for session 12as so far: one stop, this one, on a term of the architect's; two errors of the architect's ((a); (c)). This ruling states no standing rule and changes none. | PI, 2026-12-21, during session 12as, on architect recommendation, on the PI's words "confounded (option 1)," and the 12as-OPEN final report (item 0 995fe44; evidence 76aa2ef) and the 12as-GATEREAD stop report (item 0 400b7a6; step 3 not committed) |
+
+The decision log in this file ends at R893.
+
+**Block 292.** *Transcribed 2026-12-21 (item 0 of the 12as-WBREAD brief), in its own commit with Block 291, the dated line, r893.txt, r894.txt and the brief file it orders, in the R597(e) form:* ruling R894, made by PI on architect recommendation on 2026-12-21 UTC, during session 12as, on the 12as-GATEREAD-R2 stop report (nothing committed; HEAD `400b7a629b4f10734ed3563a6d1ee0bb55b4e094`). The 12as-WBREAD brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12as-R894] — the 12as-GATEREAD-R2 stop upheld; R893(c)'s kinds
+  gain the bare English word; the read-out committed as written
+STATUS: PI ruling, 2026-12-21 UTC, session 12as, on architect recommendation, on the
+  12as-GATEREAD-R2 stop report (nothing committed; HEAD
+  400b7a629b4f10734ed3563a6d1ee0bb55b4e094). Transcribe at the next item 0 by
+  transcribe_ruling.py, in the block after R893's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12as-GATEREAD-R2 stop report, quoted; wrapped lines joined):
+    "Check 1 held"; "Check 2 held"; "Check 3 did not hold.";
+    "The two tokens at lines 124 and 153: a bare English word, which is none of the five kinds.";
+    "It is in no committed file."
+  INFERRED — BLOCKING (verified before (a) is carried out; false = STOP, nothing
+    committed): the two tokens are one ordinary English word that names no path, project,
+    unit or file of any lane. The architect has not read the read-out.
+
+R894(a) — The stop is correct: a token fitted none of R893(c)'s kinds, and CC held the
+  commit. The cause is the architect's, the third error of session 12as: R893(c) wrote
+  "an English word with punctuation attached" where the stop report's own list held a
+  word with none. R893(c)'s kinds gain one: an ordinary English word with nothing
+  attached, which names no path, project, unit or file of any lane. Such a token is
+  printed whole. With the two tokens so classed and printed, and the other eleven as the
+  stop report classed them, R893(c) is carried out from its copy-back on: the read-out
+  copied back to 12as_GATEREAD/12as_GATEREAD.md and hashed equal to
+  271c7b7dbe99bbe8a6d0c96143e0025ea1d7f6f909c2642e90a3d3a5d3b86613; the 12as-GATEREAD
+  brief's step-3 check, commit, push, fingerprint and ledger row. Checks 1 and 2 stand as
+  measured and are not run again unless a file has changed. The count for session 12as so
+  far: two stops, each on a term of the architect's; three errors of the architect's. This
+  ruling states no standing rule and changes none.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-21 | R894(a) — The stop is correct: a token fitted none of R893(c)'s kinds, and CC held the commit. The cause is the architect's, the third error of session 12as: R893(c) wrote "an English word with punctuation attached" where the stop report's own list held a word with none. R893(c)'s kinds gain one: an ordinary English word with nothing attached, which names no path, project, unit or file of any lane. Such a token is printed whole. With the two tokens so classed and printed, and the other eleven as the stop report classed them, R893(c) is carried out from its copy-back on: the read-out copied back to 12as_GATEREAD/12as_GATEREAD.md and hashed equal to 271c7b7dbe99bbe8a6d0c96143e0025ea1d7f6f909c2642e90a3d3a5d3b86613; the 12as-GATEREAD brief's step-3 check, commit, push, fingerprint and ledger row. Checks 1 and 2 stand as measured and are not run again unless a file has changed. The count for session 12as so far: two stops, each on a term of the architect's; three errors of the architect's. This ruling states no standing rule and changes none. | PI, 2026-12-21, during session 12as, on architect recommendation, on the 12as-GATEREAD-R2 stop report (nothing committed; HEAD 400b7a6) |
+
+The decision log in this file ends at R894.

@@ -1,0 +1,22 @@
+# sl1_check.py (6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162) with checklib.py (db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319), each hashed straight before the run (1Sa, 2026-12-21T07:01Z) against R890(b)'s pinned values, run once after the 12ar-CLOSE item 0 (d0ebd194b3e65b80452889c4463f0d8a0f1e65db) as the closeout's check (R885(c)), both provider key names removed from its environment
+# command, from the repository root: .venv/bin/python -I -B docs/session-reports/tools/sl1_check.py --repo /home/ankitsarin/projects/evidence-engine --close-dir docs/session-reports/session-12/12aq_close --values /home/ankitsarin/scratch/12ar-close/sl1_values_12ar_close.json --record /home/ankitsarin/scratch/12ar-close/sl1_record_12ar_close.txt
+# exit status 1; lines printed 5; DIFF 2, EXCUSED 0, READING 2 (counted from sl1_printed_12ar_close.txt); stderr empty
+
+## (1) every line the script printed, classed
+- READING regeneration | was - Selection: the id list: Tier A 101, Tier B 8, 109 of 2211 clauses in the log. (STANDING_RULES.md (the log's clause count moves with each block)) | now - Selection: the id list: Tier A 101, Tier B 8, 109 of 2214 clauses in the log.
+    P3, predicted by the 12ar-CLOSE brief (R4's first line): the log's clause count moves with each block; Block 289 added three clauses (2211 to 2214). No "Named by" line changed: no new clause in Blocks 287 to 289 names a standing rule's id beyond those 12ar-ADOPT's regeneration already carried.
+- DIFF diffs | expected git diff --stat 9a66262 HEAD (paths, counts, summary; graph bars aside) ['(empty)'] | source 12aq_close/diff_engine_since_9a66262.txt | found []
+    P1, predicted by R4's second line and R886(c): the reference file's form against its reader. 12aq_close/diff_engine_since_9a66262.txt's body is the line "(empty)" and git prints no line. Proved beside at 1Sc: git diff --stat 9a66262 HEAD on engine tests scripts analysis review_specs prints 0 bytes, and git diff --quiet 300d3b6 HEAD on the same paths exits 0 (p1_p2_proofs.txt).
+- DIFF diffs | expected git diff --stat 9a66262 HEAD (paths, counts, summary; graph bars aside) ['docs/session-reports/tools/checklib.py | 105', 'docs/session-reports/tools/checklib_controls.py | 124', 'docs/session-reports/tools/sl1_check.py | 92', 'docs/session-reports/tools/sl1_check_controls.py | 689', '4 files changed, 837 insertions(+), 173 deletions(-)'] | source 12aq_close/diff_tools_since_9a66262.txt | found ['docs/session-reports/tools/checklib.py | 528', 'docs/session-reports/tools/checklib_controls.py | 555', 'docs/session-reports/tools/sl1_check.py | 92', 'docs/session-reports/tools/sl1_check_controls.py | 689', '4 files changed, 1691 insertions(+), 173 deletions(-)']
+    P2, predicted by R4's third line: this session's one tools commit, b0b73f9, changed checklib.py (105 to 528 lines) and checklib_controls.py (124 to 555). Proved beside at 1Sc: git log 54f0b00..HEAD on docs/session-reports/tools lists b0b73f9 alone, and it changed those two files and no other tool.
+- READING temp_root | was ['pytest-360', 'pytest-361', 'pytest-362', 'pytest-current'] (12aq_close/temp_root_close.txt (R647(c); a reading, never matched)) | now ['pytest-361', 'pytest-362', 'pytest-363', 'pytest-current']
+    P5: the temp root moved since 12aq_close/'s read, the 12ar-OPEN gate having run since (pytest-363 added, pytest-360 rotated out). Recorded, never matched (R647(c)).
+- SUMMARY checks run 25; differences 2; excused 0; readings changed 2; exit 1
+    P8, the summary line; exit 1 on P1 and P2, the two DIFF lines; readings changed 2, P3's and P5's.
+
+## (2) predictions not printed
+- P4: not printed. claude-config has eleven commits after the 12aq closeout's ledger commit 4d3fd99, every one this lane's: e56ad87 (the lane-line commit, primer.md, the lane lines only) and ten ledger-row commits (45ec2e1 to 1719464), each PROJECT_LEDGER.md alone with this lane's rows. The record carries each as a RECORD line; none is another lane's change.
+- P6: not printed; the NV_ERR_NO_MEMORY count is unchanged at 4 (record: "READING host | unchanged | 4").
+- P7: not printed; nothing is resident (record: "READING ollama | unchanged | []").
+
+## (3) the stop list (1Sc), read: no DIFF line but P1 and P2, no nightly's or health run's among them; no EXCUSED line; no READING line of a kind P3 to P7 do not name (boot id, Ollama service start and MainPID unchanged; every lane model's digest MATCH); no REFUSED line; exit status 1 with two DIFF lines.

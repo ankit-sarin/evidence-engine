@@ -1,0 +1,3 @@
+# collected_ids_12ar_close.txt (the 12ar-OPEN gate's, 3829) against 12aq_close/collected_ids_12aq_close.txt (3829); a set comparison (D5)
+only-12ar: 0; only-12aq: 0; shared 3829; net +0
+only-12ar by file: 

@@ -1,0 +1,44 @@
+RULING [evidence-engine 12ar-R891] — the 12ar-ADOPT stop at 1f: correct; the cause is the
+  architect's, the same kind as R889(a): a scan set over a whole file the commit only adds
+  to; (vii) re-scoped to what the commit adds; the built files put back and item 0 made; no
+  standing rule
+STATUS: PI ruling, 2026-12-21 UTC, session 12ar, on architect recommendation, on the
+  12ar-ADOPT stop report (nothing committed; HEAD 4608ce4c599bd1aa9140ffff61862561b140339b).
+  Not on disk: written by CC to ~/scratch/12ar-adopt/r891.txt now, and transcribed by
+  transcribe_ruling.py at item 0 of the brief that follows 12ar-ADOPT, in the block after
+  R890's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ar-ADOPT stop report, quoted; wrapped lines joined): "(vii) O8 — False.
+    The whole-components rule, with the 23 needles of
+    ~/scratch/12ar-ctrl/needles_other_homes.txt, over the seven staged texts and paths
+    found 7 hits. All 7 are in ENGINE_REFACTOR_PLAN.md"; "HEAD's plan alone: 7 hits."; "The
+    plan's appended bytes, plus the six other staged texts, plus the seven paths: 0 hits.";
+    "Every other assertion held, and all four controls failed as planted. Every figure of
+    R3 matched the box."; "All seven built files are kept in
+    ~/scratch/12ar-adopt/built_at_stop/. Both repositories are clean and level:
+    evidence-engine at 4608ce4, claude-config at 953c1ba."; and the built files' table, the
+    plan "9c29d4f47d741755d7716520aeed2976b3abc8817d87ba4cb01e408bc8ec2a81", 4,682,699
+    bytes, 29,296 lines.
+  INFERRED — BLOCKING (verified before anything is put back; false = STOP): the seven
+    files in built_at_stop/ are the ones the report hashed, and both repositories are as
+    the report left them.
+
+R891(a) — The stop is correct: the check failed and nothing was committed. The cause is
+  the architect's, the fifth error of session 12ar and of R889(a)'s kind: (vii) read the
+  plan whole, and the plan's earlier lines, which are record, already name other lanes'
+  paths; the commit adds none. A scan before a commit reads what the commit adds.
+R891(b) — (vii) is re-scoped, CC's option (a): O8 with the same rule and needles over the
+  bytes this item 0 appends to the plan, the lines it adds to the id list, the two values
+  it adds to the glosses file, the lines of the rules file that differ from HEAD's or are
+  new, the three new files, and the seven paths. The lines HEAD already holds are not
+  read. Its negative control: the same read over those texts with one needle's own text
+  planted in a scratch copy must report a hit. No other line of the check changes, and the
+  check's diff against the one that failed is quoted.
+R891(c) — The seven files are put back by copy from built_at_stop/, each hashed there
+  first against the report's table and again in place, the four tracked files then
+  staged as before and the three new ones added. If the UTC date has changed since the
+  blocks were rendered, that is a stop, not a re-render. Then 1f and 1g of the 12ar-ADOPT
+  brief as written, with (b)'s (vii). Departure 2, the restore and the three files
+  removed at the stop, is accepted. The count for session 12ar so far: four stops; five
+  errors of the architect's. This ruling states no standing rule and changes none.

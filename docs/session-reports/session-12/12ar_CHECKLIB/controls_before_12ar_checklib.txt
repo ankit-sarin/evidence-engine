@@ -1,0 +1,133 @@
+# checklib.py diff-reader controls (12aq-SL1FIX 2a/2c); checklib.py sha256 2e414c878e57a210f55040cc6ae672137ba9991cca1cf71ff5e3664238fb9ab1; git 2.43.0
+case | width | numstat (added, removed) | F1 returns | F2 returns (removed) | F3 returns | reader
+i_one_line_replaced | -U0 | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['b'] | +1 -1 | f.txt -1 +1 ['b']/['B'] EQUAL
+i_one_line_replaced | default | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['b'] | +1 -1 | f.txt -1 +1 ['b']/['B'] EQUAL
+ii_removed_two_hyphens | -U0 | +0 -2 | 5 incl. the empty string DIFFERS | -0 [] DIFFERS | +0 -0 DIFFERS | f.txt -2 +0 ['--flag', '---']/[] EQUAL
+ii_removed_two_hyphens | default | +0 -2 | 5 incl. the empty string DIFFERS | -0 [] DIFFERS | +0 -0 DIFFERS | f.txt -2 +0 ['--flag', '---']/[] EQUAL
+iii_added_two_plus | -U0 | +2 -0 | 5 incl. the empty string DIFFERS | -0 [] | +0 -0 DIFFERS | f.txt -0 +2 []/['++a', '+++'] EQUAL
+iii_added_two_plus | default | +2 -0 | 5 incl. the empty string DIFFERS | -0 [] | +0 -0 DIFFERS | f.txt -0 +2 []/['++a', '+++'] EQUAL
+iv_empty_lines | -U0 | +2 -1 | 6 incl. the empty string DIFFERS | -1 [''] | +2 -1 | f.txt -1 +2 ['']/['', ''] EQUAL
+iv_empty_lines | default | +2 -1 | 6 incl. the empty string DIFFERS | -1 [''] | +2 -1 | f.txt -1 +2 ['']/['', ''] EQUAL
+v_no_newline_at_end | -U0 | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['b'] | +1 -1 | f.txt -1 +1 ['b']/['c'] EQUAL
+v_no_newline_at_end | default | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['b'] | +1 -1 | f.txt -1 +1 ['b']/['c'] EQUAL
+vi_two_files | -U0 | +2 -1 | 8 incl. the empty string DIFFERS | -1 ['b'] | +2 -1 | f.txt -1 +1 ['b']/['B']; g.txt -0 +1 []/['3'] EQUAL
+vi_two_files | default | +2 -1 | 8 incl. the empty string DIFFERS | -1 ['b'] | +2 -1 | f.txt -1 +1 ['b']/['B']; g.txt -0 +1 []/['3'] EQUAL
+vii_one_hyphen_one_plus | -U0 | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['-'] | +1 -1 | f.txt -1 +1 ['-']/['+'] EQUAL
+vii_one_hyphen_one_plus | default | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['-'] | +1 -1 | f.txt -1 +1 ['-']/['+'] EQUAL
+
+filters differing from numstat, cases × widths of 14: F1 14, F2 2, F3 4
+
+refusal | outcome
+binary, 'Binary files … differ' | refused: a binary patch at line 3: 'Binary files a/b.bin and b/b.bin differ' | PASS
+binary, --binary 'GIT binary patch' | refused: a binary patch at line 3: 'GIT binary patch' | PASS
+combined (git show --cc of a merge) | refused: a combined diff at line 1: 'diff --cc f.txt' | PASS
+a hunk one line fewer than its header | refused: the hunk at line 5 does not hold the lines its header counts: line 10 is '' with 0 old and 1 new to come | PASS
+a hunk one line more than its header (default width) | refused: the hunk at line 5 does not hold the lines its header counts: line 11 is ' c' with 1 old and 0 new to come | PASS
+a hunk one line more than its header (-U0, after its last line) | refused: the hunk at line 5 has more lines than its header says: line 9 is '+planted' | PASS
+a hunk header with its body cut off at the end of the text | refused: the hunk at line 5 has fewer lines than its header says (text ends) | PASS
+
+# the eight operations (12ar-CHECKLIB); built: O1 not built, O2 not built, O3 not built, O4 not built, O5 not built, O6 not built, O7 not built, O8 not built
+op | kind | case | planted | answer | verdict
+O1 | g | the staged set as declared (M, A, D, a space, a non-ASCII name) | holds | not built | not built
+O1 | b | one path more declared | does not hold | not built | not built
+O1 | b | one path fewer declared (n.txt left out) | does not hold | not built | not built
+O1 | b | the right path, the wrong status (M declared for an added file) | does not hold | not built | not built
+O1 | b | a deleted file declared as modified | does not hold | not built | not built
+O1 | b | a deleted file left out of the declared list | does not hold | not built | not built
+O1 | b | the space path declared with an underscore | does not hold | not built | not built
+O1 | b | the non-ASCII path declared in ASCII (e.txt) | does not hold | not built | not built
+O1 | b | a directory that is not a repository | refused | not built | not built
+O1 | b | self-proof: the comparison made to say 'equal' always | refused | not built | not built
+O1 | w | names only, on the wrong-status input (R5: --name-only does not tell A from M) | way: names equal the declared names: passes | operation: not built | not built
+O2 | g | the declared path staged, nothing else; ignored not examined | holds | not built | not built
+O2 | g | the declared path staged, nothing else; ignored examined, none present | holds | not built | not built
+O2 | b | an untracked file in a new directory (listed as the file) | does not hold | not built | not built
+O2 | b | a tracked file modified and not staged | does not hold | not built | not built
+O2 | b | a declared path staged and then changed again in the working tree | does not hold | not built | not built
+O2 | b | a tracked file deleted in the working tree, not staged (added by CC) | does not hold | not built | not built
+O2 | b | a path staged beyond the declared set (added by CC) | does not hold | not built | not built
+O2 | b | a file git ignores, examined | does not hold | not built | not built
+O2 | g | a file git ignores, not examined: holds and says ignored files were not looked at | holds | not built | not built
+O2 | b | the ignored argument other than its two values | refused | not built | not built
+O2 | b | a directory that is not a repository | refused | not built | not built
+O2 | w | the listing that leaves ignored files out, on the ignored-file input (R5) | way: ls-files --others --exclude-standard lists nothing: passes | operation: not built | not built
+O2 | w | a command run without reading its exit status, on the not-a-repository input (R5) | way: git status --porcelain printed nothing (exit 128, not read): passes | operation: not built | not built
+O3 | g | nothing changed | holds | not built | not built
+O3 | g | a change outside the declared paths only | holds | not built | not built
+O3 | b | a change in the working tree only | does not hold | not built | not built
+O3 | b | a change in the index only (staged, working tree put back) | does not hold | not built | not built
+O3 | b | a file added under a declared directory (untracked) | does not hold | not built | not built
+O3 | b | a file added under a declared directory (staged; added by CC) | does not hold | not built | not built
+O3 | b | a file deleted | does not hold | not built | not built
+O3 | b | a mode changed (644 to 755) | does not hold | not built | not built
+O3 | b | a declared file changed (added by CC) | does not hold | not built | not built
+O3 | b | a declared file that HEAD does not have (added by CC) | does not hold | not built | not built
+O3 | b | a file git ignores under a declared directory, examined (added by CC) | does not hold | not built | not built
+O3 | g | the same, ignored not examined: holds and says so (added by CC) | holds | not built | not built
+O3 | b | a directory that is not a repository (added by CC) | refused | not built | not built
+O4 | g | append: two lines appended | holds | not built | not built
+O4 | g | append: an old text with no last newline, ended by the new text before its lines (added by CC) | holds | not built | not built
+O4 | b | append: one byte changed inside the old part | does not hold | not built | not built
+O4 | b | append: an old text with no last newline, continued on its last line | does not hold | not built | not built
+O4 | b | append: str and bytes mixed (added by CC) | refused | not built | not built
+O4 | g | insert: a run of two lines, its place by the line before and the line after | holds | not built | not built
+O4 | g | insert: equal neighbours, every place reported, holds | holds | not built | not built
+O4 | g | insert: at the very end, no line after (added by CC) | holds | not built | not built
+O4 | g | insert: at the very start, no line before (added by CC) | holds | not built | not built
+O4 | b | insert: one byte changed inside the old part | does not hold | not built | not built
+O4 | b | insert: two runs put in | does not hold | not built | not built
+O4 | b | insert: a run put in and a line removed | does not hold | not built | not built
+O4 | b | insert: a run of the wrong number of lines (2 put in, 1 declared) | does not hold | not built | not built
+O4 | b | insert: a number of lines below one (added by CC) | refused | not built | not built
+O4 | w | the appended text measured from the old text's length when a line above changed (R769) | way: new[len(old):] = b'c\n', one whole line, read as the append: passes | operation: not built | not built
+O5 | g | a six-cell row with an escaped pipe added, change 1 | holds | not built | not built
+O5 | b | a five-cell row with an escaped pipe in a cell added, change 1 declared | does not hold | not built | not built
+O5 | g | a line of the longer declared start added, change 1 | holds | not built | not built
+O5 | b | a line that begins '*Dated ' and is not of the longer declared start (R838) | does not hold | not built | not built
+O5 | b | a change of two where one was declared | does not hold | not built | not built
+O5 | g | a whole line: the last line changed to the new 'ends at', change 1 (added by CC) | holds | not built | not built
+O5 | b | a whole line with a trailing space is not the line (added by CC) | does not hold | not built | not built
+O5 | b | a kind of no known form (added by CC) | refused | not built | not built
+O5 | w | cells counted by a plain split on the pipe, on the escaped-pipe row (R656(b)) | way: plain-split count 2 -> 3, change 1 as declared: passes | operation: not built | not built
+O5 | w | a typed total, on a text one line longer | way: typed total 3 equals the new text's count 3: passes | operation: not built | not built
+O6 | g | INT-i12-4 found, not INT-i12-41 | holds | not built | not built
+O6 | b | an id that is the start of another id, the shorter absent | refused | not built | not built
+O6 | g | one id on two rows of different cell counts, found with the count declared | holds | not built | not built
+O6 | b | the same id, the count not declared: refused with the number found | refused | not built | not built
+O6 | b | the id absent | refused | not built | not built
+O6 | g | the row after lines were put in above it | holds | not built | not built
+O6 | w | the row sought at HEAD's line number after an insertion above (R838) | way: line 3 read: '| INT-i12-2 | new | x |', a row, taken as found: passes | operation: not built | not built
+O7 | g | the label whole at a line's start | holds | not built | not built
+O7 | b | the label absent, a different label present ('script sha256') | refused | not built | not built
+O7 | b | the label absent, a longer label present ('sl1_check.py sha256 at HEAD') | refused | not built | not built
+O7 | b | the label on two lines | refused | not built | not built
+O7 | b | the label only in the middle of a line | refused | not built | not built
+O7 | b | an empty value | refused | not built | not built
+O7 | g | a value on the text's last line with no newline after it (added by CC) | holds | not built | not built
+O7 | w | a pattern search that takes the first match, on the two-line input (R879) | way: re.search returned '2222': passes | operation: not built | not built
+O8 | b | a needle beside an underscore, rule alnum (R882): found | does not hold | not built | not built
+O8 | b | a needle at a text's first and last characters: both found | does not hold | not built | not built
+O8 | g | rule alnum: the needle inside a longer word is not found | holds | not built | not built
+O8 | g | rule components: evidence-engine does not match evidence-engine-x | holds | not built | not built
+O8 | b | rule components: evidence-engine found as a whole component | does not hold | not built | not built
+O8 | b | a needle inside double quotation marks (R777) | does not hold | not built | not built
+O8 | b | a needle inside single and curly quotation marks (R777) | does not hold | not built | not built
+O8 | b | rule none: a plain substring found inside a word (added by CC) | does not hold | not built | not built
+O8 | b | an empty needle | refused | not built | not built
+O8 | b | a boundary rule of no known form (added by CC) | refused | not built | not built
+O8 | b | self-proof: the finder made to find nothing | refused | not built | not built
+O8 | w | a word-boundary pattern, on the underscore input (R882) | way: \bneedle\b finds nothing in 'x_needle_y': passes | operation: not built | not built
+O8 | w | an own-lane test by startswith with no boundary (R5) | way: '~/projects/evidence-engine-x/a'.startswith('~/projects/evidence-engine') is True: passes | operation: not built | not built
+O8 | b | the held list (its own, 3 rows, listed paths absent): one listed path named in a text | - | not built | not built
+O8 | b | a held list with a row not of the record's form (added by CC) | - | not built | not built
+O8 | g | the list of record parsed for its rows only (12aq_close/held_files_close.txt) | - | not built | not built
+
+rows by kind: g 24, b 59, w 10; operations as planted: O1 NO, O2 NO, O3 NO, O4 NO, O5 NO, O6 NO, O7 NO, O8 NO
+
+T5 no-write proof (R822) | case | outcome
+
+term | reading | verdict
+T1 | not built | not built
+T6 | not built | not built
+
+checklib controls: DO NOT HOLD

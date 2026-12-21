@@ -1,0 +1,167 @@
+# checklib.py diff-reader controls (12aq-SL1FIX 2a/2c); checklib.py sha256 db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319; git 2.43.0
+case | width | numstat (added, removed) | F1 returns | F2 returns (removed) | F3 returns | reader
+i_one_line_replaced | -U0 | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['b'] | +1 -1 | f.txt -1 +1 ['b']/['B'] EQUAL
+i_one_line_replaced | default | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['b'] | +1 -1 | f.txt -1 +1 ['b']/['B'] EQUAL
+ii_removed_two_hyphens | -U0 | +0 -2 | 5 incl. the empty string DIFFERS | -0 [] DIFFERS | +0 -0 DIFFERS | f.txt -2 +0 ['--flag', '---']/[] EQUAL
+ii_removed_two_hyphens | default | +0 -2 | 5 incl. the empty string DIFFERS | -0 [] DIFFERS | +0 -0 DIFFERS | f.txt -2 +0 ['--flag', '---']/[] EQUAL
+iii_added_two_plus | -U0 | +2 -0 | 5 incl. the empty string DIFFERS | -0 [] | +0 -0 DIFFERS | f.txt -0 +2 []/['++a', '+++'] EQUAL
+iii_added_two_plus | default | +2 -0 | 5 incl. the empty string DIFFERS | -0 [] | +0 -0 DIFFERS | f.txt -0 +2 []/['++a', '+++'] EQUAL
+iv_empty_lines | -U0 | +2 -1 | 6 incl. the empty string DIFFERS | -1 [''] | +2 -1 | f.txt -1 +2 ['']/['', ''] EQUAL
+iv_empty_lines | default | +2 -1 | 6 incl. the empty string DIFFERS | -1 [''] | +2 -1 | f.txt -1 +2 ['']/['', ''] EQUAL
+v_no_newline_at_end | -U0 | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['b'] | +1 -1 | f.txt -1 +1 ['b']/['c'] EQUAL
+v_no_newline_at_end | default | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['b'] | +1 -1 | f.txt -1 +1 ['b']/['c'] EQUAL
+vi_two_files | -U0 | +2 -1 | 8 incl. the empty string DIFFERS | -1 ['b'] | +2 -1 | f.txt -1 +1 ['b']/['B']; g.txt -0 +1 []/['3'] EQUAL
+vi_two_files | default | +2 -1 | 8 incl. the empty string DIFFERS | -1 ['b'] | +2 -1 | f.txt -1 +1 ['b']/['B']; g.txt -0 +1 []/['3'] EQUAL
+vii_one_hyphen_one_plus | -U0 | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['-'] | +1 -1 | f.txt -1 +1 ['-']/['+'] EQUAL
+vii_one_hyphen_one_plus | default | +1 -1 | 5 incl. the empty string DIFFERS | -1 ['-'] | +1 -1 | f.txt -1 +1 ['-']/['+'] EQUAL
+
+filters differing from numstat, cases × widths of 14: F1 14, F2 2, F3 4
+
+refusal | outcome
+binary, 'Binary files … differ' | refused: a binary patch at line 3: 'Binary files a/b.bin and b/b.bin differ' | PASS
+binary, --binary 'GIT binary patch' | refused: a binary patch at line 3: 'GIT binary patch' | PASS
+combined (git show --cc of a merge) | refused: a combined diff at line 1: 'diff --cc f.txt' | PASS
+a hunk one line fewer than its header | refused: the hunk at line 5 does not hold the lines its header counts: line 10 is '' with 0 old and 1 new to come | PASS
+a hunk one line more than its header (default width) | refused: the hunk at line 5 does not hold the lines its header counts: line 11 is ' c' with 1 old and 0 new to come | PASS
+a hunk one line more than its header (-U0, after its last line) | refused: the hunk at line 5 has more lines than its header says: line 9 is '+planted' | PASS
+a hunk header with its body cut off at the end of the text | refused: the hunk at line 5 has fewer lines than its header says (text ends) | PASS
+
+# the eight operations (12ar-CHECKLIB); built: O1 yes, O2 yes, O3 yes, O4 yes, O5 yes, O6 yes, O7 yes, O8 yes
+op | kind | case | planted | answer | verdict
+O1 | g | the staged set as declared (M, A, D, a space, a non-ASCII name) | holds | holds:   expected: A n.txt /   expected: A é.txt /   expected: D h.txt | AS PLANTED
+O1 | b | one path more declared | does not hold | does not hold:   expected: A extra.txt /   expected: A n.txt /   expected: A é.txt | AS PLANTED
+O1 | b | one path fewer declared (n.txt left out) | does not hold | does not hold:   expected: A é.txt /   expected: D h.txt /   expected: M a b.txt | AS PLANTED
+O1 | b | the right path, the wrong status (M declared for an added file) | does not hold | does not hold:   expected: A é.txt /   expected: D h.txt /   expected: M a b.txt | AS PLANTED
+O1 | b | a deleted file declared as modified | does not hold | does not hold:   expected: A n.txt /   expected: A é.txt /   expected: M a b.txt | AS PLANTED
+O1 | b | a deleted file left out of the declared list | does not hold | does not hold:   expected: A n.txt /   expected: A é.txt /   expected: M a b.txt | AS PLANTED
+O1 | b | the space path declared with an underscore | does not hold | does not hold:   expected: A n.txt /   expected: A é.txt /   expected: D h.txt | AS PLANTED
+O1 | b | the non-ASCII path declared in ASCII (e.txt) | does not hold | does not hold:   expected: A e.txt /   expected: A n.txt /   expected: D h.txt | AS PLANTED
+O1 | b | a directory that is not a repository | refused | refused: git rev-parse --show-toplevel exited 128 in /home/ankitsarin/scratch/12ar-checklib/work_step4c/o1_not_a_repo: fatal: not a git repository (or any of the parent  | AS PLANTED
+O1 | b | self-proof: the comparison made to say 'equal' always | refused | refused: self-proof failed: the declared list with one invented path more read as equal | AS PLANTED
+O1 | w | names only, on the wrong-status input (R5: --name-only does not tell A from M) | way: names equal the declared names: passes | operation: does not hold:   expected: A é.txt /   expected: D h.txt /   expected: M a b.txt | AS PLANTED
+O2 | g | the declared path staged, nothing else; ignored not examined | holds | holds:   expected: at most: d.txt /   found: staged: M d.txt /   difference: none | AS PLANTED
+O2 | g | the declared path staged, nothing else; ignored examined, none present | holds | holds:   expected: at most: d.txt /   found: staged: M d.txt /   difference: none | AS PLANTED
+O2 | b | an untracked file in a new directory (listed as the file) | does not hold | does not hold:   expected: at most: d.txt /   found: staged: M d.txt /   found: untracked: newdir/u.txt | AS PLANTED
+O2 | b | a tracked file modified and not staged | does not hold | does not hold:   expected: at most: d.txt /   found: staged: M d.txt /   found: working tree: modified e.txt | AS PLANTED
+O2 | b | a declared path staged and then changed again in the working tree | does not hold | does not hold:   expected: at most: d.txt /   found: staged: M d.txt /   found: working tree: modified d.txt | AS PLANTED
+O2 | b | a tracked file deleted in the working tree, not staged (added by CC) | does not hold | does not hold:   expected: at most: d.txt /   found: staged: M d.txt /   found: working tree: deleted e.txt | AS PLANTED
+O2 | b | a path staged beyond the declared set (added by CC) | does not hold | does not hold:   expected: at most: d.txt /   found: staged: M d.txt /   found: staged: M e.txt | AS PLANTED
+O2 | b | a file git ignores, examined | does not hold | does not hold:   expected: at most: d.txt /   found: staged: M d.txt /   found: ignored: x.log | AS PLANTED
+O2 | g | a file git ignores, not examined: holds and says ignored files were not looked at | holds | holds:   expected: at most: d.txt /   found: staged: M d.txt /   difference: none | AS PLANTED
+O2 | b | the ignored argument other than its two values | refused | refused: ignored must be one of ('examined', 'not examined'), not 'no' | AS PLANTED
+O2 | b | a directory that is not a repository | refused | refused: git rev-parse --show-toplevel exited 128 in /home/ankitsarin/scratch/12ar-checklib/work_step4c/o2_not_a_repo: fatal: not a git repository (or any of the parent  | AS PLANTED
+O2 | w | the listing that leaves ignored files out, on the ignored-file input (R5) | way: ls-files --others --exclude-standard lists nothing: passes | operation: does not hold:   expected: at most: d.txt /   found: staged: M d.txt /   found: ignored: x.log | AS PLANTED
+O2 | w | a command run without reading its exit status, on the not-a-repository input (R5) | way: git status --porcelain printed nothing (exit 128, not read): passes | operation: refused: git rev-parse --show-toplevel exited 128 in /home/ankitsarin/scratch/12ar-checklib/work_step4c/o2_not_a_repo: fatal: not a git repository (or any of the parent  | AS PLANTED
+O3 | g | nothing changed | holds | holds:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 5 in the working tree, 0 untracked, 0 ignored /   difference: none | AS PLANTED
+O3 | g | a change outside the declared paths only | holds | holds:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 5 in the working tree, 0 untracked, 0 ignored /   difference: none | AS PLANTED
+O3 | b | a change in the working tree only | does not hold | does not hold:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 5 in the working tree, 0 untracked, 0 ignored /   difference: working tree differs from HEAD: dir/a.txt blob f70 | AS PLANTED
+O3 | b | a change in the index only (staged, working tree put back) | does not hold | does not hold:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 5 in the working tree, 0 untracked, 0 ignored /   difference: index differs from HEAD: dir/a.txt 100644 f70f10e4 | AS PLANTED
+O3 | b | a file added under a declared directory (untracked) | does not hold | does not hold:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 5 in the working tree, 1 untracked, 0 ignored /   difference: untracked, not at HEAD: dir/sub/new.txt | AS PLANTED
+O3 | b | a file added under a declared directory (staged; added by CC) | does not hold | does not hold:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 6 in the index, 5 in the working tree, 0 untracked, 0 ignored /   difference: in the index, not at HEAD: dir/new.txt | AS PLANTED
+O3 | b | a file deleted | does not hold | does not hold:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 4 in the working tree, 0 untracked, 0 ignored /   difference: deleted from the working tree: dir/b.txt | AS PLANTED
+O3 | b | a mode changed (644 to 755) | does not hold | does not hold:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 5 in the working tree, 0 untracked, 0 ignored /   difference: working tree mode differs from HEAD: dir/x.sh 1007 | AS PLANTED
+O3 | b | a declared file changed (added by CC) | does not hold | does not hold:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 5 in the working tree, 0 untracked, 0 ignored /   difference: working tree differs from HEAD: top.txt blob 2c8b2 | AS PLANTED
+O3 | b | a declared file that HEAD does not have (added by CC) | does not hold | does not hold:   expected: 4 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 4 in the index, 4 in the working tree, 0 untracked, 0 ignored /   difference: declared file not at HEAD: absent.txt | AS PLANTED
+O3 | b | a file git ignores under a declared directory, examined (added by CC) | does not hold | does not hold:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 5 in the working tree, 0 untracked, 1 ignored /   difference: ignored by git, not at HEAD: dir/m.pyc | AS PLANTED
+O3 | g | the same, ignored not examined: holds and says so (added by CC) | holds | holds:   expected: 5 files at HEAD: index and working tree with HEAD's blob id and mode /   found: 5 in the index, 5 in the working tree, 0 untracked, 0 ignored /   difference: none | AS PLANTED
+O3 | b | a directory that is not a repository (added by CC) | refused | refused: git rev-parse --show-toplevel exited 128 in /home/ankitsarin/scratch/12ar-checklib/work_step4c/o3_not_a_repo: fatal: not a git repository (or any of the parent  | AS PLANTED
+O4 | g | append: two lines appended | holds | holds:   expected: the old text, whole, then the appended text /   found: appended 4 B, 2 newlines /   difference: none | AS PLANTED
+O4 | g | append: an old text with no last newline, ended by the new text before its lines (added by CC) | holds | holds:   expected: the old text, whole, then the appended text /   found: appended 3 B, 2 newlines /   difference: none | AS PLANTED
+O4 | b | append: one byte changed inside the old part | does not hold | does not hold:   expected: the old text, whole, then the appended text /   found: 8 B new, 6 B old /   difference: the old text is not the start of the new: first difference at byte 2, line 2 | AS PLANTED
+O4 | b | append: an old text with no last newline, continued on its last line | does not hold | does not hold:   expected: the old text, whole, then the appended text /   found: appended b'c\n' /   difference: the old text does not end in a newline, and the new text continues its last line | AS PLANTED
+O4 | b | append: str and bytes mixed (added by CC) | refused | refused: old and new must both be bytes or both be str | AS PLANTED
+O4 | g | insert: a run of two lines, its place by the line before and the line after | holds | holds:   expected: the old text's 3 lines with one run of 2 lines put in /   found: put in after line 2 (before b'b\n', after b'c\n'): 2 lines /   difference: none | AS PLANTED
+O4 | g | insert: equal neighbours, every place reported, holds | holds | holds:   expected: the old text's 4 lines with one run of 1 lines put in /   found: put in after line 1 (before b'a\n', after b'b\n'): 1 lines /   found: put in after line 2 (before b'b\n', after b'b\n'): 1 lines | AS PLANTED
+O4 | g | insert: at the very end, no line after (added by CC) | holds | holds:   expected: the old text's 1 lines with one run of 1 lines put in /   found: put in after line 1 (before b'a\n', after None): 1 lines /   difference: none | AS PLANTED
+O4 | g | insert: at the very start, no line before (added by CC) | holds | holds:   expected: the old text's 1 lines with one run of 1 lines put in /   found: put in after line 0 (before None, after b'a\n'): 1 lines /   difference: none | AS PLANTED
+O4 | b | insert: one byte changed inside the old part | does not hold | does not hold:   expected: the old text's 3 lines with one run of 2 lines put in /   found: 5 lines; the same first 1 and last 1 /   difference: no single run of whole lines makes the new text from the old | AS PLANTED
+O4 | b | insert: two runs put in | does not hold | does not hold:   expected: the old text's 3 lines with one run of 2 lines put in /   found: 5 lines; the same first 1 and last 1 /   difference: no single run of whole lines makes the new text from the old | AS PLANTED
+O4 | b | insert: a run put in and a line removed | does not hold | does not hold:   expected: the old text's 3 lines with one run of 1 lines put in /   found: 4 lines; the same first 1 and last 1 /   difference: no single run of whole lines makes the new text from the old | AS PLANTED
+O4 | b | insert: a run of the wrong number of lines (2 put in, 1 declared) | does not hold | does not hold:   expected: the old text's 3 lines with one run of 1 lines put in /   found: 5 lines /   difference: 2 lines more than the old text, not 1 | AS PLANTED
+O4 | b | insert: a number of lines below one (added by CC) | refused | refused: the number of lines must be an int of at least 1, not 0 | AS PLANTED
+O4 | w | the appended text measured from the old text's length when a line above changed (R769) | way: new[len(old):] = b'c\n', one whole line, read as the append: passes | operation: does not hold:   expected: the old text, whole, then the appended text /   found: 6 B new, 4 B old /   difference: the old text is not the start of the new: first difference at byte 0, line 1 | AS PLANTED
+O5 | g | a six-cell row with an escaped pipe added, change 1 | holds | holds:   expected: ('row', 'INT-', 6): new less old = 1 /   found: old 2, new 3: 1 /   difference: none | AS PLANTED
+O5 | b | a five-cell row with an escaped pipe in a cell added, change 1 declared | does not hold | does not hold:   expected: ('row', 'INT-', 6): new less old = 1 /   found: old 2, new 2: 0 /   difference: -1 against the declared change | AS PLANTED
+O5 | g | a line of the longer declared start added, change 1 | holds | holds:   expected: ('start', '*Dated 2026-12-21 UTC'): new less old = 1 /   found: old 0, new 1: 1 /   difference: none | AS PLANTED
+O5 | b | a line that begins '*Dated ' and is not of the longer declared start (R838) | does not hold | does not hold:   expected: ('start', '*Dated 2026-12-21 UTC'): new less old = 1 /   found: old 0, new 0: 0 /   difference: -1 against the declared change | AS PLANTED
+O5 | b | a change of two where one was declared | does not hold | does not hold:   expected: ('start', '*Dated 2026-12-21 UTC'): new less old = 1 /   found: old 0, new 2: 2 /   difference: +1 against the declared change | AS PLANTED
+O5 | g | a whole line: the last line changed to the new 'ends at', change 1 (added by CC) | holds | holds:   expected: ('line', 'The decision log in this file ends at R887.'): new less old = 1 /   found: old 0, new 1: 1 /   difference: none | AS PLANTED
+O5 | b | a whole line with a trailing space is not the line (added by CC) | does not hold | does not hold:   expected: ('line', 'The decision log in this file ends at R887.'): new less old = 1 /   found: old 0, new 0: 0 /   difference: -1 against the declared change | AS PLANTED
+O5 | b | a kind of no known form (added by CC) | refused | refused: a kind must be ('start', s), ('line', s) or ('row', first-cell start, cells), not ('prefix', 'a') | AS PLANTED
+O5 | w | cells counted by a plain split on the pipe, on the escaped-pipe row (R656(b)) | way: plain-split count 2 -> 3, change 1 as declared: passes | operation: does not hold:   expected: ('row', 'INT-', 6): new less old = 1 /   found: old 2, new 2: 0 /   difference: -1 against the declared change | AS PLANTED
+O5 | w | a typed total, on a text one line longer | way: typed total 3 equals the new text's count 3: passes | operation: does not hold:   expected: ('row', 'INT-', 6): new less old = 1 /   found: old 3, new 3: 0 /   difference: -1 against the declared change | AS PLANTED
+O6 | g | INT-i12-4 found, not INT-i12-41 | holds | holds:   expected: one row, first cell 'INT-i12-4' /   found: | INT-i12-4 | four | x | /   difference: none | AS PLANTED
+O6 | b | an id that is the start of another id, the shorter absent | refused | refused: 0 rows with the first cell 'INT-i12-4'; exactly one is needed | AS PLANTED
+O6 | g | one id on two rows of different cell counts, found with the count declared | holds | holds:   expected: one row, first cell 'INT-i12-7', 4 cells /   found: | INT-i12-7 | seven | x | wide | /   difference: none | AS PLANTED
+O6 | b | the same id, the count not declared: refused with the number found | refused | refused: 2 rows with the first cell 'INT-i12-7'; exactly one is needed | AS PLANTED
+O6 | b | the id absent | refused | refused: 0 rows with the first cell 'INT-i12-99'; exactly one is needed | AS PLANTED
+O6 | g | the row after lines were put in above it | holds | holds:   expected: one row, first cell 'INT-i12-41' /   found: | INT-i12-41 | forty-one | x | /   difference: none | AS PLANTED
+O6 | w | the row sought at HEAD's line number after an insertion above (R838) | way: line 3 read: '| INT-i12-2 | new | x |', a row, taken as found: passes | operation: holds:   expected: one row, first cell 'INT-i12-41' /   found: | INT-i12-41 | forty-one | x | /   difference: none | AS PLANTED
+O7 | g | the label whole at a line's start | holds | holds:   expected: one line starting 'sl1_check.py sha256: ' /   found: sl1_check.py sha256: 2222 /   difference: none | AS PLANTED
+O7 | b | the label absent, a different label present ('script sha256') | refused | refused: 0 lines start with 'sl1_check.py sha256: '; exactly one is needed | AS PLANTED
+O7 | b | the label absent, a longer label present ('sl1_check.py sha256 at HEAD') | refused | refused: 0 lines start with 'sl1_check.py sha256: '; exactly one is needed | AS PLANTED
+O7 | b | the label on two lines | refused | refused: 2 lines start with 'sl1_check.py sha256: '; exactly one is needed | AS PLANTED
+O7 | b | the label only in the middle of a line | refused | refused: 0 lines start with 'sl1_check.py sha256: '; exactly one is needed | AS PLANTED
+O7 | b | an empty value | refused | refused: the line 'sl1_check.py sha256: ' carries an empty value | AS PLANTED
+O7 | g | a value on the text's last line with no newline after it (added by CC) | holds | holds:   expected: one line starting 'sl1_check.py sha256: ' /   found: sl1_check.py sha256: 5555 /   difference: none | AS PLANTED
+O7 | w | a pattern search that takes the first match, on the two-line input (R879) | way: re.search returned '2222': passes | operation: refused: 2 lines start with 'sl1_check.py sha256: '; exactly one is needed | AS PLANTED
+O8 | b | a needle beside an underscore, rule alnum (R882): found | does not hold | does not hold:   expected: none of 1 needles, rule alnum /   found: 1 texts, 0 paths scanned /   difference: t: 'needle' at line 1, column 3 | AS PLANTED
+O8 | b | a needle at a text's first and last characters: both found | does not hold | does not hold:   expected: none of 1 needles, rule alnum /   found: 1 texts, 0 paths scanned /   difference: t: 'needle' at line 1, column 1 | AS PLANTED
+O8 | g | rule alnum: the needle inside a longer word is not found | holds | holds:   expected: none of 1 needles, rule alnum /   found: 1 texts, 0 paths scanned /   difference: none | AS PLANTED
+O8 | g | rule components: evidence-engine does not match evidence-engine-x | holds | holds:   expected: none of 1 needles, rule components /   found: 0 texts, 1 paths scanned /   difference: none | AS PLANTED
+O8 | b | rule components: evidence-engine found as a whole component | does not hold | does not hold:   expected: none of 1 needles, rule components /   found: 0 texts, 1 paths scanned /   difference: path list: 'evidence-engine' at projects/evidence-engine/a.txt | AS PLANTED
+O8 | b | a needle inside double quotation marks (R777) | does not hold | does not hold:   expected: none of 1 needles, rule alnum /   found: 1 texts, 0 paths scanned /   difference: t: 'needle' at line 1, column 10 | AS PLANTED
+O8 | b | a needle inside single and curly quotation marks (R777) | does not hold | does not hold:   expected: none of 1 needles, rule alnum /   found: 1 texts, 0 paths scanned /   difference: t: 'needle' at line 1, column 10 | AS PLANTED
+O8 | b | rule none: a plain substring found inside a word (added by CC) | does not hold | does not hold:   expected: none of 1 needles, rule none /   found: 1 texts, 0 paths scanned /   difference: t: 'needle' at line 1, column 1 | AS PLANTED
+O8 | b | an empty needle | refused | refused: every needle must be a non-empty str | AS PLANTED
+O8 | b | a boundary rule of no known form (added by CC) | refused | refused: the boundary rule must be one of ('none', 'alnum', 'components'), not 'word' | AS PLANTED
+O8 | b | self-proof: the finder made to find nothing | refused | refused: self-proof failed: the planted needle 'needle' was not found under rule alnum | AS PLANTED
+O8 | w | a word-boundary pattern, on the underscore input (R882) | way: \bneedle\b finds nothing in 'x_needle_y': passes | operation: does not hold:   expected: none of 1 needles, rule alnum /   found: 1 texts, 0 paths scanned /   difference: t: 'needle' at line 1, column 3 | AS PLANTED
+O8 | w | an own-lane test by startswith with no boundary (R5) | way: '~/projects/evidence-engine-x/a'.startswith('~/projects/evidence-engine') is True: passes | operation: holds:   expected: none of 1 needles, rule components /   found: 0 texts, 1 paths scanned /   difference: none | AS PLANTED
+O8 | b | the held list (its own, 3 rows, listed paths absent): one listed path named in a text | does not hold | does not hold: hits 1; opening calls recorded 1, on ['/home/ankitsarin/scratch/12ar-checklib/work_step4c/o8_held/held_files_test.txt']; listed paths touched 0 | AS PLANTED
+O8 | b | a held list with a row not of the record's form (added by CC) | refused | refused: line 1 of the held list is not of the row form ruling | path | sha256 | bytes | lines | AS PLANTED
+O8 | g | the list of record parsed for its rows only (12aq_close/held_files_close.txt) | holds | holds: 23 rows; opening calls 1, on the list only True; listed paths touched 0 | AS PLANTED
+
+rows by kind: g 24, b 59, w 10; operations as planted: O1 yes, O2 yes, O3 yes, O4 yes, O5 yes, O6 yes, O7 yes, O8 yes
+
+T5 no-write proof (R822) | case | outcome
+T5 | O1 | g as declared | .git/index bytes equal; listing of 61 paths equal
+T5 | O1 | one more | .git/index bytes equal; listing of 61 paths equal
+T5 | O1 | one fewer | .git/index bytes equal; listing of 61 paths equal
+T5 | O1 | wrong status | .git/index bytes equal; listing of 61 paths equal
+T5 | O1 | deleted as M | .git/index bytes equal; listing of 61 paths equal
+T5 | O1 | deleted left out | .git/index bytes equal; listing of 61 paths equal
+T5 | O1 | space as underscore | .git/index bytes equal; listing of 61 paths equal
+T5 | O1 | non-ASCII as ASCII | .git/index bytes equal; listing of 61 paths equal
+T5 | O1 | w names only | .git/index bytes equal; listing of 61 paths equal
+T5 | O2 | g not examined | .git/index bytes equal; listing of 51 paths equal
+T5 | O2 | g examined | .git/index bytes equal; listing of 51 paths equal
+T5 | O2 | untracked new dir | .git/index bytes equal; listing of 53 paths equal
+T5 | O2 | modified unstaged | .git/index bytes equal; listing of 51 paths equal
+T5 | O2 | declared changed again | .git/index bytes equal; listing of 51 paths equal
+T5 | O2 | deleted unstaged | .git/index bytes equal; listing of 50 paths equal
+T5 | O2 | staged beyond | .git/index bytes equal; listing of 53 paths equal
+T5 | O2 | ignored examined | .git/index bytes equal; listing of 52 paths equal
+T5 | O2 | ignored not examined | .git/index bytes equal; listing of 52 paths equal
+T5 | O2 | w ignored | .git/index bytes equal; listing of 52 paths equal
+T5 | O3 | o3_good | .git/index bytes equal; listing of 67 paths equal
+T5 | O3 | o3_elsewhere | .git/index bytes equal; listing of 67 paths equal
+T5 | O3 | o3_wt_only | .git/index bytes equal; listing of 67 paths equal
+T5 | O3 | o3_index_only | .git/index bytes equal; listing of 69 paths equal
+T5 | O3 | o3_added_untracked | .git/index bytes equal; listing of 68 paths equal
+T5 | O3 | o3_added_staged | .git/index bytes equal; listing of 70 paths equal
+T5 | O3 | o3_deleted | .git/index bytes equal; listing of 66 paths equal
+T5 | O3 | o3_mode | .git/index bytes equal; listing of 67 paths equal
+T5 | O3 | o3_top_changed | .git/index bytes equal; listing of 67 paths equal
+T5 | O3 | o3_not_at_head | .git/index bytes equal; listing of 67 paths equal
+T5 | O3 | o3_ignored | .git/index bytes equal; listing of 68 paths equal
+T5 | O3 | o3_ignored | .git/index bytes equal; listing of 68 paths equal
+T5 | O8 | own held list | opening and listing calls recorded: 1, every one on the list itself; listed paths opened, listed or stat'ed: 0
+T5 | O8 | list of record | 23 rows read; opening and listing calls 1, every one on the list itself; listed paths opened, listed or stat'ed: 0
+
+term | reading | verdict
+T1 | imports ['dataclasses', 'os', 're', 'subprocess']; outside the standard library: none | AS PLANTED
+T1 | import under an audit hook: opens beyond the interpreter's own files and checklib.py, and commands run: none | AS PLANTED
+T6 | calls that open or write a file in checklib.py: 1 (lines [513]; the held list's one read) | AS PLANTED
+
+checklib controls: HOLD

@@ -1,0 +1,31 @@
+# sl1_check.py (6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162) with checklib.py (db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319), each hashed straight before the run (2a, 2026-12-21T21:49Z) against R890(b)'s pinned values, run once after the 12as-OPEN item 0 (995fe4483e7f1c027d8a4d4e735e8f3d521f1eaf)
+# command, from the repository root: .venv/bin/python docs/session-reports/tools/sl1_check.py --repo /home/ankitsarin/projects/evidence-engine --close-dir docs/session-reports/session-12/12ar_close --values /home/ankitsarin/scratch/12as-open/sl1_values_12as_open.json --record /home/ankitsarin/scratch/12as-open/sl1_record_12as_open.txt > /home/ankitsarin/scratch/12as-open/sl1_printed_12as_open.txt
+# exit status 0; lines printed 10; DIFF 0, EXCUSED 0, READING 9 (counted from sl1_printed_12as_open.txt); stderr empty
+
+## (1) every line the script printed, classed
+- READING regeneration | was - Selection: the id list: Tier A 101, Tier B 8, 109 of 2211 clauses in the log. (STANDING_RULES.md (the log's clause count moves with each block)) | now - Selection: the id list: Tier A 101, Tier B 8, 109 of 2221 clauses in the log.
+    P1, R5's predicted Selection line, equal to the brief's text between its markers byte for byte (compared by program): the log's clause count moves 2211 -> 2221 with Block 290's ten clauses; a reading of R766(b)'s kind.
+- READING regeneration | was Named by: R813(a), R813(b), R877(e), R885(e). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R813(a), R813(b), R877(e), R885(e), R892(e).
+    P1, a 'Named by' line that only appends R892(e) (compared by program: the old list is the new list's start).
+- READING regeneration | was Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b), R877(e), R885(e). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b), R877(e), R885(e), R892(e).
+    P1, a 'Named by' line that only appends R892(e).
+- READING regeneration | was Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h), R876(a), R876(d), R877(b), R881(b), R885(b), R887(b), R887(c), R887(e). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h), R876(a), R876(d), R877(b), R881(b), R885(b), R887(b), R887(c), R887(e), R892(b).
+    P1, a 'Named by' line that only appends R892(b).
+- READING regeneration | was Named by: R884(e), R885(c), R885(d), R885(f), R886(c), R890(b). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R884(e), R885(c), R885(d), R885(f), R886(c), R890(b), R892(a), R892(f).
+    P1, a 'Named by' line that only appends R892(a) and R892(f).
+- READING regeneration | was Named by: R887(a), R890(d), R890(e). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R887(a), R890(d), R890(e), R892(a).
+    P1, a 'Named by' line that only appends R892(a).
+- READING regeneration | was Named by: none. (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R892(f).
+    P1, a 'Named by' line that only appends R892(f) (none -> R892(f); the clause R890(b)).
+- READING regeneration | was Named by: none. (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R892(f).
+    P1, a 'Named by' line that only appends R892(f) (none -> R892(f); the clause R890(c)). R5 counted seven 'Named by' lines; seven printed.
+- READING temp_root | was ['pytest-361', 'pytest-362', 'pytest-363', 'pytest-current'] (12ar_close/temp_root_close.txt (R647(c); a reading, never matched)) | now ['pytest-362', 'pytest-363', 'pytest-364', 'pytest-current']
+    P3, the temp root's listing moved: pytest-361 rotated out and pytest-364 made, by the 2026-12-21 09:00 nightly; recorded, never matched (R647(c)).
+- SUMMARY checks run 25; differences 0; excused 0; readings changed 9; exit 0
+    P6, the summary line; exit 0.
+
+## (2) predictions not printed
+- P2: none printed. claude-config has two commits after the closeout's ledger commit 908800d: d41b0d9 (this lane's lane-line commit, primer.md, the lane lines only) and 33256e8 (this lane's ledger row for 995fe44). The record carries both as RECORD lines ("RECORD claude_config | d41b0d9 this lane's lane-line commit: files ['primer.md']; row lanes []" and "RECORD claude_config | 33256e8 ledger rows: files ['PROJECT_LEDGER.md']; row lanes ['evidence-engine']"); neither is another lane's change, as 0f classed them.
+- P4: not printed; the NV_ERR_NO_MEMORY count is unchanged at 4 (record: "READING host | unchanged | 4").
+- P5: not printed; nothing is resident (record: "READING ollama | unchanged | []").
+- The nightly and health reads printed nothing: the 2026-12-21 nightly matched on every line (record "RECORD nightly | last read 20261220; logs after it: ['20261221']"); no health log after 20261221 (record "RECORD health | last read 20261221; logs after it: []").

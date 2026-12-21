@@ -1,0 +1,78 @@
+RULING [evidence-engine 12ar-R890] — the 12ar-CTRL final report accepted; the new pinned
+  bytes named and the suspension of the script's adoption lifted, and the library's line
+  adopted, both in the PI's words "Approve 1 AND 2 AS RECOMMENDED", two standing rules;
+  how they enter the rules file; what is carried
+STATUS: PI ruling, 2026-12-21 UTC, session 12ar, on architect recommendation, on the PI's
+  words "Approve 1 AND 2 AS RECOMMENDED" and the 12ar-CTRL final report (item 0
+  26830d97f0bb024a0d74b5d32e53cbd4364596cc; read-out
+  4608ce4c599bd1aa9140ffff61862561b140339b). Transcribe at item 0 of the brief below, in
+  the block after R889's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ar-CTRL stop report and final report, quoted; wrapped lines joined):
+    "Totals: controls 50: the forty-four (2a_r1) PASS 42, RECORD 2, UNPROVEN 0; the six
+    (2b_r1) PASS 6, RECORD 0, UNPROVEN 0; never-scan hits 0 and 0"; "B4: sl1_check.py
+    6a361bbf…f162 and checklib.py db57a2c3…3319 (with sl1_check_controls.py 035a2195…f77c)
+    were equal before and after each run"; "Commit:
+    4608ce4c599bd1aa9140ffff61862561b140339b (parent 26830d9)"; "Ledger:
+    953c1ba5c970848cf0e714426c8e2ec176811c9b"; "Ledger:
+    e40a224be9092a847534996841d76d5fe6e51cd2".
+  READ (the architect's clone at origin main 4608ce4c599bd1aa9140ffff61862561b140339b, each
+    hash from a line that was read): sl1_check.py sha256
+    6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162; checklib.py sha256
+    db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319;
+    12ar_CTRL/controls_12ar_ctrl.txt sha256
+    e52dd1a8e976c66bfefc2c6db95e14c43c60514e4b6e64de7f8749dd5fbb391a, its first line naming
+    those two hashes; 12ar_CHECKLIB/controls_12ar_checklib.txt, the library's own controls
+    on the same checklib.py; in docs/plan/standing_rules_ids.txt, "A R885(c)" the last line
+    of Tier A.
+  READ (the PI's message stamped 2026-12-21 06:01 UTC, and the architect's message it
+    answers): his words in STATUS; the two items as put, quoted in (b) and (c).
+
+R890(a) — The 12ar-CTRL final report is accepted as committed: item 0 26830d9 (SL2's dated
+  line for the 12ar-CHECKLIB final report; Block 286; r888.txt; the brief file), ledger
+  e40a224; the read-out and the controls table 4608ce4, ledger 953c1ba. Every control of
+  sl1_check.py failed as planted on the new bytes of checklib.py: forty-two PASS and two
+  RECORD of the forty-four, six PASS of the six, none UNPROVEN. CC's departures in both
+  reports are accepted.
+R890(b) — The pinned bytes: the PI's ruling, in his words "Approve 1 AND 2 AS
+  RECOMMENDED". Item 1 as put, on one line:
+  ----- BEGIN item 1 as put -----
+  1. **The new pin.** Clause 4's first half is met. Do you name the new pinned bytes: `sl1_check.py` unchanged at `6a361bbf…f162`, and `checklib.py` at `db57a2c3…3319`? That replaces the hashes in standing rule R883(c) and lifts the suspension. I recommend yes. *Confidence: high.*
+  ----- END item 1 as put -----
+  From this ruling this clause is a standing rule. The bytes R883(b)'s clause 4 pins are
+  these, in full, read from origin at 4608ce4, and they replace the two hashes of R883(c):
+  sl1_check.py sha256 6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162,
+  unchanged; checklib.py sha256
+  db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319. Wherever a clause says
+  "the pinned bytes", or names R883(c) for them, these are meant; the full hashes govern
+  the shortened ones of the item as put. The suspension that began at the commit b0b73f9
+  is lifted: every control failed as planted on these bytes (12ar_CTRL/controls_12ar_ctrl.txt,
+  and for the library's own operations 12ar_CHECKLIB/controls_12ar_checklib.txt), and this
+  clause names the hashes. The script is again an open's and a closeout's check.
+R890(c) — The library: the PI's ruling, in the same words. Item 2 as put, its
+  recommendation on one line:
+  ----- BEGIN item 2's recommendation as put -----
+  I recommend approving it. *Confidence: moderately high.* It has now been used beside two item-0 checks and agreed on every line. The cost is that every library change suspends the script until the fifty are re-run, which today took 20 seconds.
+  ----- END item 2's recommendation as put -----
+  From this ruling the text between the markers below is a standing rule, as put and
+  approved, on one line:
+  ----- BEGIN the library's line as approved -----
+  **Checks from the library.** An item-0 check or a tree check is written from the operations of `checklib.py` wherever one applies, and by hand only where none does. Each hand-written assertion is named as such in the report. Every check still proves itself with negative controls that must fail. `checklib.py` is changed only with its controls run before and after the change.
+  ----- END the library's line as approved -----
+  The operations are the nine of checklib.py at (b)'s bytes, as 12ar_CHECKLIB/12ar_CHECKLIB.md
+  describes them, R888(d)'s readings among them. A hand assertion beside an operation is
+  no longer ordered; a brief may still order one.
+R890(d) — How (b) and (c) enter the rules file. At the item 0 that transcribes this
+  ruling, "A R890(b)" and "A R890(c)" are added to the id list's Tier A after "A
+  R885(c)", each with a gloss carried in that brief, and STANDING_RULES.md is regenerated
+  by the command of record, its check allowing R766(b)'s three kinds of changed line and
+  no other. "A R883(c)" stays in the list as the record of the first pin. No other
+  standing rule changes.
+R890(e) — Carried. The full-checker question returns to the PI when about ten item 0s
+  have used the library (R884(c)); the item 0 that transcribes this ruling is the second.
+  Next: the wording batch, the first fast package (R869(b)). The 12ar closeout is made by
+  the script at (b)'s bytes (R885(c)), its band line read with R887(c), and its brief
+  writes an empty diff file with its header alone (R886(c)). The tools list keeps the
+  launcher's snapshots first (R887(e)). The count for session 12ar so far: three stops;
+  four errors of the architect's (R889(c)).

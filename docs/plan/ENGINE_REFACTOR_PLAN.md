@@ -29144,3 +29144,153 @@ R888(d) — CC's readings of the contract are accepted, each to be stated in the
 | 2026-12-21 | R888(a) — The stop is correct (R705(d), R763(c)): a control that crashes is a control that failed, and it was not corrected without a ruling. The fault is CC's, in the controls' own case for the list of record, not in the library. Item 0 stands as committed (a8da8dd, Block 285; ledger 289da8a). No commit has changed checklib.py, so the script's adoption is not suspended yet. The count for session 12ar so far: two stops, both CC's (R886(a) and this one); three errors of the architect's (R887(e)). R888(b) — The correction is approved as proposed, on two conditions. First: it changes only the lines that build and print the row for the list of record; no other row, no planted value and no verdict rule changes, and the whole diff against built_at_stop/checklib_controls.py is quoted in the report. If any other line must change for that row to run, that is a stop before any run. Second: the corrected file is first run on HEAD's library, on a new empty --work, and its table is set beside the step-2 table of record; a difference in any line but that row's is a stop. That run's table is the one step 6 commits as controls_before_12ar_checklib.txt. The files are put back by copy from built_at_stop/, each hashed there first against the report's value and hashed again in place; built_at_stop/ is not edited. R888(c) — Then the 12ar-CHECKLIB brief resumes at step 4 and runs to its end as written, on a new empty --work. Before the run of record, the corrected file may be run once on the built library in scratch to see that it reaches its last line; that run is reported, and a crash in it is a stop like any other. A second crash, or an operation UNPROVEN, is a stop with nothing committed, and the two tools are again restored to HEAD's bytes with the built ones kept in scratch. R888(d) — CC's readings of the contract are accepted, each to be stated in the operation's docstring and in the read-out: O2 allows a declared path that is untracked, missing staging being O1's to find; O3 takes the ignored-files choice as a required argument and refuses a symbolic link, an unmerged path and a declared directory that is empty at the revision; O4's append holds where an old text with no last newline is ended by the new text before its lines; O8's whole-components rule counts a dot, an underscore, a hyphen and a tilde as a component's own characters. The cases marked "(added by CC)" stand. Departure 2, the tools restored to HEAD's bytes at the stop, is accepted and is the form for a stop inside a build. Finding 3 is a reading: the list of record is a committed file, and no listed path was opened, listed or hashed. This ruling states no standing rule and changes none. | PI, 2026-12-21, during session 12ar, on architect recommendation, on the 12ar-CHECKLIB stop report (item 0 a8da8dd; step 4 crashed, steps 5 and 6 not made) |
 
 The decision log in this file ends at R888.
+
+**Block 287.** *Transcribed 2026-12-21 (item 0 of the 12ar-ADOPT brief), in its own commit with Block 288, the two ids and glosses, the regenerated rules file and the brief file it orders, in the R597(e) form:* ruling R889, made by PI on architect recommendation on 2026-12-21 UTC, during session 12ar, on the 12ar-CTRL stop report (item 0 `26830d97f0bb024a0d74b5d32e53cbd4364596cc`; step 3's commit not made). The 12ar-ADOPT brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ar-R889] — the 12ar-CTRL stop at step 3: correct; the cause is
+  the architect's, a scan term written wider than the rule it serves; the controls table is
+  committed as a byte copy; the read's other terms stand; step 3 made; no standing rule
+STATUS: PI ruling, 2026-12-21 UTC, session 12ar, on architect recommendation, on the
+  12ar-CTRL stop report (item 0 26830d97f0bb024a0d74b5d32e53cbd4364596cc; step 3's commit
+  not made). Not on disk: written by CC to ~/scratch/12ar-ctrl/r889.txt now, and
+  transcribed by transcribe_ruling.py at item 0 of the brief that follows 12ar-CTRL, in
+  the block after R888's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ar-CTRL stop report, quoted; wrapped lines joined): "Held paths as
+    listed: 1 hit. controls_12ar_ctrl.txt line 22, column 238, names
+    ~/scratch/12aj-open/between_sessions_read.txt. That is row 20, held_files: the control
+    plants a changed sha256 for the list's first row, and the script's DIFF line names that
+    row's path."; "Held paths expanded: 0 hits. Other lanes and J's project name: 0 hits.
+    12ar_CTRL.md is clean on all three."; "The held file itself was not opened: the script
+    hashed it where it lies, as at 12aq-CTRL."; "Totals: controls 50: the forty-four
+    (2a_r1) PASS 42, RECORD 2, UNPROVEN 0; the six (2b_r1) PASS 6, RECORD 0, UNPROVEN 0;
+    never-scan hits 0 and 0"; "Table of record: ~/scratch/12ar-ctrl/controls_12ar_ctrl.txt,
+    e52dd1a8e976c66bfefc2c6db95e14c43c60514e4b6e64de7f8749dd5fbb391a, 25,963 B, 64 lines.";
+    "Commit: 26830d97f0bb024a0d74b5d32e53cbd4364596cc (parent b0b73f9)"; "Ledger:
+    e40a224be9092a847534996841d76d5fe6e51cd2".
+  READ (the architect's clone at origin main 26830d97f0bb024a0d74b5d32e53cbd4364596cc):
+    12ar_CTRL/brief_12ar_CTRL.md byte-identical to the architect's copy; the path the hit
+    names occurs once in 12aq_close/held_files_close.txt, the committed list of record,
+    once in 12aq_CTRL/controls_12aq_ctrl.txt at its line 22, the same control's row, and
+    in thirty-two tracked files in all.
+  INFERRED — BLOCKING (verified before the commit; false = STOP): the table in scratch is
+    the one the report hashed, and both repositories are as the report left them.
+
+R889(a) — The stop is correct: the brief made a held file's path in a staged file a hit,
+  and CC held the commit. The cause is the architect's, the fourth error of session 12ar:
+  what is held is a held file's content, which is never opened, quoted or committed; its
+  path is in the committed list of record and in the record already, and the row that
+  names it is the form of the control held_files, committed before at 12aq-CTRL. A scan
+  before a commit looks for another lane's paths that the record does not hold, not for a
+  path the list of record itself publishes.
+R889(b) — The table is committed as a byte copy of its scratch source, CC's option (a).
+  For this commit the read by O8 stands on its other terms, which found nothing: the
+  expanded held paths, the other lanes' home folders and J's project name. Step 3 of the
+  12ar-CTRL brief is then made as written, with that one term left out and said so in the
+  read-out: the two files, the step-3 check with its control, the commit, the push, the
+  fingerprint and the ledger row.
+R889(c) — Readings, no row. Departure 2, the two untracked copies removed from
+  12ar_CTRL/ at the stop, is accepted: files CC had made minutes before, never staged,
+  equal to their scratch sources. Departure 3, the repository's own controls file run in
+  place, is accepted: nothing was re-based. Finding 4, the regeneration baseline's nine
+  readings, is a reading. The count for session 12ar so far: three stops (R886(a),
+  R888(a), this one); four errors of the architect's. This ruling names no pin, adopts
+  nothing, and states no standing rule.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-21 | R889(a) — The stop is correct: the brief made a held file's path in a staged file a hit, and CC held the commit. The cause is the architect's, the fourth error of session 12ar: what is held is a held file's content, which is never opened, quoted or committed; its path is in the committed list of record and in the record already, and the row that names it is the form of the control held_files, committed before at 12aq-CTRL. A scan before a commit looks for another lane's paths that the record does not hold, not for a path the list of record itself publishes. R889(b) — The table is committed as a byte copy of its scratch source, CC's option (a). For this commit the read by O8 stands on its other terms, which found nothing: the expanded held paths, the other lanes' home folders and J's project name. Step 3 of the 12ar-CTRL brief is then made as written, with that one term left out and said so in the read-out: the two files, the step-3 check with its control, the commit, the push, the fingerprint and the ledger row. R889(c) — Readings, no row. Departure 2, the two untracked copies removed from 12ar_CTRL/ at the stop, is accepted: files CC had made minutes before, never staged, equal to their scratch sources. Departure 3, the repository's own controls file run in place, is accepted: nothing was re-based. Finding 4, the regeneration baseline's nine readings, is a reading. The count for session 12ar so far: three stops (R886(a), R888(a), this one); four errors of the architect's. This ruling names no pin, adopts nothing, and states no standing rule. | PI, 2026-12-21, during session 12ar, on architect recommendation, on the 12ar-CTRL stop report (item 0 26830d9; step 3's commit not made) |
+
+The decision log in this file ends at R889.
+
+**Block 288.** *Transcribed 2026-12-21 (item 0 of the 12ar-ADOPT brief), in its own commit with Block 287, the two ids and glosses, the regenerated rules file and the brief file it orders, in the R597(e) form:* ruling R890, made by PI on architect recommendation on 2026-12-21 UTC, during session 12ar, on the PI's words "Approve 1 AND 2 AS RECOMMENDED" and the 12ar-CTRL final report (item 0 `26830d97f0bb024a0d74b5d32e53cbd4364596cc`; read-out `4608ce4c599bd1aa9140ffff61862561b140339b`). The 12ar-ADOPT brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ar-R890] — the 12ar-CTRL final report accepted; the new pinned
+  bytes named and the suspension of the script's adoption lifted, and the library's line
+  adopted, both in the PI's words "Approve 1 AND 2 AS RECOMMENDED", two standing rules;
+  how they enter the rules file; what is carried
+STATUS: PI ruling, 2026-12-21 UTC, session 12ar, on architect recommendation, on the PI's
+  words "Approve 1 AND 2 AS RECOMMENDED" and the 12ar-CTRL final report (item 0
+  26830d97f0bb024a0d74b5d32e53cbd4364596cc; read-out
+  4608ce4c599bd1aa9140ffff61862561b140339b). Transcribe at item 0 of the brief below, in
+  the block after R889's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ar-CTRL stop report and final report, quoted; wrapped lines joined):
+    "Totals: controls 50: the forty-four (2a_r1) PASS 42, RECORD 2, UNPROVEN 0; the six
+    (2b_r1) PASS 6, RECORD 0, UNPROVEN 0; never-scan hits 0 and 0"; "B4: sl1_check.py
+    6a361bbf…f162 and checklib.py db57a2c3…3319 (with sl1_check_controls.py 035a2195…f77c)
+    were equal before and after each run"; "Commit:
+    4608ce4c599bd1aa9140ffff61862561b140339b (parent 26830d9)"; "Ledger:
+    953c1ba5c970848cf0e714426c8e2ec176811c9b"; "Ledger:
+    e40a224be9092a847534996841d76d5fe6e51cd2".
+  READ (the architect's clone at origin main 4608ce4c599bd1aa9140ffff61862561b140339b, each
+    hash from a line that was read): sl1_check.py sha256
+    6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162; checklib.py sha256
+    db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319;
+    12ar_CTRL/controls_12ar_ctrl.txt sha256
+    e52dd1a8e976c66bfefc2c6db95e14c43c60514e4b6e64de7f8749dd5fbb391a, its first line naming
+    those two hashes; 12ar_CHECKLIB/controls_12ar_checklib.txt, the library's own controls
+    on the same checklib.py; in docs/plan/standing_rules_ids.txt, "A R885(c)" the last line
+    of Tier A.
+  READ (the PI's message stamped 2026-12-21 06:01 UTC, and the architect's message it
+    answers): his words in STATUS; the two items as put, quoted in (b) and (c).
+
+R890(a) — The 12ar-CTRL final report is accepted as committed: item 0 26830d9 (SL2's dated
+  line for the 12ar-CHECKLIB final report; Block 286; r888.txt; the brief file), ledger
+  e40a224; the read-out and the controls table 4608ce4, ledger 953c1ba. Every control of
+  sl1_check.py failed as planted on the new bytes of checklib.py: forty-two PASS and two
+  RECORD of the forty-four, six PASS of the six, none UNPROVEN. CC's departures in both
+  reports are accepted.
+R890(b) — The pinned bytes: the PI's ruling, in his words "Approve 1 AND 2 AS
+  RECOMMENDED". Item 1 as put, on one line:
+  ----- BEGIN item 1 as put -----
+  1. **The new pin.** Clause 4's first half is met. Do you name the new pinned bytes: `sl1_check.py` unchanged at `6a361bbf…f162`, and `checklib.py` at `db57a2c3…3319`? That replaces the hashes in standing rule R883(c) and lifts the suspension. I recommend yes. *Confidence: high.*
+  ----- END item 1 as put -----
+  From this ruling this clause is a standing rule. The bytes R883(b)'s clause 4 pins are
+  these, in full, read from origin at 4608ce4, and they replace the two hashes of R883(c):
+  sl1_check.py sha256 6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162,
+  unchanged; checklib.py sha256
+  db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319. Wherever a clause says
+  "the pinned bytes", or names R883(c) for them, these are meant; the full hashes govern
+  the shortened ones of the item as put. The suspension that began at the commit b0b73f9
+  is lifted: every control failed as planted on these bytes (12ar_CTRL/controls_12ar_ctrl.txt,
+  and for the library's own operations 12ar_CHECKLIB/controls_12ar_checklib.txt), and this
+  clause names the hashes. The script is again an open's and a closeout's check.
+R890(c) — The library: the PI's ruling, in the same words. Item 2 as put, its
+  recommendation on one line:
+  ----- BEGIN item 2's recommendation as put -----
+  I recommend approving it. *Confidence: moderately high.* It has now been used beside two item-0 checks and agreed on every line. The cost is that every library change suspends the script until the fifty are re-run, which today took 20 seconds.
+  ----- END item 2's recommendation as put -----
+  From this ruling the text between the markers below is a standing rule, as put and
+  approved, on one line:
+  ----- BEGIN the library's line as approved -----
+  **Checks from the library.** An item-0 check or a tree check is written from the operations of `checklib.py` wherever one applies, and by hand only where none does. Each hand-written assertion is named as such in the report. Every check still proves itself with negative controls that must fail. `checklib.py` is changed only with its controls run before and after the change.
+  ----- END the library's line as approved -----
+  The operations are the nine of checklib.py at (b)'s bytes, as 12ar_CHECKLIB/12ar_CHECKLIB.md
+  describes them, R888(d)'s readings among them. A hand assertion beside an operation is
+  no longer ordered; a brief may still order one.
+R890(d) — How (b) and (c) enter the rules file. At the item 0 that transcribes this
+  ruling, "A R890(b)" and "A R890(c)" are added to the id list's Tier A after "A
+  R885(c)", each with a gloss carried in that brief, and STANDING_RULES.md is regenerated
+  by the command of record, its check allowing R766(b)'s three kinds of changed line and
+  no other. "A R883(c)" stays in the list as the record of the first pin. No other
+  standing rule changes.
+R890(e) — Carried. The full-checker question returns to the PI when about ten item 0s
+  have used the library (R884(c)); the item 0 that transcribes this ruling is the second.
+  Next: the wording batch, the first fast package (R869(b)). The 12ar closeout is made by
+  the script at (b)'s bytes (R885(c)), its band line read with R887(c), and its brief
+  writes an empty diff file with its header alone (R886(c)). The tools list keeps the
+  launcher's snapshots first (R887(e)). The count for session 12ar so far: three stops;
+  four errors of the architect's (R889(c)).
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-21 | R890(a) — The 12ar-CTRL final report is accepted as committed: item 0 26830d9 (SL2's dated line for the 12ar-CHECKLIB final report; Block 286; r888.txt; the brief file), ledger e40a224; the read-out and the controls table 4608ce4, ledger 953c1ba. Every control of sl1_check.py failed as planted on the new bytes of checklib.py: forty-two PASS and two RECORD of the forty-four, six PASS of the six, none UNPROVEN. CC's departures in both reports are accepted. R890(b) — The pinned bytes: the PI's ruling, in his words "Approve 1 AND 2 AS RECOMMENDED". Item 1 as put, on one line: ----- BEGIN item 1 as put ----- 1. **The new pin.** Clause 4's first half is met. Do you name the new pinned bytes: `sl1_check.py` unchanged at `6a361bbf…f162`, and `checklib.py` at `db57a2c3…3319`? That replaces the hashes in standing rule R883(c) and lifts the suspension. I recommend yes. *Confidence: high.* ----- END item 1 as put ----- From this ruling this clause is a standing rule. The bytes R883(b)'s clause 4 pins are these, in full, read from origin at 4608ce4, and they replace the two hashes of R883(c): sl1_check.py sha256 6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162, unchanged; checklib.py sha256 db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319. Wherever a clause says "the pinned bytes", or names R883(c) for them, these are meant; the full hashes govern the shortened ones of the item as put. The suspension that began at the commit b0b73f9 is lifted: every control failed as planted on these bytes (12ar_CTRL/controls_12ar_ctrl.txt, and for the library's own operations 12ar_CHECKLIB/controls_12ar_checklib.txt), and this clause names the hashes. The script is again an open's and a closeout's check. R890(c) — The library: the PI's ruling, in the same words. Item 2 as put, its recommendation on one line: ----- BEGIN item 2's recommendation as put ----- I recommend approving it. *Confidence: moderately high.* It has now been used beside two item-0 checks and agreed on every line. The cost is that every library change suspends the script until the fifty are re-run, which today took 20 seconds. ----- END item 2's recommendation as put ----- From this ruling the text between the markers below is a standing rule, as put and approved, on one line: ----- BEGIN the library's line as approved ----- **Checks from the library.** An item-0 check or a tree check is written from the operations of `checklib.py` wherever one applies, and by hand only where none does. Each hand-written assertion is named as such in the report. Every check still proves itself with negative controls that must fail. `checklib.py` is changed only with its controls run before and after the change. ----- END the library's line as approved ----- The operations are the nine of checklib.py at (b)'s bytes, as 12ar_CHECKLIB/12ar_CHECKLIB.md describes them, R888(d)'s readings among them. A hand assertion beside an operation is no longer ordered; a brief may still order one. R890(d) — How (b) and (c) enter the rules file. At the item 0 that transcribes this ruling, "A R890(b)" and "A R890(c)" are added to the id list's Tier A after "A R885(c)", each with a gloss carried in that brief, and STANDING_RULES.md is regenerated by the command of record, its check allowing R766(b)'s three kinds of changed line and no other. "A R883(c)" stays in the list as the record of the first pin. No other standing rule changes. R890(e) — Carried. The full-checker question returns to the PI when about ten item 0s have used the library (R884(c)); the item 0 that transcribes this ruling is the second. Next: the wording batch, the first fast package (R869(b)). The 12ar closeout is made by the script at (b)'s bytes (R885(c)), its band line read with R887(c), and its brief writes an empty diff file with its header alone (R886(c)). The tools list keeps the launcher's snapshots first (R887(e)). The count for session 12ar so far: three stops; four errors of the architect's (R889(c)). | PI, 2026-12-21, during session 12ar, on architect recommendation, on the PI's words "Approve 1 AND 2 AS RECOMMENDED" and the 12ar-CTRL final report (item 0 26830d9; read-out 4608ce4) |
+
+The decision log in this file ends at R890.

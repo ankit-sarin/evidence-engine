@@ -1,0 +1,50 @@
+RULING [evidence-engine 12ar-R889] — the 12ar-CTRL stop at step 3: correct; the cause is
+  the architect's, a scan term written wider than the rule it serves; the controls table is
+  committed as a byte copy; the read's other terms stand; step 3 made; no standing rule
+STATUS: PI ruling, 2026-12-21 UTC, session 12ar, on architect recommendation, on the
+  12ar-CTRL stop report (item 0 26830d97f0bb024a0d74b5d32e53cbd4364596cc; step 3's commit
+  not made). Not on disk: written by CC to ~/scratch/12ar-ctrl/r889.txt now, and
+  transcribed by transcribe_ruling.py at item 0 of the brief that follows 12ar-CTRL, in
+  the block after R888's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ar-CTRL stop report, quoted; wrapped lines joined): "Held paths as
+    listed: 1 hit. controls_12ar_ctrl.txt line 22, column 238, names
+    ~/scratch/12aj-open/between_sessions_read.txt. That is row 20, held_files: the control
+    plants a changed sha256 for the list's first row, and the script's DIFF line names that
+    row's path."; "Held paths expanded: 0 hits. Other lanes and J's project name: 0 hits.
+    12ar_CTRL.md is clean on all three."; "The held file itself was not opened: the script
+    hashed it where it lies, as at 12aq-CTRL."; "Totals: controls 50: the forty-four
+    (2a_r1) PASS 42, RECORD 2, UNPROVEN 0; the six (2b_r1) PASS 6, RECORD 0, UNPROVEN 0;
+    never-scan hits 0 and 0"; "Table of record: ~/scratch/12ar-ctrl/controls_12ar_ctrl.txt,
+    e52dd1a8e976c66bfefc2c6db95e14c43c60514e4b6e64de7f8749dd5fbb391a, 25,963 B, 64 lines.";
+    "Commit: 26830d97f0bb024a0d74b5d32e53cbd4364596cc (parent b0b73f9)"; "Ledger:
+    e40a224be9092a847534996841d76d5fe6e51cd2".
+  READ (the architect's clone at origin main 26830d97f0bb024a0d74b5d32e53cbd4364596cc):
+    12ar_CTRL/brief_12ar_CTRL.md byte-identical to the architect's copy; the path the hit
+    names occurs once in 12aq_close/held_files_close.txt, the committed list of record,
+    once in 12aq_CTRL/controls_12aq_ctrl.txt at its line 22, the same control's row, and
+    in thirty-two tracked files in all.
+  INFERRED — BLOCKING (verified before the commit; false = STOP): the table in scratch is
+    the one the report hashed, and both repositories are as the report left them.
+
+R889(a) — The stop is correct: the brief made a held file's path in a staged file a hit,
+  and CC held the commit. The cause is the architect's, the fourth error of session 12ar:
+  what is held is a held file's content, which is never opened, quoted or committed; its
+  path is in the committed list of record and in the record already, and the row that
+  names it is the form of the control held_files, committed before at 12aq-CTRL. A scan
+  before a commit looks for another lane's paths that the record does not hold, not for a
+  path the list of record itself publishes.
+R889(b) — The table is committed as a byte copy of its scratch source, CC's option (a).
+  For this commit the read by O8 stands on its other terms, which found nothing: the
+  expanded held paths, the other lanes' home folders and J's project name. Step 3 of the
+  12ar-CTRL brief is then made as written, with that one term left out and said so in the
+  read-out: the two files, the step-3 check with its control, the commit, the push, the
+  fingerprint and the ledger row.
+R889(c) — Readings, no row. Departure 2, the two untracked copies removed from
+  12ar_CTRL/ at the stop, is accepted: files CC had made minutes before, never staged,
+  equal to their scratch sources. Departure 3, the repository's own controls file run in
+  place, is accepted: nothing was re-based. Finding 4, the regeneration baseline's nine
+  readings, is a reading. The count for session 12ar so far: three stops (R886(a),
+  R888(a), this one); four errors of the architect's. This ruling names no pin, adopts
+  nothing, and states no standing rule.

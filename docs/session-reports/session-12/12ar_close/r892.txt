@@ -1,0 +1,103 @@
+RULING [evidence-engine 12ar-R892] — wrap ruling: closeout accepted, the first made by
+  SL1's script; the band for 12as recorded, 1014–1238 s, as the closeout computed it under
+  R864(a); no stop in the closeout; the architect's calls in the closeout brief and CC's
+  departures accepted; a rule of the architect's recorded as a reading; lane line approved
+  on its checks and applied; close now
+STATUS: PI ruling, 2026-12-21 UTC, session 12ar, on architect recommendation, on the PI's
+  words "Close 12ar tonight." and the 12ar-CLOSE final report (item 0
+  d0ebd194b3e65b80452889c4463f0d8a0f1e65db; closeout
+  af3c8819938634d81665a42e8d62454862500b58). Transcribe at item 0 of 12as-OPEN by
+  transcribe_ruling.py, in the block after R891's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ar-CLOSE final report, quoted; wrapped lines joined): "I closed session
+    12ar, and nothing stopped."; "item 0 at d0ebd19 (ledger 1719464) and the closeout at
+    af3c881 (ledger 908800d)"; "Every figure equals R3's."; "Exit status 1; stderr empty.";
+    "SUMMARY checks run 25; differences 2; excused 0; readings changed 2; exit 1"; "The
+    three predicted lines are R4's, word for word"; "Stop list: nothing on it."; "inward
+    1014–1238 s"; "SUMMARY checks run 17; differences 0; excused 0; readings changed 0;
+    exit 0"; "Controls, all four as planted", of each check; "(v) O8: 1 candidate, from 24
+    needles"; "Its whole token is held by the record at the item-0 commit, so it is a
+    reading"; "Fingerprint: IDENTICAL"; "The lane line
+    (~/scratch/12ar-close/lane_line_12ar.txt,
+    9dab0257c396df83ea2904647ae70fcb9a33d2934c2331f4bb20a59afe2090b6, 11,323 B, 10 lines;
+    not applied)".
+  READ (the architect's clone at origin main af3c8819938634d81665a42e8d62454862500b58): the
+    two commits in a straight chain on f6d824b; 12ar_CLOSE/brief_12ar_CLOSE.md
+    (fe55e1d276669808a771e09f525cf8c0ded0e9c6be4a7325ecd3fb72df2092e6) and
+    12ar_open/r891.txt byte-identical to the architect's copies; the plan's sha256
+    3b7aa647ae2f8ff6ebaab71264baa6356455cc9af7f05ab39705ae84181aaafd, 4720706 bytes, 29514
+    lines, last line "The decision log in this file ends at R891."; 12ar_close/ holding
+    twenty-five files and no lane-line file; its band_computation.txt reading "rounded
+    inward: 1014–1238 s"; its diff_engine_since_54f0b00.txt one line, the header; the
+    Scratch bullet of "Expected values at session-12as open" naming one clone in backticks.
+  READ (the PI's messages of this architect session): his words quoted in STATUS and in
+    (d).
+  INFERRED — BLOCKING (verified before R892(e) is carried out; false = STOP, nothing
+    applied): the lane-line file is the one the closeout drafted, and its text meets (e)'s
+    checks. The architect has read its "+" lines as the report prints them and has not read
+    the file; it lies in scratch.
+
+R892(a) — The 12ar-CLOSE closeout is accepted as committed: item 0 d0ebd19 (SL2's dated
+  line for the 12ar-ADOPT final report; Block 289; r891.txt; the brief file), ledger
+  1719464; the closeout af3c881 (the closure and the 12as expected-values block;
+  12ar_close/'s twenty-five files; the band computation; the script's run of record, exit
+  1 on the two differences predicted and on nothing else; the rehearsal, exit 0), ledger
+  908800d. X1 to X5 held. It is the first closeout made by sl1_check.py (R885(c)), and it
+  made no recount (R883(b), clause 7). The count for session 12ar stands as R891(c) has
+  it, four stops and five errors of the architect's; the closeout added no stop, no pause
+  and no architect's error.
+R892(b) — The band for session 12as is recorded: 1014–1238 s, as the closeout computed it
+  under R864(a): ±10% of the mean, 1125.581 s, of the last four standard gates on this host
+  state that entered the series with nothing beside them, 1114.38 (R859(c)), 1114.82
+  (R861(b)), 1142.38 (R863(c)) and 1130.74 s (R876(a)), rounded inward. The series has
+  fifteen members, six confounded, 1151.70 and 1163.77 among them (R887(b)). This ruling
+  records the band and does not choose it.
+R892(c) — The architect's calls in the closeout brief, made without a ruling, are
+  accepted. The durations a gate is set against are 12ap_close/durations_12ap_u42.txt,
+  the file of the last gate that entered the series with nothing beside it, until a gate
+  enters it so again. The rehearsal, the script reading a scratch copy of the new close
+  directory before the commit, was that closeout's only; whether a closeout brief orders
+  it again is the brief's to say, and it is never the run of record. The jobs a closeout
+  reads are those its script's run read. ~/scratch/12ar-gateread/job_detail.txt is listed
+  beside the held files, by path and hash. CC's findings 1 to 3 are readings: the health
+  job's journal window of 2026-12-21 holds seven read-only requests of the closeout's own
+  beside the job's three. Its departures 4 to 8 are accepted: the 12ar scratch
+  directories named without backticks in the Scratch bullet; the helpers made from
+  12aq's by replacement; the two counterparts not written, with their reasons; the
+  resumes recorded by their rulings' blocks; the scratch work kept.
+R892(d) — A reading, no standing rule of this file. On the architect's five errors of
+  12ar, the PI approved a rule for the architect, in his words "I approve the rule in
+  item 2 if this was not in place already."; it was not in place. As put: "Before issuing
+  a brief, the architect runs each of its check terms on the architect's own dry run of
+  the commit, and says which it could not run." It enters the architect's rules in the
+  unified plan at this wrap. The 12ar-CLOSE brief was the first issued under it.
+R892(e) — The lane line (~/scratch/12ar-close/lane_line_12ar.txt) is approved as drafted,
+  on these checks, each run on the file and printed: its sha256 is
+  9dab0257c396df83ea2904647ae70fcb9a33d2934c2331f4bb20a59afe2090b6; it has ten lines, five
+  that begin with the ASCII hyphen and five that begin "+"; its five hyphen lines, each
+  without that first character, equal this lane's five lane lines in
+  ~/claude-config/primer.md, found by content as one run, present once (R834(b)); its "+"
+  lines hold each of af3c881, R891, "41", "P1", "226", 1014–1238, 12as-OPEN and db57a2c3;
+  the file is printed whole. Any check false = STOP before anything is applied, and
+  report what stands. Otherwise apply it as R885(e) applied its own: the five lane lines
+  replaced by the five "+" lines, each without its first character, in primer.md, applied
+  from the file; primer.md committed with any uncommitted hook row, the staged names
+  printed first (R846(b)); push; level. The clock is read by date -u first; inside the
+  day's window (R812(a)), or within 15 minutes of its opening, hold and say so.
+R892(f) — 12as-OPEN checks claude-config at the commit the wrap leaves, level and clean as
+  R862(a) reads "clean", the lane lines found by content. Its item 0 writes this ruling as
+  the next block (Block 290) and copies the applied lane-line file into 12ar_close/ with
+  r892.txt beside it; this ruling changes no rules file. It is made by sl1_check.py at
+  R890(b)'s pinned bytes with --close-dir 12ar_close (R883(b)), against "Expected values
+  at session-12as open", its band line read with (b); its item-0 check is written from the
+  library (R890(c)); its brief is written in full for its own steps, as 12ar-OPEN's was,
+  and, while the launcher's snapshots are as they are, carries its own read of
+  long-running jobs of other lanes before the gate (R887(e)). Then the wording batch, the
+  first fast package (R890(e)).
+R892(g) — Session 12ar closes now. After R892(e) has landed, run /wrap; this ruling
+  authorizes /wrap's own commits and pushes and nothing else. The project primer and the
+  global primer record the session as the lane line states it. Lane status: closed clean;
+  next, 12as-OPEN. Report the lane-line checks, the lane-line commit's full hash and its
+  parent's, the lane-line file's sha256 and bytes, the wrap's verdict, and the archive
+  command to be run after /exit.

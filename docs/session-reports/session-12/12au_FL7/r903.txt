@@ -1,0 +1,76 @@
+RULING [evidence-engine 12au-R903] — the 12au-FL7 report accepted; its gate, 1163.47 s,
+  enters the series as confounded; one clause of the HK-ARCH note corrected by a dated
+  note; session 12au to close by the closeout below
+STATUS: PI ruling, 2026-12-22 UTC, session 12au, on architect recommendation, on the PI's
+  words "A. Confounded." and the 12au-FL7 final report (item 0
+  fe63c5530c7696bf6bb0068cbb47e16f95fd89e6; evidence
+  301d11830dd0b51626b887743260bb83b8f1623f). Transcribe at item 0 of 12au-CLOSE by
+  transcribe_ruling.py, in the block after R902's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12au-FL7 final report, quoted; wrapped lines joined):
+    "Commit: fe63c5530c7696bf6bb0068cbb47e16f95fd89e6, ledger 89f6f91349adc98e992e90455be0dcb46e8213bc (no foreign rows).";
+    "Summary: "3827 passed, 17 deselected, 1 xfailed, 2 warnings in 1161.35s"; exit 0.";
+    "Ids: 0 / 0; the id file is byte-equal to the reference.";
+    "Wall time: 1,163.47 s, inside 1022–1248 s (X2 held).";
+    "Hold: not needed.";
+    "scope: 53 units overlapped the gate, 0 of them begun before it; run time inside the window, summed 433.1 s, longest 23.6 s, median 9.5 s; wall covered by at least one 311.1 s; CPU in the journal 429.3 s over 53 units; distinct names 53";
+    "scopes: first at +221 s, last at +1138 s from launch; start gaps median 9.7 s";
+    "the scopes: up to five at once, none running at the launch or at the exit; the journal's text of none of the units names pytest or an encode; what the scopes ran is not shown by the journal";
+    "host CPU split between the reads: user 5.5%, nice 0.0%, system 1.7%, idle 89.3%, iowait 3.4%, irq 0.0%, softirq 0.0%, steal 0.0%; busy 1.44 of 20 cores on average";
+    "read 1: not present; read 2: not present";
+    "Commit: 301d11830dd0b51626b887743260bb83b8f1623f, ledger 3f65850f2e07c8fd29f60b08bb1bfdf80af73d01 (no foreign rows).";
+    "The script still takes all three; --name is a deprecated alias of --review. What the entry lacks is --review and the newer flags."
+  READ (the architect's clone at origin main 301d11830dd0b51626b887743260bb83b8f1623f): its
+    parent fe63c5530c7696bf6bb0068cbb47e16f95fd89e6, whose parent is
+    3f0000719580352613d2cdc934d288fd441e4306, a straight chain; the plan's sha256
+    d190d54d437053f49a8d31b279aaff69a6c52c741df7f122b0adca7a080caa89, 4921874 bytes, 30838
+    lines, last line "The decision log in this file ends at R902.", 84 of its lines
+    holding the closing mark; 12au_FL7/brief_12au_FL7.md and 12au_FL7/r902.txt
+    byte-identical to the architect's copies; 12au_FL7/gate_12au_fl7/gate_wall.txt
+    reading "wall: 1163.473886497 s"; in scripts/run_pipeline.py the argument
+    "--review", "--name" with the help text "--name is a deprecated alias.", and the
+    arguments "--spec" and "--skip-to".
+  READ (the PI's messages of this architect session): his words quoted in STATUS.
+
+R903(a) — The 12au-FL7 final report is accepted as committed: the fast-forward of main to
+  3f00007; item 0 fe63c55 (Block 300; eight row notes; two retention-ledger rows;
+  r902.txt; the brief file), ledger 89f6f91; the evidence 301d118 (the hold snapshot;
+  the read of what ran beside the gate; the gate; twenty-two files, none held out),
+  ledger 3f65850. HK-12C, INT-m12-5, INT-p12-1 and INT-ad12-3 are CLOSED at fe63c55. Its
+  finding 1 is taken up in (c). Its departures 1 to 3 are accepted; on 2, the program
+  that measured the other units' run times and its raw reads stay in scratch, and its
+  section of the committed file is a reading the launcher's change is to build from; on
+  3, "another lane's" in the evidence commit's message is read as "other lanes'".
+R903(b) — The gate, the PI's ruling, in his words quoted in STATUS. As put, each on one
+  line:
+  ----- BEGIN the two options and the recommendation as put -----
+  - **A. Confounded.** The gate stays in the series as a valid pass and stays out of the mean that sets the band. The band for the next session becomes 1029–1256 s, from the four clean gates before it.
+  - **B. Clean.** It enters the mean, and the band becomes 1034–1262 s. This risks letting an unknown load shift the reference upward; this is the slowest of the recent clean gates.
+  I recommend A. *Confidence: moderately high.* The correctness result is unaffected either way; only the timing reference is at stake, and the cautious choice costs nothing. I would rule this gate only, and leave the wider wording question for the launcher change, where it is already listed.
+  ----- END the two options and the recommendation as put -----
+  In it "I" is the architect. What is ruled: the 12au-FL7 gate, 1163.47 s, is a standard
+  gate, green at the required counts, and enters this host state's series, its
+  nineteenth, as confounded: a series of fifty-three short units of other lanes ran
+  inside its window, from 221 s after its launch to about 12 s before its exit, and
+  what they ran is not known. It stays out of the mean. R864(a)'s lines and R893(b) do
+  not settle such a series, so the decision was the PI's; it is ruled for this gate
+  only, and whether R864(a) is to name a series inside a gate's window stays with the
+  launcher's change (R887(e), R893(d)). The durations reference stays
+  12au_open/gate_12au_open/durations_12au_open.txt, the file of the last gate that
+  entered with nothing beside it (R892(c), R900(b)). The series has nineteen members,
+  eight confounded. The band for the next session is the closeout's to compute and the
+  wrap ruling's to record; the two figures in the options are the architect's, from
+  two-place values.
+R903(c) — One error of the architect's, the third of session 12au: the HK-ARCH note
+  R902(c) ordered, written by the architect, says the modules.md entry for
+  run_pipeline.py "lists flags the script no longer takes"; the script takes all three
+  (finding 1). The note stands as written (R102), and a dated note correcting it is
+  appended to HK-ARCH's row at the item 0 of the closeout, in the text the brief
+  carries. The row stays OPEN.
+R903(d) — Session 12au closes by the brief below, the closeout made by the script
+  (R885(c)) with the recount, the second fast package being closed in it (R883(b),
+  clause 7). The count for session 12au: no stop; three errors of the architect's
+  (R900(d), R902(a) and (c)); two gates, one entered with nothing beside it (R900(b))
+  and one confounded ((b)); one fast package merged, four rows CLOSED. This ruling
+  states no standing rule and changes none.

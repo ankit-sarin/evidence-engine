@@ -482,7 +482,7 @@ def extract_paper_elicited(
     except DuplicateFieldError as exc:
         # R118: a field answered twice in Pass 1. Nothing else is built yet.
         # R224a: the one call that ran is the only thing that can name its
-        # own hash — `run_pass1` attached it to the exception (:145).
+        # own hash — `run_pass1` attached it to the exception (`exc.request_hash`).
         exc.arm = model_name
         ctx_hash = getattr(exc, "request_hash", None)
         exc.record = _record({}, duplicated=exc.duplicated,

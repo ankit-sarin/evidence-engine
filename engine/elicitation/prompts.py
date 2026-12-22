@@ -276,7 +276,9 @@ Never return a value of any other kind without at least one citation.
 
 
 def build_pass2_priming_message(priming: str) -> str:
-    """The Pass-2 user message that replaces the free-form reasoning trace.
+    """The Pass-2 priming text. It is nested inside the legacy Pass-2 wrapper, in the
+    place the free-form reasoning trace takes there; it does not replace the trace
+    message (the nesting is pinned by test).
 
     Pass 2 still receives the full paper text as its first user message
     (ELICIT-DESIGN-01 C6-Q4: this task changes elicitation, not context

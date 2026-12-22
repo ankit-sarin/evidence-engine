@@ -1,0 +1,17 @@
+Running as unit: gate-12au_fl7.service; invocation ID: d133dbd3f2054c3695728c7ccc9ecefa
+2026-12-22T19:55:52.484356414Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12au_fl7 --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12au-fl7/gate_12au_fl7/run_gate.sh /home/ankitsarin/scratch/12au-fl7/gate_12au_fl7 12au_fl7 docs/session-reports/session-12/12au_TA1/suite_12au_ta1/collected_ids.txt docs/session-reports/session-12/12au_open/gate_12au_open/durations_12au_open.txt 
+● gate-12au_fl7.service - /usr/bin/bash /home/ankitsarin/scratch/12au-fl7/gate_12au_fl7/run_gate.sh /home/ankitsarin/scratch/12au-fl7/gate_12au_fl7 12au_fl7 docs/session-reports/session-12/12au_TA1/suite_12au_ta1/collected_ids.txt docs/session-reports/session-12/12au_open/gate_12au_open/durations_12au_open.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12au_fl7.service; transient)
+  Transient: yes
+     Active: active (running) since Tue 2026-12-22 19:55:52 UTC; 6ms ago
+   Main PID: 2945669 (bash)
+      Tasks: 3 (limit: 153552)
+     Memory: 1.8M (peak: 1.9M)
+        CPU: 5ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12au_fl7.service
+             ├─2945669 /usr/bin/bash /home/ankitsarin/scratch/12au-fl7/gate_12au_fl7/run_gate.sh /home/ankitsarin/scratch/12au-fl7/gate_12au_fl7 12au_fl7 docs/session-reports/session-12/12au_TA1/suite_12au_ta1/collected_ids.txt docs/session-reports/session-12/12au_open/gate_12au_open/durations_12au_open.txt
+             └─2945676 date -u +%FT%T.%NZ
+
+Dec 22 19:55:52 spark-59e4 systemd[2837]: Started gate-12au_fl7.service - /usr/bin/bash /home/ankitsarin/scratch/12au-fl7/gate_12au_fl7/run_gate.sh /home/ankitsarin/scratch/12au-fl7/gate_12au_fl7 12au_fl7 docs/session-reports/session-12/12au_TA1/suite_12au_ta1/collected_ids.txt docs/session-reports/session-12/12au_open/gate_12au_open/durations_12au_open.txt.
+Linger=yes

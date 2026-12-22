@@ -38,7 +38,7 @@ python scripts/run_pipeline.py --spec review_specs/surgical_autonomy.yaml --name
 **Flow:**
 1. **Primary dual-pass** (`run_screening()`):
    - Pass 1: `screen_paper(pass_number=1, role="primary")` with spec.screening_models.primary (default qwen3:8b), simplified exclusion criteria (high recall)
-   - Pass 2: `screen_paper(pass_number=2, role="primary")` with same primary model, full exclusion criteria
+   - Pass 2: `screen_paper(pass_number=2, role="primary")` with the same primary model and the same simplified exclusion criteria; the two passes send byte-identical requests (INT-g12-5)
    - Resolution: both include → ABSTRACT_SCREENED_IN; both exclude → ABSTRACT_SCREENED_OUT; disagreement → ABSTRACT_SCREEN_FLAGGED
 2. **Verification** (`run_verification()`):
    - Single pass on ABSTRACT_SCREENED_IN papers with spec.screening_models.verification (gemma3:27b)
@@ -139,7 +139,7 @@ python -m engine.acquisition.pdf_quality_import --review surgical_autonomy --inp
 4. If digital → Docling (`DocumentConverter().convert().export_to_markdown()`)
 5. If Docling fails or result is sparse (<100 chars) → PyMuPDF fallback (`page.get_text("text")` with `<!-- Page N -->` separators)
 6. If PyMuPDF result is sparse → qwen2.5vl:7b vision
-7. If all three tiers return empty text → raises `ValueError` (no file written, no DB row created)
+7. If all three tiers return empty text → raises `ParseFailed(parse_cascade_empty)` (the attempts are recorded; no file written, no asset row created)
 8. Atomic write: temp file → DB commit → rename to `{paper_id}_v{version}.md`
 
 **DB transitions:** PDF_ACQUIRED → PARSED
@@ -224,7 +224,7 @@ python -m engine.agents.ft_screener ... --verify-only
 
 **DB transitions:** FT_ELIGIBLE → {EXTRACTED, EXTRACT_FAILED}; PARSED → {EXTRACTED, EXTRACT_FAILED} (skip path)
 
-**Model digest tracking:** Captures extractor + auditor model digests via `get_model_digest()` at run start. Stored per extraction for reproducibility
+**Model digest tracking:** Each local stage's model digest is read via `fetch_model_digest()` (`/api/tags`, U18) when the run manifest is opened, and recorded per stage in `run_stage_configs`
 
 **Post-extraction:** Distribution monitor ran at the end of the local extraction path only through `run5_extract_and_audit.py`, **retired 2026-09-25** (9b cut-over); the local path currently runs no collapse check (plan row B9)
 
@@ -264,25 +264,22 @@ PYTHONPATH=. python scripts/run_cloud_extraction.py --dry-run
 
 ## 10. AUDIT
 
-**Module:** `engine/agents/auditor.py`
+**Modules:** `engine/agents/audit_events.py` (`audit_run()`, the audit stage, over the event store) and `engine/agents/auditor.py` (`semantic_verify()` and the populated-field predicate). `papers.status` is not read
 
 **Flow:**
-1. **Model resolution:** explicit `--model` param > `spec.auditor_model` > `DEFAULT_AUDITOR_MODEL` ("gemma3:27b")
-2. **Candidate selection:** Papers at EXTRACTED with pending evidence spans
-3. **Per-span audit** (`audit_span()`):
-   - Absence values (`NOT_FOUND`, `NR`, etc.) → auto-verified
-   - Invalid snippet (INVALID_SNIPPET_RE match) → `invalid_snippet`
-   - Empty snippet on non-absence value → `flagged`
-   - Tier 4 fields → semantic-only (skip grep)
-   - `grep_verify()`: normalized substring match or sliding-window fuzzy match (SequenceMatcher > 0.85)
-   - `semantic_verify()`: LLM check via gemma3:27b of the value against the extractor's snippet; the paper text is not sent — categorical fields ask "Does the snippet support this classification?", text fields ask "Does value match snippet?"
-   - Outcomes: `verified` (grep+semantic pass), `contested` (grep fail + semantic pass), `flagged` (semantic fail), `invalid_snippet`
-4. **Status transition:** When no pending spans remain for a paper → AI_AUDIT_COMPLETE
-5. **LOW_YIELD detection** (`check_low_yield()`): Post-audit, papers with fewer than `spec.low_yield_threshold` (default 4) populated fields flagged (`extractions.low_yield = 1`)
+1. **Model resolution:** `stage_config("audit", spec)`: `spec.auditor_model` if set, else the spec model's `audit.model` (declared default "gemma3:27b")
+2. **Candidate selection:** corpus papers (eligibility axis `eligible`) whose processing state is `extracted` or `audited_ai` (`AUDIT_ADMITTED_STATES`) and which hold a live `asserted` claim of the run's arm with no `citation_located` event. A paper at `extracted` with nothing left to locate is audited vacuously; a paper with claims to locate in any other state is skipped and logged
+3. **Per-claim audit:**
+   - The text is the parsed-text version the paper's claims were extracted from, checked by hash. A refused text skips the paper, and nothing is written for it
+   - `locate()` (`engine/core/locator.py`): normalized substring match, else the best word window's SequenceMatcher ratio above 0.85. Every tier and every absence sentinel is located the same way
+   - `semantic_verify()`: only for a claim that was not located and whose value is populated. LLM check of the value against the extractor's snippet; the paper text is not sent — categorical fields ask "Does the snippet support this classification?", text fields ask "Does value match snippet?"
+   - Verdicts: `verified` or `flagged`. A populated value with no snippet is `flagged` with no model call; an unparseable model response is `flagged`
+4. **Writes:** one savepoint and one commit per paper, after its model calls: the `citation_located` events, the `audit_verdicts` rows and the `audited` paper event
+5. **LOW_YIELD detection** (`audit_events.low_yield()`): papers with fewer than `spec.low_yield_threshold` (default 4) populated fields, computed on read and reported, never stored
 
-**DB transitions:** EXTRACTED → AI_AUDIT_COMPLETE
+**Events written:** one `citation_located` field event per claim, and one `audited` paper event moving the processing axis to `audited_ai`. `papers.status` is not moved (EXTRACTED and AI_AUDIT_COMPLETE are retired, R160b)
 
-**Updates:** `evidence_spans`: audit_status, auditor_model, audit_rationale, audited_at
+**Verdicts:** one `audit_verdicts` row per verdict: verdict, rationale, auditor_model, auditor_digest. Nothing is written to `evidence_spans`
 
 **Text normalization:** Whitespace collapse, glued punctuation fixing (Table.I → Table I), smart quote straightening (NFKC)
 
@@ -404,7 +401,7 @@ These cross-cutting patterns are enforced throughout the codebase.
 ### No Silent Data Loss
 
 - **Zero-span rejection:** Both local (`engine/agents/extractor.py`) and cloud (`engine/cloud/base.py`) extractors raise `ValueError` if an extraction produces 0 evidence spans. Empty extractions are never stored
-- **Empty parsed text guard:** `parse_pdf()` raises `ValueError` if all three parser tiers return empty text — no file written, no DB row created
+- **Empty parsed text guard:** `parse_pdf()` raises `ParseFailed(parse_cascade_empty)` if all three parser tiers return empty text — the attempts are recorded, no file is written and no asset row is created
 - **Missing parsed text → FT_FLAGGED:** Papers without parsed text at FT screening time are marked FT_FLAGGED with reason_code `no_parsed_text`, not silently skipped
 - **`load_arm()` raises on an unknown arm and on DB error:** `engine/analysis/concordance.py` raises `UnknownArm` for a name that is not in the review's registry — before Phase 2a it returned `{}`, so a typo read as "this arm has no data" (A12) — and still propagates `sqlite3.OperationalError` on a missing or corrupted database instead of returning an empty dict
 - **FT adjudication read failures logged:** If parsed text cannot be loaded for FT adjudication export, the paper is included with `[text unavailable]` marker rather than silently skipped

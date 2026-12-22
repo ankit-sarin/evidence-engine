@@ -17,7 +17,7 @@ Defined in `engine/adjudication/workflow.py`.
 | 7 | `FULL_TEXT_SCREENING_COMPLETE` | `ft_screener.run_ft_verification()` auto-completes | Auto |
 | 8 | `FULL_TEXT_ADJUDICATION_COMPLETE` | `import_ft_adjudication_decisions()` resolves all FT_FLAGGED | Auto |
 | 9 | `EXTRACTION_COMPLETE` | `run_pipeline.py` auto-completes after extraction stage | Auto |
-| 10 | `AI_AUDIT_COMPLETE_STAGE` | `run_pipeline.py` auto-completes after audit stage | Auto |
+| 10 | `AI_AUDIT_COMPLETE_STAGE` | `run_pipeline.py` auto-completes after the audit stage when no paper is still `extracted` | Auto |
 | 11 | `AUDIT_QUEUE_EXPORTED` | Manual `advance_stage` until the session-12 importer | Manual |
 | 12 | `AUDIT_REVIEW_COMPLETE` | Manual `advance_stage` until the session-12 importer | Manual |
 

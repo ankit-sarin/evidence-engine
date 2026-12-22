@@ -89,18 +89,15 @@ into or out of them with `RetiredTransition`. Their successor is the event store
 Defined in `evidence_spans.audit_status` CHECK constraint:
 
 ```
-pending → verified        grep pass + semantic pass (or absence value auto-verify)
-pending → contested       grep fail + semantic pass (snippet likely paraphrased)
-pending → flagged         semantic fail (value not supported by source)
-pending → invalid_snippet ellipsis bridging detected (INVALID_SNIPPET_RE match)
+pending → verified        snippet located + semantic pass (a non-value token is verified with no check)
+pending → contested       snippet not located + semantic pass (likely paraphrased)
+pending → flagged         semantic fail (value not supported by the snippet), or a value with no snippet
+pending → invalid_snippet ellipsis bridging: an INVALID_SNIPPET_RE match that the located text lacks (a match alone is not sufficient since 7074305)
 ```
 
-**Tier-aware routing** (`engine/agents/auditor.py`):
-- Tiers 1–3: grep verify first, then semantic verify
-- Tier 4 (judgment fields): semantic-only (skip grep, set `SEMANTIC_ONLY_TIERS = {4}`)
+These four are the outcomes of the legacy `audit_span()` (`engine/agents/auditor.py`), which no engine code calls. The audit stage, `audit_run()` in `engine/agents/audit_events.py`, writes `citation_located` events and `verified` / `flagged` rows in `audit_verdicts`, never `evidence_spans` (`pipeline.md` §10).
 
-**Absence values** auto-verify without grep or semantic check:
-`{"NOT_FOUND", "Not discussed", "NR", "No comparison reported", "Not assessable"}`
+**No tier routing and no absence list:** every tier and every absence sentinel is located the same way (R17, R124). The tier-4 semantic-only pass and the auto-verified absence values are retired.
 
 ## Administrative Overrides
 

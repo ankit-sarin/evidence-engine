@@ -11,7 +11,7 @@
 | PDF Parser (scanned) | qwen2.5vl:7b | Vision OCR for scanned PDFs (200 DPI page rendering) | `engine/parsers/pdf_parser.py` |
 | PDF Quality Checker | qwen2.5vl:7b | First-page AI classification (language + content type) | `engine/acquisition/pdf_quality_check.py` |
 | Extractor | deepseek-r1:32b | Two-pass: Pass 1 reasoning (`<think>` tags) → Pass 2 structured JSON | `engine/agents/extractor.py` |
-| Auditor | gemma3:27b | Cross-model grep + semantic verification, LOW_YIELD detection | `engine/agents/auditor.py` |
+| Auditor | gemma3:27b | Snippet location, cross-model semantic verification of unlocated values, LOW_YIELD detection | `engine/agents/audit_events.py`, `engine/agents/auditor.py` |
 | Cloud — OpenAI | o4-mini-2025-04-16 | Concordance arm — reasoning_effort=high, json_object format | `engine/cloud/openai_extractor.py` |
 | Cloud — Anthropic | claude-sonnet-4-6 | Concordance arm — extended thinking (budget_tokens=10000) | `engine/cloud/anthropic_extractor.py` |
 
@@ -22,7 +22,7 @@
 | **Locked in code** | deepseek-r1:32b (extractor) | Requires code change in `engine/agents/extractor.py` |
 | **Configurable via ReviewSpec** | qwen3:8b (abstract primary), gemma3:27b (abstract verifier) | `screening_models.primary`, `screening_models.verification` |
 | **Configurable via ReviewSpec** | qwen3:32b (FT primary), gemma3:27b (FT verifier) | `ft_screening_models.primary`, `ft_screening_models.verifier` |
-| **Configurable via ReviewSpec** | gemma3:27b (auditor) | `auditor_model` (also overridable via CLI `--model`) |
+| **Configurable via ReviewSpec** | gemma3:27b (auditor) | `auditor_model` (when unset, `audit.model`) |
 | **Configurable via ReviewSpec** | qwen2.5vl:7b (PDF quality, vision parser) | `pdf_quality_check.ai_model`, `pdf_parsing.vision_model` |
 | **Configurable via ReviewSpec** | o4-mini-2025-04-16, claude-sonnet-4-6 | `cloud_models.openai.model`, `cloud_models.anthropic.model` |
 
@@ -86,7 +86,7 @@ Validated by `engine/utils/ollama_preflight.py`:
 
 **VRAM budget:** 100 GB (`_VRAM_BUDGET_GB`). Pre-flight validates model load + VRAM sum before batch runs. Raises `RuntimeError` if budget exceeded. All four agents (abstract screener, FT screener, extractor, auditor) run pre-flight checks before batch operations.
 
-**Model digest tracking:** `ollama.show()` captures exact model hash at extraction time. Stored in `extractions.model_digest` and `extractions.auditor_model_digest` for reproducibility.
+**Model digest tracking:** `fetch_model_digest()` reads each local model's digest from `/api/tags` through the engine client (U18; `get_model_digest` and its `ollama.show()` route are retired, C15). The run manifest records it per stage in `run_stage_configs`. The legacy columns `extractions.model_digest` and `extractions.auditor_model_digest` are no longer written.
 
 ## Cloud Arm Settings
 

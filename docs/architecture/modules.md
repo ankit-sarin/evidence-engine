@@ -150,15 +150,18 @@ Complete inventory of every Python file under `engine/`, `scripts/`, `analysis/`
 - `extract_paper(paper_id, paper_text, spec, db, model_digest, auditor_model_digest)` — Full two-pass + snippet validation + atomic storage
 - `run_extraction(db, spec, review_name, restart_every)` — Batch pipeline with pre-flight, staleness check, proactive restart
 
+### `audit_events.py`
+**Purpose:** The audit stage, over the event store.
+- `audit_run(conn, spec, *, run_id, arm, review_dir)` — Locates every live asserted claim of the arm, verifies the unlocated populated values, and writes `citation_located` events, `audit_verdicts` rows and the `audited_ai` paper event, one savepoint per paper. Returns an `AuditReport`
+- `low_yield(conn, paper_id, arm, *, codebook, threshold)` — Fewer than `threshold` populated fields; computed on read, never stored. Absence is the codebook's `absence_sentinels` plus the non-value tokens (R136) — any other declared value, e.g. "Not assessable", counts as populated
+
 ### `auditor.py`
-**Purpose:** Cross-model grep + semantic audit.
-- `DEFAULT_AUDITOR_MODEL = "gemma3:27b"`, `SEMANTIC_ONLY_TIERS = {4}`
-- `_ABSENCE_VALUES = {"NOT_FOUND", "Not discussed", "NR", "No comparison reported", "Not assessable"}`
-- `grep_verify(source_snippet, paper_text)` — Normalized exact + fuzzy (>0.85) substring match
+**Purpose:** Semantic verification and the populated-field predicate. Model and options come from the resolver's `audit` stage.
+- `grep_verify(source_snippet, paper_text)` — The shared locator's verdict (`engine/core/locator.py`): normalized exact, else fuzzy (>0.85)
 - `semantic_verify(span, *, field_type, model, cfg, paper_id)` — LLM verification of the value against the extractor's snippet; the paper text is not sent. Categorical: "Does the snippet support this classification?" Text: "Does value match snippet?"
-- `audit_span(span_data, paper_text, field_type, field_tier, model, non_value_tokens, *, cfg)` — 4-state audit: absence → auto-verify; invalid snippet → invalid_snippet; tier 4 → semantic-only; others → grep then semantic
-- `check_low_yield(db, threshold)` — Flags papers with < threshold populated fields; absence is the codebook's `absence_sentinels` plus the non-value tokens (R136) — any other declared value, e.g. "Not assessable", counts as populated
-- `run_audit(db, review_name, spec, model)` — Batch audit. Builds field type/tier lookup. Post-audit LOW_YIELD detection
+- `audit_span(span_data, paper_text, field_type, field_tier, model, non_value_tokens, *, cfg)` — Legacy 4-state audit of one span (`verified`, `contested`, `flagged`, `invalid_snippet`); no engine code calls it
+- `is_populated(...)`, `count_populated_fields(...)` — The one populated-field predicate (R136)
+- `check_low_yield` and `run_audit` were retired at the cut-over (9b-FLIP, R111); recoverable at `49e4cd6`
 
 ---
 
@@ -271,11 +274,11 @@ All acquisition modules use `ReviewDatabase` as a context manager. Terminal stat
 
 ### `openai_extractor.py`
 **Purpose:** OpenAI o4-mini extraction arm.
-- `OpenAIExtractor(CloudExtractorBase)` — ARM="openai_o4_mini_high", reasoning_effort=high, json_object format. 3-attempt retry with exponential backoff
+- `OpenAIExtractor(CloudExtractorBase)` — the arm is the spec-declared name (`arm_name`; the `ARM` class constant was retired at C20), reasoning_effort=high, json_object format. 3-attempt retry with exponential backoff
 
 ### `anthropic_extractor.py`
 **Purpose:** Anthropic Sonnet 4.6 extraction arm.
-- `AnthropicExtractor(CloudExtractorBase)` — ARM="anthropic_sonnet_4_6", extended thinking (budget=10K), max_tokens=16K. Markdown fence stripping; the parser's spans are returned unchanged (the empty string → null step was removed, U32, R839(b))
+- `AnthropicExtractor(CloudExtractorBase)` — the arm is the spec-declared name (`arm_name`; the `ARM` class constant was retired at C20), extended thinking (budget=10K), max_tokens=16K. Markdown fence stripping; the parser's spans are returned unchanged (the empty string → null step was removed, U32, R839(b))
 
 ### `schema.py`
 **Purpose:** Cloud extraction table DDL.
@@ -376,12 +379,12 @@ Deleted. It read `extractions.reasoning_trace` and `evidence_spans.audit_status`
 - `effective_ceiling(model, options)` — `min(n_ctx_train, options.num_ctx)` when `num_ctx` is set, otherwise `min(n_ctx_train, service OLLAMA_CONTEXT_LENGTH, SERVER_DEFAULT_CTX)`
 - `n_ctx_train(model)` — trained context via `_client.show`, cached per model per server; `server_context_length()` reads the local systemd unit files
 - `InputOverflow` / `InputTruncated` / `InputDropped` / `CeilingUnavailable` — `InputFitError` subclasses; not retried, fields on the exception. Tested in `tests/test_ollama_input_fit.py`
-- `get_model_digest(model_name)` — Exact model hash via `ollama.show()`
+- `fetch_model_digest(...)` (`ollama_client.py`) — the model's digest from `/api/tags` through the engine client (U18); `get_model_digest` is retired (C15)
 
 ### `ollama_preflight.py`
 **Purpose:** Pre-flight health check.
 - `preflight_check(models, timeout, *, spec)` — Load test + VRAM budget (100 GB limit); the probe's options and `keep_alive` resolve from the spec's `preflight` and `ollama` blocks
-- `check_ollama_env()` — Validates required systemd env vars (OLLAMA_FLASH_ATTENTION, OLLAMA_MAX_LOADED_MODELS)
+- `check_ollama_env()` — Validates the service's environment: `_CORRECTNESS_ENV`'s three variables (OLLAMA_FLASH_ATTENTION, OLLAMA_MAX_LOADED_MODELS, OLLAMA_KV_CACHE_TYPE) must match; `_PERFORMANCE_ENV`'s OLLAMA_NUM_PARALLEL is warned on
 - `require_preflight(models, runner_name, timeout, *, spec)` — Orchestrator: env check → model check → abort on failure; every engine caller passes the spec (U24)
 
 ### `progress.py`

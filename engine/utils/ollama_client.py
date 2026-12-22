@@ -143,6 +143,10 @@ DEFAULT_RETRY_DELAY = 30  # seconds
 # not a worst-case ratio — at ~0.43 the pre-call check refused 97 of 415 judge
 # Pass-2 prompts that do fit. The post-call check is the guarantee that nothing
 # was cut.
+#
+# Measured on marked Pass-1 text in 12g (12g_RA-B.md RB-5; 12g_RB-A.md §7): 0.258
+# tokens per request character at the median, 0.297 at most, both above
+# RATIO_MIN (A-8, R564).
 RATIO_MIN = 0.19
 
 # RATIO_DROP answers "did the model see all of it?". Half the observed minimum:

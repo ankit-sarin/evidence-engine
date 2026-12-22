@@ -137,7 +137,8 @@ def build_extraction_prompt(
 
     Args:
         paper_text: Parsed markdown of the paper.
-        spec: ReviewSpec (used for field ordering and schema hash).
+        spec: ReviewSpec (supplies `review_id` only, and only when no
+            codebook_path is given).
         codebook_path: Optional override. Defaults to the review's own
             codebook; an override must declare the same review.
     """

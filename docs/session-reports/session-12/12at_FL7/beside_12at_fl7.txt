@@ -1,0 +1,27 @@
+# 12at-FL7 3a: what ran beside the gate (task-only; R887(e)). Two reads of /proc, every process on the host, of every user. The kind is the comm
+# name and nothing else; no command line, path, working directory or unit name of another lane is written.
+# A process that started and ended between the reads is not seen here; the user journal's count of units, below, stands beside that gap.
+read 1: 2026-12-22T04:33:52Z | loadavg 0.19 0.58 6.34 | processes 537
+read 2: 2026-12-22T04:53:20Z | loadavg 1.68 1.67 2.95 | processes 546
+seconds between the reads: 1167.6
+host CPU split between the reads: user 1.0%, nice 0.0%, system 0.3%, idle 95.3%, iowait 3.4%, irq 0.0%, softirq 0.0%, steal 0.0%; busy 0.26 of 20 cores on average
+
+## in both reads, 5 CPU s or more between them (CPU s is the use between the reads)
+pid 759 | start 2026-11-30T00:59:38Z | kind jbd2/nvme0n1p2-8 | CPU s 19.0 | root
+pid 2738 | start 2026-11-30T01:01:23Z | kind python | CPU s 14.3 | this user, another lane
+pid 4088265 | start 2026-12-10T23:10:11Z | kind python | CPU s 13.9 | this user, another lane
+pid 2744 | start 2026-11-30T01:01:23Z | kind python | CPU s 12.6 | this user, another lane
+pid 2573509 | start 2026-12-20T08:05:40Z | kind uvicorn | CPU s 10.1 | this user, another lane
+pid 2750 | start 2026-11-30T01:01:23Z | kind python | CPU s 7.7 | this user, another lane
+
+## in read 1 only, 5 CPU s or more at its read (CPU s is since its start)
+none
+
+## in read 2 only, 5 CPU s or more at its read (CPU s is since its start)
+none
+
+## the user journal between launch 2026-12-22T04:33:59Z and exit 2026-12-22T04:53:12Z (15 s added for the unit's own end)
+units started | this lane's: gate-12at_fl7.service; the rest by kind: service 36
+units stopped or ended | this lane's: gate-12at_fl7.service; the rest by kind: service 36
+
+## proof, by the gate's own unit: its CPU time in the journal is 3min 20.698s (200.7 s): PROVED

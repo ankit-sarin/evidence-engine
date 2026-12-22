@@ -87,6 +87,10 @@ def bind_runtime(host: str) -> str:
     `oc._restart_ollama_and_retry`; OPSFIX-01 replaced that with the supported
     `EVIDENCE_ENGINE_NO_OLLAMA_RESTART` switch, and additionally flock-gated the
     branch so a foreign experiment is protected whether or not this is set.
+
+    It assigns `oc._client` and never restores it. That is safe only because this is
+    a one-shot CLI that opens no manifest. Only its test imports the module
+    (`tests/test_qualgap01.py`), and that test restores the client itself (A-4a).
     """
     oc._client = ollama.Client(host=host, timeout=oc._httpx_timeout)
     os.environ[oc.RESTART_OPT_OUT_ENV] = "1"

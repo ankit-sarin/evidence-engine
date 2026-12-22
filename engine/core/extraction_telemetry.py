@@ -72,7 +72,9 @@ def record_call(
     """Append one telemetry record. Never raises — telemetry must not break a run.
 
     `outcome` is one of: 'stored', 'incomplete_retry', 'incomplete_exhausted',
-    'incomplete_ceiling', 'contract_retry', 'contract_exhausted', 'error'.
+    'incomplete_ceiling', 'contract_retry', 'contract_exhausted',
+    'unparseable_retry', 'unparseable_exhausted', 'below_floor',
+    'input_exceeds_context', 'error'.
     'incomplete_ceiling' (U33, R843(b)(4)) is a cloud attempt that was incomplete with
     attempts left and was not re-asked, because the run's paid cost had passed its
     `--max-cost` ceiling; it stands where 'incomplete_retry' would. The 'contract_*' pair covers

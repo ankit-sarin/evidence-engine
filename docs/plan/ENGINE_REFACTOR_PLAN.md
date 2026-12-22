@@ -30523,3 +30523,110 @@ R899(f) — Session 12at closes now. After R899(d) has landed, run /wrap; this r
 | 2026-12-22 | R899(a) — The 12at-CLOSE closeout is accepted as committed: item 0 cd7ef82 (Block 296; r898.txt; the brief file), ledger b683d92; the closeout 874287e (the closure and the 12au expected-values block; 12at_close/'s twenty-nine files; the band computation; the script's run of record, exit 1 on the four differences the brief predicted, all from the merge at ec4c5e4, and no other; the rehearsal, exit 0), ledger dd4dfdf. X1 to X5 held but for the readings of (c). It is the third closeout made by sl1_check.py (R885(c)) and the first with a recount since the script's adoption. R899(b) — The band for session 12au is recorded: 1022–1248 s, as the closeout computed it under R864(a): ±10% of the mean, 1135.209 s, of the last four standard gates on this host state that entered the series with nothing beside them, 1114.82 (R861(b)), 1142.38 (R863(c)), 1130.74 (R876(a)) and 1152.90 s (R898(b)), rounded inward. The series has seventeen members, seven confounded. This ruling records the band and does not choose it. R899(c) — The recount at the wording batch's close is accepted (R883(b), clause 7; R510): rows in none; rows out nineteen, all Class 3 in P7; 207 rows left, 69 / 33 / 105; by lane 133 SLOW and 74 FAST, a reading. The architect's calls in the closeout brief, made without a ruling, are accepted: the closeout written by its two forms with its deltas; the four differences predicted in the brief and no exception given (R883(b), clause 5); a new expected-nightly file and a durations file from FL7's gate; the rehearsal ordered again, that closeout's only; the session's own process id in the report, that report's only. CC's findings are readings and its four departures are accepted; departure 2's part of B1, completed after the closeout commit, holds as reported. One error of the architect's is added to R898(a)'s one, making two for session 12at: the brief's R3 gave three byte counts as "with its line end" where they left it out, the hashes being right (finding 3). Finding 2 is a reading: X2 was worked from two-place figures, as it said. Finding 4 is a reading: B1 named values that the 12as-OPEN brief holds for five of the eleven tools. Session 12at had no stop. R899(d) — The lane line (~/scratch/12at-close/lane_line_12at.txt). The clock is read by date -u first; inside the day's window (R812(a)), or within 15 minutes of its opening, hold and say so. Then these checks, each run on the file and printed. (i) Its sha256 is 5b117e927f28a8f6c8ea4741a79fc616ec0ac8c986b73f5ae2e7db0ffcab9a3b. (ii) The text between the markers below, without its two leading spaces, is counted in the file: ----- BEGIN the sentence the last line holds ----- join its confounder statement; `12at_close/expected_nightly_20261222.md` governs the nightlies while the engine tree is `ec4c5e4`'s. ----- END the sentence the last line holds ----- If it is present once, the file stands as drafted. If it is absent and the text between the next markers is present once, that text is replaced by (ii)'s, by program, in one write to the same file, the file as drafted first copied beside it as lane_line_12at_drafted.txt; the new sha256, bytes and lines are printed, and the changed line is printed before and after: ----- BEGIN the text replaced if the sentence is absent ----- join its confounder `ec4c5e4`'s. ----- END the text replaced if the sentence is absent ----- Any other count = STOP. (iii) On the file as it then stands: it has ten lines, five that begin with the ASCII hyphen and five that begin "+"; its five hyphen lines, each without that first character, equal this lane's five lane lines in ~/claude-config/primer.md, found by content as one run, present once (R834(b)); its "+" lines hold each of 874287e, R898, 12au and "207"; the file is printed whole. Any check false = STOP before anything is applied, and report what stands. Otherwise apply it as R896(d) applied its own: the five lane lines replaced by the five "+" lines, each without its first character, in primer.md, applied from the file; primer.md committed with any uncommitted hook row, the staged names printed first; push; level. R899(e) — The next session, 12au, opens by the script from a brief of its own (R883(b)). That brief's item 0 writes this ruling as the next block (Block 297) and copies the applied lane-line file into 12at_close/ with r899.txt beside it; this ruling changes no rules file. claude-config is checked there at the commit the wrap leaves, level and clean but for other lanes' pending ledger rows, the lane lines found by content. Put to the PI with that open: the full-checker question, now due (R890(e), R884(c)), and FL8's question with the next package (R897(e)). R899(f) — Session 12at closes now. After R899(d) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12au-OPEN. Report the lane-line checks, whether (ii) replaced anything, the lane-line commit's full hash and its parent's, the lane-line file's sha256 and bytes, the wrap's verdict, this session's process id and its state, and the archive command to be run after /exit. | PI, 2026-12-22, during session 12at, on architect recommendation, on the PI's word "wrap" and the 12at-CLOSE final report (item 0 cd7ef82; closeout 874287e) |
 
 The decision log in this file ends at R899.
+
+**Block 298.** *Transcribed 2026-12-22 (item 0 of the 12au-TAREAD brief), in its own commit with r900.txt and the brief file it orders, in the R597(e) form:* ruling R900, made by PI on architect recommendation on 2026-12-22 UTC, during session 12au, on the PI's words "Agree with your recommendations on Q1 and Q2" and the 12au-OPEN final report (item 0 `1c836142366b6a7768ca79d67119ddb2e04fa0fb`; evidence `118f3c9847a610352916a9736a9bfa915fd99788`). The 12au-TAREAD brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12au-R900] — the 12au-OPEN report accepted; its gate, 1144.65 s,
+  enters the series with nothing beside it; the full checker not built now; Class 1 rows
+  not yet in the fast lane; next, the package read of the seven test and analysis rows
+STATUS: PI ruling, 2026-12-22 UTC, session 12au, on architect recommendation, on the PI's
+  words "Agree with your recommendations on Q1 and Q2" and the 12au-OPEN final report
+  (item 0 1c836142366b6a7768ca79d67119ddb2e04fa0fb; evidence
+  118f3c9847a610352916a9736a9bfa915fd99788). R864(a)'s lines settle the gate, so that
+  decision was not put to the PI. Transcribe at item 0 of 12au-TAREAD by
+  transcribe_ruling.py, in the block after R899's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12au-OPEN final report, quoted; wrapped lines joined):
+    "Nothing stopped, and E1 to E4 all held.";
+    "Commit: 1c836142366b6a7768ca79d67119ddb2e04fa0fb, staging the plan and the three files above.";
+    "Ledger: f7a0226c28eb03f86e166bcb2689ec79fbf5a802, no other lane's rows.";
+    "P1 hash: 14c40b547ebbd0f9def74f06eceb56c470b4754c15280521f2ae3452edf90757, equal to R5's.";
+    "Wall time: 1144.653 s, inside 1022–1248 s.";
+    "Ids and durations: ids 0 / 0; no phase slower by more than 10 s.";
+    "Full suite or encode of another lane: none in the hold snapshot or either host snapshot.";
+    "Other lanes' test runs: none seen, so 0 s together.";
+    "Hold: not needed, so the launch was not at the bound of one.";
+    "J: not present at either read, and no job of J's kind was seen.";
+    "Series of batch units: none seen. The 37 other units were short services of six names, 10.2 s in total, the longest 0.8 s.";
+    "## proof, by the gate's own unit: its CPU time in the journal is 3min 12.146s (192.1 s): PROVED";
+    "Commit: 118f3c9847a610352916a9736a9bfa915fd99788, parent 1c83614.";
+    "Ledger: 950d0aefd91de2b0a73cf6ce94b3b0574c0a44eb, no other lane's rows."
+  READ (the architect's clone at origin main 118f3c9847a610352916a9736a9bfa915fd99788): its
+    parent 1c836142366b6a7768ca79d67119ddb2e04fa0fb, whose parent is
+    874287e7b085e06a893a725145422dc4fdb9bc03, a straight chain; the plan's sha256
+    2f5d83b39712c9f50bc3f322e70391cc5c2b7ac41a1062ddea5eeaf284df1f66, 4873104 bytes, 30525
+    lines, last line "The decision log in this file ends at R899.";
+    12au_open/brief_12au_OPEN.md and 12at_close/r899.txt byte-identical to the
+    architect's copies; 12au_open/gate_12au_open/gate_wall.txt reading
+    "wall: 1144.653211972 s"; 12au_open/hold_snapshot.txt ending
+    "the hold (R805(f)): not needed — no full test suite of another lane and no encode in the snapshot above";
+    git diff between ec4c5e44e98d07fee9ad7b6c74bd3cbb073ac760 and that HEAD empty on
+    engine, tests, scripts, analysis, review_specs and docs/inventory.
+  READ (the PI's messages of this architect session): his words quoted in STATUS.
+
+R900(a) — The 12au-OPEN final report is accepted as committed: item 0 1c83614 (Block 297;
+  r899.txt and the lane-line copy; the brief file), ledger f7a0226; the evidence 118f3c9
+  (the script's one run at the pinned bytes, exit 0, no difference, the ten readings the
+  brief predicted; the hold snapshot; the read of what ran beside the gate; the gate;
+  twenty-four files, none held out), ledger 950d0ae. Its finding 1 is a reading: the
+  brief did not carry the expected-values block's line on the inventory, and the script
+  does not check it; docs/inventory and the five engine paths are byte-equal to
+  ec4c5e4's, where the inventory was last regenerated. Its findings 2 and 3 are
+  readings. Its departures 1 to 5 are accepted; on 2, the pull in claude-config changed
+  nothing.
+R900(b) — The gate: the 12au-OPEN gate, 1144.65 s, is a standard gate and enters this host
+  state's series, its eighteenth, with nothing beside it: no full suite of another lane
+  and no encode in its window; no test run of another lane seen; not launched at the
+  bound of a hold; J not present; no job of J's kind and no series of batch units of
+  another lane. It enters the mean. Its durations file,
+  12au_open/gate_12au_open/durations_12au_open.txt, is the reference the next gate is
+  set against (R892(c)). The band in force for session 12au stays 1022–1248 s (R899(b));
+  the band for the next session is the closeout's to compute and the wrap ruling's to
+  record. The series has eighteen members, seven confounded.
+R900(c) — The full checker: the PI's ruling, in his words quoted in STATUS. As put, each
+  on one line:
+  ----- BEGIN the three options and the recommendation as put, the full checker -----
+  1. **Build it now.** Item-0 checks stop being composed per brief, and each brief loses about forty lines. It costs a tools build plus two side-by-side validation runs, none of it on the 207 rows.
+  2. **Not now; keep the library.** The question comes back if an item-0 check written from the library ever faults, and otherwise at the freeze. It costs nothing now, and the hand-written assertions beside the library terms stay.
+  3. **A read-only census of the ten item 0s first.** This gives measured counts of library terms and hand assertions. It costs one brief.
+  I recommend 2. *Confidence: moderately high.* I read the rulings for all seven architect errors counted in 12as and 12at. They were in scan scope, predictions, a byte count, an environment instruction and a constraint's wording. None was in an item-0 check's mechanics, which is the only thing a full checker replaces. The tools change that bears on results is the launcher's snapshots, since seven of seventeen gates are confounded.
+  ----- END the three options and the recommendation as put, the full checker -----
+  In it "I" is the architect. What is ruled: option 2. A full checker is not built.
+  R890(c) stands as it is. R884(c)'s question is answered for now and returns to the PI
+  when an item-0 check written from the library fails or crashes through a fault of its
+  own, and otherwise before the freeze. This clause states no standing rule.
+R900(d) — FL8, Class 1 rows in the fast lane: the PI's ruling, in the same words. As put,
+  each on one line:
+  ----- BEGIN the three options and the recommendation as put, FL8 -----
+  1. **Admit them now, under the three controls.** All 28 open to the fast lane at once. The first package to exercise the test-before-fix check would then be a Class 1 package.
+  2. **Not yet.** The next package is the seven test-and-analysis rows, which are not Class 1 and do carry tests. You rule FL8 on its results. It costs one package of delay, about a working day.
+  3. **Keep Class 1 slow for good.** This is the safest and the slowest: 28 rows move to the brief-by-brief process.
+  I recommend 2. *Confidence: moderately high.* When you ruled, the missing evidence was the first package's bounce rate, and a wording package cannot supply it.
+  ----- END the three options and the recommendation as put, FL8 -----
+  What is ruled: option 2. No Class 1 row enters the fast lane yet (FL8). The next fast
+  package is drawn from the seven rows R895(b) left for a later fast package: HK-12C,
+  B12, C38, INT-m12-3, INT-m12-5, INT-p12-1 and INT-ad12-3, all Class 3 in P7. FL8's
+  question is put to the PI again with that package's results. The "28" is the
+  architect's count from the lane list of record, not a committed figure. One error of
+  the architect's, the first of session 12au: the option said the seven rows
+  "do carry tests", written from the unified plan's summary; 12as_WBREAD/12as_WBREAD.md
+  gives each row's fix as test or analysis code and measures no failing test for any of
+  them.
+  Whether each row has a test that fails before its fix (FL3) is the package read's to
+  measure, and the package is fixed on that read-out. This clause states no standing
+  rule and changes none.
+R900(e) — Next, by the brief below: the package read of those seven rows (R869(d)), read
+  only. Whether INT-ad12-3, which holds a place Run 7 can reach, needs slow handling
+  (FL1) is put to the PI with that read-out (R895(b)). The lane list of record is not
+  edited, and no row is moved, marked, closed or noted by this ruling. The count for
+  session 12au so far: no stop; one error of the architect's ((d)); one gate, entered
+  with nothing beside it ((b)).
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-22 | R900(a) — The 12au-OPEN final report is accepted as committed: item 0 1c83614 (Block 297; r899.txt and the lane-line copy; the brief file), ledger f7a0226; the evidence 118f3c9 (the script's one run at the pinned bytes, exit 0, no difference, the ten readings the brief predicted; the hold snapshot; the read of what ran beside the gate; the gate; twenty-four files, none held out), ledger 950d0ae. Its finding 1 is a reading: the brief did not carry the expected-values block's line on the inventory, and the script does not check it; docs/inventory and the five engine paths are byte-equal to ec4c5e4's, where the inventory was last regenerated. Its findings 2 and 3 are readings. Its departures 1 to 5 are accepted; on 2, the pull in claude-config changed nothing. R900(b) — The gate: the 12au-OPEN gate, 1144.65 s, is a standard gate and enters this host state's series, its eighteenth, with nothing beside it: no full suite of another lane and no encode in its window; no test run of another lane seen; not launched at the bound of a hold; J not present; no job of J's kind and no series of batch units of another lane. It enters the mean. Its durations file, 12au_open/gate_12au_open/durations_12au_open.txt, is the reference the next gate is set against (R892(c)). The band in force for session 12au stays 1022–1248 s (R899(b)); the band for the next session is the closeout's to compute and the wrap ruling's to record. The series has eighteen members, seven confounded. R900(c) — The full checker: the PI's ruling, in his words quoted in STATUS. As put, each on one line: ----- BEGIN the three options and the recommendation as put, the full checker ----- 1. **Build it now.** Item-0 checks stop being composed per brief, and each brief loses about forty lines. It costs a tools build plus two side-by-side validation runs, none of it on the 207 rows. 2. **Not now; keep the library.** The question comes back if an item-0 check written from the library ever faults, and otherwise at the freeze. It costs nothing now, and the hand-written assertions beside the library terms stay. 3. **A read-only census of the ten item 0s first.** This gives measured counts of library terms and hand assertions. It costs one brief. I recommend 2. *Confidence: moderately high.* I read the rulings for all seven architect errors counted in 12as and 12at. They were in scan scope, predictions, a byte count, an environment instruction and a constraint's wording. None was in an item-0 check's mechanics, which is the only thing a full checker replaces. The tools change that bears on results is the launcher's snapshots, since seven of seventeen gates are confounded. ----- END the three options and the recommendation as put, the full checker ----- In it "I" is the architect. What is ruled: option 2. A full checker is not built. R890(c) stands as it is. R884(c)'s question is answered for now and returns to the PI when an item-0 check written from the library fails or crashes through a fault of its own, and otherwise before the freeze. This clause states no standing rule. R900(d) — FL8, Class 1 rows in the fast lane: the PI's ruling, in the same words. As put, each on one line: ----- BEGIN the three options and the recommendation as put, FL8 ----- 1. **Admit them now, under the three controls.** All 28 open to the fast lane at once. The first package to exercise the test-before-fix check would then be a Class 1 package. 2. **Not yet.** The next package is the seven test-and-analysis rows, which are not Class 1 and do carry tests. You rule FL8 on its results. It costs one package of delay, about a working day. 3. **Keep Class 1 slow for good.** This is the safest and the slowest: 28 rows move to the brief-by-brief process. I recommend 2. *Confidence: moderately high.* When you ruled, the missing evidence was the first package's bounce rate, and a wording package cannot supply it. ----- END the three options and the recommendation as put, FL8 ----- What is ruled: option 2. No Class 1 row enters the fast lane yet (FL8). The next fast package is drawn from the seven rows R895(b) left for a later fast package: HK-12C, B12, C38, INT-m12-3, INT-m12-5, INT-p12-1 and INT-ad12-3, all Class 3 in P7. FL8's question is put to the PI again with that package's results. The "28" is the architect's count from the lane list of record, not a committed figure. One error of the architect's, the first of session 12au: the option said the seven rows "do carry tests", written from the unified plan's summary; 12as_WBREAD/12as_WBREAD.md gives each row's fix as test or analysis code and measures no failing test for any of them. Whether each row has a test that fails before its fix (FL3) is the package read's to measure, and the package is fixed on that read-out. This clause states no standing rule and changes none. R900(e) — Next, by the brief below: the package read of those seven rows (R869(d)), read only. Whether INT-ad12-3, which holds a place Run 7 can reach, needs slow handling (FL1) is put to the PI with that read-out (R895(b)). The lane list of record is not edited, and no row is moved, marked, closed or noted by this ruling. The count for session 12au so far: no stop; one error of the architect's ((d)); one gate, entered with nothing beside it ((b)). | PI, 2026-12-22, during session 12au, on architect recommendation, on the PI's words "Agree with your recommendations on Q1 and Q2" and the 12au-OPEN final report (item 0 1c83614; evidence 118f3c9) |
+
+The decision log in this file ends at R900.

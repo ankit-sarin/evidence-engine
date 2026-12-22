@@ -692,76 +692,6 @@
         "unparsed": [],
         "yaml_loads": []
       },
-      "analysis/eval/run_local_ab.py": {
-        "entry_point": true,
-        "flags": [
-          {
-            "default": "unset",
-            "dest": null,
-            "line": 154,
-            "names": [
-              "--review"
-            ],
-            "required": true
-          },
-          {
-            "default": "'data'",
-            "dest": null,
-            "line": 155,
-            "names": [
-              "--data-root"
-            ],
-            "required": false
-          },
-          {
-            "default": "None",
-            "dest": null,
-            "line": 156,
-            "names": [
-              "--spec"
-            ],
-            "required": false
-          },
-          {
-            "default": "10",
-            "dest": null,
-            "line": 157,
-            "names": [
-              "--n-papers"
-            ],
-            "required": false
-          }
-        ],
-        "has_main_guard": true,
-        "literal_review_ids": [],
-        "order": {},
-        "path": "analysis/eval/run_local_ab.py",
-        "path_construction": [
-          {
-            "kind": "literal",
-            "line": 156,
-            "role": "help_text",
-            "text": "Override the Review Spec path. Defaults to review_specs/<review>.yaml; an override must carry the same review_id."
-          },
-          {
-            "kind": "literal",
-            "line": 163,
-            "role": "code",
-            "text": "extraction_codebook.yaml"
-          }
-        ],
-        "review_database": [],
-        "review_id_constants": [],
-        "spec_access": [
-          {
-            "func": "load_spec_for",
-            "line": 162,
-            "scope": "main"
-          }
-        ],
-        "unparsed": [],
-        "yaml_loads": []
-      },
       "analysis/eval/run_local_abc.py": {
         "entry_point": true,
         "flags": [
@@ -1148,67 +1078,6 @@
         "review_database": [],
         "review_id_constants": [],
         "spec_access": [],
-        "unparsed": [],
-        "yaml_loads": []
-      },
-      "analysis/eval/smoke_regression01.py": {
-        "entry_point": true,
-        "flags": [
-          {
-            "default": "unset",
-            "dest": null,
-            "line": 46,
-            "names": [
-              "--review"
-            ],
-            "required": true
-          },
-          {
-            "default": "'data'",
-            "dest": null,
-            "line": 47,
-            "names": [
-              "--data-root"
-            ],
-            "required": false
-          },
-          {
-            "default": "None",
-            "dest": null,
-            "line": 48,
-            "names": [
-              "--spec"
-            ],
-            "required": false
-          }
-        ],
-        "has_main_guard": true,
-        "literal_review_ids": [],
-        "order": {},
-        "path": "analysis/eval/smoke_regression01.py",
-        "path_construction": [
-          {
-            "kind": "literal",
-            "line": 48,
-            "role": "help_text",
-            "text": "Override the Review Spec path. Defaults to review_specs/<review>.yaml; an override must carry the same review_id."
-          },
-          {
-            "kind": "literal",
-            "line": 54,
-            "role": "code",
-            "text": "extraction_codebook.yaml"
-          }
-        ],
-        "review_database": [],
-        "review_id_constants": [],
-        "spec_access": [
-          {
-            "func": "load_spec_for",
-            "line": 53,
-            "scope": "main"
-          }
-        ],
         "unparsed": [],
         "yaml_loads": []
       },
@@ -6755,19 +6624,19 @@
     "summary": {
       "db_before_spec_scopes": 0,
       "default_review_named_constants": 4,
-      "entry_points": 81,
+      "entry_points": 79,
       "entry_points_constructing_reviewdatabase": 22,
       "entry_points_name_only": 40,
-      "entry_points_with_review_name_flag": 56,
-      "entry_points_with_spec_flag": 16,
+      "entry_points_with_review_name_flag": 54,
+      "entry_points_with_spec_flag": 14,
       "files_calling_load_review_spec_directly": 8,
-      "files_calling_resolver": 20,
-      "files_scanned": 202,
+      "files_calling_resolver": 18,
+      "files_scanned": 200,
       "files_with_raw_yaml_loads": 3,
       "fstring_spec_path_sites": 0,
       "literal_review_id_sites_in_code": 27,
       "name_only_constructing_reviewdatabase": 18,
-      "path_construction_sites_in_code": 54,
+      "path_construction_sites_in_code": 52,
       "raw_yaml_load_sites": 3,
       "review_id_constants": 5,
       "unparsed_sites": 0
@@ -6775,7 +6644,7 @@
     "throwaway_copies": []
   },
   "meta": {
-    "generated_at_commit": "fdfd5817dd7a43ce6c74fd06de362ea3b59c3895",
+    "generated_at_commit": "ce9520f7d61d813706d0834ce0b434c18bd45297",
     "scan_roots": [
       "engine",
       "scripts",

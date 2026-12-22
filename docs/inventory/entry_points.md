@@ -1,27 +1,27 @@
 # Entry-point and authority-reader inventory
 
 **GENERATED — DO NOT EDIT.** Regenerate with `python -m engine.tools.inventory --write`.
-Generated at commit `fdfd5817dd7a43ce6c74fd06de362ea3b59c3895` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
+Generated at commit `ce9520f7d61d813706d0834ce0b434c18bd45297` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
 A drift test at the standard gate fails if this file's JSON twin stops matching the tree.
 
 ## Summary
 
 | count | value |
 |---|---:|
-| files scanned | 202 |
-| entry points | 81 |
-| entry points with spec flag | 16 |
-| entry points with review name flag | 56 |
+| files scanned | 200 |
+| entry points | 79 |
+| entry points with spec flag | 14 |
+| entry points with review name flag | 54 |
 | entry points name only | 40 |
 | entry points constructing reviewdatabase | 22 |
 | name only constructing reviewdatabase | 18 |
-| files calling resolver | 20 |
+| files calling resolver | 18 |
 | files calling load review spec directly | 8 |
 | raw yaml load sites | 3 |
 | files with raw yaml loads | 3 |
 | review id constants | 5 |
 | literal review id sites in code | 27 |
-| path construction sites in code | 54 |
+| path construction sites in code | 52 |
 | db before spec scopes | 0 |
 | fstring spec path sites | 0 |
 | default review named constants | 4 |
@@ -45,8 +45,8 @@ Baselines are the figures measured by hand in GENERALIZE-READOUT-01 and SPEC-AUT
 
 | figure | hand-built | measured now | |
 |---|---:|---:|---|
-| argparse entry points naming a review | 74 | 56 | the hand scan keyed on --review/--name, which is what this counts |
-| of those, spec-bearing | 29 | 16 | differs — unexplained, investigate |
+| argparse entry points naming a review | 74 | 54 | the hand scan keyed on --review/--name, which is what this counts |
+| of those, spec-bearing | 29 | 14 | differs — unexplained, investigate |
 | of those, name-only | 45 | 40 | differs — unexplained, investigate |
 | entry points constructing ReviewDatabase | 35 | 22 | the hand scan enumerated files by argparse FLAG, so it could not see an entry point that constructs a database without a --review/--name flag; the tool finds those through the __main__ guard instead |
 | name-only, constructing ReviewDatabase | 20 | 18 | differs — unexplained, investigate |
@@ -54,7 +54,7 @@ Baselines are the figures measured by hand in GENERALIZE-READOUT-01 and SPEC-AUT
 | f-string spec-path builders | 19 | 0 | SPEC-AUTH-01 moved every one of these onto the resolver; a non-zero value here means a hand-built spec path has come back |
 | DEFAULT_REVIEW constants | 7 | 4 | differs — unexplained, investigate |
 
-Two figures deliberately have no baseline row. **entry points** (81) counts anything with argparse flags or a `__main__` guard, which is a wider net than the hand scan's review-naming CLIs. And the hand-built note that 12 of the 13 raw YAML loads are codebook readers is a semantic judgement about what a file MEANS; this tool reports the call site and its target expression and makes no such claim.
+Two figures deliberately have no baseline row. **entry points** (79) counts anything with argparse flags or a `__main__` guard, which is a wider net than the hand scan's review-naming CLIs. And the hand-built note that 12 of the 13 raw YAML loads are codebook readers is a semantic judgement about what a file MEANS; this tool reports the call site and its target expression and makes no such claim.
 
 ## Entry points
 
@@ -72,12 +72,10 @@ Two figures deliberately have no baseline row. **entry points** (81) counts anyt
 | `analysis/eval/parse01/flag.py` | — | — | — | — |
 | `analysis/eval/parse01/sweep.py` | `--review` required; `--data-root`='data' | — | — | — |
 | `analysis/eval/run_capture01.py` | `--review` required; `--data-root`='data'; `--spec`=None; `--label`=dynamic: LABEL; `--smoke`=0; `--resume`; `--restart-every`=dynamic: RESTART_EVERY_N | load_spec_for | — | — |
-| `analysis/eval/run_local_ab.py` | `--review` required; `--data-root`='data'; `--spec`=None; `--n-papers`=10 | load_spec_for | — | — |
 | `analysis/eval/run_local_abc.py` | `--review` required; `--data-root`='data'; `--spec`=None; `--label`='local_abc'; `--resume` | load_spec_for | — | — |
 | `analysis/eval/run_qualgap01.py` | `--review` required; `--data-root`='data'; `--spec`=None; `--host`=dynamic: DEFAULT_HOST; `--label`='runtime_v12'; `--probe`; `--cells`=dynamic: list(CELLS); `--resume` | load_spec_for | — | — |
 | `analysis/eval/score_screen2f.py` | `--run-dir` required; `--workbook`=dynamic: DEFAULT_WORKBOOK; `--out-dir` required; `--arm-set`='2f'; `--corrections`=None; `--verdicts`=None; `--stability-baseline`=None | — | — | — |
 | `analysis/eval/screen2f_export.py` | `--db`=dynamic: DEFAULT_DB; `--workbook`=dynamic: DEFAULT_WORKBOOK; `--abstracts-jsonl`=dynamic: DEFAULT_JSONL; `--out-dir`=dynamic: DEFAULT_OUT | — | — | — |
-| `analysis/eval/smoke_regression01.py` | `--review` required; `--data-root`='data'; `--spec`=None | load_spec_for | — | — |
 | `analysis/paper1/adjudication.py` | `--review` required; `--arms` required; `--output` required; `--codebook`=None; `--decisions` required; `--review` required | load_review_spec, spec_path_for | 596 | — |
 | `analysis/paper1/consensus.py` | `--review` required; `--codebook`=None; `--dry-run`; `--review` required | — | 427 | — |
 | `analysis/paper1/export_disagreement_pairs.py` | `--review` required; `--spec`=None | load_review_spec, load_spec_for, spec_path_for | — | — |
@@ -163,7 +161,6 @@ Strings carrying `review_specs`, `data/` or `.yaml` outside docstrings, argparse
 | `analysis/eval/elicit01/manifest.py` | 105 | literal | `extraction_codebook.yaml` |
 | `analysis/eval/elicit01/runner.py` | 153 | literal | `extraction_codebook.yaml` |
 | `analysis/eval/parse01/flag.py` | 63 | literal | `data/surgical_autonomy/eval/parse01/sweep.jsonl` |
-| `analysis/eval/run_local_ab.py` | 163 | literal | `extraction_codebook.yaml` |
 | `analysis/eval/run_local_abc.py` | 203 | literal | `extraction_codebook.yaml` |
 | `analysis/eval/run_qualgap01.py` | 291 | literal | `extraction_codebook.yaml` |
 | `analysis/eval/score_screen2f.py` | 41 | literal | `data/surgical_autonomy/adjudication/specialty_rescreen_flagged_86.xlsx` |
@@ -171,7 +168,6 @@ Strings carrying `review_specs`, `data/` or `.yaml` outside docstrings, argparse
 | `analysis/eval/screen2f_export.py` | 36 | literal | `data/surgical_autonomy/review.db` |
 | `analysis/eval/screen2f_export.py` | 37 | literal | `data/surgical_autonomy/adjudication/specialty_rescreen_flagged_86.xlsx` |
 | `analysis/eval/screen2f_export.py` | 38 | literal | `data/surgical_autonomy/expanded_search/abstracts.jsonl` |
-| `analysis/eval/smoke_regression01.py` | 54 | literal | `extraction_codebook.yaml` |
 | `analysis/paper1/adjudication.py` | 603 | literal | `extraction_codebook.yaml` |
 | `analysis/paper1/consensus.py` | 433 | literal | `extraction_codebook.yaml` |
 | `analysis/paper1/human_import.py` | 307 | literal | `extraction_codebook.yaml` |

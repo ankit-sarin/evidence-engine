@@ -84,7 +84,13 @@ NON_VALUE_TOKEN_AS_VALUE = "NON_VALUE_TOKEN_AS_VALUE"
 
 
 class UncitedValueError(RuntimeError):
-    """An extraction carries a value with no evidence behind it.
+    """An extraction carries a field the write boundary refuses.
+
+    The class name is narrower than what it carries. An offender is a value with no
+    evidence behind it, a blank value that has evidence, the escape or
+    contract-unmet token carrying evidence (strict mode), or either token used as
+    a value (legacy mode). Each offender's code is in `offenders`; the message
+    shows the first eight.
 
     Raised BEFORE any INSERT, exactly like `IncompleteExtractionError`, and
     retried under the same bounded budget. If the budget is exhausted, the

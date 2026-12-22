@@ -165,7 +165,8 @@ def test_run_pipeline_takes_the_review_first_and_the_spec_as_override():
 # read-out, 25 after the retirements noted inline (measured 2026-09-24 by
 # len(SPEC_BEARING_ENTRY_POINTS) and by collection, R135); 16 after the 2026-10-13
 # retirement (22 before it, measured the same way); 15 after the 2026-11-23
-# retirement (16 before it, measured the same way). Pinned as a list so
+# retirement (16 before it, measured the same way); 13 after the 2026-12-22
+# retirement (15 before it, measured the same way). Pinned as a list so
 # a new one cannot join them quietly on a hand-built path.
 SPEC_BEARING_ENTRY_POINTS = [
     # The ELICIT-DESIGN-01 smoke retired 2026-09-25 (I18, 9b-2e/f): no run manifest.
@@ -174,10 +175,11 @@ SPEC_BEARING_ENTRY_POINTS = [
     # analysis/eval/run_cloud_strict.py retired 2026-09-22 under R72 (R31): an
     # ungated off-box path, edited after its last run. Its three parametrized
     # cases retire with it (R47).
-    "analysis/eval/run_local_ab.py",
+    # analysis/eval/run_local_ab.py and smoke_regression01.py retired 2026-12-22 under
+    # R901(c) (HK-12C, R31): neither could be imported since `MODEL` left
+    # engine/agents/extractor.py. Their six parametrized cases retire with them (R47).
     "analysis/eval/run_local_abc.py",
     "analysis/eval/run_qualgap01.py",
-    "analysis/eval/smoke_regression01.py",
     "analysis/paper1/export_disagreement_pairs.py",
     "engine/acquisition/check_oa.py",
     "engine/acquisition/manual_list.py",

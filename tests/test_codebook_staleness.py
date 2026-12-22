@@ -87,11 +87,14 @@ def test_parity_reports_null_as_none_recorded(tmp_path):
 # ── T6: migration 013 on a temp copy ─────────────────────────────────
 
 
-@pytest.fixture
-def db_copy(tmp_path):
+@pytest.fixture(scope="module")
+def db_copy(tmp_path_factory):
+    """One whole copy of live for this file's run, shared by the three tests
+    that take it (INT-p12-1). The one that compares the rows before and after
+    comes first; the other two hold whatever ran before them."""
     if not LIVE_DB.exists():
         pytest.skip("live review.db not present")
-    dest = tmp_path / "review.db"
+    dest = tmp_path_factory.mktemp("live_copy") / "review.db"
     shutil.copy2(LIVE_DB, dest)
     return dest
 

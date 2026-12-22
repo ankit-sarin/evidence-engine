@@ -21,12 +21,15 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 LIVE_DB = REPO_ROOT / "data" / "surgical_autonomy" / "review.db"
 
 
-@pytest.fixture
-def db_copy(tmp_path):
-    """A copy. The live database is never opened by this suite."""
+@pytest.fixture(scope="module")
+def db_copy(tmp_path_factory):
+    """A copy. The live database is never opened by this suite.
+
+    One for this file's run, shared by the three tests that take it
+    (INT-p12-1): each holds whatever ran before it."""
     if not LIVE_DB.exists():
         pytest.skip("live review.db not present")
-    dest = tmp_path / "review.db"
+    dest = tmp_path_factory.mktemp("live_copy") / "review.db"
     shutil.copy2(LIVE_DB, dest)
     return dest
 

@@ -139,7 +139,10 @@ class EffectiveConfig:
         return out
 
     def with_model(self, model: str, *, source: str = "caller") -> "EffectiveConfig":
-        """A caller-named model (the preflight target, a `model=` override)."""
+        """A caller-named model: a `model=` override (the auditor, the vision parser, the PDF quality check).
+
+        Preflight does not use this; it resolves through `stage_config(model=)`.
+        """
         return _replace(self, model=model, sources={**self.sources, "model": source})
 
     def with_options(self, extra: Mapping[str, Any] | None) -> "EffectiveConfig":

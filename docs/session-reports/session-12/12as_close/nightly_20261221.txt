@@ -1,0 +1,21 @@
+-- lines
+12:collecting ... collected 3846 items / 17 deselected / 3829 selected
+6864:=== 3828 passed, 17 deselected, 1 xfailed, 2 warnings in 1160.86s (0:19:20) ====
+6866:pytest exit code: 0
+last line: pytest exit code: 0
+durations: 3007 lines, 333595 B
+-- journal ollama 09:00–09:25
+-- No entries --
+-- warnings
+3844:=============================== warnings summary ===============================
+3846:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+3850:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+-- the HEAD it ran on (read at 12as-CLOSE): log Run line; reflog: HEAD@ last move before the run, and the first after it
+Run: 2026-12-21 09:00:01 UTC
+af3c881 HEAD@{2026-12-21 07:09:11 +0000}: commit: docs(plan): 12ar-CLOSE — session 12ar closure, the 12as expected values, 12ar_close/ measurements; the first closeout made by SL1's script
+next move: 995fe44 HEAD@{2026-12-21 21:49:28 +0000}: commit: docs(plan): 12as-OPEN item 0 — R892 as Block 290; the 12ar lane-line copy; the brief file
+so the 2026-12-21 09:00:01 UTC run read af3c881's tree; git diff --stat 300d3b6 af3c881 -- engine tests scripts analysis review_specs: (empty) (I2)
+-- lock
+2026-07-27 23:22:08.906609268 +0000 /home/ankitsarin/.ollama_experiment.lock
+-- governed by 12ar_close/expected_nightly_20261218.md (a byte copy of 12ap_close/'s, the engine tree unchanged): 'collected 3846 items / 17 deselected / 3829 selected', '3828 passed, 17 deselected, 1 xfailed, 2 warnings', 'pytest exit code: 0' last; ids against 12ar_close/collected_ids_12ar_close.txt
+-- match: collection True; summary True; exit-last True; durations True; journal-empty True; lock True; ids True; head True

@@ -7692,6 +7692,162 @@ Expected values at session-12as open, as at this closeout (2026-12-21):
 - **12as-OPEN**, run outside the day's window (R812(a)), by the script. Its item 0 transcribes the wrap ruling as the next block by `transcribe_ruling.py` and copies the 12ar lane-line file into `12ar_close/`. It is made by `sl1_check.py` at the pinned bytes, `--close-dir 12ar_close` (R883(b), R890(b)), with the item-0 check written from the library, the fetch, the commits, pushes and ledger rows, the gate with its hold, its band and its own read of long-running jobs of other lanes, and the evidence commit kept in the brief.
 - **Then the wording batch, the first fast package** (R890(e)).
 
+Session 12as closed 2026-12-22 UTC; opened 2026-12-21 21:46 UTC on `af3c8819938634d81665a42e8d62454862500b58`, the 12ar closeout, CC session `78b73744` (one session, its record from 2026-12-21 21:46:50 UTC to this closeout). No other CC session of this lane holds a record between the 12ar wrap and this closeout (its project directory's records, a reading). **No fix unit landed and the engine tree did not change: it is `300d3b6`'s. The open made by SL1's script, exit 0, no difference; its one gate, 12as-OPEN, 1207.10 s, entered as confounded (R893(b)); the package read of the wording batch made (`12as_WBREAD/`), and the batch fixed by R895(b) at eighteen rows.** No row moved; no live write; no model call — every Ollama request by this lane a read-only reading. Briefs, in order:
+- 12as-OPEN (R892 at item 0);
+- 12as-GATEREAD, a read-only read of what ran beside the 12as-OPEN gate (no ruling at item 0), stopped at step 3 and resumed on R893 (12as-GATEREAD-R2), stopped again at its step 3 and resumed on R894 (12as-GATEREAD-R3);
+- 12as-WBREAD, the package read of the wording batch (SL2's dated line accepting the 12as-GATEREAD-R3 final report, R893 and R894 at item 0);
+- this closeout, 12as-CLOSE (R895 at item 0).
+
+The committed brief files of this session, by sha256, for the rulings that compare each with the architect's copy: `12as_open/brief_12as_OPEN.md` `7e3d148e…98cf`, `12as_GATEREAD/brief_12as_GATEREAD.md` `cadae74e…839f`, `12as_WBREAD/brief_12as_WBREAD.md` `a0de9bab…4a62`, `12as_CLOSE/brief_12as_CLOSE.md` `82e48d9f…37c0`. The two resumes were carried in their pastes and are recorded by their rulings' blocks; neither is a file.
+
+**Commits, in order** (each hash read from `git log af3c881..HEAD`; its claude-config ledger commit beside it, found by its row):
+
+- `995fe44` — item 0 of the open: R892 (Block 290), `12ar_close/r892.txt` and the 12ar lane-line copy, the brief file. Ledger `33256e8`.
+- `76aa2ef` — the open's evidence: the script's run and its classing, the hold, the read of long jobs, the gate as a unit. Ledger `af2d4bd`.
+- `400b7a6` — item 0 of 12as-GATEREAD: the brief file. Ledger `c8eb96e`.
+- `c9b5206` — the read-out, `12as_GATEREAD/12as_GATEREAD.md`, committed as written under R893(c) and R894(a). Ledger `0f2ed82`.
+- `79b6e03` — item 0 of 12as-WBREAD: SL2's dated line accepting the 12as-GATEREAD-R3 final report, R893 and R894 (Blocks 291 and 292), the brief file. Ledger `fa4662e`.
+- `9f2af87` — the package read, `12as_WBREAD/`. Ledger `1ac8d31`.
+- `43ef614` — item 0 of this closeout: R895 (Block 293), the brief file. Ledger `41f22f2`.
+- **This closeout** — the commit that carries this paragraph, the child of `43ef614`: this closure, the 12at expected values and `docs/session-reports/session-12/12as_close/`'s measurements.
+
+`git diff --stat af3c881 HEAD -- engine tests scripts analysis review_specs` prints nothing, and `12as_close/diff_engine_since_af3c881.txt` is its header line alone; from `300d3b6` it is empty too. From `977c499` it lists 39 files, 5,070 insertions, 754 deletions (`12as_close/diff_since_977c499.txt`); from `f4a5586` 112 files, 11,627 insertions, 1,047 deletions (`12as_close/diff_since_f4a5586.txt`). On `docs/session-reports/tools` from `af3c881` it prints nothing (`12as_close/diff_tools_since_af3c881.txt`, its header line alone): no tool changed in 12as.
+
+**Rulings R892–R895 this session. All are transcribed and the decision log in this file ends at R895; the wrap ruling is transcribed at 12at's first item 0 by `transcribe_ruling.py`.** R892 was made at the 12ar wrap and transcribed at 12as-OPEN; R893 and R894 at 12as-WBREAD's item 0; R895 at this closeout's. One line each:
+
+- R892 — 12ar's wrap: closeout accepted, the first made by SL1's script; the band for 12as recorded, 1014–1238 s; a rule of the architect's recorded as a reading; the lane line applied.
+- R893 — the 12as-OPEN report accepted; its gate, 1207.10 s, entered as confounded, in the PI's words "confounded (option 1),"; the 12as-GATEREAD stop upheld and its scan re-scoped; the read-out committed as written on (c)'s checks.
+- R894 — the 12as-GATEREAD-R2 stop upheld; R893(c)'s kinds gain the bare English word; the read-out committed as written.
+- R895 — the 12as-WBREAD report accepted; the wording batch is the eighteen rows the package read found to be wording only; session 12as closes before the package runs, in the PI's words "Close 12as first, then run the package later today".
+
+**Notes and readings recorded this session:** one SL2 dated line (R872(a)), at `79b6e03`, accepting the 12as-GATEREAD-R3 final report. No row opened, closed or annotated; no dated units line. claude-config took no commit of another lane during 12as: the eight commits after the 12ar closeout's ledger commit `908800d` are this lane's — the lane-line commit `d41b0d9` and seven ledger-row commits — each classed by the closeout script's record (1S).
+
+**The unit.** None landed in 12as and no engine path changed: the engine tree is `300d3b6`'s. P1's fix units 41, done 41, by R853(c)'s count; P1 closed (R876(c)).
+
+**The rows.** None moved in 12as: no ruling of 12as opened, closed or moved a row (R895(b)). No recount and no recount reading: the recount and the row count are made at package close only (R883(b) clause 7), and no package closed in 12as.
+
+**Standing rules.** None stated in 12as; the rules files are unchanged since `f6d824b`, and no regeneration was committed.
+
+**The stops, the errors and the departures, for the record, as R895(d) counts them.** Two stops, each resumed on its ruling and each ruling transcribed: at 12as-GATEREAD step 3 (R893, Block 291), the read-out held from its commit because the brief's scan made ordinary words needles; and at 12as-GATEREAD-R2 step 3 (R894, Block 292), a token of a kind R893(c) did not name. Each was on a term of the architect's. **Three errors of the architect's:** R893(a) (the 12as-OPEN brief's read of long jobs listed a process seen in one read only when it was more than 15 minutes old), R893(c) and R894(a). CC's departures were accepted as their rulings accepted them (R893(a), R893(d), R895(a)): among them the unstaged read-out moved to scratch at the 12as-GATEREAD stop (R893(d)).
+
+**The tools.**
+- `transcribe_ruling.py` wrote Blocks 290–293.
+- `launch_gate.sh` and `run_gate.sh` ran the session's one gate as a user unit.
+- `extract_rules.py` was not run.
+- **`checklib.py`** at R890(b)'s bytes: the item-0 checks of 12as-OPEN (`995fe44`), 12as-GATEREAD (`400b7a6`), 12as-WBREAD (`79b6e03`) and this closeout (`43ef614`), and the step checks of each brief, were written from its operations (R890(c)). Counted by their commits, seven item 0s have used the library: `26830d9`, `f6d824b` and `d0ebd19` in 12ar, and those four (R890(e)).
+- **The script as the open's check and as this closeout's**, at R890(b)'s bytes, each hashed straight before: at 12as-OPEN, `--close-dir 12ar_close`, exit 0, DIFF 0, READING 9 (`12as_open/sl1_printed_12as_open.txt`, `sl1_explained_12as_open.txt`); at this closeout, once after item 0, `--close-dir 12ar_close`, exit 0, 11 lines, DIFF 0, EXCUSED 0, READING 10 — the log's clause count and eight "Named by" lines moved by Blocks 290 to 293, and the temp root moved by the 2026-12-21 nightly and the 12as-OPEN gate — each classed (`12as_close/sl1_printed_12as_close.txt`, `sl1_explained_12as_close.txt`; the record and the values file stay in scratch).
+- **The rehearsal** (task-only): the new close directory read by its own reader on a scratch copy before the commit (`12as_close/sl1_rehearsal_12as_close.txt`).
+- `session_open_check.py` was not run (R883(b) clause 1).
+- The 12as-OPEN brief's own read of long-running jobs of other lanes (R887(e)) was made by a helper of that brief (`12as_open/long_jobs_12as_open.txt`); its two gaps are carried (R893(a), R893(d)).
+- The tools items and the readings beside them are carried from 12ar, unchanged but for the launcher's snapshots (below).
+
+**The lanes.** The lane list of record `12ap_RELANE/lanes_12ap_relane.tsv`, read with FL9, 133 SLOW and 93 FAST, and the reach program of record `12ap_RELANE/reach_12ap_relane.py` (R869(a)), both unedited. The wording batch's package read was made (`12as_WBREAD/`): by R895(b) the batch is eighteen rows; three rows, A-5, A-9 and I20, go to its reviewer as already met; and eight, HK-ROOTDB, HK-12C, B12, C38, INT-m12-3, INT-m12-5, INT-p12-1 and INT-ad12-3, are not in it and stay OPEN. No fast package has run yet. No row moved. A clean report was accepted by SL2's dated line once in 12as (`79b6e03`).
+
+**The open (R892, R893).** 12as-OPEN's item 0 transcribed R892 as Block 290 and copied the 12ar lane-line file into `12ar_close/`. The script ran once after it, `--close-dir 12ar_close`: exit 0, no difference; its read of the jobs found the 2026-12-21 nightly, which matched. The brief's own read of long-running jobs of other lanes listed nothing and proved itself; J was not present at either of its reads. The gate ran green as the unit `gate-12as_open` with no hold needed, 1207.10 s, inside the band in force, 1014–1238 s; none of its files was held out. Its two host snapshots showed four busy processes that the read had not listed, and 12as-GATEREAD then read, read-only, what ran beside it (`12as_GATEREAD/12as_GATEREAD.md`): a series of batch units of another lane, twenty of them started in the gate's window, given there by pid, start time and kind; J's unit had stopped before the launch; and two of that lane's units were ended by the kernel's memory killer inside their own memory cgroups, one inside the window. R893(b) entered the gate as confounded.
+
+**The host.** No reboot and no change of the four band values in 12as (`12as_close/host_state_close.txt`): the boot id, Ollama's service start and its MainPID are `12ar_close/host_state_close.txt`'s. The kernel's `NV_ERR_NO_MEMORY` lines this boot are four, none new in 12as (`12as_close/nvrm_this_boot_20261222.txt`). Model loads by other senders: none in the gate's window or in the 2026-12-21 nightly's. Both provider key names were set in the session's shell, no value read (R855(f)), and this closeout's runs of the script were made with both removed from their environment.
+
+**Held and not published (R847(e), R851(d), R866(f), R884(d), R887(d), R893(c)).** Thirteen files stay in scratch, unedited, because they name other lanes and the repository is public. The list of record is `12as_close/held_files_close.txt`, read from disk: the thirteen of `12ar_close/held_files_close.txt`, each found where it lies at its values. None was held out in 12as: R893(a) records the 12as-OPEN evidence as "twenty-four files, none held out". Beside the list, not held files: the eleven beside `12ar_close/`'s list, and `~/scratch/12as-gateread/process_detail.txt`, which names the processes and units of another lane and is not committed (R893(c)). `~/scratch/12as-gateread/` is not committed beyond its read-out: the read-out names that lane's processes by kind only, and the files that name the lane stay in scratch. The needle list that the session's scans read, `~/scratch/12ar-ctrl/needles_other_homes.txt`, lies in scratch and is neither listed nor committed: its lines are other lanes' home folders, which the repository does not name. None of these is in a backup (R863(g)).
+
+**Carried forward** (R893, R895).
+- **The wording batch**, the first fast package: the eighteen rows of R895(b), in a session of its own (R895(c)).
+- **The seven test and analysis rows** HK-12C, B12, C38, INT-m12-3, INT-m12-5, INT-p12-1 and INT-ad12-3, for a later fast package; and INT-ad12-3's lane, for the PI with that package (R895(b)).
+- **HK-ROOTDB's removal**, a step of its own with the PI's ruling (R895(b), R658(c)).
+- **The launcher's snapshots**, first on the tools list, with the 3a read's two gaps: a process seen in one read only was listed only when more than 15 minutes old (R893(a)), and the read marked every descendant of this session's ancestors as this session's (R893(d)). Until that change, a brief that launches a gate carries its own read of long-running jobs of other lanes (R887(e)).
+- **For the PI, with that change:** whether R864(a) names J's kind of job, or a series of batch jobs of another lane (R887(e), R893(d)).
+- **Another lane's batch series beside a run, and the two memory kills inside that lane's own units,** for the cross-lane items and Run 7's confounder statement (R893(d)).
+- **The full-checker question**, put to the PI again when about ten item 0s have used the library; seven have, counted by their commits (R890(e), R884(c)).
+- **The durations reference:** the gates of 12aq-OPEN, 12ar-OPEN and 12as-OPEN all ran with another lane's jobs beside them, so a gate's durations are set against `12ap_close/durations_12ap_u42.txt`, the last gate that entered the series with nothing beside it, on the same 3,829 ids (D5).
+- **The nightly files' succession:** `12ap_close/expected_nightly_20261218.md` still governs each nightly on a tree equal to `300d3b6`'s; its byte copies in `12aq_close/`, `12ar_close/` and `12as_close/` serve the script's reads of each close directory (D10).
+- **The five pin rows** that hold, INT-i12-41, INT-i12-42, INT-l12-4, INT-l12-13 and INT-l12-17: slow, before the freeze smoke; and the rehearsal decision after them (R873(e)).
+- **INT-g12-1's decision**, the PI's (R873(c)).
+- **R873(c)'s remainders**, as the 12ap closure lists them.
+- **R866(h)'s items.**
+- **The held files' backup**, the dgx-infra lane's or the PI's (R863(g)).
+- **The six newer controls' need of two reference directories on different engine trees** (R883(e)).
+- **The items the 12ar closure carried that 12as did not touch**, as that closure lists them.
+- **The cross-lane readings for dgx-infra:** the `NV_ERR_NO_MEMORY` lines, four this boot; the shared temp root, 4,718,100,109 B at this closeout (`12as_close/temp_root_close.txt`); the lane-model list; the held files' backup.
+
+**Measured — the session's gate.** With 2 warnings (sklearn's), nothing resident before or after, and its journal window empty of loads:
+
+| gate | tree | launch | result | collected | wall | concurrent jobs | files in the record |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 12as-OPEN | `995fe44` (engine tree equal to `300d3b6`'s) | `systemd-run --user`, `gate-12as_open` | 3,828 / 1 xfailed / 17 deselected | 3,829 of 3,846; 0/0 against `12ar_close/collected_ids_12ar_close.txt` (`12as_open/gate_12as_open/id_and_durations_compare.txt`) | 1207.10 s, standard, inside 1014–1238 s (R892(b)) | a series of batch units of another lane, twenty of them started in its window; J not present; confounded (R893(b)) | nineteen, none held out, with the launcher's stdout, the hold snapshot and the read of long jobs |
+
+**The band, computed under R864(a), read with R887(b) and R893(b); the wrap ruling records it.** The band in force for 12as was 1014–1238 s (R892(b)).
+- **The inputs:** the sixteen standard gates this host state has — 1134.03 and 1144.81, confounded; 999.15, 1000.13, 1025.09 and 1053.46; 1211.44, confounded; 1069.78, 1114.38, 1114.82 and 1142.38; 1290.01, confounded; 1130.74; 1151.70 and 1163.77, confounded (R887(b)); and 1207.10, confounded (R893(b)) — each read from its `gate_wall.txt`.
+- **The band under R864(a)**, cut from the last four standard gates that entered the series with nothing beside them, 1114.38 (R859(c)), 1114.82 (R861(b)), 1142.38 (R863(c)) and 1130.74 (R876(a)): a mean of 1125.581 s; ×0.9 is 1013.023 and ×1.1 is 1238.139, rounded inward as R683(c) rounded: **1014–1238 s** (`12as_close/band_computation.txt`). Readings beside it there: the figure from the last four of every kind, 1130.74, 1151.70, 1163.77 and 1207.10, 1047–1279 s; the nightlies on this host state.
+- This host state's series has sixteen members, seven confounded. The wrap ruling records the band and does not choose it (R864(a)).
+
+**The jobs.**
+- **2026-12-21**, a Monday: the health job, read at the 12ar closeout, its files in `12ar_close/`. The script's run read no health run after it; `12as_close/health_job_20261221.txt` is a byte copy of `12ar_close/`'s under the same name (cmp equal), so that the next open's script reads on from that date, and no health run fell between that read and the script's run.
+- **2026-12-21**: the 09:00 UTC nightly, read by the 12as-OPEN script and again by this closeout's, a match on every line: collection, summary, exit code last, durations file present, ids 0/0 against `12ar_close/collected_ids_12ar_close.txt`, no load in the Ollama journal for 09:00–09:25 UTC, the lock file's mtime unchanged, run on `af3c881`'s tree, equal to `300d3b6`'s (`12as_close/nightly_20261221.txt`, `nightly_ids_20261221.txt`); 1160.86 s, pytest's own.
+- The 2026-12-22 health job and nightly run after this closeout and are the next open's to read (D8).
+- No new expected-nightly file is written from a gate: the engine tree has not changed. **`12as_close/expected_nightly_20261218.md` is a byte copy of `12ar_close/`'s** under the same name (cmp equal), because the next open's script takes its references from the close directory it is given (D10); the rehearsal reads it with the script's own reader.
+
+**Retention (R675(b)), `12as_close/retention_close.txt`.**
+- 23 MATCH / 0 MISMATCH, by `review.db` file sha256 against `12ar_close/retention_close.txt`, none opened; in the form the open check reads, twenty-three lines of three tokens each.
+- The 12v probe-scratch entry: requests 10 of 10 and responses 53 of 53 equal to the 12v record. `~/scratch/12q-u13-build/stage/` holds `RESTORE.txt` only.
+
+**Ledger.** Every evidence-engine commit's row is committed; this closeout's row is settled at its step 2h. Each message was built from the diff, its subject naming this lane's row (R845(e)); no ledger commit of 12as carried another lane's row. Each ledger commit staged `PROJECT_LEDGER.md` and no other path, its staged names printed first.
+
+**Counterpart files.** `12as_close/` follows `12ar_close/`'s names with 12as's sources, and holds a file of every kind `sl1_check.py` reads from a close directory but the lane-line file:
+- **Renamed for this session:** `diff_engine_since_af3c881.txt`, `diff_tools_since_af3c881.txt`, `collected_ids_12as_close.txt` (a copy of the 12as-OPEN gate's list, cmp equal), `ids_vs_12ar_close.txt`, `sl1_printed_12as_close.txt`, `sl1_explained_12as_close.txt`, `sl1_rehearsal_12as_close.txt`, and the dated files at this read's date (`earlyoom_grep_20261222.txt`, `nvrm_this_boot_20261222.txt`).
+- **New:** `nightly_20261221.txt` and `nightly_ids_20261221.txt`, the nightly the script read (2b).
+- **Copied, not written new:** `expected_nightly_20261218.md` (D10) and `health_job_20261221.txt` (2b), each a byte copy of `12ar_close/`'s.
+- **Names in `12ar_close/` with no 12as source, not written:** `nightly_20261220.txt`'s counterpart (a nightly was read: `nightly_20261221.txt` stands in its place); `health_journal_20261221.txt`'s counterpart (no health run was read); a durations file (D5: the 12as-OPEN gate is confounded, so the durations reference stays `12ap_close/durations_12ap_u42.txt`); `r892.txt` and `lane_line_12ar_r892.txt` (the 12as-OPEN copies in `12ar_close/`): their counterparts are the wrap ruling, not yet made, and the 12as lane line, which stays in `~/scratch/12as-close/` until 12at's item 0 copies it into `12as_close/`.
+- **Where else:** R893–R895 are in `12as_open/`, as the session's item 0s placed them.
+
+**The host, 2026-12-22** (dated facts, `12as_close/host_state_close.txt`).
+- **Band values:** kernel `6.17.0-1032-nvidia`, Python 3.12.3, libsqlite3-0 `3.45.1-1ubuntu2.11`, NVIDIA driver 580.173.02, each equal to `12ar_close/host_state_close.txt`'s.
+- **Boot and service:** boot `28c259b3-9066-4919-9662-d53ab21975ee`; Ollama started 2026-11-30 01:01:23 UTC, MainPID 2743, `NRestarts` 0, `OLLAMA_KEEP_ALIVE=30m` among five `OLLAMA_` values; version 0.21.0; the five digests unchanged and nothing resident (`12as_close/ollama_reads.txt`).
+- **The health job:** `0 7 * * *` in the crontab; its script's sha256 `42c11f18…de50b`, unchanged.
+- **earlyoom:** 0 kill lines this boot by its kill wording (`12as_close/earlyoom_grep_20261222.txt`).
+- **NVRM:** five lines this boot, `NV_ERR_NO_MEMORY` four (`12as_close/nvrm_this_boot_20261222.txt`).
+- **Temp root** (`12as_close/temp_root_close.txt`): 4,718,100,109 B by the root's own `du -sb`. Nothing emptied.
+
+**Live.** Never written. `db_fingerprint --compare` against the migration-02 record was IDENTICAL at every check of the session (overall `0d3eedead60c2ce1c6341b973fa5931d69c4b13c14e93bd5b805bc06734fcb25`), and is re-taken for this commit (`12as_close/fingerprint_close.txt`). `dbchecks_close.txt`, `pin_tuples_close.json` and `codebook_spec_sha256.txt` are byte-identical to `12ar_close/`'s.
+
+**Session 12as closed.** Next: session 12at, fresh.
+
+Expected values at session-12at open, as at this closeout (2026-12-22):
+- **HEAD:** the 12as closeout commit (child of `43ef614cb3509462af24a07293d5fbce7dad9ee6`; its full hash is in the lane line and the closeout report), clean and **level with origin** (R370). The plan file's sha256, bytes and lines are in the closeout report.
+- **The decision log in this file ends at R895.** The wrap ruling is transcribed at 12at's first item 0 by `docs/session-reports/tools/transcribe_ruling.py`.
+- **The open is made by the script (R883(b)).** `docs/session-reports/tools/sl1_check.py` with `checklib.py` beside it, run once after item 0, `--close-dir docs/session-reports/session-12/12as_close`, at R890(b)'s pinned bytes: `sl1_check.py` `6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162`, `checklib.py` `db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319`, both hashed before the run, a mismatch a stop. `12as_close/` gains its lane-line file at that item 0, as `12ar_close/` gained its own at 12as-OPEN's. The open brief supplies the values file's five values: the HEAD and parent expected (the item-0 commit and this closeout's commit); the ruling file and its hash (the wrap ruling); the block's metadata; the band of record, as `12as_close/band_computation.txt`'s line "rounded inward" has it; and the exceptions, an empty list (R883(b) clause 5). Every line the script prints is explained in the report; a difference the brief did not predict, a crash or a refusal is a stop (clause 3). `session_open_check.py` is not run and earlier briefs are not re-read (clause 1). The item-0 check is written from the library (R890(c)).
+- **The standing-rules files**, unchanged since `f6d824b`: `docs/plan/STANDING_RULES.md` `c2400cadd65d20ac52b9b83e6c45dd9c5458d5be076aa6d98ffe5dbde400c2f7` (its Selection line "Tier A 101, Tier B 8, 109 of 2211 clauses in the log"), `docs/plan/standing_rules_ids.txt` `3234bbbebe8c2fb166eb0623b4f36ab7384498878da56076a1df3ad1a4fc8756`, `docs/plan/standing_rules_glosses.json` `fc97de622f484ba896072af534ee354ba5373318ab1d906053a6e30d71f610c4`. A regeneration at HEAD moves "Named by" lines and the log's clause count, both of R766(b)'s kinds.
+- **The gate** on this tree (engine tree equal to `300d3b6`'s), in the 12as block's form:
+  - **Launch:** by `docs/session-reports/tools/launch_gate.sh`, as the transient user unit `gate-<name>` (R808(b), R809(b)), the launch line in `launch_line.txt` (R738(c), R808(d)); at launch Claude Code reports what the launcher prints and the Linger line; the unit's start line is required in the user journal (R809(c)).
+  - **Counts:** the 12as-OPEN gate's, quoted from `12as_open/gate_12as_open/`: **3,828 passed / 1 xfailed / 17 deselected**, collected **3,846**, selected **3,829**, 0/0 (R655(b)) against `docs/session-reports/session-12/12as_close/collected_ids_12as_close.txt` (3,829 ids, a copy of that gate's list).
+  - **Wall time:** against the band the wrap ruling records (this closeout's band, computed under R864(a), is 1014–1238 s: ±10% of 1125.581 s, the mean of 1114.38, 1114.82, 1142.38 and 1130.74, rounded inward; the figure from the last four of every kind is 1047–1279 s, a reading), beside this host state's series of sixteen, seven confounded. A gate outside it is reported with its concurrent jobs and with the number of tests it selected; it is not adapted to. The ruling that accepts the gate's report states how it enters the series (R864(a)).
+  - **What ran beside it (R887(e)):** a brief that launches a gate carries its own read of long-running jobs of other lanes, the launcher's snapshots not yet listing them; a gate that J, or a job of J's kind, runs through is confounded (R887(b)); and a gate beside which a series of batch units of another lane ran from before its launch to after its exit was entered as confounded (R893(b)).
+  - **Ollama reads** at least five seconds before the launch and after the exit (R660(b)); a model load in the window is a stop (R696(b)).
+  - **Durations:** compared with `12ap_close/durations_12ap_u42.txt`, the last gate that entered the series with nothing beside it, on the same 3,829 ids (D5); any phase slower by more than 10 s is reported.
+  - **The evidence set:** the nineteen files (R738(d)); a snapshot that names another lane's path the record does not hold is held out (R835(b)).
+  - **The hold:** R805(f), its clock the day's opening (R812(a)). **A red** as R746(c) orders. **Basetemp** read immediately after the gate (R660(c)).
+- **The 2026-12-22 and later 09:00 UTC nightlies** per `12as_close/expected_nightly_20261218.md` (the byte copy of `12ap_close/`'s): `collected 3846 items / 17 deselected / 3829 selected`, **3828 passed, 17 deselected, 1 xfailed, 2 warnings**, last line `pytest exit code: 0`; the durations file present; the Ollama journal for 09:00–09:25 UTC empty of loads; the lock file's mtime unchanged; ids equal to `collected_ids_12as_close.txt`; the HEAD each ran on by the reflog method (R779(c)). The script reads on from `12as_close/nightly_20261221.txt`, the last nightly read.
+- **The 2026-12-22 and later 07:00 UTC health jobs:** readings, in their two forms (R813(b)): Monday to Saturday the light check, on Sunday the full sweep (four `NV_ERR_NO_MEMORY` lines this boot before them, `12as_close/nvrm_this_boot_20261222.txt`). The script reads on from `12as_close/health_job_20261221.txt`. The next Sunday is 2026-12-27.
+- **The pytest temp root at the open** (R647(c)): recorded, not matched. At this closeout 4,718,100,109 B (`12as_close/temp_root_close.txt`).
+- **Collection and inventory:** no-marker collection **3,846**; `inventory --check` in sync.
+- **The diff list:** `git diff --stat af3c881 HEAD -- engine tests scripts analysis review_specs` prints nothing (`12as_close/diff_engine_since_af3c881.txt`, its header line alone); from `977c499` 39 files, 5,070 insertions, 754 deletions; from `f4a5586` 112 files, 11,627 insertions, 1,047 deletions; `git diff --stat 300d3b6 HEAD` on the same paths is empty; the tools since `af3c881`, nothing (`12as_close/diff_tools_since_af3c881.txt`, its header line alone).
+- **The fingerprint of record, unchanged:** `docs/session-reports/migration-02/review_db_fingerprint_20260929T172123Z.json` — 36 tables; overall `0d3eedead60c2ce1c6341b973fa5931d69c4b13c14e93bd5b805bc06734fcb25`. `ls data/*/review.db` lists one path.
+- **`12f_repro/dbchecks.py`**: its output byte-identical to `12as_close/dbchecks_close.txt`.
+- **Retention** (`12as_close/retention_close.txt`, in the form the open check reads): 23 MATCH; the 12v probe-scratch entry (10 requests, 53 response files). `~/scratch/12q-u13-build/stage/` holds `RESTORE.txt` only.
+- **Codebook and live spec, unchanged:** `89dbfa91…ad82`; `aeb90ba8…8b33`.
+- **Pins, by `12l_U04/pin_tuples.py`** with both arguments: `12as_close/pin_tuples_close.json`, byte-identical to `12ar_close/`'s.
+- **Ollama:** 0.21.0; the five digests (R767(c)) as `12as_close/ollama_reads.txt` records them, unchanged; `NRestarts=0`; service start, MainPID, boot id and keep-alive readings as `12as_close/host_state_close.txt` gives them; nothing resident at this closeout.
+- **The host state the band belongs to** (`12as_close/host_state_close.txt`): kernel `6.17.0-1032-nvidia`, Python 3.12.3, libsqlite3-0 `3.45.1-1ubuntu2.11`, NVIDIA driver 580.173.02.
+- **The pre-tag list:** 226 rows (69 / 33 / 124), 41 with 41 done, as `12ap_close/recount_12ap_close.json` records them; the recount is made at package close only (R883(b) clause 7).
+- **The lanes:** the lane list of record `12ap_RELANE/lanes_12ap_relane.tsv` read with FL9, 133 SLOW and 93 FAST (R869(a)); the reach program of record `12ap_RELANE/reach_12ap_relane.py`, which a package's program check runs on the tree it checks (R895(a)). The wording batch is the eighteen rows of R895(b) (`12as_WBREAD/rows_12as_wbread.tsv`). A clean report is accepted by SL2's dated line (R872(a)).
+- **Standing rules stated in 12as:** none.
+- **The window (R812(a)):** 09:00–10:35 UTC Monday to Saturday, 07:00–10:35 UTC on Sunday; a gate exits before the day's window opens.
+- **Commits (R780(b)), briefs (R784(g)), decisions (R801(g)) and hashes (R783(d))** as the 12as block states them.
+- **Scratch:** the clone `12aq-close/recount_clone`, which the 12aq closeout made and this closeout did not touch, left as it is. The 12as directories — 12as-open/, 12as-gateread/, 12as-wbread/ and 12as-close/ — beside those present at the 12as open; 12as-gateread/process_detail.txt is listed beside the held files. The thirteen held files (held_files_close.txt of 12as_close/), unedited and in no backup (R863(g)).
+- **claude-config:** at the ledger commit this closeout settles; the wrap ruling applies the lane line. Checked by the five lane lines' content — one run, in order, byte-equal, present once (R834(b)); "clean" there means clean but for other lanes' pending ledger rows (R862(a)).
+
+12at's first items, in this order:
+- **The wording batch, the first fast package:** the eighteen rows of R895(b), unattended, on a branch of the main checkout (FL2), its brief saying how the session opens.
+- **Then FL7's attended step:** after the merge ruling, the rows marked CLOSED and one gate on main.
+
 ## Decision log
 
 Rulings made by the PI in the architect session of 2026-09-19 to 2026-09-21, in order. The architect's four provisional rulings of 2026-09-19 (recall-bounded filter with code-enforced basis; SYNERGY as reference; a tiered lane with 2d first; a 50 KB plan) were withdrawn after the external review and replaced by R1–R9 below.

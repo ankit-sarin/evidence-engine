@@ -64,7 +64,8 @@ class TestMaybeBackground:
                 os.environ.pop("TMUX", None)
                 mock_run = MagicMock()
                 with patch("shutil.which", return_value="/usr/bin/tmux"):
-                    with patch("subprocess.run", mock_run):
+                    with patch("subprocess.run", mock_run), \
+                         patch("engine.utils.background.DATA_ROOT", tmp_path / "data"):
                         with pytest.raises(SystemExit) as exc_info:
                             maybe_background("screening", review_name="myreview")
 
@@ -94,7 +95,8 @@ class TestMaybeBackground:
                 os.environ.pop("TMUX", None)
                 mock_run = MagicMock()
                 with patch("shutil.which", return_value="/usr/bin/tmux"):
-                    with patch("subprocess.run", mock_run):
+                    with patch("subprocess.run", mock_run), \
+                         patch("engine.utils.background.DATA_ROOT", tmp_path / "data"):
                         with pytest.raises(SystemExit):
                             maybe_background("extraction", review_name="test_review")
 
@@ -114,7 +116,8 @@ class TestMaybeBackground:
                 os.environ.pop("TMUX", None)
                 mock_run = MagicMock()
                 with patch("shutil.which", return_value="/usr/bin/tmux"):
-                    with patch("subprocess.run", mock_run):
+                    with patch("subprocess.run", mock_run), \
+                         patch("engine.utils.background.DATA_ROOT", tmp_path / "data"):
                         with pytest.raises(SystemExit):
                             maybe_background("pipeline", review_name="my_review")
 
@@ -135,7 +138,8 @@ class TestMaybeBackground:
                 os.environ.pop("TMUX", None)
                 mock_run = MagicMock()
                 with patch("shutil.which", return_value="/usr/bin/tmux"):
-                    with patch("subprocess.run", mock_run):
+                    with patch("subprocess.run", mock_run), \
+                         patch("engine.utils.background.DATA_ROOT", tmp_path / "data"):
                         with pytest.raises(SystemExit):
                             maybe_background("test")
 

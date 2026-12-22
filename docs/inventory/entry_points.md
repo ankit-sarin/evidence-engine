@@ -1,7 +1,7 @@
 # Entry-point and authority-reader inventory
 
 **GENERATED — DO NOT EDIT.** Regenerate with `python -m engine.tools.inventory --write`.
-Generated at commit `7ef77d1d7e18a0c95f29bc52ae6ece9421453064` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
+Generated at commit `fdfd5817dd7a43ce6c74fd06de362ea3b59c3895` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
 A drift test at the standard gate fails if this file's JSON twin stops matching the tree.
 
 ## Summary
@@ -165,7 +165,7 @@ Strings carrying `review_specs`, `data/` or `.yaml` outside docstrings, argparse
 | `analysis/eval/parse01/flag.py` | 63 | literal | `data/surgical_autonomy/eval/parse01/sweep.jsonl` |
 | `analysis/eval/run_local_ab.py` | 163 | literal | `extraction_codebook.yaml` |
 | `analysis/eval/run_local_abc.py` | 203 | literal | `extraction_codebook.yaml` |
-| `analysis/eval/run_qualgap01.py` | 287 | literal | `extraction_codebook.yaml` |
+| `analysis/eval/run_qualgap01.py` | 291 | literal | `extraction_codebook.yaml` |
 | `analysis/eval/score_screen2f.py` | 41 | literal | `data/surgical_autonomy/adjudication/specialty_rescreen_flagged_86.xlsx` |
 | `analysis/eval/screen2f.py` | 60 | literal | `review_specs` |
 | `analysis/eval/screen2f_export.py` | 36 | literal | `data/surgical_autonomy/review.db` |
@@ -183,7 +183,7 @@ Strings carrying `review_specs`, `data/` or `.yaml` outside docstrings, argparse
 | `engine/adjudication/workflow.py` | 69 | literal | `Create or update adjudication_categories.yaml for this review.
   Location: data/<review>/adjudication_categories.yaml
   Generate a starter template with: gen...` |
-| `engine/agents/extractor.py` | 850 | literal | `extraction_codebook.yaml` |
+| `engine/agents/extractor.py` | 851 | literal | `extraction_codebook.yaml` |
 | `engine/cloud/base.py` | 833 | literal | `extraction_codebook.yaml` |
 | `engine/core/codebook.py` | 36 | literal | `extraction_codebook.yaml` |
 | `engine/core/review_paths.py` | 29 | literal | `review_specs` |

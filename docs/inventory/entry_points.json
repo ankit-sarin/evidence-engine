@@ -847,7 +847,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 260,
+            "line": 264,
             "names": [
               "--review"
             ],
@@ -856,7 +856,7 @@
           {
             "default": "'data'",
             "dest": null,
-            "line": 261,
+            "line": 265,
             "names": [
               "--data-root"
             ],
@@ -865,7 +865,7 @@
           {
             "default": "None",
             "dest": null,
-            "line": 262,
+            "line": 266,
             "names": [
               "--spec"
             ],
@@ -874,7 +874,7 @@
           {
             "default": "dynamic: DEFAULT_HOST",
             "dest": null,
-            "line": 263,
+            "line": 267,
             "names": [
               "--host"
             ],
@@ -883,7 +883,7 @@
           {
             "default": "'runtime_v12'",
             "dest": null,
-            "line": 264,
+            "line": 268,
             "names": [
               "--label"
             ],
@@ -892,7 +892,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 265,
+            "line": 269,
             "names": [
               "--probe"
             ],
@@ -901,7 +901,7 @@
           {
             "default": "dynamic: list(CELLS)",
             "dest": null,
-            "line": 266,
+            "line": 270,
             "names": [
               "--cells"
             ],
@@ -910,7 +910,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 268,
+            "line": 272,
             "names": [
               "--resume"
             ],
@@ -924,13 +924,13 @@
         "path_construction": [
           {
             "kind": "literal",
-            "line": 262,
+            "line": 266,
             "role": "help_text",
             "text": "Override the Review Spec path. Defaults to review_specs/<review>.yaml; an override must carry the same review_id."
           },
           {
             "kind": "literal",
-            "line": 287,
+            "line": 291,
             "role": "code",
             "text": "extraction_codebook.yaml"
           }
@@ -940,7 +940,7 @@
         "spec_access": [
           {
             "func": "load_spec_for",
-            "line": 286,
+            "line": 290,
             "scope": "main"
           }
         ],
@@ -3870,7 +3870,7 @@
           },
           {
             "kind": "literal",
-            "line": 850,
+            "line": 851,
             "role": "code",
             "text": "extraction_codebook.yaml"
           }
@@ -6775,7 +6775,7 @@
     "throwaway_copies": []
   },
   "meta": {
-    "generated_at_commit": "7ef77d1d7e18a0c95f29bc52ae6ece9421453064",
+    "generated_at_commit": "fdfd5817dd7a43ce6c74fd06de362ea3b59c3895",
     "scan_roots": [
       "engine",
       "scripts",

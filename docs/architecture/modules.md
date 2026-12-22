@@ -3,7 +3,7 @@
 > **Corrected 2026-09-22 (READERS-01 Phase 2a/2b).** The entries below were written against the pre-event-store engine. Where a reader now goes through `engine/core/effective.py`, the text says so and names the ruling.
 
 
-Complete inventory of every Python file under `engine/`, `scripts/`, `analysis/`, and `tests/` with purpose, key functions/classes, and dependencies.
+This document is a hand-written description of modules under `engine/`, `scripts/`, `analysis/` and `tests/`: what each is for and, where given, its key functions, classes and arguments. It holds an entry for every file under `scripts/`; for the other three directories it is partial, and a file without an entry there is not described here. An entry marked retired is kept as a record of a file that is gone. `tests/test_architecture_modules_doc.py` checks the `scripts/` entries, and that every entry not marked retired names a file that exists. The generated record is `docs/inventory/` (entry points and authority readers, written by `python -m engine.tools.inventory --write`).
 
 ---
 
@@ -470,9 +470,24 @@ Adds model_digest + auditor_model_digest columns to extractions table. Idempoten
 | `q8_validation.py` | **Retired 2026-10-13** (R625(a)(6), 12m-U12-RET) — recoverable at `9cf9318` |
 | `q8_validation_fast.py` | **Retired 2026-10-13** (R625(a)(6), 12m-U12-RET) — recoverable at `9cf9318` |
 
+### One-off Reports (Paper 1 judge, Pass 2 smoke runs)
+
+| Script | Purpose |
+|--------|---------|
+| `_pass2_delta.py` | Before/after verdict table for the two Pass 2 smoke runs of 2026-04-21, as markdown |
+| `_pass2_eyeball.py` | The 28 UNSUPPORTED verdicts of the first Pass 2 smoke run beside each arm's value, as markdown |
+
 ### Legacy (scripts/pdf_acquisition/)
 
 5 scripts (step1–step4) for single-strategy PDF acquisition. Superseded by `engine/acquisition/` cascade.
+
+| Script | Purpose |
+|--------|---------|
+| `pdf_acquisition/step1_export_citations.py` | Export DOI, PMID and title of every paper to CSV |
+| `pdf_acquisition/step2_unpaywall_check.py` | Rank papers by priority and look up open-access PDFs on Unpaywall |
+| `pdf_acquisition/step3_download_oa_pdfs.py` | Download the open-access PDFs found for priority 1 and 2 papers |
+| `pdf_acquisition/step3b_retry_failed.py` | Retry failed downloads: PubMed Central, IEEE stamp page, DOI redirect |
+| `pdf_acquisition/step4_manual_download_list.py` | List the papers still without a PDF, as HTML and CSV |
 
 ### Shell Scripts
 
@@ -480,6 +495,7 @@ Adds model_digest + auditor_model_digest columns to extractions table. Idempoten
 |--------|---------|
 | `run_expanded_screen_and_verify.sh` | **Retired 2026-10-13** (R625(a)(6), 12m-U12-RET) — recoverable at `9cf9318` |
 | `watch_run4.sh` | Poll DB every 5 min for extraction progress |
+| `nightly_tests.sh` | The nightly run of the standard test gate (cron, 09:00 UTC); writes its log and durations under `logs/` |
 
 ---
 
@@ -492,7 +508,7 @@ Adds model_digest + auditor_model_digest columns to extractions table. Idempoten
 | `test_adjudication.py` | Abstract screening adjudication export/import |
 | `test_adjudication_pairs.py` | Concordance AMBIGUOUS pair export |
 | `test_api_parity.py` | Cloud extractor API compatibility |
-| `test_audit_adjudication.py` | Audit review export; the import path's refusal, and the dropped table's absence (R32) |
+| `test_audit_adjudication.py` | **Retired 2026-09-25** (R162, R47) — recoverable at `9d5fccf` |
 | `test_auditor.py` | Grep verify, semantic verify, audit_span, LOW_YIELD |
 | `test_background.py` | tmux background launcher |
 | `test_cloud_extraction.py` | Cloud extractor base, store_result, parse_response |
@@ -519,7 +535,7 @@ Adds model_digest + auditor_model_digest columns to extractions table. Idempoten
 | `test_prisma_reconciliation.py` | PRISMA count reconciliation |
 | `test_progress.py` | Progress reporter formatting |
 | `test_pubmed.py` | PubMed search + query building |
-| `test_retry_failed.py` | Download retry strategies |
+| `test_retry_failed.py` | **Retired 2026-09-25** (R113, 9b cut-over) — recoverable at `4756bd2` |
 | `test_review_spec.py` | ReviewSpec loading, validation, hashing |
 | `test_screener.py` | Abstract screening dual-pass + verification |
 | *(`test_trace_exporter.py` — retired with its module, R46/R47)* | — |

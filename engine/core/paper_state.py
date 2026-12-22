@@ -200,10 +200,11 @@ EXTRACTION_REASON_CODES: frozenset[str] = frozenset(EXTRACTION_REASONS)
 #
 # `parse_version_conflict` is DELIBERATELY not a code here (R231): the R99
 # version-file guard is an engine integrity fault, not a paper outcome — it
-# joins the run faults `outcome_for_exception` propagates rather than maps
-# (`engine/core/extraction_events.py`): `CodebookContractError`,
-# `ExhaustedWithoutRecord`, `EventRefused`, `RunAborted`, and now
-# `FileExistsError` (the R99 guard, `engine/parsers/pdf_parser.py`).
+# is a `FileExistsError` raised on the parse path (`engine/parsers/pdf_parser.py`),
+# where `parse_all_pdfs` lets it propagate. It does not pass through
+# `outcome_for_exception` (`engine/core/extraction_events.py`), which re-raises
+# the run faults of `run_fault_classes()` and maps everything else: a
+# `FileExistsError` reaching it would map to `REASON_UNCLASSIFIED_ERROR`.
 
 #: The parser cascade ran out of usable tiers. `engine.parsers.pdf_parser`'s
 #: `ParseFailed` carries one of these; each names the branch it was raised at

@@ -1,0 +1,103 @@
+{
+ "baseline_12at": {
+  "class_1": 69,
+  "class_2": 33,
+  "class_3": 105,
+  "rows": 207,
+  "without_class": 0
+ },
+ "baseline_json_sha256": "9630e6a061e125784b2c15aa7c14bec63acbf683daa200a435e056bccf577b0e",
+ "by_package_and_class": {
+  "whole_list": {
+   "P2": {
+    "class_1": 12,
+    "class_2": 7,
+    "class_3": 1,
+    "rows": 20
+   },
+   "P3": {
+    "class_1": 10,
+    "class_2": 2,
+    "class_3": 2,
+    "rows": 14
+   },
+   "P4": {
+    "class_1": 24,
+    "class_2": 11,
+    "class_3": 0,
+    "rows": 35
+   },
+   "P5": {
+    "class_1": 15,
+    "class_2": 9,
+    "class_3": 0,
+    "rows": 24
+   },
+   "P6": {
+    "class_1": 8,
+    "class_2": 3,
+    "class_3": 1,
+    "rows": 12
+   },
+   "P7": {
+    "class_1": 0,
+    "class_2": 1,
+    "class_3": 97,
+    "rows": 98
+   }
+  }
+ },
+ "delta_plan_sha256": "d190d54d437053f49a8d31b279aaff69a6c52c741df7f122b0adca7a080caa89",
+ "expected": {
+  "by_class": [
+   69,
+   33,
+   101
+  ],
+  "dated_done": 41,
+  "dated_units": 41,
+  "p7_left": 98,
+  "rows_in": 0,
+  "rows_left": 203,
+  "rows_out": 4,
+  "rows_out_ids": [
+   "HK-12C",
+   "INT-ad12-3",
+   "INT-m12-5",
+   "INT-p12-1"
+  ]
+ },
+ "expected_holds": true,
+ "fix_units_dated_lines": {
+  "done": 41,
+  "units": 41
+ },
+ "now": {
+  "class_1": 69,
+  "class_2": 33,
+  "class_3": 101,
+  "rows": 203,
+  "without_class": 0
+ },
+ "r510_second_fast_package_close": {
+  "class_moves": 0,
+  "rows_in": 0,
+  "rows_in_ids": [],
+  "rows_out": 4,
+  "rows_out_by_package_and_class": {
+   "P7": {
+    "class_1": 0,
+    "class_2": 0,
+    "class_3": 4,
+    "rows": 4
+   }
+  },
+  "rows_out_ids": [
+   "HK-12C",
+   "INT-ad12-3",
+   "INT-m12-5",
+   "INT-p12-1"
+  ]
+ },
+ "rows_found_more_than_once_in_step2": []
+}

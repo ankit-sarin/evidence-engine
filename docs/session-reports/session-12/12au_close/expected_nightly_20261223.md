@@ -1,0 +1,16 @@
+# Expected values for the 09:00 UTC nightlies on the second fast package's engine tree, from the 12au closeout's read
+
+This file is written under R749(b) and R876(d): the engine tree's five paths changed once during session 12au, at `3f00007`, the tip of the branch `fast/12au-ta1`, to which main was fast-forwarded at 12au-FL7 (R902(b)): two scripts under `analysis/eval/` retired, four test files changed and three test files added, and no working line under `engine/`, `scripts/` or `review_specs/` changed (`12au_close/diff_engine_since_874287e.txt`; `12au_TA1/check_package_12au_ta1.txt`). No earlier file therefore governs a nightly on that tree; `12at_close/expected_nightly_20261222.md` governed only while the tree stayed `ec4c5e4`'s, and is not edited. The last nightly on `ec4c5e4`'s tree is 2026-12-22's, on `e421385`, which matched that file (`12au_close/nightly_20261222.txt`). No nightly had run on `3f00007`'s tree when this file was written. This file governs every nightly on a tree equal to `3f00007`'s, the first being 2026-12-23's if this closeout's commit, or its item 0, is HEAD at 09:00 UTC, with that date in the log and durations file names (R749(b)). Its name carries the date of the first nightly it is to govern, 2026-12-23; the read that wrote it is of 2026-12-22.
+
+The tree at this writing: HEAD the 12au closeout's item 0, `bf7ed90`, whose engine tree equals `3f00007`'s; every commit after `3f00007` touches `docs/` only (`git diff --stat 3f00007 HEAD -- engine tests scripts analysis review_specs` is empty). The values are therefore those of FL7's gate, on the same code (3,827 passed / 1 xfailed / 17 deselected, collected 3,845, selected 3,828, exit 0; `12au_FL7/gate_12au_fl7/durations_12au_fl7.txt`); that gate is confounded for its wall time (R903(b)), and its counts and ids stand. Written at 12au-CLOSE step 2; the next open or brief after a nightly runs checks its log against this table.
+
+| Value | Expected | Where to read it |
+| --- | --- | --- |
+| Collection line | `collected 3845 items / 17 deselected / 3828 selected` | `logs/nightly_test_<date>.log` |
+| Summary line | `3827 passed, 17 deselected, 1 xfailed, 2 warnings` | the same log |
+| Exit-code line | `pytest exit code: 0`, the log's last line | the same log |
+| Durations file | present, one line per test phase | `logs/nightly_durations_<date>.txt` |
+| Ollama journal, 09:00–09:25 UTC | no entries (a read-only request is a reading, R696(b); a model load is not) | `journalctl -u ollama --utc` |
+| The real lock file's mtime | unchanged (2026-07-27 23:22:08 UTC) | `stat` only |
+
+The collected set is `12au_close/collected_ids_12au_close.txt` (3,828 ids, a copy of `12au_FL7/gate_12au_fl7/collected_ids.txt`, cmp equal). Against the set before it, `12at_close/collected_ids_12at_close.txt`, it holds five more, the package's new tests, and six fewer, retired with the two scripts (`12au_close/ids_vs_12at_close.txt`). The two warnings are sklearn's, from `tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one` (R641(c)). The HEAD each nightly ran on is found by the reflog method and read with the lock line (R779(c)); a nightly on a tree that is not `3f00007`'s is read against that tree's own gate.

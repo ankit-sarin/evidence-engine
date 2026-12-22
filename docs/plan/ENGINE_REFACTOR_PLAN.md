@@ -8021,6 +8021,190 @@ Expected values at session-12au open, as at this closeout (2026-12-22):
 - **12au-OPEN**, by the script.
 - **Then what the PI rules for the next package**, FL8's question with it: whether Class 1 rows enter the fast lane (R897(e)).
 
+Session 12au closed 2026-12-22 UTC; opened 2026-12-22 on `874287e7b085e06a893a725145422dc4fdb9bc03`, the 12at closeout, by the 12au-OPEN brief, with its opening gate, CC session `8154ac93` (one session, its record from 2026-12-22 06:12:04 UTC to this closeout; its process was restarted within it, a reading). No other CC session of this lane holds a record between the 12at wrap and this closeout (its project directory's records, a reading). **The second fast package, the first whose rows carry tests, ran and merged: main was fast-forwarded to `3f0000719580352613d2cdc934d288fd441e4306`, and four rows are CLOSED. No fix unit landed; no working line under `engine/`, `scripts/` or `review_specs/` changed (R902(b), R903(d)). Two gates: 12au-OPEN's, 1144.65 s, entered the series with nothing beside it (R900(b)); FL7's on main, 1163.47 s, green, entered it as confounded (R903(b)).** No live write; no Ollama model call — every Ollama request by this lane a read-only reading. Briefs, in order:
+- 12au-OPEN, the open by the script with its gate (R899, Block 297, at item 0);
+- 12au-TAREAD, the package read of the seven test and analysis rows, read only (R900, Block 298, at item 0);
+- 12au-TA1, the second fast package, unattended, on the branch `fast/12au-ta1` (R901, Block 299, at item 0);
+- 12au-FL7, FL7's attended step: the fast-forward, the row notes and one gate on main (R902, Block 300, at item 0);
+- this closeout, 12au-CLOSE (R903, Block 301, at item 0).
+
+The committed brief files of this session, by sha256, for the rulings that compare each with the architect's copy: `12au_open/brief_12au_OPEN.md` `abf90ffc8d759f7bdd14824b00f5a422231a5ea68d7d9e12d1c3634faee5bb87`, `12au_TAREAD/brief_12au_TAREAD.md` `5a0bdcbe3dc878b42f1158cb775d8ddc487d8f02b145040db9b5d58205d736ee`, `12au_TA1/brief_12au_TA1.md` `c58b653d8c70a1a79d15b8e622d0c6f59385910d4065271dce5d449206e0097e`, `12au_FL7/brief_12au_FL7.md` `138566be9074ea5de46c14ad94f4f05d0f5046c65ecaa8452ae101149b62891d`, `12au_CLOSE/brief_12au_CLOSE.md` `c4f43b55d774f71cca1fc128e901e1aaadbbaba374371f91550cb120866618b0`.
+
+**Commits, in order** (each hash read from `git log 874287e..HEAD`; its claude-config ledger commit beside it, found by its row):
+
+- `1c83614` — item 0 of 12au-OPEN: R899 (Block 297), `12at_close/r899.txt` and the 12at lane-line copy, the brief file. Ledger `f7a0226`.
+- `118f3c9` — 12au-OPEN's evidence: the script's run and its classing, the hold snapshot, the read of what ran beside the gate, the gate. Ledger `950d0ae`.
+- `4798d45` — item 0 of 12au-TAREAD: R900 (Block 298), the brief file. Ledger `b7caf99`.
+- `e421385` — the package read of the seven rows (`12au_TAREAD/12au_TAREAD.md`), its table and its program. Ledger `4c85a17`.
+- `2f848a8` — item 0 of 12au-TA1: R901 (Block 299), the brief file. Ledger `abdf8c8`.
+- The branch `fast/12au-ta1`, ten commits on `2f848a8`, on main since the fast-forward of 12au-FL7. Ledger `502e987`, ten rows under the branch's name; the hook wrote no row for the fast-forward.
+  - Eight row commits, a failing test and then the fix for each row: HK-12C `0efca99`, `b457636`; INT-m12-5 `8c011a9`, `bad87fd`; INT-p12-1 `ebd9b24`, `6f87602`; INT-ad12-3 `6ad52a1`, `ce9520f`.
+  - `d65db0c` — the entry-point inventory regenerated after the retirement of the two scripts.
+  - `3f00007` — the package's evidence, `12au_TA1/`: the program check, the suite, the review.
+- `fe63c55` — item 0 of 12au-FL7: R902 (Block 300), the eight row notes and the two retention-ledger rows with their program and its table, the brief file. Ledger `89f6f91`.
+- `301d118` — FL7's gate on main: its evidence, the hold snapshot, the read of what ran beside it. Ledger `3f65850`.
+- `bf7ed90` — item 0 of this closeout: R903 (Block 301), the correcting note on HK-ARCH, the brief file. Ledger `eb27560`.
+- **This closeout** — the commit that carries this paragraph, the child of `bf7ed90`: this closure, the 12av expected values and `docs/session-reports/session-12/12au_close/`'s measurements.
+
+`git diff --stat 874287e HEAD -- engine tests scripts analysis review_specs` lists the package's nine files, 224 insertions and 305 deletions (`12au_close/diff_engine_since_874287e.txt`): two scripts under `analysis/eval/` retired, four test files changed and three added; none under `engine/`, `scripts/` or `review_specs/`. From `3f00007` it prints nothing. From `977c499` it lists 59 files, 5,356 insertions, 1,080 deletions (`12au_close/diff_since_977c499.txt`); from `f4a5586` 127 files, 11,913 insertions, 1,373 deletions (`12au_close/diff_since_f4a5586.txt`). On `docs/session-reports/tools` from `874287e` it prints nothing (`12au_close/diff_tools_since_874287e.txt`, its header line alone): no tool changed in 12au. Beside the five paths, the package changed `docs/architecture/modules.md` and the two files of `docs/inventory/`.
+
+**Rulings R899–R903 this session. All are transcribed and the decision log in this file ends at R903; the wrap ruling is transcribed at the next item 0 by `transcribe_ruling.py`.** R899 was made at the 12at wrap and transcribed at 12au-OPEN; R900 at 12au-TAREAD's item 0; R901 at 12au-TA1's; R902 at 12au-FL7's; R903 at this closeout's. One line each:
+
+- R899 — 12at's wrap: closeout accepted; the band for 12au recorded, 1022–1248 s; the recount accepted, 207 rows; one more error of the architect's counted for 12at; the lane line applied.
+- R900 — the 12au-OPEN report accepted; its gate, 1144.65 s, enters the series with nothing beside it; the full checker not built now; Class 1 rows not yet in the fast lane; the package read of the seven rows ordered.
+- R901 — the 12au-TAREAD report accepted; the second fast package fixed at four rows, HK-12C by retirement, INT-m12-5, INT-p12-1 and INT-ad12-3; C38 to the slow lane; B12 and INT-m12-3 left out; in the PI's words "1 A 2 A 3 A 4 A".
+- R902 — the 12au-TA1 report accepted; the package merges by fast-forward and its four rows are CLOSED; Class 1 rows admitted to the fast lane under three controls; in the PI's words "as recommended".
+- R903 — the 12au-FL7 report accepted; its gate, 1163.47 s, enters the series as confounded, in the PI's words "A. Confounded."; one clause of the HK-ARCH note corrected by a dated note; session 12au closes.
+
+**Notes and readings recorded this session:** eight dated row notes at `fe63c55`, four of them closing (`12au_FL7/notes_12au_fl7.tsv`), and one correcting note on HK-ARCH at `bf7ed90` (R903(c)); two rows added to the retention ledger at `fe63c55`. No SL2 dated line and no dated units line. No row opened. claude-config took no commit of another lane during 12au: the ten commits after the 12at closeout's ledger commit `dd4dfdf` that this closeout's script read are this lane's — the lane-line commit `402ddcf` and nine ledger-row commits — each classed in its record (1S).
+
+**The unit.** None landed in 12au. P1's fix units 41, done 41, by R853(c)'s count; P1 closed (R876(c)). The engine tree is `3f00007`'s, which differs from `ec4c5e4`'s in the package's nine files.
+
+**The package.** The second fast package (R869(b), R901(c)), four rows with a test first, on the branch `fast/12au-ta1`, ten commits, merged by fast-forward at `3f00007` (R902(b)); the branch is kept, here and on origin.
+- **The package read** (`12au_TAREAD/12au_TAREAD.md`): seven rows read, all FITS; six with a test that can fail first, C38 a pin. The PI fixed the package at four of them (R901(b), (c)).
+- **The program check (FL4), PASS** (`12au_TA1/check_package_12au_ta1.txt`): every row's test failed at its test commit and passed at its fix commit; the reach tables 2,143 definitions at the base and 2,136 at the tip, the seven gone all in the two retired files, no verdict changed; no assert statement lost in the four changed test files; the pin tuples byte-equal to `12at_close/pin_tuples_close.json`; its three controls failed as planted.
+- **The suite on the branch (FL5):** 3,827 passed / 1 xfailed / 17 deselected, no new failure, 1209.55 s (`12au_TA1/suite_12au_ta1/`); not a member of the series.
+- **The review (FL6)** (`12au_TA1/review_12au_ta1.md`): on the fix, yes for HK-12C and INT-p12-1, yes with limits for INT-m12-5, yes for the tests at fault for INT-ad12-3; on the test, yes for HK-12C and partly for the other three, each about how much the test proves (R902(a)).
+- **The time the package's session took:** unrecorded in `12au_TA1/`. Its commits run from 18:18:56 to 18:46:30 UTC, a reading.
+- **The rows, by the recount:** four out, none in (below).
+
+**The rows.** Four CLOSED at `fe63c55` (R902(b)): HK-12C, by the retirement of `analysis/eval/run_local_ab.py` and `analysis/eval/smoke_regression01.py` (R31, R901(c)); INT-m12-5; INT-p12-1; and INT-ad12-3, with the four empty directories it leaves under `data/`. The three rows the read left out were noted there and stay OPEN (R901(d)): C38, moved to the slow lane, to ride with P6's migration session; B12, until its owner is read; INT-m12-3, for a slow-lane session that runs the live tier. HK-ARCH was noted there (R902(c)) and again at `bf7ed90` (R903(c)), and stays OPEN. No row opened, no class or package moved.
+
+**The scripts retired.** `analysis/eval/run_local_ab.py` and `analysis/eval/smoke_regression01.py`, each with its three generated test cases (R47), at `b457636`; the retention ledger has a row for each.
+
+**Standing rules.** One stated in 12au and not yet entered: R902(d), Class 1 rows in the fast lane under three controls. "A R902(d)" joins the id list at the item 0 of the first brief of a package that holds a Class 1 row, the rules file regenerated there; until then a brief that needs it restates it. The rules files are unchanged since `f6d824b`, and no regeneration was committed.
+
+**The stops, the errors and the departures, for the record, as R903 counts them.** No stop in 12au. **Three errors of the architect's:** R900(d), an option's words "do carry tests", said of seven rows for which no failing test had been measured; R902(a), one inventory commit ordered after the last row, which left the inventory's in-step test red on the commits between `b457636` and `ce9520f`; R903(c), one clause of the HK-ARCH note. CC's departures were accepted as their rulings accepted them (R900(a), R901(a), R902(a), R903(a)).
+
+**The tools.**
+- `transcribe_ruling.py` wrote Blocks 297–301.
+- `launch_gate.sh` and `run_gate.sh` ran the session's two gates and the branch's suite, each as a user unit.
+- `extract_rules.py` was not run by hand; the script regenerates to scratch in its own check.
+- `12ap_RELANE/reach_12ap_relane.py`, the reach program of record, was run by the package at its base and at its tip (`12au_TA1/reach_base.txt`, `reach_tip.txt`).
+- **`checklib.py`** at R890(b)'s bytes: the five item-0 checks of 12au, the package's program check and the step checks were written from its operations (R890(c)). **The full checker is not built** (R900(c)): the question returns when an item-0 check written from the library fails or crashes through a fault of its own, and otherwise before the freeze.
+- **The script as the session's opening check and as this closeout's**, at R890(b)'s bytes, each hashed straight before, `--close-dir 12at_close` both times: at 12au-OPEN, exit 0, DIFF 0, READING 10 (`12au_open/sl1_printed_12au_open.txt`, `sl1_explained_12au_open.txt`); at this closeout, once after item 0, exit 1, 22 lines, DIFF 4, EXCUSED 0, READING 17. The four differences are the ones the brief predicted, one in `repo_state` and three in `diffs`, and have one cause: the package changed the engine paths at `3f00007`. The readings are the log's clause count and fifteen "Named by" lines moved by Blocks 290 to 301, and the temp root. Each is classed (`12au_close/sl1_printed_12au_close.txt`, `sl1_explained_12au_close.txt`; the record and the values file stay in scratch).
+- **The rehearsal** (task-only): the new close directory read by its own reader on a scratch copy before the commit (`12au_close/sl1_rehearsal_12au_close.txt`).
+- `session_open_check.py` was not run (R883(b) clause 1).
+- The reads of what ran beside the two gates (R887(e)) were made by helpers of their briefs (`12au_open/beside_12au_open.txt`, `12au_FL7/beside_12au_fl7.txt`), each proved by the gate's own unit; the second also gives the run time of the other lanes' units, from a program that stays in scratch (R903(a)).
+- The tools items and the readings beside them are carried from 12at, unchanged.
+
+**The lanes.** Two fast packages have run: the wording batch and this one. The lane list of record `12ap_RELANE/lanes_12ap_relane.tsv`, read with FL9, 133 SLOW and 93 FAST of 226, and the reach program of record (R869(a)) are both unedited. By the recount, the rows out of both packages were all FAST, so the rows left are **133 SLOW and 70 FAST of 203**, and with C38 counted slow (R901(d)) **134 SLOW and 69 FAST** (`12au_close/r510_12au.txt`; both are readings, computed and not edited into the list). **Class 1 rows are admitted to the fast lane under three controls** (R902(d)). No report was accepted by SL2's dated line in 12au.
+
+**The open (R899(e)).** 12au-OPEN's item 0 transcribed R899 as Block 297 and copied the 12at lane-line file into `12at_close/` with `r899.txt` beside it. The script ran once after it: exit 0, no difference. The opening gate followed, 1144.65 s, green.
+
+**The host.** No reboot and no change of the four band values in 12au (`12au_close/host_state_close.txt`): the boot id, Ollama's service start and its MainPID are `12at_close/host_state_close.txt`'s. The kernel's `NV_ERR_NO_MEMORY` lines this boot are four, none new in 12au (`12au_close/nvrm_this_boot_20261222.txt`). Model loads by any sender: none in Ollama's journal from 06:00 UTC to this closeout. Both provider key names were set in the session's shell, no value read (R855(f)), and the runs of the script, the checks and the gates' units were made with both removed from their environment (R896(c)).
+
+**Held and not published (R847(e), R851(d), R866(f), R884(d), R887(d), R893(c)).** Thirteen files stay in scratch, unedited, because they name other lanes and the repository is public. The list of record is `12au_close/held_files_close.txt`, read from disk: the thirteen of `12at_close/held_files_close.txt`, each found where it lies at its values. None was held out in 12au. Beside the list, not held files: the twelve beside `12at_close/`'s list, each at its values; none added. The needle list that the session's scans read, `~/scratch/12ar-ctrl/needles_other_homes.txt`, lies in scratch and is neither listed nor committed: its lines are other lanes' home folders, which the repository does not name. None of these is in a backup (R863(g)).
+
+**Carried forward** (R901, R902, R903).
+- **The read of a first, small package that holds Class 1 rows** (R902(e)), with R902(d)'s entry in the rules files at the item 0 of the first brief of such a package.
+- **For the next wording package's read (R897, R902(c), R903(c)):**
+  - **HK-ARCH's remainder:** what the 12at closure lists, and the places its 12au notes name: `docs/architecture/README.md` still calls `modules.md` a complete module inventory; `modules.md` still gives counts of test files and tests and a generated date of 2026-03-19; and its `run_pipeline.py` entry lacks `--review` and the flags added since.
+  - **A-5's remainder** and the 12at-WB1 report's other wording findings, as the 12at closure lists them.
+- **C38**, with P6's migration session (R901(d), R543).
+- **B12**, until its owner is read (R901(d)).
+- **INT-m12-3**, with a slow-lane session that runs the live tier (R901(d)).
+- **The four empty directories under `data/`**, `my_review`, `myreview`, `review` and `test_review`, and **HK-ROOTDB**: each removal a step of its own with the PI's ruling (R901(c), R658(c)).
+- **The launcher's snapshots**, first on the tools list, with the 12as-OPEN read's two gaps (R893(a), R893(d)); `12au_FL7/beside_12au_fl7.txt`, with its section on the run time of other lanes' units, is the form to build from (R903(a)). Until that change, a brief that launches a gate carries its own read of long-running jobs of other lanes (R887(e)).
+- **For the PI, with that change:** whether R864(a) is to name J's kind of job, a series of batch jobs of another lane, or a series inside a gate's window (R887(e), R893(d), R903(b)).
+- **A package's inventory regeneration** rides in the commit that causes it (R902(a)).
+- **The full-checker question**, answered for now by R900(c).
+- **Another lane's batch series beside a run, and the two memory kills inside that lane's own units,** for the cross-lane items and Run 7's confounder statement (R893(d)).
+- **The durations reference:** a gate's durations are set against `12au_close/durations_12au_open.txt`, a copy of the 12au-OPEN gate's, the last gate that entered the series with nothing beside it (R892(c), R900(b), R903(b)). It lacks the package's five new tests and holds the six retired ones.
+- **The nightly files' succession:** `12au_close/expected_nightly_20261223.md` governs each nightly on a tree equal to `3f00007`'s; `12at_close/expected_nightly_20261222.md` governed those on `ec4c5e4`'s (D10).
+- **The five pin rows** that hold, INT-i12-41, INT-i12-42, INT-l12-4, INT-l12-13 and INT-l12-17: slow, before the freeze smoke; and the rehearsal decision after them (R873(e)).
+- **INT-g12-1's decision**, the PI's (R873(c)).
+- **R873(c)'s remainders**, as the 12ap closure lists them.
+- **R866(h)'s items.**
+- **The held files' backup**, the dgx-infra lane's or the PI's (R863(g)).
+- **The six newer controls' need of two reference directories on different engine trees** (R883(e)): `12as_close/`, `12at_close/` and `12au_close/` are now on three engine trees, a reading.
+- **The items the 12at closure carried that 12au did not touch**, as that closure lists them.
+- **The cross-lane readings for dgx-infra:** the `NV_ERR_NO_MEMORY` lines, four this boot; the shared temp root, 1,131,364,305 B at this closeout (`12au_close/temp_root_close.txt`); the lane-model list; the held files' backup.
+
+**Measured — the session's gates.** With 2 warnings each (sklearn's), nothing resident before or after, and their journal windows empty of loads:
+
+| gate | tree | launch | result | collected | wall | concurrent jobs | files in the record |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 12au-OPEN | `1c83614` (engine tree equal to `ec4c5e4`'s) | `systemd-run --user`, `gate-12au_open` | 3,828 / 1 xfailed / 17 deselected | 3,829 of 3,846; 0/0 against `12at_close/collected_ids_12at_close.txt` (`12au_open/gate_12au_open/id_and_durations_compare.txt`) | 1144.65 s, standard, inside 1022–1248 s (R899(b)) | nothing beside it (R900(b)) | nineteen, none held out, with the launcher's stdout, the hold snapshot and the read of what ran beside it |
+| 12au-FL7, FL7's gate on main | `fe63c55` (engine tree equal to `3f00007`'s) | `systemd-run --user`, `gate-12au_fl7` | 3,827 / 1 xfailed / 17 deselected | 3,828 of 3,845; 0/0 against the branch suite's list; five more and six fewer than `12at_close/collected_ids_12at_close.txt` (`12au_close/ids_vs_12at_close.txt`) | 1163.47 s, standard, inside 1022–1248 s (R899(b)) | confounded (R903(b)): fifty-three short units of other lanes inside its window | nineteen, none held out, with the launcher's stdout, the hold snapshot and the read of what ran beside it |
+
+**The band, computed under R864(a), read with R887(b), R893(b), R898(b), R900(b) and R903(b); the wrap ruling records it.** The band in force for 12au was 1022–1248 s (R899(b)).
+- **The inputs:** the nineteen standard gates this host state has — 1134.03 and 1144.81, confounded; 999.15, 1000.13, 1025.09 and 1053.46; 1211.44, confounded; 1069.78, 1114.38, 1114.82 and 1142.38; 1290.01, confounded; 1130.74; 1151.70 and 1163.77, confounded (R887(b)); 1207.10, confounded (R893(b)); 1152.90 (R898(b)); 1144.65 (R900(b)); and 1163.47, confounded (R903(b)) — each read from its `gate_wall.txt`.
+- **The band under R864(a)**, cut from the last four standard gates that entered the series with nothing beside them, 1142.38 (R863(c)), 1130.74 (R876(a)), 1152.90 (R898(b)) and 1144.65 (R900(b)): a mean of 1142.669 s; ×0.9 is 1028.402 and ×1.1 is 1256.935, rounded inward as R683(c) rounded: **1029–1256 s** (`12au_close/band_computation.txt`). Readings beside it there: the figure from the last four of every kind, 1207.10, 1152.90, 1144.65 and 1163.47, 1051–1283 s; FL5's suite on the branch, 1209.55 s, not a member; the nightlies on this host state.
+- This host state's series has nineteen members, eight confounded. The wrap ruling records the band and does not choose it (R864(a)).
+
+**The jobs.** The script's run of this closeout read one nightly and one health run, both 2026-12-22's, and printed nothing for either.
+- **The nightly** ran at 09:00:01 UTC on `e421385`, whose engine tree is `ec4c5e4`'s, before the merge, and matched `12at_close/expected_nightly_20261222.md` on every line, its ids 0/0 (`12au_close/nightly_20261222.txt`, `nightly_ids_20261222.txt`). Its own time was 1869.27 s, against 1160.86 s on 2026-12-21; no phase was slower by more than 10 s, so the time is spread over the run. The shared temp root holds directories of other runs dated from 09:02 to 09:34 UTC. The cause was not established; a reading.
+- **The health run** was a light check, with no failure line and no model load (`12au_close/health_job_20261222.txt`, `health_journal_20261222.txt`).
+- **`12au_close/expected_nightly_20261223.md` is new** (D10), written from FL7's gate: the engine tree changed at `3f00007`, so `12at_close/`'s file does not govern a nightly that runs after the merge.
+
+**The recount (R883(b) clause 7, R510), at the second fast package's close.** Made by `12au_close/recount_12au_close.py`, run in the clone `~/scratch/12au-close/recount_clone`: its baseline, `12at_close/recount_12at_close.py` on its own plans, reproduced `12at_close/recount_12at_close.json` byte for byte, the 207 of the chain; its delta is each row whose line carries the closing mark at `fe63c55`.
+- **Rows in 0; rows out four**, HK-12C, INT-m12-5, INT-p12-1 and INT-ad12-3, all Class 3 in P7, computed twice, by the script and from the plan's own marks, and the two sets equal (`12au_close/r510_12au.txt`).
+- **Rows left 203, by class 69 / 33 / 101:** P2 20 (12 / 7 / 1), P3 14 (10 / 2 / 2), P4 35 (24 / 11 / 0), P5 24 (15 / 9 / 0), P6 12 (8 / 3 / 1), P7 98 (0 / 1 / 97) (`12au_close/recount_12au_close.json`).
+- The six-cell rows whose first cell begins "INT-" are 218 at `874287e` and at `bf7ed90`, none in, none out, no class or package moved.
+
+**Retention (R675(b)), `12au_close/retention_close.txt`.**
+- 23 MATCH / 0 MISMATCH, by `review.db` file sha256 against `12at_close/retention_close.txt`, none opened; in the form the open check reads, twenty-three lines of three tokens each.
+- The 12v probe-scratch entry: requests 10 of 10 and responses 53 of 53 equal to the 12v record. `~/scratch/12q-u13-build/stage/` holds `RESTORE.txt` only.
+
+**Ledger.** Every evidence-engine commit's row is committed; this closeout's row is settled at its step 2h. Each message was built from the diff, its subject naming this lane's row (R845(e)); no ledger commit of 12au carried another lane's row. Each ledger commit staged `PROJECT_LEDGER.md` and no other path, its staged names printed first.
+
+**Counterpart files.** `12au_close/` follows `12at_close/`'s names with 12au's sources, and holds a file of every kind `sl1_check.py` reads from a close directory but the lane-line file:
+- **Renamed for this session:** `diff_engine_since_874287e.txt`, `diff_tools_since_874287e.txt`, `collected_ids_12au_close.txt` (a copy of FL7's gate's list, cmp equal), `ids_vs_12at_close.txt`, `sl1_printed_12au_close.txt`, `sl1_explained_12au_close.txt`, `sl1_rehearsal_12au_close.txt`, `recount_12au_close.py`, `recount_12au_close.json`, `r510_12au.txt`; `nightly_20261222.txt`, `nightly_ids_20261222.txt` and `health_job_20261222.txt`, each read from its job.
+- **New:** `durations_12au_open.txt`, a copy of the 12au-OPEN gate's durations, cmp equal (D5), in the place of `durations_12at_fl7.txt`; `expected_nightly_20261223.md` (D10); `health_journal_20261222.txt`, which `12at_close/` did not hold.
+- **Names in `12at_close/` with no 12au source, not written:** `r899.txt` and `lane_line_12at_r899.txt`: their counterparts are the wrap ruling, not yet made, and the 12au lane line, which stays in `~/scratch/12au-close/` until the next item 0 copies it into `12au_close/`.
+- **Where else:** R900 is in `12au_open/r900.txt`, R901 in `12au_TAREAD/r901.txt`, and R902 and R903 in `12au_FL7/`, as the session's item 0s placed them.
+
+**The host, 2026-12-22** (dated facts, `12au_close/host_state_close.txt`).
+- **Band values:** kernel `6.17.0-1032-nvidia`, Python 3.12.3, libsqlite3-0 `3.45.1-1ubuntu2.11`, NVIDIA driver 580.173.02, each equal to `12at_close/host_state_close.txt`'s.
+- **Boot and service:** boot `28c259b3-9066-4919-9662-d53ab21975ee`; Ollama started 2026-11-30 01:01:23 UTC, MainPID 2743, `NRestarts` 0, `OLLAMA_KEEP_ALIVE=30m` among five `OLLAMA_` values; version 0.21.0; the five digests unchanged and nothing resident (`12au_close/ollama_reads.txt`).
+- **The health job:** `0 7 * * *` in the crontab; its script's sha256 `42c11f18…de50b`, unchanged.
+- **earlyoom:** 0 kill lines this boot by its kill wording (`12au_close/earlyoom_grep_20261222.txt`).
+- **NVRM:** five lines this boot, `NV_ERR_NO_MEMORY` four (`12au_close/nvrm_this_boot_20261222.txt`).
+- **Temp root** (`12au_close/temp_root_close.txt`): 1,131,364,305 B by the root's own `du -sb`. Nothing emptied.
+
+**Live.** Never written. `db_fingerprint --compare` against the migration-02 record was IDENTICAL at every check of the session (overall `0d3eedead60c2ce1c6341b973fa5931d69c4b13c14e93bd5b805bc06734fcb25`), and is re-taken for this commit (`12au_close/fingerprint_close.txt`). `dbchecks_close.txt`, `pin_tuples_close.json` and `codebook_spec_sha256.txt` are byte-identical to `12at_close/`'s.
+
+**Session 12au closed.** Next: session 12av, fresh.
+
+Expected values at session-12av open, as at this closeout (2026-12-22):
+- **HEAD:** the 12au closeout commit (child of `bf7ed9075f835332080c068cba86f624c368b665`; its full hash is in the lane line and the closeout report), clean and **level with origin** (R370). The plan file's sha256, bytes and lines are in the closeout report. The merged branches `fast/12at-wb1` and `fast/12au-ta1` are kept, at `ec4c5e4` and `3f00007`, here and on origin.
+- **The decision log in this file ends at R903.** The wrap ruling is transcribed at 12av's first item 0 by `docs/session-reports/tools/transcribe_ruling.py`.
+- **The open is made by the script (R883(b)).** `docs/session-reports/tools/sl1_check.py` with `checklib.py` beside it, run once after item 0, `--close-dir docs/session-reports/session-12/12au_close`, at R890(b)'s pinned bytes: `sl1_check.py` `6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162`, `checklib.py` `db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319`, both hashed before the run, a mismatch a stop. `12au_close/` gains its lane-line file at that item 0, as `12at_close/` gained its own at 12au-OPEN's. The open brief supplies the values file's five values: the HEAD and parent expected (the item-0 commit and this closeout's commit); the ruling file and its hash (the wrap ruling); the block's metadata; the band of record, as `12au_close/band_computation.txt`'s line "rounded inward" has it; and the exceptions, an empty list (R883(b) clause 5). The run is made with both provider key names removed from its environment (R896(c)). Every line the script prints is explained in the report; a difference the brief did not predict, a crash or a refusal is a stop (clause 3). `session_open_check.py` is not run and earlier briefs are not re-read (clause 1). The item-0 check is written from the library (R890(c)).
+- **The standing-rules files**, unchanged since `f6d824b`: `docs/plan/STANDING_RULES.md` `c2400cadd65d20ac52b9b83e6c45dd9c5458d5be076aa6d98ffe5dbde400c2f7` (its Selection line "Tier A 101, Tier B 8, 109 of 2211 clauses in the log"), `docs/plan/standing_rules_ids.txt` `3234bbbebe8c2fb166eb0623b4f36ab7384498878da56076a1df3ad1a4fc8756`, `docs/plan/standing_rules_glosses.json` `fc97de622f484ba896072af534ee354ba5373318ab1d906053a6e30d71f610c4`. A regeneration at HEAD moves "Named by" lines and the log's clause count, both of R766(b)'s kinds. R902(d) is a standing rule not yet in the list: it joins at the item 0 of the first brief of a package that holds a Class 1 row.
+- **The gate** on this tree (engine tree equal to `3f00007`'s), in the 12au block's form:
+  - **Launch:** by `docs/session-reports/tools/launch_gate.sh`, as the transient user unit `gate-<name>` (R808(b), R809(b)), the launch line in `launch_line.txt` (R738(c), R808(d)); at launch Claude Code reports what the launcher prints and the Linger line; the unit's start line is required in the user journal (R809(c)).
+  - **Counts:** FL7's gate's, quoted from `12au_FL7/gate_12au_fl7/`: **3,827 passed / 1 xfailed / 17 deselected**, collected **3,845**, selected **3,828**, 0/0 (R655(b)) against `docs/session-reports/session-12/12au_close/collected_ids_12au_close.txt` (3,828 ids, a copy of that gate's list).
+  - **Wall time:** against the band the wrap ruling records (this closeout's band, computed under R864(a), is 1029–1256 s: ±10% of 1142.669 s, the mean of 1142.38, 1130.74, 1152.90 and 1144.65, rounded inward; the figure from the last four of every kind is 1051–1283 s, a reading), beside this host state's series of nineteen, eight confounded. A gate outside it is reported with its concurrent jobs and with the number of tests it selected; it is not adapted to. The ruling that accepts the gate's report states how it enters the series (R864(a)).
+  - **What ran beside it (R887(e)):** a brief that launches a gate carries its own read of long-running jobs of other lanes, the launcher's snapshots not yet listing them, `12au_FL7/beside_12au_fl7.txt` the form, with its section on the run time of other lanes' units; a gate that J, or a job of J's kind, runs through is confounded (R887(b)); a gate beside which a series of batch units of another lane ran from before its launch to after its exit was entered as confounded (R893(b)); and a gate with a series of short units of other lanes inside its window was entered as confounded by the PI, for that gate only (R903(b)).
+  - **Ollama reads** at least five seconds before the launch and after the exit (R660(b)); a model load in the window is a stop (R696(b)).
+  - **Durations:** compared with `12au_close/durations_12au_open.txt`, the 12au-OPEN gate's, the last gate that entered the series with nothing beside it (R892(c), R900(b)); it lacks the five tests the package added and holds the six that retired with the two scripts, so those phases have no counterpart; any phase slower by more than 10 s is reported.
+  - **The evidence set:** the nineteen files (R738(d)); a snapshot that names another lane's path the record does not hold is held out (R835(b), R898(a)).
+  - **The hold:** R805(f), its clock the day's opening (R812(a)). **A red** as R746(c) orders. **Basetemp** read immediately after the gate (R660(c)).
+- **The 2026-12-23 and later 09:00 UTC nightlies** per `12au_close/expected_nightly_20261223.md`: `collected 3845 items / 17 deselected / 3828 selected`, **3827 passed, 17 deselected, 1 xfailed, 2 warnings**, last line `pytest exit code: 0`; the durations file present; the Ollama journal for 09:00–09:25 UTC empty of loads; the lock file's mtime unchanged; ids equal to `collected_ids_12au_close.txt`; the HEAD each ran on by the reflog method (R779(c)). The script reads on from `12au_close/nightly_20261222.txt`, the last nightly read.
+- **The 2026-12-23 and later 07:00 UTC health jobs:** readings, in their two forms (R813(b)): Monday to Saturday the light check, on Sunday the full sweep (four `NV_ERR_NO_MEMORY` lines this boot before them, `12au_close/nvrm_this_boot_20261222.txt`). The script reads on from `12au_close/health_job_20261222.txt`. The next Sunday is 2026-12-27.
+- **The pytest temp root at the open** (R647(c)): recorded, not matched. At this closeout 1,131,364,305 B (`12au_close/temp_root_close.txt`).
+- **Collection and inventory:** no-marker collection **3,845**; `inventory --check` in sync, regenerated at `d65db0c`.
+- **The diff list:** `git diff --stat 874287e HEAD -- engine tests scripts analysis review_specs` lists 9 files, 224 insertions, 305 deletions (`12au_close/diff_engine_since_874287e.txt`); from `977c499` 59 files, 5,356 insertions, 1,080 deletions; from `f4a5586` 127 files, 11,913 insertions, 1,373 deletions; `git diff --stat 3f00007 HEAD` on the same paths is empty; the tools since `874287e`, nothing (`12au_close/diff_tools_since_874287e.txt`, its header line alone).
+- **The fingerprint of record, unchanged:** `docs/session-reports/migration-02/review_db_fingerprint_20260929T172123Z.json` — 36 tables; overall `0d3eedead60c2ce1c6341b973fa5931d69c4b13c14e93bd5b805bc06734fcb25`. `ls data/*/review.db` lists one path.
+- **`12f_repro/dbchecks.py`**: its output byte-identical to `12au_close/dbchecks_close.txt`.
+- **Retention** (`12au_close/retention_close.txt`, in the form the open check reads): 23 MATCH; the 12v probe-scratch entry (10 requests, 53 response files). `~/scratch/12q-u13-build/stage/` holds `RESTORE.txt` only.
+- **Codebook and live spec, unchanged:** `89dbfa91…ad82`; `aeb90ba8…8b33`.
+- **Pins, by `12l_U04/pin_tuples.py`** with both arguments: `12au_close/pin_tuples_close.json`, byte-identical to `12at_close/`'s.
+- **Ollama:** 0.21.0; the five digests (R767(c)) as `12au_close/ollama_reads.txt` records them, unchanged; `NRestarts=0`; service start, MainPID, boot id and keep-alive readings as `12au_close/host_state_close.txt` gives them; nothing resident at this closeout.
+- **The host state the band belongs to** (`12au_close/host_state_close.txt`): kernel `6.17.0-1032-nvidia`, Python 3.12.3, libsqlite3-0 `3.45.1-1ubuntu2.11`, NVIDIA driver 580.173.02.
+- **The pre-tag list:** 203 rows (69 / 33 / 101), 41 with 41 done, as `12au_close/recount_12au_close.json` records them; the recount is made at package close only (R883(b) clause 7).
+- **The lanes:** the lane list of record `12ap_RELANE/lanes_12ap_relane.tsv` read with FL9, 133 SLOW and 93 FAST of 226 (R869(a)); less the rows out of the two packages, 133 SLOW and 70 FAST of 203, and with C38 counted slow (R901(d)) 134 and 69, both readings (`12au_close/r510_12au.txt`). The reach program of record `12ap_RELANE/reach_12ap_relane.py`, which a package's program check runs on the tree it checks (R895(a)). Two fast packages have run; Class 1 rows are admitted under three controls (R902(d)). A clean report is accepted by SL2's dated line (R872(a)).
+- **Standing rules stated in 12au:** R902(d), not yet entered.
+- **The window (R812(a)):** 09:00–10:35 UTC Monday to Saturday, 07:00–10:35 UTC on Sunday; a gate exits before the day's window opens.
+- **Commits (R780(b)), briefs (R784(g)), decisions (R801(g)) and hashes (R783(d))** as the 12au block states them.
+- **Scratch:** the clones `12aq-close/recount_clone` and `12at-close/recount_clone`, which this closeout did not touch, and `12au-close/recount_clone`, which it made for its recount; all left as they are. The 12au directories — 12au-open/, 12au-taread/, 12au-ta1/, 12au-fl7/ and 12au-close/ — beside those present at the 12au open. The thirteen held files (held_files_close.txt of 12au_close/), unedited and in no backup (R863(g)).
+- **claude-config:** at the ledger commit this closeout settles; the wrap ruling applies the lane line. Checked by the five lane lines' content — one run, in order, byte-equal, present once (R834(b)); "clean" there means clean but for other lanes' pending ledger rows (R862(a)).
+
+12av's first items, in this order:
+- **12av-OPEN**, by the script.
+- **Then the read of the first package that holds Class 1 rows** (R902(e)), under R902(d)'s three controls.
+
 ## Decision log
 
 Rulings made by the PI in the architect session of 2026-09-19 to 2026-09-21, in order. The architect's four provisional rulings of 2026-09-19 (recall-bounded filter with code-enforced basis; SYNERGY as reference; a tiered lane with 2d first; a 50 KB plan) were withdrawn after the external review and replaced by R1–R9 below.

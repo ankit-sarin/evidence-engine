@@ -1,0 +1,11 @@
+# git diff --stat 874287e HEAD -- engine tests scripts analysis review_specs, at 2026-12-22T22:01:17Z, HEAD bf7ed9075f835332080c068cba86f624c368b665
+ analysis/eval/run_local_ab.py          | 189 ---------------------------------------------------------------------------------------------------------------------------------------------------------
+ analysis/eval/smoke_regression01.py    | 102 -----------------------------------------------------------------------------------
+ tests/test_analysis_imports_resolve.py |  78 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_architecture_modules_doc.py |  58 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_background.py               |  22 ++++++++++++++----
+ tests/test_codebook_provenance.py      |  11 +++++----
+ tests/test_codebook_staleness.py       |   9 +++++---
+ tests/test_live_copies_per_run.py      |  52 ++++++++++++++++++++++++++++++++++++++++++
+ tests/test_review_paths.py             |   8 ++++---
+ 9 files changed, 224 insertions(+), 305 deletions(-)

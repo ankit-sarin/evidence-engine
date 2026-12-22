@@ -1,0 +1,10 @@
+# R510 for session 12au: six-cell INT- rows at 874287e (the 12at closeout) and at bf7ed90 (12au-CLOSE item 0); and R510 at the second fast package's close (R883(b) clause 7, R902(b), R903(d))
+874287e: 218; bf7ed90: 218; rows in 0 []; rows out 0 []
+no class or package move: True [] (leading digit of the Class cell and first token of the Owning-package cell compared, row by row)
+method: lines starting '| INT-' with six ' | '-separated cells, as 12at_close/r510_12at.txt's method line
+the second fast package's close, at the plan of fe63c55 (12au-FL7 item 0): rows in 0 []; rows out 4 by recount_12au_close.py, 4 by the plan's own marks (table lines whose count of closing marks rises from 874287e to fe63c55); the two out-sets equal: True; the marks at bf7ed90 equal those at fe63c55: True
+rows out by package and class (1 / 2 / 3): P7 4 (0 / 0 / 4)
+rows out: HK-12C, INT-ad12-3, INT-m12-5, INT-p12-1
+rows left: 203 (69 / 33 / 101); by package: P2 20 (12 / 7 / 1); P3 14 (10 / 2 / 2); P4 35 (24 / 11 / 0); P5 24 (15 / 9 / 0); P6 12 (8 / 3 / 1); P7 98 (0 / 1 / 97)
+rows left by lane (a reading: 12ap_RELANE/lanes_12ap_relane.tsv read with FL9, 133 SLOW and 93 FAST of 226, less the wording batch's rows out, 0 SLOW and 19 FAST, and this package's, 0 SLOW and 4 FAST; the list not edited): 133 SLOW and 70 FAST of 203
+rows left by lane with C38 counted slow (a reading: R901(d) moves C38 to the slow lane; the list not edited): 134 SLOW and 69 FAST of 203

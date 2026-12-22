@@ -1,0 +1,14 @@
+# collected_ids_12au_close.txt (the 12au-FL7 gate's, 3828) against 12at_close/collected_ids_12at_close.txt (3829); a set comparison (D5)
+only-12au: 5; only-12at: 6; shared 3823; net -1
+only-12au by file: tests/test_analysis_imports_resolve.py 1; tests/test_architecture_modules_doc.py 2; tests/test_live_copies_per_run.py 2
+  only-12at tests/test_review_paths.py::test_entry_point_builds_no_spec_path_of_its_own[analysis/eval/run_local_ab.py]
+  only-12at tests/test_review_paths.py::test_entry_point_builds_no_spec_path_of_its_own[analysis/eval/smoke_regression01.py]
+  only-12at tests/test_review_paths.py::test_entry_point_names_no_hardcoded_review[analysis/eval/run_local_ab.py]
+  only-12at tests/test_review_paths.py::test_entry_point_names_no_hardcoded_review[analysis/eval/smoke_regression01.py]
+  only-12at tests/test_review_paths.py::test_entry_point_uses_the_resolver[analysis/eval/run_local_ab.py]
+  only-12at tests/test_review_paths.py::test_entry_point_uses_the_resolver[analysis/eval/smoke_regression01.py]
+  only-12au tests/test_analysis_imports_resolve.py::test_every_name_analysis_imports_from_the_repository_is_defined
+  only-12au tests/test_architecture_modules_doc.py::test_every_entry_not_marked_retired_names_a_file_that_exists
+  only-12au tests/test_architecture_modules_doc.py::test_every_script_has_an_entry
+  only-12au tests/test_live_copies_per_run.py::test_the_live_database_is_copied_at_most_once_per_run[test_codebook_provenance.py]
+  only-12au tests/test_live_copies_per_run.py::test_the_live_database_is_copied_at_most_once_per_run[test_codebook_staleness.py]

@@ -23,7 +23,8 @@ and the run refuses at open.
 `canonical_json` is the one serialisation every manifest hash is taken over
 (`engine.core.effective_config`); the key is not a second one.
 
-**Consumer: session 9.** Nothing calls this in session 8 (R92). The extractor's
+**Consumers:** `selection` and `extraction_events._identity` (first wired in
+session 9; R92). The extractor's
 cut-over to the event writer uses it at selection — "skip if this arm already
 asserted this paper under this text, else extract and supersede by event".
 It is pure: no I/O, no database, no clock.

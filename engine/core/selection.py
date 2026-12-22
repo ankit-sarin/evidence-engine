@@ -28,8 +28,8 @@ extractor, `PARSED` at `run_pipeline`'s gate — and skip a paper that held an
   match and never blocks — the row is the authority, not the payload copy it
   is derived from.
 
-This is the only caller of `reuse_key` in the engine. It opens no connection
-of its own, and two calls on the same database return equal results.
+This module and `extraction_events._identity` are the two callers of `reuse_key`
+in the engine. This module opens no connection of its own, and two calls on the same database return equal results.
 
 The payload keys (`PAYLOAD_REUSE_KEY` et al.) are still written by the writer
 (R217) — provenance, and the input the writer checks new events against —

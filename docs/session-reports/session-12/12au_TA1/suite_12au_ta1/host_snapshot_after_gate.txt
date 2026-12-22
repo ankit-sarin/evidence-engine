@@ -1,0 +1,34 @@
+Tue Dec 22 18:43:15 UTC 2026
+ 18:43:15 up 22 days, 17:43,  4 users,  load average: 22.55, 21.16, 13.41
+top - 18:43:15 up 22 days, 17:43,  4 users,  load average: 22.55, 21.16, 13.41
+Tasks: 573 total,  15 running, 558 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.9 us,  9.2 sy, 56.2 ni,  2.8 id, 30.9 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem : 122566.0 total,   4377.2 free,  19043.3 used, 103730.1 buff/cache     
+MiB Swap:  16384.0 total,  14018.2 free,   2365.8 used. 103522.7 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+2859950 ankitsa+  30  10  893080 849716   9512 R 100.0   0.7  11:03.37 python
+2859953 ankitsa+  30  10  883628 844508   9512 R 100.0   0.7  11:32.90 python
+2859954 ankitsa+  30  10  896120 855116   9512 R 100.0   0.7   8:59.99 python
+2859959 ankitsa+  30  10  894704 852848   9512 R 100.0   0.7   8:54.36 python
+2859961 ankitsa+  30  10  894572 852708   9512 R 100.0   0.7   6:14.99 python
+2859944 ankitsa+  30  10  895684 852664   9508 R  90.9   0.7  11:18.88 python
+2859945 ankitsa+  30  10  893680 854064   9512 R  90.9   0.7  11:02.40 python
+               total        used        free      shared  buff/cache   available
+Mem:          122566       19058        4376           3      103715      103507
+Swap:          16383        2365       14018
+6.17.0-1032-nvidia
+Python 3.12.3
+3.45.1-1ubuntu2.11
+580.173.02
+28c259b3-9066-4919-9662-d53ab21975ee
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-11-30 01:01:23 UTC
+earlyoom: active
+/usr/bin/earlyoom -r 3600 -m 6 -s 100,100 --avoid ^(sshd|tailscaled|cloudflared|systemd|systemd-journal|NetworkManager|Xorg|gnome-shell|gdm.*)$ --prefer ^ollama$
+vm.min_free_kbytes 1048576
+ollama pid 2743 oom_score_adj 0
+MemAvailable:   105990592 kB
+-- concurrent jobs (ffmpeg / nvenc / surgical-cv / uvicorn / pytest), this script and its ancestors excluded (R680(c))
+excluded pids: 2866162 2855957 2837 1 
+2573509 Sun Dec 20 08:05:40 2026 /home/ankitsarin/projects/surgical-cv/.venv/bin/python3 /home/ankitsarin/projects/surgical-cv/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 7865

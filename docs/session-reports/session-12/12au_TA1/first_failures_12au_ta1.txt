@@ -1,0 +1,70 @@
+# 12au-TA1 step 3a: the first lines of each row's failure at its test commit (pytest runs of step 3; --tb=short, --basetemp under scratch)
+
+== HK-12C
+commit 0efca995bb9346d81233fbaa736fd82bb332d380
+_______ test_every_name_analysis_imports_from_the_repository_is_defined ________
+E   AssertionError: {'analysis/eval/run_local_ab.py': ['line 33: engine.agents.extractor defines no MODEL'], 'analysis/eval/smoke_regression01.py': ['line 27: engine.agents.extractor defines no MODEL']}
+E   assert {'analysis/ev...es no MODEL']} == {}
+E
+E     Left contains 2 more items:
+1 failed in 0.48s
+pytest exit 1
+at the fix commit: commit b45763658e2915f22035db0361b0ebcea61aa025, 1 passed in 0.42s pytest exit 0 
+
+== INT-m12-5
+commit 8c011a9c331102282ca6ce6e880b18f57ac81753
+________________________ test_every_script_has_an_entry ________________________
+E   AssertionError: ['scripts/_pass2_delta.py', 'scripts/_pass2_eyeball.py', 'scripts/nightly_tests.sh', 'scripts/pdf_acquisition/step1_ex...ions.py', 'scripts/pdf_acquisition/step2_unpaywall_check.py', 'scripts/pdf_acquisition/step3_download_oa_pdfs.py', ...]
+E   assert ['scripts/_pa...pdfs.py', ...] == []
+E
+E     Left contains 8 more items, first extra item: 'scripts/_pass2_delta.py'
+_________ test_every_entry_not_marked_retired_names_a_file_that_exists _________
+E   AssertionError: [(495, 'tests/test_audit_adjudication.py'), (522, 'tests/test_retry_failed.py')]
+E   assert [(495, 'tests...y_failed.py')] == []
+E
+E     Left contains 2 more items, first extra item: (495, 'tests/test_audit_adjudication.py')
+2 failed in 0.13s
+pytest exit 1
+at the fix commit: commit bad87fde53e2823e474c9a18065cc9e0f753c93c, 2 passed in 0.12s pytest exit 0 
+
+== INT-p12-1
+commit ebd9b2415fedc9fe4b6a2727874fc7e3ac5459d7
+_ test_the_live_database_is_copied_at_most_once_per_run[test_codebook_staleness.py] _
+E   AssertionError: test_codebook_staleness.py: copied again for each test by [('db_copy', 'function')]
+E   assert [('db_copy', 'function')] == []
+E
+E     Left contains one more item: ('db_copy', 'function')
+_ test_the_live_database_is_copied_at_most_once_per_run[test_codebook_provenance.py] _
+E   AssertionError: test_codebook_provenance.py: copied again for each test by [('db_copy', 'function')]
+E   assert [('db_copy', 'function')] == []
+E
+E     Left contains one more item: ('db_copy', 'function')
+2 failed in 0.14s
+pytest exit 1
+at the fix commit: commit 6f876026b47c037a405bdb126148dfbbaa7f367e, 2 passed in 0.12s pytest exit 0 
+
+== INT-ad12-3
+commit 6ad52a1120373474c2331b1f75ae416c39ab2591
+_______________ TestMaybeBackground.test_launches_tmux_and_exits _______________
+E   AssertionError: assert False
+E    +  where False = is_relative_to(PosixPath('/home/ankitsarin/scratch/12au-ta1/bt_INT-ad12-3_test/test_launches_tmux_and_exits0'))
+E    +    where is_relative_to = PosixPath('/home/ankitsarin/projects/evidence-engine/data/myreview/logs/ee_screening_20261222_182126.log').is_relative_to
+E    +      where PosixPath('/home/ankitsarin/projects/evidence-engine/data/myreview/logs/ee_screening_20261222_182126.log') = _log_path('/home/ankitsarin/projects/evidence-engine/.venv/bin/python script.py --name myreview 2>&1 | tee /home/ankitsarin/projects/evidence-engine/data/myreview/logs/ee_screening_20261222_182126.log')
+_________________ TestMaybeBackground.test_session_name_format _________________
+E   AssertionError: assert False
+E    +  where False = is_relative_to(PosixPath('/home/ankitsarin/scratch/12au-ta1/bt_INT-ad12-3_test/test_session_name_format0'))
+E    +    where is_relative_to = PosixPath('/home/ankitsarin/projects/evidence-engine/data/test_review/logs/ee_extraction_20261222_182126.log').is_relative_to
+E    +      where PosixPath('/home/ankitsarin/projects/evidence-engine/data/test_review/logs/ee_extraction_20261222_182126.log') = _log_path('/home/ankitsarin/projects/evidence-engine/.venv/bin/python script.py 2>&1 | tee /home/ankitsarin/projects/evidence-engine/data/test_review/logs/ee_extraction_20261222_182126.log')
+______________ TestMaybeBackground.test_log_path_in_tmux_command _______________
+E   AssertionError: assert False
+E    +  where False = is_relative_to(PosixPath('/home/ankitsarin/scratch/12au-ta1/bt_INT-ad12-3_test/test_log_path_in_tmux_command0'))
+E    +    where is_relative_to = PosixPath('/home/ankitsarin/projects/evidence-engine/data/my_review/logs/ee_pipeline_20261222_182126.log').is_relative_to
+E    +      where PosixPath('/home/ankitsarin/projects/evidence-engine/data/my_review/logs/ee_pipeline_20261222_182126.log') = _log_path('/home/ankitsarin/projects/evidence-engine/.venv/bin/python script.py 2>&1 | tee /home/ankitsarin/projects/evidence-engine/data/my_review/logs/ee_pipeline_20261222_182126.log')
+______ TestMaybeBackground.test_background_flag_not_in_relaunched_command ______
+E   AssertionError: assert False
+E    +  where False = is_relative_to(PosixPath('/home/ankitsarin/scratch/12au-ta1/bt_INT-ad12-3_test/test_background_flag_not_in_re0'))
+E    +    where is_relative_to = PosixPath('/home/ankitsarin/projects/evidence-engine/data/review/logs/ee_test_20261222_182126.log').is_relative_to
+E    +      where PosixPath('/home/ankitsarin/projects/evidence-engine/data/review/logs/ee_test_20261222_182126.log') = _log_path('/home/ankitsarin/projects/evidence-engine/.venv/bin/python script.py --spec foo.yaml 2>&1 | tee /home/ankitsarin/projects/evidence-engine/data/review/logs/ee_test_20261222_182126.log')
+4 failed in 0.17s
+pytest exit 1
+at the fix commit: commit ce9520f7d61d813706d0834ce0b434c18bd45297, 4 passed in 0.15s pytest exit 0 

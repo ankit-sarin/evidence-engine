@@ -1,0 +1,18 @@
+Running as unit: gate-12au_ta1.service; invocation ID: c48d06feb5ef4fcdaede97343adb23e5
+2026-12-22T18:23:05.741705801Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12au_ta1 --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1/run_gate.sh /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1 12au_ta1 docs/session-reports/session-12/12au_open/gate_12au_open/collected_ids.txt docs/session-reports/session-12/12au_open/gate_12au_open/durations_12au_open.txt 
+● gate-12au_ta1.service - /usr/bin/bash /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1/run_gate.sh /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1 12au_ta1 docs/session-reports/session-12/12au_open/gate_12au_open/collected_ids.txt docs/session-reports/session-12/12au_open/gate_12au_open/durations_12au_open.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12au_ta1.service; transient)
+  Transient: yes
+     Active: active (running) since Tue 2026-12-22 18:23:05 UTC; 5ms ago
+   Main PID: 2855957 (bash)
+      Tasks: 3 (limit: 153552)
+     Memory: 1.4M (peak: 1.4M)
+        CPU: 4ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12au_ta1.service
+             ├─2855957 /usr/bin/bash /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1/run_gate.sh /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1 12au_ta1 docs/session-reports/session-12/12au_open/gate_12au_open/collected_ids.txt docs/session-reports/session-12/12au_open/gate_12au_open/durations_12au_open.txt
+             ├─2855959 /usr/bin/bash /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1/run_gate.sh /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1 12au_ta1 docs/session-reports/session-12/12au_open/gate_12au_open/collected_ids.txt docs/session-reports/session-12/12au_open/gate_12au_open/durations_12au_open.txt
+             └─2855963 git -C /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1 rev-parse --show-toplevel
+
+Dec 22 18:23:05 spark-59e4 systemd[2837]: Started gate-12au_ta1.service - /usr/bin/bash /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1/run_gate.sh /home/ankitsarin/scratch/12au-ta1/suite_12au_ta1 12au_ta1 docs/session-reports/session-12/12au_open/gate_12au_open/collected_ids.txt docs/session-reports/session-12/12au_open/gate_12au_open/durations_12au_open.txt.
+Linger=yes

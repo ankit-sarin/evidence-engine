@@ -1,0 +1,31 @@
+base 2f848a82d2974a661238dd251e4d6a258ce0efbe; tip d65db0c47634ba1f10a1ea6cfb8439ca14ceafcf; commits 9
+(4a) HAND | the branch's 12 changed paths are files ROWS names or under docs/inventory/; outside: [] | True
+(4a) O3 | engine, scripts, review_specs hold the base's blobs, as directories | True
+(4a) HAND | under analysis/ the two retired files alone, both deleted; under data/ no tracked path: [('D', 'analysis/eval/run_local_ab.py'), ('D', 'analysis/eval/smoke_regression01.py')] | True
+(4a) HAND | HK-12C 0efca99: its files only; outside: [] | True
+(4a) HAND | HK-12C b457636: its files only; outside: [] | True
+(4a) HAND | INT-m12-5 8c011a9: its files only; outside: [] | True
+(4a) HAND | INT-m12-5 bad87fd: its files only; outside: [] | True
+(4a) HAND | INT-p12-1 ebd9b24: its files only; outside: [] | True
+(4a) HAND | INT-p12-1 6f87602: its files only; outside: [] | True
+(4a) HAND | INT-ad12-3 6ad52a1: its files only; outside: [] | True
+(4a) HAND | INT-ad12-3 ce9520f: its files only; outside: [] | True
+(4a) HAND | inventory d65db0c: [('M', 'docs/inventory/entry_points.json'), ('M', 'docs/inventory/entry_points.md')] | True
+(4b) HAND | HK-12C at its test commit 0efca99: exit 1, '1 failed in 0.45s' (wanted exit 1) | True
+(4b) HAND | HK-12C at its fix commit b457636: exit 0, '1 passed in 0.44s' (wanted exit 0) | True
+(4b) HAND | INT-m12-5 at its test commit 8c011a9: exit 1, '2 failed in 0.13s' (wanted exit 1) | True
+(4b) HAND | INT-m12-5 at its fix commit bad87fd: exit 0, '2 passed in 0.13s' (wanted exit 0) | True
+(4b) HAND | INT-p12-1 at its test commit ebd9b24: exit 1, '2 failed in 0.14s' (wanted exit 1) | True
+(4b) HAND | INT-p12-1 at its fix commit 6f87602: exit 0, '2 passed in 0.13s' (wanted exit 0) | True
+(4b) HAND | INT-ad12-3 at its test commit 6ad52a1: exit 1, '4 failed in 0.17s' (wanted exit 1) | True
+(4b) HAND | INT-ad12-3 at its fix commit ce9520f: exit 0, '4 passed in 0.15s' (wanted exit 0) | True
+(4c) HAND | base 2143 defs, tip 2136; base only 7, by file {'analysis/eval/run_local_ab.py': 5, 'analysis/eval/smoke_regression01.py': 2}; verdict columns ['path', 'qualname', 'kind', 'PATH', 'RESCREEN', 'MEASURE', 'SCHEMA', 'any_seed_12ap_trace_T2']; line columns ['first', 'last']; problems [] | True
+(4d) HAND | tests/test_background.py: 14 assert statements at the base, missing at the tip: [] | True
+(4d) HAND | tests/test_codebook_provenance.py: 18 assert statements at the base, missing at the tip: [] | True
+(4d) HAND | tests/test_codebook_staleness.py: 18 assert statements at the base, missing at the tip: [] | True
+(4d) HAND | tests/test_review_paths.py: 30 assert statements at the base, missing at the tip: [] | True
+(4e) HAND | pin_tuples.py at the tip byte-equal to 12at_close/pin_tuples_close.json | True
+CONTROL 4a, a path under engine/ added: fails True (planted: True): [('M', 'engine/core/database.py')]
+CONTROL 4c, one PATH verdict changed: fails True (planted: True): ["verdict columns differ: ('engine/core/effective.py', 'load_absence_sentinels')"]
+CONTROL 4d, one assert statement taken out: fails True (planted: True): ["assert '| tee' in tmux_cmd"]
+PACKAGE-CHECK PASS; failed {}; unproven []; stop []

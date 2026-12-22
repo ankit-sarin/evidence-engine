@@ -30171,3 +30171,65 @@ R897(e) — FL7's attended step is made by the brief below: the fast-forward, th
 | 2026-12-22 | R897(a) — The 12at-WB1 final report is accepted: item 0 89b8746 on main; the branch fast/12at-wb1 at ec4c5e4, eighteen row commits, the inventory commit and the evidence commit; the script's run, exit 0 and no difference; FL4's program check passed with its controls; FL5's suite with no new failure; FL6's review, yes for seventeen rows and partly for HK-ARCH. Nothing stopped, and the brief added no error of the architect's. CC's departures 1 to 3 are accepted. Its findings 1 to 4 are readings: they open no row here and are carried to the next wording package's read. R897(b) — The PI's ruling, in his words "as recommended". As put, each on one line: ----- BEGIN the decisions and the recommendations as put ----- Decision 1: merge? I recommend yes. *Confidence: high.* Every control held, and my own check agrees. Decision 2: the architecture-docs row (HK-ARCH), which the reviewer rated "partly". 3. **Merge, and keep the row open** with a dated note listing what was fixed and what remains. The leftovers go in the next wording package. 17 rows close today. I recommend 3. *Confidence: moderately high.* It keeps the record honest without a new row or a second run tonight. Decision 3: the three rows the package read called "already met". **A-9 and I20:** the reviewer confirmed both. I recommend closing them. **A-5:** the reviewer found it only partly true. One module's docstring does not mention an import the row says is documented, and another now imports a differently named function. I recommend keeping it open for a two-line docstring fix in the next wording package. ----- END the decisions and the recommendations as put ----- The package merges (FL7): main is fast-forwarded to ec4c5e44e98d07fee9ad7b6c74bd3cbb073ac760 and pushed; no merge commit is made. Seventeen rows are CLOSED, each on its own commit of the branch, on FL4's check and FL6's review, a wording row having no test (FL3): A-4a, A-8, HK-WITHMODEL, INT-g12-3, INT-g12-5, INT-i12-40, INT-i12-78, INT-i12-79, INT-i12-80, INT-i12-81, INT-i12-82, INT-i12-85, INT-i12-86, INT-i12-88, INT-i12-89, INT-l12-5 and INT-l12-21. R897(c) — HK-ARCH stays OPEN. Its row gains a dated note: every line its notes name is corrected at its commit of the branch; what remains is the three places the review names and the stale lines of the report's finding 1, for the next wording package. R897(d) — A-9 and I20 are CLOSED as already met at ec4c5e4, on the review's answers, with no change made for them. A-5 stays OPEN; its row gains a dated note with the review's two details, for the next wording package. R897(e) — FL7's attended step is made by the brief below: the fast-forward, the notes of (b) to (d), and one gate on main. How that gate enters the series is the next ruling's to state. The recount is made at the session's closeout, the package closing with it (R883(b), clause 7). The lane list of record is not edited. FL8: the PI has now seen the first fast package's results; whether Class 1 rows enter the fast lane is put to him with the next package. This ruling states no standing rule and changes none. | PI, 2026-12-22, during session 12at, on architect recommendation, on the PI's words "as recommended" and the 12at-WB1 final report (item 0 89b8746; branch fast/12at-wb1 at ec4c5e4) |
 
 The decision log in this file ends at R897.
+
+**Block 296.** *Transcribed 2026-12-22 (item 0 of the 12at-CLOSE brief), in its own commit with r898.txt and the brief file it orders, in the R597(e) form:* ruling R898, made by PI on architect recommendation on 2026-12-22 UTC, during session 12at, on the 12at-FL7 final report (item 0 `86cb17f0409cc1caa6f5556f4b830a4834f2edd9`; evidence `9bb72b3b39f771c2488860a79e014b8c53baaafd`). The 12at-CLOSE brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12at-R898] — the 12at-FL7 report accepted; FL7's gate on main,
+  1152.90 s, enters the series with nothing beside it; session 12at closes with the
+  package
+STATUS: PI ruling, 2026-12-22 UTC, session 12at, on architect recommendation, on the
+  12at-FL7 final report (item 0 86cb17f0409cc1caa6f5556f4b830a4834f2edd9; evidence
+  9bb72b3b39f771c2488860a79e014b8c53baaafd). R864(a)'s lines settle the gate, so no
+  decision was put to the PI. Transcribe at item 0 of 12at-CLOSE by transcribe_ruling.py,
+  in the block after R897's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12at-FL7 final report, quoted; wrapped lines joined):
+    "Nothing stopped, and every expectation (X1 to X3) held.";
+    "Exactly 21 lines differ, all by the rule, and closing marks rise by 19.";
+    "Wall time: 1152.90 s, inside 1014–1238 s. No phase was slower by more than 10 s.";
+    "Result: 3828 passed, 1 xfailed. Ids 0 / 0, and no test's outcome differs from main's last green gate.";
+    "Launch: 04:33:59 UTC as gate-12at_fl7, Linger on, no hold needed.";
+    "busy 0.26 of 20 cores on average";
+    "## proof, by the gate's own unit: its CPU time in the journal is 3min 20.698s (200.7 s): PROVED";
+    "J: not present at either read.";
+    "A series of batch units: none. The 36 other units were one-shots of six names, 10.0 s of run time in total, the longest 0.9 s.";
+    "Ledger: f5486433eb546b4702c5a4f635cc487c0d488578, no other lane's rows."
+  READ (the architect's clone at origin main 9bb72b3b39f771c2488860a79e014b8c53baaafd): its
+    parent 86cb17f0409cc1caa6f5556f4b830a4834f2edd9, whose parent is
+    ec4c5e44e98d07fee9ad7b6c74bd3cbb073ac760, a straight chain; the plan's sha256
+    cc71bf0b007550b0c61fb1ba7f559f666bc28cbb4867f4e45a6777e55ea9e14c, 4820160 bytes, 30173
+    lines; 12at_FL7/brief_12at_FL7.md and 12at_FL7/r897.txt byte-identical to the
+    architect's copies; 12at_FL7/gate_12at_fl7/gate_wall.txt reading
+    "wall: 1152.897879880 s".
+
+R898(a) — The 12at-FL7 final report is accepted as committed: the fast-forward of main to
+  ec4c5e4; item 0 86cb17f (Block 295; the twenty-one notes, nineteen of them closing; the
+  notes program and its output; r897.txt; the brief file), ledger 2064ec0; the evidence
+  9bb72b3 (the gate's nineteen files, the hold snapshot, the read of what ran beside it),
+  ledger f548643. CC's departures 1 to 3 are accepted and its finding 2 is a reading. On
+  finding 1, one error of the architect's, the first of session 12at: the brief's
+  constraint said that nothing committed names another lane's path, where its step 4
+  keeps a file whose such token the record already holds; CC followed step 4, and step
+  4's rule is the one that stands.
+R898(b) — The gate: FL7's gate on main, 1152.90 s, is a standard gate and enters this host
+  state's series, its seventeenth, with nothing beside it: no full suite of another lane
+  and no encode in its window; no test run of another lane seen; not launched at the
+  bound of a hold; J not present; no job of J's kind and no series of batch units of
+  another lane. It enters the mean. Its durations are the reference the next gate is set
+  against (R892(c)). The band for the next session is the closeout's to compute and the
+  wrap ruling's to record.
+R898(c) — FL5's suite on the branch, 1188 s, is not a member of the series (the 12at-WB1
+  brief's own term, accepted here).
+R898(d) — Session 12at closes by the brief below, the wording batch closing with it: the
+  recount is made there (R883(b), clause 7; R510). The count for session 12at so far: no
+  stop; one error of the architect's ((a)); nineteen rows CLOSED; no working line of the
+  engine changed. This ruling states no standing rule and changes none.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-22 | R898(a) — The 12at-FL7 final report is accepted as committed: the fast-forward of main to ec4c5e4; item 0 86cb17f (Block 295; the twenty-one notes, nineteen of them closing; the notes program and its output; r897.txt; the brief file), ledger 2064ec0; the evidence 9bb72b3 (the gate's nineteen files, the hold snapshot, the read of what ran beside it), ledger f548643. CC's departures 1 to 3 are accepted and its finding 2 is a reading. On finding 1, one error of the architect's, the first of session 12at: the brief's constraint said that nothing committed names another lane's path, where its step 4 keeps a file whose such token the record already holds; CC followed step 4, and step 4's rule is the one that stands. R898(b) — The gate: FL7's gate on main, 1152.90 s, is a standard gate and enters this host state's series, its seventeenth, with nothing beside it: no full suite of another lane and no encode in its window; no test run of another lane seen; not launched at the bound of a hold; J not present; no job of J's kind and no series of batch units of another lane. It enters the mean. Its durations are the reference the next gate is set against (R892(c)). The band for the next session is the closeout's to compute and the wrap ruling's to record. R898(c) — FL5's suite on the branch, 1188 s, is not a member of the series (the 12at-WB1 brief's own term, accepted here). R898(d) — Session 12at closes by the brief below, the wording batch closing with it: the recount is made there (R883(b), clause 7; R510). The count for session 12at so far: no stop; one error of the architect's ((a)); nineteen rows CLOSED; no working line of the engine changed. This ruling states no standing rule and changes none. | PI, 2026-12-22, during session 12at, on architect recommendation, on the 12at-FL7 final report (item 0 86cb17f; evidence 9bb72b3) |
+
+The decision log in this file ends at R898.

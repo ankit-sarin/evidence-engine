@@ -583,8 +583,9 @@ def extract_paper(
     unset it is `unit_map_dir_for(run_id)`.
 
     `parsed_text_ref` is the text identity selection resolved (9b-2a). It is
-    accepted now so the call shape does not change when the event writer that
-    stamps it on every claim lands (slice 2(c)); nothing reads it yet.
+    passed to `legacy_record(parsed_text=...)` and to `extract_paper_elicited`,
+    which carry it on the extraction record. The event write stamps it on every
+    claim and refuses a claim without it (`ClaimWithoutInputIdentity`).
 
     Dispatches to the elicited pipeline when the ReviewSpec asks for it
     (`extraction_models.elicitation`). The flag defaults OFF so that upgrading

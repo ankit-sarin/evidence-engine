@@ -1,0 +1,22 @@
+id	commit	files	proposal	4a	4b	4c	4d	review_1_addresses_the_row	review_2_test	review_3_anything_else_changed
+A-4a	894a34b44bf3783f7c4627a003bd0f988cae7dcc	analysis/eval/run_qualgap01.py	departed	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+A-8	f508e473e66ed815bdfcc22a99b42172fec575b1	engine/utils/ollama_client.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+HK-ARCH	e2f4be2a93f349b2c8fbf705ea00e3f8a2c6b7c2	docs/architecture/models.md docs/architecture/modules.md docs/architecture/pipeline.md docs/architecture/state-machine.md docs/architecture/workflow.md	departed	held	no .py file	no .py file	held	partly	no test (FL3)	Only the five architecture files changed.
+HK-WITHMODEL	65bd4c7f8a09245bcc88bde0ed1b294ff37efe1e	engine/core/effective_config.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-g12-3	671ef19329cdae0215010b552f0ceb9d3c799a00	engine/core/effective.py engine/core/events.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-g12-5	b4166029a58b038176e42d12122dea8355df759f	engine/agents/screener.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-40	252530db702976e51c174894b3e42f3cbfd96830	engine/elicitation/prompts.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-78	637e2abb9222b8fe0a32a98b34d723362f12b5ab	engine/core/extraction_events.py	departed	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-79	5a6239f830e77447ed3930fb4338fc950d01940b	engine/core/reuse_key.py engine/core/selection.py	departed	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-80	c39cf71124fd0f45e53645a464a564720f068748	engine/core/paper_state.py	departed	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-81	b35cb37a927ded5a217d11a99965cd56b1b70d75	engine/core/events.py	departed	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-82	76c2a43991fd1599b4de919302ae780b5a6f7a7a	engine/core/extraction_telemetry.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-85	f3730a6ff4c727e7206e1ef37f0e9c272a73e6d7	engine/agents/extractor.py	departed	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-86	b77557393dfb926ce1321b3b0744aa3d6d7838d6	engine/agents/extractor.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-88	6ce640df5f1d2825ac5a404ff5547cb9b3c793a6	engine/agents/extractor.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-i12-89	146a864e38e1179a1f766bd2e2fe0871ed55dc8d	engine/agents/extractor.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-l12-5	43cd84eca1cfacb43c97ecef33132a32603a370a	engine/elicitation/pipeline.py	as held	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+INT-l12-21	fdfd5817dd7a43ce6c74fd06de362ea3b59c3895	engine/core/citation_guard.py	departed	held	held	held	held	yes	no test (FL3)	Nothing else changed.
+A-5	-	-	not edited (3b)	-	-	-	-	already true at the tip: partly	-	-
+A-9	-	-	not edited (3b)	-	-	-	-	already true at the tip: yes	-	-
+I20	-	-	not edited (3b)	-	-	-	-	already true at the tip: yes	-	-

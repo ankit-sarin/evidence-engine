@@ -1,0 +1,33 @@
+# sl1_check.py (6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162) with checklib.py (db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319), each hashed straight before the run (2a, 2026-12-22T03:17Z) against R890(b)'s pinned values, run once after the 12at-WB1 item 0 (89b874623e31ab13ca8d18b27d14f6744e87d0c3)
+# command, from the repository root: env -u OPENAI_API_KEY -u ANTHROPIC_API_KEY .venv/bin/python docs/session-reports/tools/sl1_check.py --repo /home/ankitsarin/projects/evidence-engine --close-dir docs/session-reports/session-12/12as_close --values /home/ankitsarin/scratch/12at-wb1/sl1_values_12at_wb1.json --record /home/ankitsarin/scratch/12at-wb1/sl1_record_12at_wb1.txt > /home/ankitsarin/scratch/12at-wb1/sl1_printed_12at_wb1.txt
+# exit status 0; lines printed 10; DIFF 0, EXCUSED 0, READING 9 (counted from sl1_printed_12at_wb1.txt); stderr empty
+
+## (1) every line the script printed, classed
+- READING regeneration | was - Selection: the id list: Tier A 101, Tier B 8, 109 of 2211 clauses in the log. (STANDING_RULES.md (the log's clause count moves with each block)) | now - Selection: the id list: Tier A 101, Tier B 8, 109 of 2236 clauses in the log.
+    P1, R3's predicted Selection line, equal to the brief's text between its markers byte for byte: the log's clause count moves 2211 -> 2236 with Blocks 290 to 294; a reading of R766(b)'s kind.
+- READING regeneration | was Named by: R884(a). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R884(a), R895(b).
+    P1, a 'Named by' line that only appends ids of rulings after R891: R895(b) (the old list is the new list's start).
+- READING regeneration | was Named by: R813(a), R813(b), R877(e), R885(e). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R813(a), R813(b), R877(e), R885(e), R892(e), R896(d).
+    P1, a 'Named by' line that only appends ids of rulings after R891: R892(e), R896(d) (the old list is the new list's start).
+- READING regeneration | was Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b), R877(e), R885(e). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b), R877(e), R885(e), R892(e), R896(d).
+    P1, a 'Named by' line that only appends ids of rulings after R891: R892(e), R896(d) (the old list is the new list's start).
+- READING regeneration | was Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h), R876(a), R876(d), R877(b), R881(b), R885(b), R887(b), R887(c), R887(e). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h), R876(a), R876(d), R877(b), R881(b), R885(b), R887(b), R887(c), R887(e), R892(b), R893(b), R893(d), R896(b), R896(c).
+    P1, a 'Named by' line that only appends ids of rulings after R891: R892(b), R893(b), R893(d), R896(b), R896(c) (the old list is the new list's start).
+- READING regeneration | was Named by: R884(e), R885(c), R885(d), R885(f), R886(c), R890(b). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R884(e), R885(c), R885(d), R885(f), R886(c), R890(b), R892(a), R892(f), R896(a).
+    P1, a 'Named by' line that only appends ids of rulings after R891: R892(a), R892(f), R896(a) (the old list is the new list's start).
+- READING regeneration | was Named by: R887(a), R890(d), R890(e). (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R887(a), R890(d), R890(e), R892(a), R895(c), R896(a).
+    P1, a 'Named by' line that only appends ids of rulings after R891: R892(a), R895(c), R896(a) (the old list is the new list's start).
+- READING regeneration | was Named by: none. (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R892(f).
+    P1, a 'Named by' line that only appends ids of rulings after R891: R892(f) (the old list is the new list's start).
+- READING regeneration | was Named by: none. (STANDING_RULES.md (R766(b): a 'Named by' line that only appends)) | now Named by: R892(f).
+    P1, a 'Named by' line that only appends ids of rulings after R891: R892(f) (the old list is the new list's start).
+- SUMMARY checks run 25; differences 0; excused 0; readings changed 9; exit 0
+    P6, the summary line; exit 0.
+    (R3 counted eight 'Named by' lines; eight printed.)
+
+## (2) predictions not printed
+- P2: none printed. claude-config has two commits after the 12as closeout's ledger commit 569f9f6: 9b024e0 (this lane's lane-line commit, primer.md) and 62509b4 (this session's ledger row); neither is another lane's change.
+- P3: not printed; the temp root's listing is unchanged (pytest-363, pytest-364, pytest-365, pytest-current).
+- P4: not printed; the NV_ERR_NO_MEMORY count is unchanged at 4.
+- P5: not printed; nothing is resident.
+- The nightly and health reads printed nothing: no log of either after 20261221.

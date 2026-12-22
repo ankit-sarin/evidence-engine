@@ -1,0 +1,17 @@
+Running as unit: gate-12at_wb1.service; invocation ID: cb7c5c2f20754638a1ffd5138e9336de
+2026-12-22T03:21:59.916159604Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12at_wb1 --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1/run_gate.sh /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1 12at_wb1 docs/session-reports/session-12/12as_close/collected_ids_12as_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt 
+● gate-12at_wb1.service - /usr/bin/bash /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1/run_gate.sh /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1 12at_wb1 docs/session-reports/session-12/12as_close/collected_ids_12as_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12at_wb1.service; transient)
+  Transient: yes
+     Active: active (running) since Tue 2026-12-22 03:21:59 UTC; 5ms ago
+   Main PID: 1096281 (bash)
+      Tasks: 3 (limit: 153552)
+     Memory: 1.8M (peak: 1.9M)
+        CPU: 4ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12at_wb1.service
+             ├─1096281 /usr/bin/bash /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1/run_gate.sh /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1 12at_wb1 docs/session-reports/session-12/12as_close/collected_ids_12as_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt
+             └─1096288 /usr/bin/bash /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1/run_gate.sh /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1 12at_wb1 docs/session-reports/session-12/12as_close/collected_ids_12as_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt
+
+Dec 22 03:21:59 spark-59e4 systemd[2837]: Started gate-12at_wb1.service - /usr/bin/bash /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1/run_gate.sh /home/ankitsarin/scratch/12at-wb1/suite_12at_wb1 12at_wb1 docs/session-reports/session-12/12as_close/collected_ids_12as_close.txt docs/session-reports/session-12/12ap_close/durations_12ap_u42.txt.
+Linger=yes

@@ -1,0 +1,45 @@
+G2 HAND | 19 commits; one for each of the 18 rows, one for the inventory, none other | True
+4a read_diff | the diff's 22 files are the name-status list's 22 | True
+4a HAND | every changed path allowed (15 .py, 7 documents); not allowed: [] | True
+4b strip_docstrings | analysis/eval/run_qualgap01.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/agents/extractor.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/agents/screener.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/core/citation_guard.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/core/effective.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/core/effective_config.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/core/events.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/core/extraction_events.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/core/extraction_telemetry.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/core/paper_state.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/core/reuse_key.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/core/selection.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/elicitation/pipeline.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/elicitation/prompts.py: tree without docstrings equal at base and tip | True
+4b strip_docstrings | engine/utils/ollama_client.py: tree without docstrings equal at base and tip | True
+4c doc_in_use | no changed .py file holds __doc__: [] | True
+4d HAND | A-4a 894a34b: ['analysis/eval/run_qualgap01.py'] | True
+4d HAND | A-8 f508e47: ['engine/utils/ollama_client.py'] | True
+4d HAND | HK-ARCH e2f4be2: ['docs/architecture/models.md', 'docs/architecture/modules.md', 'docs/architecture/pipeline.md', 'docs/architecture/state-machine.md', 'docs/architecture/workflow.md'] | True
+4d HAND | HK-WITHMODEL 65bd4c7: ['engine/core/effective_config.py'] | True
+4d HAND | INT-g12-3 671ef19: ['engine/core/effective.py', 'engine/core/events.py'] | True
+4d HAND | INT-g12-5 b416602: ['engine/agents/screener.py'] | True
+4d HAND | INT-i12-40 252530d: ['engine/elicitation/prompts.py'] | True
+4d HAND | INT-i12-78 637e2ab: ['engine/core/extraction_events.py'] | True
+4d HAND | INT-i12-79 5a6239f: ['engine/core/reuse_key.py', 'engine/core/selection.py'] | True
+4d HAND | INT-i12-80 c39cf71: ['engine/core/paper_state.py'] | True
+4d HAND | INT-i12-81 b35cb37: ['engine/core/events.py'] | True
+4d HAND | INT-i12-82 76c2a43: ['engine/core/extraction_telemetry.py'] | True
+4d HAND | INT-i12-85 f3730a6: ['engine/agents/extractor.py'] | True
+4d HAND | INT-i12-86 b775573: ['engine/agents/extractor.py'] | True
+4d HAND | INT-i12-88 6ce640d: ['engine/agents/extractor.py'] | True
+4d HAND | INT-i12-89 146a864: ['engine/agents/extractor.py'] | True
+4d HAND | INT-l12-5 43cd84e: ['engine/elicitation/pipeline.py'] | True
+4d HAND | INT-l12-21 fdfd581: ['engine/core/citation_guard.py'] | True
+4d HAND | the inventory commit changes only docs/inventory/ | True
+4e HAND | reach tables equal in every column but first/last: 2143 and 2143 rows, 0 differ; 181 lines differ in line numbers (a reading) | True
+4f HAND | pin tuples at the tip byte-equal to 12as_close/pin_tuples_close.json | True
+CONTROL 4b | one working line of ollama_client.py changed: equal False (planted: False)
+CONTROL 4a | a path under tests/ added: holds False (planted: False)
+CONTROL 4e | one reach verdict changed: equal False (planted: False)
+CONTROLS failed as planted
+PROGRAM-CHECK PASS

@@ -1,0 +1,12 @@
+# reach_12ap_relane.txt — 2a, syntax trees only, T2 as R868(b) corrects it; the program's docstring states T1 to T3 as it implements them
+files under the three roots: 202; defs: 1941 (227 classes, 1714 functions and methods)
+PATH: seed scripts/run_pipeline.py (main, run_pipeline); files 111; defs in those files 1032, REACHED 783 (76%); def lines REACHED 15979 of 26006
+RESCREEN: seed engine/agents/ft_screener.py (main); files 105; defs in those files 991, REACHED 639 (64%); def lines REACHED 11788 of 24800
+MEASURE: seed engine/analysis/concordance.py (main); files 111; defs in those files 1047, REACHED 495 (47%); def lines REACHED 9096 of 25902
+any seed: defs REACHED 861 of 1941; def lines 17579 of 49776
+SCHEMA: from _format's returns ['AuditVerdict', 'ExtractionOutput', 'FTScreeningDecision', 'FTVerificationDecision', 'ScreeningDecision']: 6 classes, 7 defs counting their methods, 47 lines
+  SCHEMA engine/agents/auditor.py::AuditVerdict (28-33) <- engine/core/effective_config.py::_format returns AuditVerdict.model_json_schema()
+  SCHEMA engine/agents/ft_screener.py::FTScreeningDecision (38-44) <- engine/core/effective_config.py::_format returns FTScreeningDecision.model_json_schema()
+  SCHEMA engine/agents/ft_screener.py::FTVerificationDecision (47-52) <- engine/core/effective_config.py::_format returns FTVerificationDecision.model_json_schema()
+  SCHEMA engine/agents/models.py::EvidenceSpan (9-26) <- field annotation of engine/agents/models.py::ExtractionOutput:47 names EvidenceSpan
+  SCHEMA engine/agents/models.py::ExtractionOutput (44-47) <- engine/core/effective_config.py::_format returns ExtractionOutput.model_json_schema()

@@ -29765,3 +29765,80 @@ R894(a) — The stop is correct: a token fitted none of R893(c)'s kinds, and CC 
 | 2026-12-21 | R894(a) — The stop is correct: a token fitted none of R893(c)'s kinds, and CC held the commit. The cause is the architect's, the third error of session 12as: R893(c) wrote "an English word with punctuation attached" where the stop report's own list held a word with none. R893(c)'s kinds gain one: an ordinary English word with nothing attached, which names no path, project, unit or file of any lane. Such a token is printed whole. With the two tokens so classed and printed, and the other eleven as the stop report classed them, R893(c) is carried out from its copy-back on: the read-out copied back to 12as_GATEREAD/12as_GATEREAD.md and hashed equal to 271c7b7dbe99bbe8a6d0c96143e0025ea1d7f6f909c2642e90a3d3a5d3b86613; the 12as-GATEREAD brief's step-3 check, commit, push, fingerprint and ledger row. Checks 1 and 2 stand as measured and are not run again unless a file has changed. The count for session 12as so far: two stops, each on a term of the architect's; three errors of the architect's. This ruling states no standing rule and changes none. | PI, 2026-12-21, during session 12as, on architect recommendation, on the 12as-GATEREAD-R2 stop report (nothing committed; HEAD 400b7a6) |
 
 The decision log in this file ends at R894.
+
+**Block 293.** *Transcribed 2026-12-22 (item 0 of the 12as-CLOSE brief), in its own commit with r895.txt and the brief file it orders, in the R597(e) form:* ruling R895, made by PI on architect recommendation on 2026-12-21 UTC, during session 12as, on the PI's words "Close 12as first, then run the package later today" and the 12as-WBREAD final report (item 0 `79b6e03f2600792b476ea1027b479b0fd76c2cec`; read-out `9f2af871b1c9dd6cf2bd2c1023c17e99d345d45c`). The 12as-CLOSE brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12as-R895] — the 12as-WBREAD report accepted; the wording batch is
+  the eighteen rows the package read found to be wording only; session 12as closes before
+  the package runs, in the PI's words
+STATUS: PI ruling, 2026-12-21 UTC, session 12as, on architect recommendation, on the PI's
+  words "Close 12as first, then run the package later today" and the 12as-WBREAD final
+  report (item 0 79b6e03f2600792b476ea1027b479b0fd76c2cec; read-out
+  9f2af871b1c9dd6cf2bd2c1023c17e99d345d45c). Transcribe at item 0 of 12as-CLOSE by
+  transcribe_ruling.py, in the block after R894's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12as-WBREAD final report, quoted; wrapped lines joined):
+    "Nothing stopped: item 0 and the read-out are committed, both repositories are pushed, level and clean, and the fingerprint is IDENTICAL.";
+    "Item 0: commit 79b6e03f2600792b476ea1027b479b0fd76c2cec, ledger fa4662e.";
+    "Read-out commit: 9f2af871b1c9dd6cf2bd2c1023c17e99d345d45c, ledger 1ac8d31.";
+    "The reach verdicts are identical."; "The five controls failed as planted."
+  READ (the architect's clone of origin main at 9f2af871b1c9dd6cf2bd2c1023c17e99d345d45c):
+    its parent 79b6e03f2600792b476ea1027b479b0fd76c2cec;
+    12as_WBREAD/brief_12as_WBREAD.md byte-identical to the architect's copy;
+    12as_WBREAD/12as_WBREAD.md, its section (1), quoting its program:
+    "rows by verdict: ALREADY-MET 3, NEEDS-WORKING-LINE 8, WORDING-ONLY 18", and the three
+    lists (b) carries; its section (2): "units 21; units holding a SLOW row 0".
+  READ (the rules file, R869(b), FL4):
+    "For a wording row: only comments, docstrings and documents changed."
+  READ (the PI's message stamped 2026-12-21 23:52 UTC, and the architect's message it
+    answers): his words in STATUS; the two options and the recommendation as put, in (c).
+  INFERRED — expectation: the proposed words of the read-out's table are sound. The
+    architect has not read them one by one; the package's review does (FL6).
+
+R895(a) — The 12as-WBREAD final report is accepted as committed: item 0 79b6e03 (SL2's
+  dated line for the 12as-GATEREAD-R3 final report; Blocks 291 and 292; r893.txt and
+  r894.txt; the brief file), ledger fa4662e; the read-out 9f2af87 (12as_WBREAD.md, its
+  table and its three programs), ledger 1ac8d31. Its findings 1 to 9 are readings and its
+  departures 10 to 12 are accepted. On finding 1: the reach table of record differs from
+  one made at HEAD in six lines' line numbers and in no verdict; a package's program
+  check runs the reach program on the tree it checks. The brief added no stop and no
+  error of the architect's.
+R895(b) — The wording batch, the first fast package, is the eighteen rows the read-out
+  gives as WORDING-ONLY: A-4a, A-8, HK-ARCH, HK-WITHMODEL, INT-g12-3, INT-g12-5,
+  INT-i12-40, INT-i12-78, INT-i12-79, INT-i12-80, INT-i12-81, INT-i12-82, INT-i12-85,
+  INT-i12-86, INT-i12-88, INT-i12-89, INT-l12-5 and INT-l12-21. FL4 orders it: a wording
+  row changes only comments, docstrings and documents. HK-ARCH's fix takes in the further
+  stale line of docs/architecture/pipeline.md that the read-out's finding 7 names; it is
+  HK-ARCH's, Class 3, P7, and opens no row. The three rows the read-out gives as
+  ALREADY-MET, A-5, A-9 and I20, are put to the package's reviewer (FL6) as they stand at
+  HEAD, and the package's ruling closes them or does not. The eight it gives as
+  NEEDS-WORKING-LINE, HK-ROOTDB, HK-12C, B12, C38, INT-m12-3, INT-m12-5, INT-p12-1 and
+  INT-ad12-3, are not in this package and stay OPEN: seven wait for a later fast package
+  under FL3; whether INT-ad12-3, which holds a place Run 7 can reach, needs slow handling
+  (FL1) is put to the PI with that package; HK-ROOTDB is the removal of an untracked
+  file, a step of its own with the PI's ruling (R658(c)). The lane list of record is not
+  edited, and no row is moved, marked, closed or noted by this ruling.
+R895(c) — The session: the PI's ruling, in his words
+  "Close 12as first, then run the package later today". As put, each on one line:
+  ----- BEGIN the two options and the recommendation as put -----
+  1. **Fresh session now, with session 12as left open and idle.** After your merge ruling, 12as does the attended step (mark rows closed, one gate on main) and closes once. The cost is two sessions on one checkout for a while; 12as must stay untouched until the package reports.
+  2. **Close 12as first, then run the package tomorrow in its own session.** The cost is one extra open and closeout, roughly an hour of process, before any row moves.
+  I recommend 1. *Confidence: moderately high.* The rules ask for one package per session and no slow-lane work at the same time; an idle session meets both.
+  ----- END the two options and the recommendation as put -----
+  Session 12as closes by the brief below, its closeout made by sl1_check.py (R885(c)).
+  The package then runs in a session of its own, 12at, on the PI's word for the day. This
+  clause states no standing rule.
+R895(d) — The count for session 12as: two stops, R893's and R894's, each on a term of the
+  architect's; three errors of the architect's (R893(a), R893(c), R894(a)); no engine
+  change, no unit landed, no row moved; one gate, 12as-OPEN's, confounded (R893(b)). The
+  wrap ruling follows the closeout's report. This ruling states no standing rule and
+  changes none.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-21 | R895(a) — The 12as-WBREAD final report is accepted as committed: item 0 79b6e03 (SL2's dated line for the 12as-GATEREAD-R3 final report; Blocks 291 and 292; r893.txt and r894.txt; the brief file), ledger fa4662e; the read-out 9f2af87 (12as_WBREAD.md, its table and its three programs), ledger 1ac8d31. Its findings 1 to 9 are readings and its departures 10 to 12 are accepted. On finding 1: the reach table of record differs from one made at HEAD in six lines' line numbers and in no verdict; a package's program check runs the reach program on the tree it checks. The brief added no stop and no error of the architect's. R895(b) — The wording batch, the first fast package, is the eighteen rows the read-out gives as WORDING-ONLY: A-4a, A-8, HK-ARCH, HK-WITHMODEL, INT-g12-3, INT-g12-5, INT-i12-40, INT-i12-78, INT-i12-79, INT-i12-80, INT-i12-81, INT-i12-82, INT-i12-85, INT-i12-86, INT-i12-88, INT-i12-89, INT-l12-5 and INT-l12-21. FL4 orders it: a wording row changes only comments, docstrings and documents. HK-ARCH's fix takes in the further stale line of docs/architecture/pipeline.md that the read-out's finding 7 names; it is HK-ARCH's, Class 3, P7, and opens no row. The three rows the read-out gives as ALREADY-MET, A-5, A-9 and I20, are put to the package's reviewer (FL6) as they stand at HEAD, and the package's ruling closes them or does not. The eight it gives as NEEDS-WORKING-LINE, HK-ROOTDB, HK-12C, B12, C38, INT-m12-3, INT-m12-5, INT-p12-1 and INT-ad12-3, are not in this package and stay OPEN: seven wait for a later fast package under FL3; whether INT-ad12-3, which holds a place Run 7 can reach, needs slow handling (FL1) is put to the PI with that package; HK-ROOTDB is the removal of an untracked file, a step of its own with the PI's ruling (R658(c)). The lane list of record is not edited, and no row is moved, marked, closed or noted by this ruling. R895(c) — The session: the PI's ruling, in his words "Close 12as first, then run the package later today". As put, each on one line: ----- BEGIN the two options and the recommendation as put ----- 1. **Fresh session now, with session 12as left open and idle.** After your merge ruling, 12as does the attended step (mark rows closed, one gate on main) and closes once. The cost is two sessions on one checkout for a while; 12as must stay untouched until the package reports. 2. **Close 12as first, then run the package tomorrow in its own session.** The cost is one extra open and closeout, roughly an hour of process, before any row moves. I recommend 1. *Confidence: moderately high.* The rules ask for one package per session and no slow-lane work at the same time; an idle session meets both. ----- END the two options and the recommendation as put ----- Session 12as closes by the brief below, its closeout made by sl1_check.py (R885(c)). The package then runs in a session of its own, 12at, on the PI's word for the day. This clause states no standing rule. R895(d) — The count for session 12as: two stops, R893's and R894's, each on a term of the architect's; three errors of the architect's (R893(a), R893(c), R894(a)); no engine change, no unit landed, no row moved; one gate, 12as-OPEN's, confounded (R893(b)). The wrap ruling follows the closeout's report. This ruling states no standing rule and changes none. | PI, 2026-12-21, during session 12as, on architect recommendation, on the PI's words "Close 12as first, then run the package later today" and the 12as-WBREAD final report (item 0 79b6e03; read-out 9f2af87) |
+
+The decision log in this file ends at R895.

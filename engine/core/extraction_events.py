@@ -1,8 +1,10 @@
 """An extraction attempt's outcome as events (WRITE-PATH-01 9b-2c; S5a, S5b).
 
-Built and tested here; the extractor is wired to it at the flip, after 2(d), so
-that R111 (no dual write) and R112 (readers before writers) both hold. Until
-then nothing in the run path calls this module.
+The run path calls it: `extractor.extract_paper`, `record_failure` and
+`record_selection_refusals`, `pipeline.extract_paper_elicited`, and the cloud
+arms' `CloudExtractorBase.store_result` (U40). The extractor was wired in at the
+flip, after 2(d), so that R111 (no dual write) and R112 (readers before writers)
+both hold.
 
 **Two outcomes, one per paper.**
 

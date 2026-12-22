@@ -1,6 +1,7 @@
 """Tests for the tmux background utility."""
 
 import os
+import shlex
 import shutil
 import sys
 from pathlib import Path
@@ -9,6 +10,11 @@ from unittest.mock import patch, MagicMock
 import pytest
 
 from engine.utils.background import maybe_background
+
+
+def _log_path(tmux_cmd: str) -> Path:
+    """The file the re-launched command tees its output to."""
+    return Path(shlex.split(tmux_cmd)[-1])
 
 
 class TestMaybeBackground:
@@ -73,6 +79,7 @@ class TestMaybeBackground:
             assert call_args[3] == "-s"
             session_name = call_args[4]
             assert session_name.startswith("ee_screening_")
+            assert _log_path(call_args[-1]).is_relative_to(tmp_path)
         finally:
             sys.argv = original
 
@@ -94,6 +101,7 @@ class TestMaybeBackground:
             session_name = mock_run.call_args[0][0][4]
             pattern = r"^ee_extraction_\d{8}_\d{6}$"
             assert re.match(pattern, session_name), f"Bad session name: {session_name}"
+            assert _log_path(mock_run.call_args[0][0][-1]).is_relative_to(tmp_path)
         finally:
             sys.argv = original
 
@@ -114,6 +122,7 @@ class TestMaybeBackground:
             tmux_cmd = mock_run.call_args[0][0][-1]
             assert "data/my_review/logs/ee_pipeline_" in tmux_cmd
             assert "| tee" in tmux_cmd
+            assert _log_path(tmux_cmd).is_relative_to(tmp_path)
         finally:
             sys.argv = original
 
@@ -132,6 +141,7 @@ class TestMaybeBackground:
 
             tmux_cmd = mock_run.call_args[0][0][-1]
             assert "--background" not in tmux_cmd
+            assert _log_path(tmux_cmd).is_relative_to(tmp_path)
         finally:
             sys.argv = original
 

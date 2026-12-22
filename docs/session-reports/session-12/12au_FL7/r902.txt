@@ -1,0 +1,95 @@
+RULING [evidence-engine 12au-R902] — the second fast package merged: fast/12au-ta1 to main
+  by fast-forward; HK-12C, INT-m12-5, INT-p12-1 and INT-ad12-3 CLOSED; Class 1 rows admitted
+  to the fast lane under three controls; the attended step by the brief below
+STATUS: PI ruling, 2026-12-22 UTC, session 12au, on architect recommendation, on the PI's
+  words "as recommended" and the 12au-TA1 final report (item 0
+  2f848a82d2974a661238dd251e4d6a258ce0efbe; branch fast/12au-ta1 at
+  3f0000719580352613d2cdc934d288fd441e4306). Transcribe at item 0 of 12au-FL7 by
+  transcribe_ruling.py, in the block after R901's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12au-TA1 final report, quoted; wrapped lines joined):
+    "All four rows are fixed on the branch fast/12au-ta1; none was left or taken off.";
+    "Item 0: 2f848a82d2974a661238dd251e4d6a258ce0efbe, ledger abdf8c893e494e2f53e94bbe46b536617f388a66.";
+    "4b: every row failed at its test commit and passed at its fix commit.";
+    "4c: 2,143 defs at the base, 2,136 at the tip. The seven that went are in the two retired files, none REACHED, and no verdict changed.";
+    "4d: no assert statement was lost in the four changed test files.";
+    "4e: the pin is byte-equal.";
+    "Result: 3,827 passed, 1 xfailed, 17 deselected, 2 warnings.";
+    "Ids: HK-12C's six are gone and five were added, all in the package's new test files (X5 held).";
+    "Branch tip and evidence commit: 3f0000719580352613d2cdc934d288fd441e4306, 10 commits, pushed.";
+    "Ledger: 502e98760e8bb58f4da47a770463ff4db875f3b5.";
+    "INT-m12-5: "it checks names, not purposes or arguments"";
+    "INT-p12-1: "It passes when it finds nothing"";
+    "INT-ad12-3: "the assertion reads the path in the tee command, not where the directory was made"".
+  READ (the architect's clone: origin main at 2f848a82d2974a661238dd251e4d6a258ce0efbe,
+    origin fast/12au-ta1 at 3f0000719580352613d2cdc934d288fd441e4306): the branch is ten
+    commits on main's HEAD; outside docs/session-reports/ it changes twelve files, none
+    under engine/, scripts/ or review_specs/, and under analysis/ only the two retired
+    scripts, both deleted; the plan is the same file at both;
+    12au_TA1/brief_12au_TA1.md and 12au_TAREAD/r901.txt byte-identical to the
+    architect's copies; the suite's log reading
+    "collected 3845 items / 17 deselected / 3828 selected"; the diffs of
+    tests/test_codebook_staleness.py, tests/test_codebook_provenance.py and
+    tests/test_background.py, and tests/test_live_copies_per_run.py, read whole.
+  READ (the PI's messages of this architect session): his words quoted in STATUS.
+
+R902(a) — The 12au-TA1 final report is accepted as committed: item 0 2f848a8 (Block 299;
+  r901.txt; the brief file), ledger abdf8c8; the branch to 3f00007, ledger 502e987. Its
+  findings are readings, taken up in (c). Its departures 1 to 5 are accepted; on 5, the
+  reviewer's having CLAUDE.md, which every session in the repository loads, is a
+  reading. The architect read the three places the review answers "partly" and agrees
+  with the session: each is about how much the test proves, and none makes a fix wrong.
+  A reading of the architect's on INT-p12-1: the three tests of each file now share one
+  copy, and they do not depend on their order, live being migrated already, so each
+  migration call changes nothing on the copy and each test asserts an outcome. One
+  error of the architect's, the second of session 12au: the brief's 3e ordered one
+  inventory commit after the last row, so the inventory's in-step test is red on the
+  commits between b457636 and ce9520f; the tip is green.
+R902(b) — The merge, the PI's ruling, in his words quoted in STATUS, on decisions 1 and 2
+  as put, each on one line:
+  ----- BEGIN decisions 1 and 2 as put -----
+  **1. Merge the branch.**
+  - **A. Merge.** Four rows close, and the pre-tag list goes to 203.
+  - **B. Hold,** and have the three tests strengthened first. This costs another package turn for no change in engine behaviour.
+  I recommend A. *Confidence: high.*
+  **2. Close all four rows on the merge.** INT-ad12-3 would close with a note that the four empty directories remain until a removal step of their own. The stale lines the report found in the architecture documents go as a note on the open architecture-docs row (HK-ARCH), not as new rows.
+  I recommend yes. *Confidence: high.*
+  ----- END decisions 1 and 2 as put -----
+  What is ruled: fast/12au-ta1 is merged into main by fast-forward (FL7), and HK-12C,
+  INT-m12-5, INT-p12-1 and INT-ad12-3 are CLOSED on it, each by a dated note at the item
+  0 of the attended step. The "203" is 207 less four and is the closeout's recount to
+  measure (R883(b), clause 7).
+R902(c) — Written at the same item 0: the dated notes R901(d) orders for C38, B12 and
+  INT-m12-3, which stay OPEN; a dated note on HK-ARCH, which stays OPEN, for the stale
+  lines the report and the review name in docs/architecture/, no row opened; and two
+  rows in the retention ledger for the two retired scripts (R901(c); R31). The lane
+  list of record is not edited.
+R902(d) — FL8, Class 1 rows in the fast lane: the PI's ruling, in the same words, on
+  decision 3 as put, each on one line:
+  ----- BEGIN decision 3 as put -----
+  **3. Class 1 rows in the fast lane.** You now have the evidence you asked for: two packages, 22 rows fixed, none bounced by the program check or the suite. The three controls you agreed in principle are:
+  - you read the diff of every Class 1 row;
+  - the reviewer must say yes on fix and test with no reservation, or the row goes slow;
+  - a fix that touches more than the row's named files goes slow.
+  Under the second control, three of this package's four rows would have gone to the slow lane, so the control is a real filter.
+  - **A. Admit Class 1 rows now, under those three controls.** By my count this opens 28 rows to the fast lane. Your cost is reading each Class 1 diff. I would keep the first such package small, about five rows from one area.
+  - **B. Not yet; run one more non-Class 1 package first.** There are few such rows left: the wording remainders and about fifteen Class 2 rows.
+  - **C. Keep Class 1 slow for good.** All 28 go brief by brief.
+  I recommend A. *Confidence: moderately high.* These rows sit in code Run 7 cannot reach, by the lane rule, which bounds the risk. The residual risk is a wrong fix in screening, search or export code that reads as right; the reviewer control and your read are what stand against it.
+  ----- END decision 3 as put -----
+  In it "I" is the architect and "you" is the PI. What is ruled: option A. From this
+  ruling a Class 1 row that the lane list of record marks fast may be worked in a fast
+  package (FL8), under three controls beside FL1 to FL7 and FL9: (1) the PI reads the
+  diff of every Class 1 row before his package ruling; (2) the reviewer must answer yes
+  on the fix and yes on the test, with no reservation, or the row goes to the slow
+  lane; (3) a fix that touches more than the files the row names goes to the slow lane.
+  The "28" is the architect's count, not a committed figure. This clause is a standing
+  rule: "A R902(d)" joins the list at the item 0 of the first brief of a package that
+  holds a Class 1 row, the rules file regenerated there (R754(c)(iii), R766(b)); until
+  then a brief that needs it restates it.
+R902(e) — Next: the attended step by the brief below, the fast-forward, item 0 and one
+  gate on main (FL7). Then the session's closeout with the recount, the package being
+  closed in it; then the read of a first, small package that holds Class 1 rows. The
+  count for session 12au so far: no stop; two errors of the architect's (R900(d) and
+  (a)); two rulings of the PI's on packages.

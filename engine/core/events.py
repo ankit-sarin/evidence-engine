@@ -253,7 +253,11 @@ def _refuse_claim_on_arm(conn, arm: str, run_id) -> None:
         "SELECT arm_kind, configuration_marker, retired_at FROM arms WHERE arm_name = ?",
         (arm,)).fetchone()
     if row is None:
-        return  # the FK refuses an unknown arm, naming it
+        # An unknown arm is refused later, at the INSERT, by the foreign key to
+        # `arms`: a `sqlite3.IntegrityError` ("FOREIGN KEY constraint failed"), not
+        # an `EventRefused`; it does not name the arm, and it is raised only on a
+        # connection with `foreign_keys` on (12f A2).
+        return
     kind, marker, retired = row
     if marker == PRE_MANIFEST:
         raise ClaimOnPreManifestArm(

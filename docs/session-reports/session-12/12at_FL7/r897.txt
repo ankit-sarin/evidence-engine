@@ -1,0 +1,64 @@
+RULING [evidence-engine 12at-R897] — the wording batch merges: the 12at-WB1 report
+  accepted; main fast-forwarded to the branch; seventeen rows CLOSED on their commits;
+  HK-ARCH and A-5 stay OPEN, each with a dated note; A-9 and I20 CLOSED as already met;
+  in the PI's words
+STATUS: PI ruling, 2026-12-22 UTC, session 12at, on architect recommendation, on the PI's
+  words "as recommended" and the 12at-WB1 final report (item 0
+  89b874623e31ab13ca8d18b27d14f6744e87d0c3; branch fast/12at-wb1 at
+  ec4c5e44e98d07fee9ad7b6c74bd3cbb073ac760). Transcribe at item 0 of 12at-FL7 by
+  transcribe_ruling.py, in the block after R896's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12at-WB1 final report, quoted; wrapped lines joined):
+    "All eighteen rows are fixed on fast/12at-wb1; none were left untouched or taken off.";
+    "Script: exit 0, 25 checks, 0 differences, 0 excused.";
+    "4e: the reach tables have 2143 rows each, and no verdict differs.";
+    "4f: the pin output is byte-equal to the 12as closeout's.";
+    "4g: all three controls failed as planted.";
+    "3846 collected, 17 deselected, 3829 selected: 3828 passed, 1 xfailed.";
+    "There are no new failures."; "Wall time was 1188 s, a reading only.";
+    "Branch: tip ec4c5e44e98d07fee9ad7b6c74bd3cbb073ac760, 20 commits, pushed.";
+    "main: checked out at 89b874623e31ab13ca8d18b27d14f6744e87d0c3, level and clean.";
+    "Ledger: b821def, pushed and level."; "Time: 03:15:51 to 03:46:10 UTC, about 30 minutes."
+  READ (the architect's clone, origin main at 89b874623e31ab13ca8d18b27d14f6744e87d0c3 and
+    origin fast/12at-wb1 at ec4c5e44e98d07fee9ad7b6c74bd3cbb073ac760): the branch is twenty
+    commits on main's HEAD; outside docs/session-reports/ it changes twenty-two files,
+    fifteen .py files, five files of docs/architecture/ and two of docs/inventory/; the
+    architect's own run of the tree comparison, docstrings taken out, read equal for each
+    of the fifteen, and none holds the name __doc__;
+    12at_WB1/review_12at_wb1.md on the branch, its HK-ARCH answer beginning "**Partly.**"
+    and its A-5 answer "**Already true at the tip: partly.**".
+  READ (the PI's message stamped 2026-12-22 04:22 UTC, and the architect's message it
+    answers): his words in STATUS; the decisions and the recommendations as put, in (b).
+
+R897(a) — The 12at-WB1 final report is accepted: item 0 89b8746 on main; the branch
+  fast/12at-wb1 at ec4c5e4, eighteen row commits, the inventory commit and the evidence
+  commit; the script's run, exit 0 and no difference; FL4's program check passed with its
+  controls; FL5's suite with no new failure; FL6's review, yes for seventeen rows and
+  partly for HK-ARCH. Nothing stopped, and the brief added no error of the architect's.
+  CC's departures 1 to 3 are accepted. Its findings 1 to 4 are readings: they open no row
+  here and are carried to the next wording package's read.
+R897(b) — The PI's ruling, in his words "as recommended". As put, each on one line:
+  ----- BEGIN the decisions and the recommendations as put -----
+  Decision 1: merge? I recommend yes. *Confidence: high.* Every control held, and my own check agrees.
+  Decision 2: the architecture-docs row (HK-ARCH), which the reviewer rated "partly". 3. **Merge, and keep the row open** with a dated note listing what was fixed and what remains. The leftovers go in the next wording package. 17 rows close today. I recommend 3. *Confidence: moderately high.* It keeps the record honest without a new row or a second run tonight.
+  Decision 3: the three rows the package read called "already met". **A-9 and I20:** the reviewer confirmed both. I recommend closing them. **A-5:** the reviewer found it only partly true. One module's docstring does not mention an import the row says is documented, and another now imports a differently named function. I recommend keeping it open for a two-line docstring fix in the next wording package.
+  ----- END the decisions and the recommendations as put -----
+  The package merges (FL7): main is fast-forwarded to ec4c5e44e98d07fee9ad7b6c74bd3cbb073ac760
+  and pushed; no merge commit is made. Seventeen rows are CLOSED, each on its own commit
+  of the branch, on FL4's check and FL6's review, a wording row having no test (FL3):
+  A-4a, A-8, HK-WITHMODEL, INT-g12-3, INT-g12-5, INT-i12-40, INT-i12-78, INT-i12-79,
+  INT-i12-80, INT-i12-81, INT-i12-82, INT-i12-85, INT-i12-86, INT-i12-88, INT-i12-89,
+  INT-l12-5 and INT-l12-21.
+R897(c) — HK-ARCH stays OPEN. Its row gains a dated note: every line its notes name is
+  corrected at its commit of the branch; what remains is the three places the review
+  names and the stale lines of the report's finding 1, for the next wording package.
+R897(d) — A-9 and I20 are CLOSED as already met at ec4c5e4, on the review's answers, with
+  no change made for them. A-5 stays OPEN; its row gains a dated note with the review's
+  two details, for the next wording package.
+R897(e) — FL7's attended step is made by the brief below: the fast-forward, the notes of
+  (b) to (d), and one gate on main. How that gate enters the series is the next ruling's
+  to state. The recount is made at the session's closeout, the package closing with it
+  (R883(b), clause 7). The lane list of record is not edited. FL8: the PI has now seen
+  the first fast package's results; whether Class 1 rows enter the fast lane is put to
+  him with the next package. This ruling states no standing rule and changes none.

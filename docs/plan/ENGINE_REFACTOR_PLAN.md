@@ -29998,3 +29998,101 @@ R895(d) — The count for session 12as: two stops, R893's and R894's, each on a 
 | 2026-12-21 | R895(a) — The 12as-WBREAD final report is accepted as committed: item 0 79b6e03 (SL2's dated line for the 12as-GATEREAD-R3 final report; Blocks 291 and 292; r893.txt and r894.txt; the brief file), ledger fa4662e; the read-out 9f2af87 (12as_WBREAD.md, its table and its three programs), ledger 1ac8d31. Its findings 1 to 9 are readings and its departures 10 to 12 are accepted. On finding 1: the reach table of record differs from one made at HEAD in six lines' line numbers and in no verdict; a package's program check runs the reach program on the tree it checks. The brief added no stop and no error of the architect's. R895(b) — The wording batch, the first fast package, is the eighteen rows the read-out gives as WORDING-ONLY: A-4a, A-8, HK-ARCH, HK-WITHMODEL, INT-g12-3, INT-g12-5, INT-i12-40, INT-i12-78, INT-i12-79, INT-i12-80, INT-i12-81, INT-i12-82, INT-i12-85, INT-i12-86, INT-i12-88, INT-i12-89, INT-l12-5 and INT-l12-21. FL4 orders it: a wording row changes only comments, docstrings and documents. HK-ARCH's fix takes in the further stale line of docs/architecture/pipeline.md that the read-out's finding 7 names; it is HK-ARCH's, Class 3, P7, and opens no row. The three rows the read-out gives as ALREADY-MET, A-5, A-9 and I20, are put to the package's reviewer (FL6) as they stand at HEAD, and the package's ruling closes them or does not. The eight it gives as NEEDS-WORKING-LINE, HK-ROOTDB, HK-12C, B12, C38, INT-m12-3, INT-m12-5, INT-p12-1 and INT-ad12-3, are not in this package and stay OPEN: seven wait for a later fast package under FL3; whether INT-ad12-3, which holds a place Run 7 can reach, needs slow handling (FL1) is put to the PI with that package; HK-ROOTDB is the removal of an untracked file, a step of its own with the PI's ruling (R658(c)). The lane list of record is not edited, and no row is moved, marked, closed or noted by this ruling. R895(c) — The session: the PI's ruling, in his words "Close 12as first, then run the package later today". As put, each on one line: ----- BEGIN the two options and the recommendation as put ----- 1. **Fresh session now, with session 12as left open and idle.** After your merge ruling, 12as does the attended step (mark rows closed, one gate on main) and closes once. The cost is two sessions on one checkout for a while; 12as must stay untouched until the package reports. 2. **Close 12as first, then run the package tomorrow in its own session.** The cost is one extra open and closeout, roughly an hour of process, before any row moves. I recommend 1. *Confidence: moderately high.* The rules ask for one package per session and no slow-lane work at the same time; an idle session meets both. ----- END the two options and the recommendation as put ----- Session 12as closes by the brief below, its closeout made by sl1_check.py (R885(c)). The package then runs in a session of its own, 12at, on the PI's word for the day. This clause states no standing rule. R895(d) — The count for session 12as: two stops, R893's and R894's, each on a term of the architect's; three errors of the architect's (R893(a), R893(c), R894(a)); no engine change, no unit landed, no row moved; one gate, 12as-OPEN's, confounded (R893(b)). The wrap ruling follows the closeout's report. This ruling states no standing rule and changes none. | PI, 2026-12-21, during session 12as, on architect recommendation, on the PI's words "Close 12as first, then run the package later today" and the 12as-WBREAD final report (item 0 79b6e03; read-out 9f2af87) |
 
 The decision log in this file ends at R895.
+
+**Block 294.** *Transcribed 2026-12-22 (item 0 of the 12at-WB1 brief), in its own commit with r896.txt, the lane-line copy and the brief file it orders, in the R597(e) form:* ruling R896, made by PI on architect recommendation on 2026-12-22 UTC, during session 12as, on the PI's words "Close 12as first, then run the package later today" and the 12as-CLOSE final report (item 0 `43ef614cb3509462af24a07293d5fbce7dad9ee6`; closeout `b5464539de62c4df69424198ada719dc87df91ed`). The 12at-WB1 brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12as-R896] — wrap ruling: closeout accepted; the band for 12at
+  recorded, 1014–1238 s, as the closeout computed it under R864(a); no stop in the
+  closeout; the architect's calls in the closeout brief and CC's departures accepted; two
+  more errors of the architect's counted; lane line approved on its checks and applied;
+  close now
+STATUS: PI ruling, 2026-12-22 UTC, session 12as, on architect recommendation, on the PI's
+  words "Close 12as first, then run the package later today" and the 12as-CLOSE final
+  report (item 0 43ef614cb3509462af24a07293d5fbce7dad9ee6; closeout
+  b5464539de62c4df69424198ada719dc87df91ed). Transcribe at the next item 0 by
+  transcribe_ruling.py, in the block after R895's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12as-CLOSE final report, quoted; wrapped lines joined):
+    "Item 0: commit 43ef614cb3509462af24a07293d5fbce7dad9ee6, ledger 41f22f2.";
+    "It exited 0 with 11 lines: DIFF 0, EXCUSED 0, READING 10."; "Nothing stopped.";
+    "inward 1014–1238 s"; "The series is sixteen, seven confounded";
+    "SUMMARY checks run 17; differences 0; excused 0; readings changed 0; exit 0";
+    "Closeout commit: b5464539de62c4df69424198ada719dc87df91ed (parent 43ef614).";
+    "Ledger: 569f9f6."; "The four controls failed as planted.";
+    "2a06a7e1ea1d364c629990fc903afe852564ed8a5d3656023b1ad757df295ab3, 11,409 B, 10 lines".
+  READ (the architect's clone at origin main b5464539de62c4df69424198ada719dc87df91ed):
+    the two commits in a straight chain on 9f2af87; 12as_CLOSE/brief_12as_CLOSE.md and
+    12as_open/r895.txt byte-identical to the architect's copies; the plan's sha256
+    5a748a31e7ac8beaa47e612a0f8799ef105e64a9fe98c67af7f068290007dcf5, 4791521 bytes, 30000
+    lines, last line "The decision log in this file ends at R895."; 12as_close/ holding
+    twenty-five files and no lane-line file; its band_computation.txt reading
+    "inward 1014–1238 s — matched: True"; the plan's line
+    "Expected values at session-12at open, as at this closeout (2026-12-22):" and, under
+    "12at's first items, in this order:", the wording batch and then FL7's attended step.
+  READ (the PI's messages of this architect session): his words quoted in STATUS.
+  INFERRED — BLOCKING (verified before R896(d) is carried out; false = STOP, nothing
+    applied): the lane-line file is the one the closeout drafted, and its text meets (d)'s
+    checks. The architect has not read the file or its lines; it lies in scratch.
+
+R896(a) — The 12as-CLOSE closeout is accepted as committed: item 0 43ef614 (Block 293;
+  r895.txt; the brief file), ledger 41f22f2; the closeout b546453 (the closure and the
+  12at expected-values block; 12as_close/'s twenty-five files; the band computation; the
+  script's run of record, exit 0 and no difference; the rehearsal, exit 0), ledger
+  569f9f6. X1 to X5 held but for the two readings of (c). It is the second closeout made
+  by sl1_check.py (R885(c)), and it made no recount (R883(b), clause 7).
+R896(b) — The band for session 12at is recorded: 1014–1238 s, as the closeout computed it
+  under R864(a): ±10% of the mean, 1125.581 s, of the last four standard gates on this host
+  state that entered the series with nothing beside them, 1114.38 (R859(c)), 1114.82
+  (R861(b)), 1142.38 (R863(c)) and 1130.74 s (R876(a)), rounded inward. The series has
+  sixteen members, seven confounded, 1207.10 among them (R893(b)). This ruling records
+  the band and does not choose it.
+R896(c) — The architect's calls in the closeout brief, made without a ruling, are
+  accepted: the closeout written by its form, 12ar_CLOSE/brief_12ar_CLOSE.md, with its
+  deltas; the rehearsal ordered again, that closeout's only; no durations file, the
+  reference staying 12ap_close/durations_12ap_u42.txt (R892(c));
+  ~/scratch/12as-gateread/process_detail.txt listed beside the held files (R893(c)).
+  CC's findings are readings and its departures are accepted. On finding 3: the first
+  insertion cut the plan short, nothing had been staged, and the plan was put back to
+  HEAD's bytes and proved equal before the second; accepted as reported, and no check had
+  failed. Two errors of the architect's are added to R895(d)'s three, making five for
+  session 12as: the closeout brief's R3 said the "Named by" lines would append ids of R892
+  or R895 only, from a view of its dry run that cut the lines short, where R864(a)'s
+  line also appends R893's (finding 1); and the 12as-OPEN brief did not order the
+  script's run made with both provider key names removed, as the form of every script
+  run has it (finding 4). The script sends nothing to a provider, and that run stands.
+  Finding 2 is a reading: X2's second mean was worked from two-place figures. The stops
+  of session 12as stay two.
+R896(d) — The lane line (~/scratch/12as-close/lane_line_12as.txt) is approved as drafted,
+  on these checks, each run on the file and printed: its sha256 is
+  2a06a7e1ea1d364c629990fc903afe852564ed8a5d3656023b1ad757df295ab3; it has ten lines, five
+  that begin with the ASCII hyphen and five that begin "+"; its five hyphen lines, each
+  without that first character, equal this lane's five lane lines in
+  ~/claude-config/primer.md, found by content as one run, present once (R834(b)); its "+"
+  lines hold each of b546453, R895, 12at and "226"; the file is printed whole. Any check
+  false = STOP before anything is applied, and report what stands. Otherwise apply it as
+  R892(e) applied its own: the five lane lines replaced by the five "+" lines, each
+  without its first character, in primer.md, applied from the file; primer.md committed
+  with any uncommitted hook row, the staged names printed first; push; level. The clock
+  is read by date -u first; inside the day's window (R812(a)), or within 15 minutes of
+  its opening, hold and say so.
+R896(e) — The next session, 12at, runs the wording batch, the first fast package, the
+  eighteen rows of R895(b), from a brief of its own. That brief's item 0 writes this
+  ruling as the next block (Block 294) and copies the applied lane-line file into
+  12as_close/ with r896.txt beside it; this ruling changes no rules file. claude-config is
+  checked there at the commit the wrap leaves, level and clean but for other lanes'
+  pending ledger rows, the lane lines found by content.
+R896(f) — Session 12as closes now. After R896(d) has landed, run /wrap; this ruling
+  authorizes /wrap's own commits and pushes and nothing else. The project primer and the
+  global primer record the session as the lane line states it. Lane status: closed clean;
+  next, the wording batch in session 12at. Report the lane-line checks, the lane-line
+  commit's full hash and its parent's, the lane-line file's sha256 and bytes, the wrap's
+  verdict, and the archive command to be run after /exit.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-22 | R896(a) — The 12as-CLOSE closeout is accepted as committed: item 0 43ef614 (Block 293; r895.txt; the brief file), ledger 41f22f2; the closeout b546453 (the closure and the 12at expected-values block; 12as_close/'s twenty-five files; the band computation; the script's run of record, exit 0 and no difference; the rehearsal, exit 0), ledger 569f9f6. X1 to X5 held but for the two readings of (c). It is the second closeout made by sl1_check.py (R885(c)), and it made no recount (R883(b), clause 7). R896(b) — The band for session 12at is recorded: 1014–1238 s, as the closeout computed it under R864(a): ±10% of the mean, 1125.581 s, of the last four standard gates on this host state that entered the series with nothing beside them, 1114.38 (R859(c)), 1114.82 (R861(b)), 1142.38 (R863(c)) and 1130.74 s (R876(a)), rounded inward. The series has sixteen members, seven confounded, 1207.10 among them (R893(b)). This ruling records the band and does not choose it. R896(c) — The architect's calls in the closeout brief, made without a ruling, are accepted: the closeout written by its form, 12ar_CLOSE/brief_12ar_CLOSE.md, with its deltas; the rehearsal ordered again, that closeout's only; no durations file, the reference staying 12ap_close/durations_12ap_u42.txt (R892(c)); ~/scratch/12as-gateread/process_detail.txt listed beside the held files (R893(c)). CC's findings are readings and its departures are accepted. On finding 3: the first insertion cut the plan short, nothing had been staged, and the plan was put back to HEAD's bytes and proved equal before the second; accepted as reported, and no check had failed. Two errors of the architect's are added to R895(d)'s three, making five for session 12as: the closeout brief's R3 said the "Named by" lines would append ids of R892 or R895 only, from a view of its dry run that cut the lines short, where R864(a)'s line also appends R893's (finding 1); and the 12as-OPEN brief did not order the script's run made with both provider key names removed, as the form of every script run has it (finding 4). The script sends nothing to a provider, and that run stands. Finding 2 is a reading: X2's second mean was worked from two-place figures. The stops of session 12as stay two. R896(d) — The lane line (~/scratch/12as-close/lane_line_12as.txt) is approved as drafted, on these checks, each run on the file and printed: its sha256 is 2a06a7e1ea1d364c629990fc903afe852564ed8a5d3656023b1ad757df295ab3; it has ten lines, five that begin with the ASCII hyphen and five that begin "+"; its five hyphen lines, each without that first character, equal this lane's five lane lines in ~/claude-config/primer.md, found by content as one run, present once (R834(b)); its "+" lines hold each of b546453, R895, 12at and "226"; the file is printed whole. Any check false = STOP before anything is applied, and report what stands. Otherwise apply it as R892(e) applied its own: the five lane lines replaced by the five "+" lines, each without its first character, in primer.md, applied from the file; primer.md committed with any uncommitted hook row, the staged names printed first; push; level. The clock is read by date -u first; inside the day's window (R812(a)), or within 15 minutes of its opening, hold and say so. R896(e) — The next session, 12at, runs the wording batch, the first fast package, the eighteen rows of R895(b), from a brief of its own. That brief's item 0 writes this ruling as the next block (Block 294) and copies the applied lane-line file into 12as_close/ with r896.txt beside it; this ruling changes no rules file. claude-config is checked there at the commit the wrap leaves, level and clean but for other lanes' pending ledger rows, the lane lines found by content. R896(f) — Session 12as closes now. After R896(d) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, the wording batch in session 12at. Report the lane-line checks, the lane-line commit's full hash and its parent's, the lane-line file's sha256 and bytes, the wrap's verdict, and the archive command to be run after /exit. | PI, 2026-12-22, during session 12as, on architect recommendation, on the PI's words "Close 12as first, then run the package later today" and the 12as-CLOSE final report (item 0 43ef614; closeout b546453) |
+
+The decision log in this file ends at R896.

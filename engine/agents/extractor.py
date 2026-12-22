@@ -188,7 +188,6 @@ You MUST emit exactly one entry per field listed above ({total_fields} fields to
 
 # ── Ollama Retry Wrapper ─────────────────────────────────────────────
 # Retry and timeout logic now lives in engine.utils.ollama_client.ollama_chat.
-# _ollama_chat_with_retry is kept as a thin pass-through for internal callers.
 
 
 # ── Pass 1: Reasoning ────────────────────────────────────────────────

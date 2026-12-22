@@ -329,6 +329,10 @@ def write_field_event(conn, *, event_type, paper_id, field_name, arm,
     """Append one `field_events` row and its against-set, or refuse.
 
     `run_id` is required (R68). `run_marker` is accepted only from a migration.
+
+    `payload.state_at_write` is the state at the write, before any locate event: an
+    `asserted` claim carries "asserted without locatable evidence" even when it is
+    located a moment later. No reader uses it (RD-3; INT-g12-3).
     """
     run_id, run_marker = _run_link(conn, run_id, run_marker,
                                    migration=_called_from_migration(2))

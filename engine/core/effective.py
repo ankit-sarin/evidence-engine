@@ -18,7 +18,9 @@ a disagreement about a numbered row, not about an opinion.
 *this* function rather than reimplementing it — one predicate, two programs,
 shared by import and never copied. The writer records its own verdict in
 `payload_json.state_at_write` as telemetry a test asserts the derivation
-against; the reader does not consult it.
+against; the reader does not consult it. It is the state at the write, before
+any locate event, so every `asserted` claim carries "asserted without locatable
+evidence", including one located a moment later (INT-g12-3).
 
 **Two rows are not returnable here, by design.** Row 16 (arms compared, never
 merged) is a property of the caller: `effective_value` is per-arm by

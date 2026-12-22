@@ -1139,8 +1139,8 @@ def _extract_selected(db: ReviewDatabase, spec: ReviewSpec, selection: Selection
     """The per-paper loop over a selection, inside the run's active_run."""
     papers = selection.to_extract
     total = len(papers)
-    # The codebook beside THIS database — a run under a data_root
-    # override must compare against its own review (MIGRATE R1).
+    # The codebook beside THIS database (MIGRATE R1); its hash is logged
+    # below and compared with nothing.
     schema_hash = load_codebook_beside(db.db_path).semantic_hash
     logger.info("Starting extraction on %d papers (schema hash: %s)", total, schema_hash[:12])
 

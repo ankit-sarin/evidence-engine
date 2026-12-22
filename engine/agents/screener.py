@@ -159,6 +159,11 @@ def _save_checkpoint(path: Path, screened_ids: set[int]) -> None:
 def run_screening(db: ReviewDatabase, spec: ReviewSpec) -> dict:
     """Run dual-pass primary screening on all INGESTED papers.
 
+    The two passes send byte-identical requests (one model, one prompt, temperature
+    0, no seed), so pass 2 can differ from pass 1 only through the server's call
+    history. A long-standing design fact (RD-6, INT-g12-5); keeping, changing or
+    dropping pass 2 is decided at S4.
+
     Supports checkpoint/resume — if interrupted, re-running will skip
     papers that were already screened and committed to the database.
 

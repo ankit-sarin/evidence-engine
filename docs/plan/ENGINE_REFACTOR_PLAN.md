@@ -30630,3 +30630,101 @@ R900(e) — Next, by the brief below: the package read of those seven rows (R869
 | 2026-12-22 | R900(a) — The 12au-OPEN final report is accepted as committed: item 0 1c83614 (Block 297; r899.txt and the lane-line copy; the brief file), ledger f7a0226; the evidence 118f3c9 (the script's one run at the pinned bytes, exit 0, no difference, the ten readings the brief predicted; the hold snapshot; the read of what ran beside the gate; the gate; twenty-four files, none held out), ledger 950d0ae. Its finding 1 is a reading: the brief did not carry the expected-values block's line on the inventory, and the script does not check it; docs/inventory and the five engine paths are byte-equal to ec4c5e4's, where the inventory was last regenerated. Its findings 2 and 3 are readings. Its departures 1 to 5 are accepted; on 2, the pull in claude-config changed nothing. R900(b) — The gate: the 12au-OPEN gate, 1144.65 s, is a standard gate and enters this host state's series, its eighteenth, with nothing beside it: no full suite of another lane and no encode in its window; no test run of another lane seen; not launched at the bound of a hold; J not present; no job of J's kind and no series of batch units of another lane. It enters the mean. Its durations file, 12au_open/gate_12au_open/durations_12au_open.txt, is the reference the next gate is set against (R892(c)). The band in force for session 12au stays 1022–1248 s (R899(b)); the band for the next session is the closeout's to compute and the wrap ruling's to record. The series has eighteen members, seven confounded. R900(c) — The full checker: the PI's ruling, in his words quoted in STATUS. As put, each on one line: ----- BEGIN the three options and the recommendation as put, the full checker ----- 1. **Build it now.** Item-0 checks stop being composed per brief, and each brief loses about forty lines. It costs a tools build plus two side-by-side validation runs, none of it on the 207 rows. 2. **Not now; keep the library.** The question comes back if an item-0 check written from the library ever faults, and otherwise at the freeze. It costs nothing now, and the hand-written assertions beside the library terms stay. 3. **A read-only census of the ten item 0s first.** This gives measured counts of library terms and hand assertions. It costs one brief. I recommend 2. *Confidence: moderately high.* I read the rulings for all seven architect errors counted in 12as and 12at. They were in scan scope, predictions, a byte count, an environment instruction and a constraint's wording. None was in an item-0 check's mechanics, which is the only thing a full checker replaces. The tools change that bears on results is the launcher's snapshots, since seven of seventeen gates are confounded. ----- END the three options and the recommendation as put, the full checker ----- In it "I" is the architect. What is ruled: option 2. A full checker is not built. R890(c) stands as it is. R884(c)'s question is answered for now and returns to the PI when an item-0 check written from the library fails or crashes through a fault of its own, and otherwise before the freeze. This clause states no standing rule. R900(d) — FL8, Class 1 rows in the fast lane: the PI's ruling, in the same words. As put, each on one line: ----- BEGIN the three options and the recommendation as put, FL8 ----- 1. **Admit them now, under the three controls.** All 28 open to the fast lane at once. The first package to exercise the test-before-fix check would then be a Class 1 package. 2. **Not yet.** The next package is the seven test-and-analysis rows, which are not Class 1 and do carry tests. You rule FL8 on its results. It costs one package of delay, about a working day. 3. **Keep Class 1 slow for good.** This is the safest and the slowest: 28 rows move to the brief-by-brief process. I recommend 2. *Confidence: moderately high.* When you ruled, the missing evidence was the first package's bounce rate, and a wording package cannot supply it. ----- END the three options and the recommendation as put, FL8 ----- What is ruled: option 2. No Class 1 row enters the fast lane yet (FL8). The next fast package is drawn from the seven rows R895(b) left for a later fast package: HK-12C, B12, C38, INT-m12-3, INT-m12-5, INT-p12-1 and INT-ad12-3, all Class 3 in P7. FL8's question is put to the PI again with that package's results. The "28" is the architect's count from the lane list of record, not a committed figure. One error of the architect's, the first of session 12au: the option said the seven rows "do carry tests", written from the unified plan's summary; 12as_WBREAD/12as_WBREAD.md gives each row's fix as test or analysis code and measures no failing test for any of them. Whether each row has a test that fails before its fix (FL3) is the package read's to measure, and the package is fixed on that read-out. This clause states no standing rule and changes none. R900(e) — Next, by the brief below: the package read of those seven rows (R869(d)), read only. Whether INT-ad12-3, which holds a place Run 7 can reach, needs slow handling (FL1) is put to the PI with that read-out (R895(b)). The lane list of record is not edited, and no row is moved, marked, closed or noted by this ruling. The count for session 12au so far: no stop; one error of the architect's ((d)); one gate, entered with nothing beside it ((b)). | PI, 2026-12-22, during session 12au, on architect recommendation, on the PI's words "Agree with your recommendations on Q1 and Q2" and the 12au-OPEN final report (item 0 1c83614; evidence 118f3c9) |
 
 The decision log in this file ends at R900.
+
+**Block 299.** *Transcribed 2026-12-22 (item 0 of the 12au-TA1 brief), in its own commit with r901.txt and the brief file it orders, in the R597(e) form:* ruling R901, made by PI on architect recommendation on 2026-12-22 UTC, during session 12au, on the PI's words "1 A 2 A 3 A 4 A" and the 12au-TAREAD final report (item 0 `4798d456f608c4317fc9ec6c7c134e8df4ec4ada`; read-out `e42138542c9fe46e1cb1425466e684ee23c859e6`). The 12au-TA1 brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12au-R901] — the 12au-TAREAD report accepted; the second fast
+  package fixed at four rows, HK-12C by retirement, INT-m12-5, INT-p12-1 and INT-ad12-3;
+  C38 to the slow lane; B12 and INT-m12-3 left out; the package by the brief below
+STATUS: PI ruling, 2026-12-22 UTC, session 12au, on architect recommendation, on the PI's
+  words "1 A 2 A 3 A 4 A" and the 12au-TAREAD final report (item 0
+  4798d456f608c4317fc9ec6c7c134e8df4ec4ada; read-out
+  e42138542c9fe46e1cb1425466e684ee23c859e6). Transcribe at item 0 of 12au-TA1 by
+  transcribe_ruling.py, in the block after R900's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12au-TAREAD final report, quoted; wrapped lines joined):
+    "Nothing stopped, and G1 to G4 are met.";
+    "Commit: 4798d456f608c4317fc9ec6c7c134e8df4ec4ada, staging the plan, 12au_open/r900.txt and 12au_TAREAD/brief_12au_TAREAD.md.";
+    "Ledger: b7caf99d92487aefc7a06f01f17abad2cc7001a2, no other lane's rows.";
+    "Commit: e42138542c9fe46e1cb1425466e684ee23c859e6, staging 12au_TAREAD.md, rows_12au_taread.tsv and taread_12au.py. Pushed, level.";
+    "Ledger: 4c85a178bb7a003d799b4da57745fb4489056aa1, no other lane's rows."
+  READ (the architect's clone at origin main e42138542c9fe46e1cb1425466e684ee23c859e6): its
+    parent 4798d456f608c4317fc9ec6c7c134e8df4ec4ada, whose parent is
+    118f3c9847a610352916a9736a9bfa915fd99788, a straight chain;
+    12au_TAREAD/brief_12au_TAREAD.md and 12au_open/r900.txt byte-identical to the
+    architect's copies; 12au_TAREAD/12au_TAREAD.md, whole, reading
+    "by verdict: FITS 7", "by FL3 shape: FAILS-FIRST 6, PIN 1" and
+    "fix files with a REACHED def: 0".
+  INFERRED (the read-out's own words): which places and fix files belong to a row, the
+    FL3 shape and FL2's facts are CC's judgement from reading; no test was run. The
+    package's program check measures each (FL4).
+  READ (the PI's messages of this architect session): his words quoted in STATUS.
+
+R901(a) — The 12au-TAREAD final report is accepted as committed: item 0 4798d45 (Block
+  298; r900.txt; the brief file), ledger b7caf99; the read-out e421385 (12au_TAREAD.md,
+  its table and its program), ledger 4c85a17. Its findings are readings, taken up in (c)
+  and (d). Its departures 1 to 4 are accepted; on 1, a program that prints figures is not
+  a check of R705(d)'s kind, and its one crash while being written is a reading.
+R901(b) — The PI's rulings, in his words quoted in STATUS: A on each of the four. As put,
+  each on one line:
+  ----- BEGIN the four decisions as put -----
+  **1. C38 (five untested facts about migration 022).** Its fix is new tests that would pass at once, and the fast-lane rule says such a row is left alone.
+  - **A. Move it to the slow lane, with the migration session.** It gets done where migrations 023 and 024 are worked on anyway. It costs nothing now.
+  - **B. Admit it as a "pin" with a different proof,** where each new test must fail on a deliberately broken scratch copy. This changes how the fast-lane rule reads, so it needs your approval of new rule wording.
+  I recommend A. *Confidence: moderately high.*
+  **2. B12 (a test fixture's status list omits one status).** The row's own text says this copy belongs to another item, "F15", which I could not place in the plan's row tables. No current test is affected, and the cloud arms are off.
+  - **A. Leave it out,** with a dated note, until its owner is read.
+  - **B. Fix it in this package.** It is a small change, but it acts on a row that says it is someone else's.
+  I recommend A. *Confidence: moderately high.*
+  **3. INT-m12-3 (a test fixture copies the live database by file copy).** The only test that uses the fixture needs a model loaded, which a fast package may not do, so the package could change the fixture but never exercise it. The row is also wrong that this happens nightly; the nightly skips that test.
+  - **A. Leave it out,** for a slow-lane session that runs the model-loading tests. The row gets a correcting note.
+  - **B. Fix it now, unexercised.** This is quicker, but the row would be marked closed on a change nothing ran.
+  I recommend A. *Confidence: high.*
+  **4. HK-12C (two old evaluation scripts that cannot be imported).** They have been broken since the run-manifest work, and removing the bad import alone is not enough: the missing name is used on five more lines.
+  - **A. Retire both scripts.** Nothing has been able to run them for months. It removes six test ids, and git keeps the files' history.
+  - **B. Repair them.** This keeps them available, but the read could not establish that they work once they import, so the row might close on scripts that still fail when run.
+  I recommend A. *Confidence: moderate.* It depends on whether you expect to rerun those two experiments.
+  ----- END the four decisions as put -----
+  In it "I" is the architect and "you" is the PI.
+R901(c) — The second fast package (R869(b)) is four rows, all Class 3 in P7: HK-12C,
+  INT-m12-5, INT-p12-1 and INT-ad12-3. HK-12C is fixed by retiring
+  analysis/eval/run_local_ab.py and analysis/eval/smoke_regression01.py (decision 4), in
+  the form of the record's last retirement, 30b7f16ed676cbd204ac3a3dc11b1551e89484cf
+  (R31; R47, a retired file's generated test cases retire with it, named in the
+  report); its two retention-ledger rows are written at the item 0 of FL7's attended
+  step, the plan not being changed on a branch.
+  The architect's calls, made without a ruling and stated to the PI beside the
+  decisions: INT-ad12-3 stays fast, its fix made in tests/test_background.py alone, and
+  engine/utils/background.py is not changed; INT-p12-1 stays fast, a temporary copy of
+  the live database that a test migrates being that test's own and no migration in
+  FL2's sense; INT-m12-5's test covers what the row names, the files under scripts/ and
+  every row not marked retired, and the document's claim to list every file is
+  corrected in words; the four empty directories under data/ that the read-out lists are
+  not removed by the package, their removal a step of its own with the PI's ruling
+  (R658(c)), with HK-ROOTDB's. No Class 1 row is in the package (FL8, R900(d)).
+R901(d) — The three rows left out stay OPEN, and the lane list of record is not edited.
+  C38 moves to the slow lane (FL1; FL3: its tests cannot be made to fail) and rides with
+  P6's migration session (R543); decision 1. B12 is left as it is until its owner is
+  read; decision 2. INT-m12-3 waits for a slow-lane session that runs the live tier;
+  decision 3. Their dated notes are written at the item 0 of FL7's attended step, with
+  the package's: for C38 its move and the read-out's finding that
+  test_T2_022_preserves_paper_events_rows_and_triggers would pass with the triggers
+  gone, which opens no row; for B12 that it was read and left; for INT-m12-3 that the
+  nightly deselects its test, so no copy is made every night; for INT-ad12-3 that four
+  tests and four directories are its extent. No row is moved, marked, closed or noted
+  by this ruling.
+R901(e) — The package runs in session 12au by the brief below, on a branch, unattended,
+  after the day's window; nothing is merged, and the PI rules once on its report (FL7).
+  FL8's question is put to him with that report (R900(d)). The 2026-12-22 nightly is
+  read by the script at the session's closeout (R885(c)). The count for session 12au so
+  far: no stop; one error of the architect's (R900(d)); no row moved. This ruling states
+  no standing rule and changes none.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-22 | R901(a) — The 12au-TAREAD final report is accepted as committed: item 0 4798d45 (Block 298; r900.txt; the brief file), ledger b7caf99; the read-out e421385 (12au_TAREAD.md, its table and its program), ledger 4c85a17. Its findings are readings, taken up in (c) and (d). Its departures 1 to 4 are accepted; on 1, a program that prints figures is not a check of R705(d)'s kind, and its one crash while being written is a reading. R901(b) — The PI's rulings, in his words quoted in STATUS: A on each of the four. As put, each on one line: ----- BEGIN the four decisions as put ----- **1. C38 (five untested facts about migration 022).** Its fix is new tests that would pass at once, and the fast-lane rule says such a row is left alone. - **A. Move it to the slow lane, with the migration session.** It gets done where migrations 023 and 024 are worked on anyway. It costs nothing now. - **B. Admit it as a "pin" with a different proof,** where each new test must fail on a deliberately broken scratch copy. This changes how the fast-lane rule reads, so it needs your approval of new rule wording. I recommend A. *Confidence: moderately high.* **2. B12 (a test fixture's status list omits one status).** The row's own text says this copy belongs to another item, "F15", which I could not place in the plan's row tables. No current test is affected, and the cloud arms are off. - **A. Leave it out,** with a dated note, until its owner is read. - **B. Fix it in this package.** It is a small change, but it acts on a row that says it is someone else's. I recommend A. *Confidence: moderately high.* **3. INT-m12-3 (a test fixture copies the live database by file copy).** The only test that uses the fixture needs a model loaded, which a fast package may not do, so the package could change the fixture but never exercise it. The row is also wrong that this happens nightly; the nightly skips that test. - **A. Leave it out,** for a slow-lane session that runs the model-loading tests. The row gets a correcting note. - **B. Fix it now, unexercised.** This is quicker, but the row would be marked closed on a change nothing ran. I recommend A. *Confidence: high.* **4. HK-12C (two old evaluation scripts that cannot be imported).** They have been broken since the run-manifest work, and removing the bad import alone is not enough: the missing name is used on five more lines. - **A. Retire both scripts.** Nothing has been able to run them for months. It removes six test ids, and git keeps the files' history. - **B. Repair them.** This keeps them available, but the read could not establish that they work once they import, so the row might close on scripts that still fail when run. I recommend A. *Confidence: moderate.* It depends on whether you expect to rerun those two experiments. ----- END the four decisions as put ----- In it "I" is the architect and "you" is the PI. R901(c) — The second fast package (R869(b)) is four rows, all Class 3 in P7: HK-12C, INT-m12-5, INT-p12-1 and INT-ad12-3. HK-12C is fixed by retiring analysis/eval/run_local_ab.py and analysis/eval/smoke_regression01.py (decision 4), in the form of the record's last retirement, 30b7f16ed676cbd204ac3a3dc11b1551e89484cf (R31; R47, a retired file's generated test cases retire with it, named in the report); its two retention-ledger rows are written at the item 0 of FL7's attended step, the plan not being changed on a branch. The architect's calls, made without a ruling and stated to the PI beside the decisions: INT-ad12-3 stays fast, its fix made in tests/test_background.py alone, and engine/utils/background.py is not changed; INT-p12-1 stays fast, a temporary copy of the live database that a test migrates being that test's own and no migration in FL2's sense; INT-m12-5's test covers what the row names, the files under scripts/ and every row not marked retired, and the document's claim to list every file is corrected in words; the four empty directories under data/ that the read-out lists are not removed by the package, their removal a step of its own with the PI's ruling (R658(c)), with HK-ROOTDB's. No Class 1 row is in the package (FL8, R900(d)). R901(d) — The three rows left out stay OPEN, and the lane list of record is not edited. C38 moves to the slow lane (FL1; FL3: its tests cannot be made to fail) and rides with P6's migration session (R543); decision 1. B12 is left as it is until its owner is read; decision 2. INT-m12-3 waits for a slow-lane session that runs the live tier; decision 3. Their dated notes are written at the item 0 of FL7's attended step, with the package's: for C38 its move and the read-out's finding that test_T2_022_preserves_paper_events_rows_and_triggers would pass with the triggers gone, which opens no row; for B12 that it was read and left; for INT-m12-3 that the nightly deselects its test, so no copy is made every night; for INT-ad12-3 that four tests and four directories are its extent. No row is moved, marked, closed or noted by this ruling. R901(e) — The package runs in session 12au by the brief below, on a branch, unattended, after the day's window; nothing is merged, and the PI rules once on its report (FL7). FL8's question is put to him with that report (R900(d)). The 2026-12-22 nightly is read by the script at the session's closeout (R885(c)). The count for session 12au so far: no stop; one error of the architect's (R900(d)); no row moved. This ruling states no standing rule and changes none. | PI, 2026-12-22, during session 12au, on architect recommendation, on the PI's words "1 A 2 A 3 A 4 A" and the 12au-TAREAD final report (item 0 4798d45; read-out e421385) |
+
+The decision log in this file ends at R901.

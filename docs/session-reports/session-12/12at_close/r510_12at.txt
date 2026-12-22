@@ -1,0 +1,9 @@
+# R510 for session 12at: six-cell INT- rows at b546453 (the 12as closeout) and at cd7ef82 (12at-CLOSE item 0); and R510 at the wording batch's close (R883(b) clause 7, R897(e), R898(d))
+b546453: 218; cd7ef82: 218; rows in 0 []; rows out 0 []
+no class or package move: True [] (leading digit of the Class cell and first token of the Owning-package cell compared, row by row)
+method: lines starting '| INT-' with six ' | '-separated cells, as 12ap_close/r510_12ap.txt's method line
+the wording batch's close, at the plan of 86cb17f (12at-FL7 item 0): rows in 0 []; rows out 19 by recount_12at_close.py, 19 by the plan's own marks (table lines whose count of closing marks rises from b546453 to 86cb17f); the two out-sets equal: True; the marks at cd7ef82 equal those at 86cb17f: True
+rows out by package and class (1 / 2 / 3): P7 19 (0 / 0 / 19)
+rows out: A-4a, A-8, A-9, HK-WITHMODEL, I20, INT-g12-3, INT-g12-5, INT-i12-40, INT-i12-78, INT-i12-79, INT-i12-80, INT-i12-81, INT-i12-82, INT-i12-85, INT-i12-86, INT-i12-88, INT-i12-89, INT-l12-21, INT-l12-5
+rows left: 207 (69 / 33 / 105); by package: P2 20 (12 / 7 / 1); P3 14 (10 / 2 / 2); P4 35 (24 / 11 / 0); P5 24 (15 / 9 / 0); P6 12 (8 / 3 / 1); P7 102 (0 / 1 / 101)
+rows left by lane (a reading: 12ap_RELANE/lanes_12ap_relane.tsv read with FL9, 133 SLOW and 93 FAST of 226, less the rows out, 0 SLOW and 19 FAST; the list not edited): 133 SLOW and 74 FAST of 207

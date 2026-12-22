@@ -1,0 +1,17 @@
+# git diff --stat b546453 HEAD -- engine tests scripts analysis review_specs, at 2026-12-22T05:36:26Z, HEAD cd7ef8298a93e4718b0b90cf9ef7e808321042b3
+ analysis/eval/run_qualgap01.py      |  4 ++++
+ engine/agents/extractor.py          | 13 +++++++------
+ engine/agents/screener.py           |  5 +++++
+ engine/core/citation_guard.py       |  8 +++++++-
+ engine/core/effective.py            |  4 +++-
+ engine/core/effective_config.py     |  5 ++++-
+ engine/core/events.py               | 10 +++++++++-
+ engine/core/extraction_events.py    |  8 +++++---
+ engine/core/extraction_telemetry.py |  4 +++-
+ engine/core/paper_state.py          |  9 +++++----
+ engine/core/reuse_key.py            |  3 ++-
+ engine/core/selection.py            |  4 ++--
+ engine/elicitation/pipeline.py      |  2 +-
+ engine/elicitation/prompts.py       |  4 +++-
+ engine/utils/ollama_client.py       |  4 ++++
+ 15 files changed, 64 insertions(+), 23 deletions(-)

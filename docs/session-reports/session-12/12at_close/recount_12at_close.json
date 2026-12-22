@@ -1,0 +1,133 @@
+{
+ "baseline_12ap": {
+  "class_1": 69,
+  "class_2": 33,
+  "class_3": 124,
+  "rows": 226,
+  "without_class": 0
+ },
+ "baseline_json_sha256": "19a05384d332037f3ffb67a88e8d14963127ed1e37e5c33548402167ff2a1e42",
+ "by_package_and_class": {
+  "whole_list": {
+   "P2": {
+    "class_1": 12,
+    "class_2": 7,
+    "class_3": 1,
+    "rows": 20
+   },
+   "P3": {
+    "class_1": 10,
+    "class_2": 2,
+    "class_3": 2,
+    "rows": 14
+   },
+   "P4": {
+    "class_1": 24,
+    "class_2": 11,
+    "class_3": 0,
+    "rows": 35
+   },
+   "P5": {
+    "class_1": 15,
+    "class_2": 9,
+    "class_3": 0,
+    "rows": 24
+   },
+   "P6": {
+    "class_1": 8,
+    "class_2": 3,
+    "class_3": 1,
+    "rows": 12
+   },
+   "P7": {
+    "class_1": 0,
+    "class_2": 1,
+    "class_3": 101,
+    "rows": 102
+   }
+  }
+ },
+ "delta_plan_sha256": "cc71bf0b007550b0c61fb1ba7f559f666bc28cbb4867f4e45a6777e55ea9e14c",
+ "expected": {
+  "by_class": [
+   69,
+   33,
+   105
+  ],
+  "dated_done": 41,
+  "dated_units": 41,
+  "p7_left": 102,
+  "rows_in": 0,
+  "rows_left": 207,
+  "rows_out": 19,
+  "rows_out_ids": [
+   "A-4a",
+   "A-8",
+   "A-9",
+   "HK-WITHMODEL",
+   "I20",
+   "INT-g12-3",
+   "INT-g12-5",
+   "INT-i12-40",
+   "INT-i12-78",
+   "INT-i12-79",
+   "INT-i12-80",
+   "INT-i12-81",
+   "INT-i12-82",
+   "INT-i12-85",
+   "INT-i12-86",
+   "INT-i12-88",
+   "INT-i12-89",
+   "INT-l12-21",
+   "INT-l12-5"
+  ]
+ },
+ "expected_holds": true,
+ "fix_units_dated_lines": {
+  "done": 41,
+  "units": 41
+ },
+ "now": {
+  "class_1": 69,
+  "class_2": 33,
+  "class_3": 105,
+  "rows": 207,
+  "without_class": 0
+ },
+ "r510_wording_batch_close": {
+  "class_moves": 0,
+  "rows_in": 0,
+  "rows_in_ids": [],
+  "rows_out": 19,
+  "rows_out_by_package_and_class": {
+   "P7": {
+    "class_1": 0,
+    "class_2": 0,
+    "class_3": 19,
+    "rows": 19
+   }
+  },
+  "rows_out_ids": [
+   "A-4a",
+   "A-8",
+   "A-9",
+   "HK-WITHMODEL",
+   "I20",
+   "INT-g12-3",
+   "INT-g12-5",
+   "INT-i12-40",
+   "INT-i12-78",
+   "INT-i12-79",
+   "INT-i12-80",
+   "INT-i12-81",
+   "INT-i12-82",
+   "INT-i12-85",
+   "INT-i12-86",
+   "INT-i12-88",
+   "INT-i12-89",
+   "INT-l12-21",
+   "INT-l12-5"
+  ]
+ },
+ "rows_found_more_than_once_in_step2": []
+}

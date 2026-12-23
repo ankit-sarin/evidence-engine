@@ -1,0 +1,105 @@
+RULING [evidence-engine 12av-R906] — the 12av-C1READ report accepted; the PI's three
+  rulings on the package: INT-j12-7 and INT-j12-8 to the slow lane with INT-i12-77; the
+  quality review page lists unclassified papers and keeps Export Final off; R902(d)'s
+  third control does not count tests or the inventory; next, the package of three
+  Class 1 rows
+STATUS: PI ruling, 2026-12-23 UTC, session 12av, on architect recommendation, on the PI's
+  words "as recommended" and the 12av-C1READ final report (item 0
+  d5137101ce5cde82360736da114bde0d6ebb50f8; read-out
+  b8feecda8049ed0a87d80ba8a279b4ba2acc3f90). Transcribe at item 0 of 12av-C1P1 by
+  transcribe_ruling.py, in the block after R905's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12av-C1READ final report, quoted; wrapped lines joined):
+    "Commit: d5137101ce5cde82360736da114bde0d6ebb50f8, pushed, level.";
+    "Check: ITEM0-CHECK PASS.";
+    "All five controls failed as planted.";
+    "R3 beside the box: every figure is equal, the plan's sha256 bbcb6b87…cde8 included.";
+    "Commit: b8feecda8049ed0a87d80ba8a279b4ba2acc3f90, pushed, level.";
+    "Check: STEP3-CHECK PASS, and its control failed as planted.";
+    "Fingerprint: "IDENTICAL — schema, every table, and the overall hash all match.""
+  READ (the architect's clone at origin main b8feecda8049ed0a87d80ba8a279b4ba2acc3f90): its
+    parent d5137101ce5cde82360736da114bde0d6ebb50f8, whose parent is
+    b3bec7e316301d29483e74a904d3171512252e6b, a straight chain; the plan's sha256
+    bbcb6b87efc65f0171ca63a8b846f4051dfb9062563b6e4c5763bbf730fbcde8, 4997787 bytes, 31331
+    lines, last line "The decision log in this file ends at R905.";
+    12av_C1READ/brief_12av_C1READ.md byte-identical to the architect's copy; the rules
+    file holding "## R902(d)"; 12av_C1READ/12av_C1READ.md, sha256
+    1c0b27a130a27386180377d49a66cb2061b43d8d7b8997cddfa33780c4872924, reading
+    "by verdict (a row may have more than one): FITS 5, UNCLEAR 1", "by finding: STANDS 5",
+    "by FL3 shape: FAILS-FIRST 5", "fix files with a REACHED def: 0",
+    "**INT-j12-8's second half has no fix stated, and another row may own it.**",
+    "**All four are no for all five rows**: every database is one the test makes under `tmp_path`, and every model call is stubbed."
+    and "**It can be done inside the two defs.**".
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the three decisions (b), (c) and (d) carry.
+  INFERRED — expectation: that each row's test fails at HEAD is the read-out's reading
+    of the code; no test was run. The package measures it (FL3).
+
+R906(a) — The 12av-C1READ final report is accepted as committed: item 0 d513710 (Block
+  303; r905.txt; "A R902(d)" with its gloss and the regenerated rules file; the brief
+  file), ledger 1883c9b; the read-out b8feecd (12av_C1READ.md, its table and its
+  program), ledger 786bfaa. The commit of another lane's ledger rows in claude-config,
+  0dbd739, is accepted as found (R663(b)). Its departures 1 and 2 are accepted; on 2,
+  the saved outputs of the readers' reproducers were read and none was run. Its
+  findings 1 to 4 and 8 are answered by (b) to (e). Its findings 5 to 7 are readings
+  whose dispositions are written at the package's attended step, where row notes are
+  made: one paper selected twice by _get_papers_to_check, renames over-counted by
+  verify_downloads, and the reader's point on which papers verify_downloads registers.
+R906(b) — The two verify_downloads rows: the PI's ruling, in his words quoted in STATUS,
+  on decision 1 as put, each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Both go to the slow lane, worked with INT-i12-77 (recommended).** The name form and the mismatch behaviour get decided once, on that row's own read. The package drops to three rows.
+  - **B. INT-j12-7 stays, INT-j12-8 goes slow.** One more row is fixed now. An unattended session picks the file-name form, and the INT-i12-77 work may undo it.
+  - **C. Both stay.** You would rule the name form and the mismatch behaviour now, without the INT-i12-77 read. The reviewer would likely answer "partly" on INT-j12-8, which sends it slow anyway.
+  *Confidence: moderately high.* These are design choices, and the fast lane is for fixes with one obvious answer.
+  ----- END decision 1 as put -----
+  In it "you" is the PI. What is ruled: option A. INT-j12-7 and INT-j12-8 need slow
+  handling and move to the slow lane (FL1); they are worked with INT-i12-77, whose
+  Phase A in P5 reads the key joins (R596(c), R596(d)). Their packages are not changed
+  by this ruling. The lane list of record is not edited; the move is recorded by this
+  clause and by dated notes at the package's attended step. The fast rows are then 68
+  and the slow 135 as the lane list has them, or 67 and 136 with C38 counted slow
+  (R901(d)), readings.
+R906(c) — The quality review page, INT-j12-10: the PI's ruling, in the same words, on
+  decision 2 as put, each on one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. List such papers and keep Export Final off while any exist (recommended).** This meets the row's wording and the loud-failure rule for human-gate pages (R601). A PDF that can never be classified then blocks export until someone replaces or removes it; a way to disposition it from the page waits for the operator app.
+  - **B. List them, but do not block.** No dead end, but the row's "Export Final still enables" is not met, so the row stays open.
+  - **C. List, block, and add a disposition control.** No dead end, but it is the full fix, in page script this machine cannot execute in a test.
+  *Confidence: moderate.* Under A the fix would also cover the two further kinds of missing paper the read found, since the test asserts every paper with a PDF appears on the page.
+  ----- END decision 2 as put -----
+  What is ruled: option A. The row's minimum loud-failure fix (R601) is: the page
+  states how many papers have a PDF and no AI classification that a person has not
+  confirmed, lists them, counts every paper with a PDF in its Total, and keeps Export
+  Final off while that number is above zero. No disposition is offered for such a
+  paper from the page; that, with the full fix, stays a requirement note on J1. The
+  architect's reading under it, not put to the PI: a paper whose stored language or
+  content type is NULL has no classification, and a paper a person has confirmed is
+  counted as confirmed whatever its classification.
+R906(d) — R902(d)'s third control: the PI's ruling, in the same words, on decision 3 as
+  put, each on one line:
+  ----- BEGIN decision 3 as put -----
+  - **A. No: the control applies to engine, script and analysis code (recommended).** The fast lane itself requires the test, and the inventory is regenerated mechanically.
+  - **B. Yes.** Every Class 1 row then goes slow and the admission has no effect.
+  *Confidence: high.*
+  ----- END decision 3 as put -----
+  What is ruled: option A. In R902(d)'s third control, "the files the row names" is
+  read against the fix's files under engine/, scripts/ and analysis/ and any other
+  file that is neither a test nor a document: a row's test files under tests/ and the
+  regenerated files of docs/inventory/ are not counted. This is the PI's reading of
+  that control and changes no word of R902(d); it joins no list, and a brief that
+  needs it cites this clause.
+R906(e) — The package, the first that holds Class 1 rows: three rows, INT-j12-9,
+  INT-j12-10 and INT-i12-17, by the brief below (FL1 to FL9, R902(d)). The architect's
+  calls in it, made without a ruling: INT-j12-9's fix guards the selection and the
+  update, both in the file it names; a confirmed paper whose PDF is later replaced is
+  then no longer checked again, which is carried as a note to the verify_downloads
+  work; INT-i12-17's fix stays inside compute_metrics and parse_pdf; in the four
+  engine files whose module level the reach program marks REACHED, a working line at
+  module level takes its row off the branch; the review is made before the suite, so
+  that a row R902(d)'s second control sends to the slow lane is off the branch the
+  suite runs on. The PI reads the diff of every row left on the branch before his
+  package ruling (R902(d), control 1). The count for session 12av so far: no stop; no
+  error of the architect's; one gate, entered with nothing beside it (R905(b)); one
+  ruling of the PI's on a package.

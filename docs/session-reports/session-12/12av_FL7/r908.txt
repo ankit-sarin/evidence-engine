@@ -1,0 +1,90 @@
+RULING [evidence-engine 12av-R908] — the 12av-C1P1-R1 report accepted; the PI's two
+  rulings: the third fast package is merged with two rows, INT-j12-9 and INT-i12-17,
+  the gap its first fix leaves noted on INT-j12-8; the host snapshot that names another
+  lane's path is accepted this once; six row notes; FL7's gate on main
+STATUS: PI ruling, 2026-12-23 UTC, session 12av, on architect recommendation, on the PI's
+  words "1 A 2A" and the 12av-C1P1-R1 final report (item 0
+  da43c54e9760088e648ba0f6d0b288afd7c74831; branch fast/12av-c1p1 at
+  e5433d2ced2960353798668c12fd60347e4f3f15). Transcribe at item 0 of 12av-FL7 by
+  transcribe_ruling.py, in the block after R907's, which that item 0 also writes.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12av-C1P1-R1 final report, quoted; wrapped lines joined):
+    "Item 0: commit da43c54e9760088e648ba0f6d0b288afd7c74831.";
+    "Restore commit: 266025b0f2573a2f28f9667b6b5ca5a43f83fa33";
+    "Restore commit: 488eff2a1c8cd2741b3a8bf4a19be10b22d70843";
+    "Step 3: program check, PASS";
+    "Controls: all four (4a, 4c(1), 4c(4), 4d) failed as planted.";
+    "Collection: collected 3852 items / 17 deselected / 3835 selected";
+    "New failures: none. No id is gone and seven are added:";
+    "Ledger commit: 8655b827b2ebfbf031a5b5d07737d4527bb1eaac, pushed and level.";
+    "Main: checked out at 84a8cd9e73381c14283151184ad9144ac72d2d27, level and clean."
+  READ (the architect's clone, origin main at 84a8cd9e73381c14283151184ad9144ac72d2d27
+    and origin fast/12av-c1p1 at e5433d2ced2960353798668c12fd60347e4f3f15): the branch
+    seventeen commits on main's HEAD, so a merge is a fast-forward; the two differing
+    on engine and tests in six files and no other, the six of the two rows;
+    12av_C1P1/brief_12av_C1P1_R1.md byte-identical to the architect's copy;
+    12av_C1P1/r907.txt at sha256
+    e2361002f58f4645e86e2001c1bc75b574b0fdedafe24fb15561a466ddfb2175;
+    12av_C1P1/review_12av_c1p1_r1.md, in which each of the two rows has a line that
+    begins "Fix: yes", a line that begins "Test: yes" and the line "Doubts: none";
+    12av_C1P1/suite_12av_c1p1_r1/host_snapshot_after_gate.txt, which holds four lines
+    of another lane's test commands under one worktree path that no file tracked on
+    main holds; the two fixes and their tests, read whole by the architect.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the two decisions (b) and (c) carry.
+
+R908(a) — The 12av-C1P1-R1 final report is accepted as committed: item 0 da43c54
+  (r907.txt; the resume's brief file); the restores 266025b (INT-j12-9) and 488eff2
+  (INT-i12-17), each row's engine and test files at its fix commit's blob ids; the
+  program check, passed; the second review, made on a copy of the tree with no docs/;
+  the suite, green, 3,834 passed and 1 xfailed of 3,835 selected, seven ids added and
+  none gone; the evidence e5433d2; ledger 8655b82. Its departures 1 to 3 are accepted.
+  Its finding 2 is a reading (R696(b)): read-only requests to Ollama in the suite's
+  window, no load and no generate; the suite is FL5's and no member of the gate
+  series.
+R908(b) — The merge: the PI's ruling, in his words quoted in STATUS, on decision 1 as put,
+  each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Merge both, and record the gap as a dated Class 1 note on INT-j12-8 (recommended).** That row is the slow-lane `verify_downloads` work, which is where a PDF gets replaced. Until that row lands, a replaced PDF keeps its old confirmation unless someone resets it.
+  - **B. Merge INT-i12-17 only; hold INT-j12-9 until the `verify_downloads` work.** No stale confirmation is possible, but every quality-check run keeps erasing human decisions in the meantime, which is the worse failure.
+  - **C. Merge neither.** Nothing changes.
+  *Confidence: high* on A. The reviewer's other observations (eleven across the two rows) are older behaviour or untouched code. I will give each a disposition at the merge step.
+  ----- END decision 1 as put -----
+  In it "I" is the architect. What is ruled: option A. fast/12av-c1p1 is merged into
+  main by fast-forward (FL7), the PI having read both rows' diffs (R902(d), control
+  1). INT-j12-9 and INT-i12-17 are CLOSED by the notes of the brief below. The gap the
+  first fix leaves is noted on INT-j12-8 as Class 1: a paper at HUMAN_CONFIRMED is no
+  longer checked again, and nothing clears that status when its PDF is replaced, so a
+  confirmation can outlive the file it was made on; that row's fix clears it, or says
+  why not. The branch stays, here and on origin, not deleted.
+R908(c) — The host snapshot: the PI's ruling, in the same words, on decision 2 as put,
+  each on one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. Accept it this once and merge as is (recommended).** Nothing secret is exposed, and the launcher fix stays first on the tools list. The cost is that the rule is breached once more.
+  - **B. Clean it first.** One more brief rebuilds the evidence commit without that file on a new branch and deletes the old remote branch. The old commit can still be fetched by hash from GitHub for a time, so the cleanup is partial.
+  *Confidence: high* that nothing sensitive is exposed; the choice turns on how strictly you want the rule held.
+  ----- END decision 2 as put -----
+  What is ruled: option A. 12av_C1P1/suite_12av_c1p1_r1/host_snapshot_after_gate.txt
+  is accepted as committed, this once, against R835(b); it is not edited and the
+  branch is not rewritten. The needle list did not catch the path: that joins the
+  tools item on the launcher's snapshots, which stays first. Until the launcher is
+  changed, a brief that commits a gate's or a suite's snapshots reads them also for
+  any path under a home folder that the tracked files do not hold whole, and holds
+  such a file out; that is each such brief's own term and states no rule.
+R908(d) — The notes, written at item 0 of the brief below, six: the closing notes of
+  INT-j12-9 and INT-i12-17; dated notes on INT-j12-10 (to the slow lane, R907(c)), on
+  INT-j12-7 and INT-j12-8 (to the slow lane with INT-i12-77, R906(b); (b)'s gap on the
+  second) and on INT-i12-77. The lane list of record is not edited. The observations of
+  the two reviews and the read-out's findings 5 to 7 are readings and open no row by
+  this ruling; each is carried in the note of the row it belongs to. Two of them the
+  architect puts to the PI before the closeout's recount, for a row or none: a model
+  reply of None written as the text "None" under a page marker, and one paper
+  selected twice by _get_papers_to_check.
+R908(e) — FL7's gate follows on main, by the brief below, a standard gate against the band
+  1029–1256 s (R904(b)); the ruling that accepts it says how it enters the series.
+  Then the closeout by the script, with the recount, the third fast package having
+  closed. As the lane list has them the rows are then 201, 65 fast and 136 slow, or 64
+  and 137 with C38 counted slow (R901(d)), readings until the recount. The count for
+  session 12av so far: no stop; two errors of the architect's (R907(a)); one gate,
+  entered with nothing beside it (R905(b)); three rulings of the PI's on a package.

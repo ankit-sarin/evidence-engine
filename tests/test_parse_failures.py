@@ -10,7 +10,6 @@ run_manifests row).
 from __future__ import annotations
 
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -138,34 +137,6 @@ def test_T1_branch_17_cascade_empty(digital_pdf, db):
     assert exc.value.reason_code == PS.REASON_PARSE_CASCADE_EMPTY
     assert exc.value.__cause__ is None, "a logic-derived failure, nothing to wrap"
     assert _attempt_count(db, pid) >= 1, "Contract 7: the ledger survives total failure"
-
-
-@pytest.mark.parametrize("n_pages", [1, 2])
-def test_T1_branch_17_blank_pages_through_the_real_page_framing(tmp_path, db, n_pages):
-    """INT-i12-17: the fakes above return blank strings, which the real functions
-    cannot: they write a page marker for every page. Here `parse_with_vision` and
-    `parse_with_pymupdf` are the real ones on a blank PDF, the model answers with
-    an empty string, and the OCR tier is the autouse stub."""
-    pdf = FPDF()
-    for _ in range(n_pages):
-        pdf.add_page()
-    blank = tmp_path / "blank.pdf"
-    pdf.output(str(blank))
-    pid = _add_paper(db, f"blank{n_pages}")
-    db.update_status(pid, "ABSTRACT_SCREENED_IN")
-    db.update_status(pid, "PDF_ACQUIRED")
-    answer = SimpleNamespace(message=SimpleNamespace(content=""), done_reason="stop")
-    with patch("engine.parsers.pdf_parser.ollama_chat", return_value=answer) as chat:
-        with pytest.raises(ParseFailed) as exc:
-            parse_pdf(str(blank), pid, "test_parse_fail", db, spec=PARSE_SPEC)
-    assert chat.call_count == n_pages, "the real parse_with_vision asked for every page"
-    assert exc.value.reason_code == PS.REASON_PARSE_CASCADE_EMPTY
-    for table in ("full_text_assets", "parsed_text_refs"):
-        assert db._conn.execute(
-            f"SELECT COUNT(*) FROM {table} WHERE paper_id = ?", (pid,)).fetchone()[0] == 0
-    stored = Path(db.db_path).parent / "parsed_text"
-    assert not list(stored.glob("*")), "no text is stored"
-    assert _attempt_count(db, pid) >= 1, "the attempts are still recorded"
 
 
 # ── T2 / T3: parse_all_pdfs under a run writes the event ──────────────

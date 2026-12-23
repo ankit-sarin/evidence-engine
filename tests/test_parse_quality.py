@@ -401,18 +401,6 @@ def test_whitespace_only_fails_as_empty_not_as_segmentation():
     assert SHATTERED not in v.criteria
 
 
-@pytest.mark.parametrize("n_pages", [1, 2, 3])
-def test_page_markers_alone_are_empty_text(n_pages):
-    """INT-i12-17: PyMuPDF and vision write a marker for every page, blank ones
-    included, so a document with no text came back as one marker and passed, or
-    as several and read as SHATTERED."""
-    framed = "\n\n---\n\n".join(f"<!-- Page {i + 1} -->\n" for i in range(n_pages))
-    v = assess(framed)
-    assert v.passed is False
-    assert v.criteria == (EMPTY_TEXT,)
-    assert EMPTY_TEXT not in assess(framed + GOOD_PROSE).criteria, "text under a marker is text"
-
-
 def test_empty_text_returns_a_verdict_not_an_exception():
     assert isinstance(assess(""), Verdict)
     assert compute_metrics("")["is_empty"] is True

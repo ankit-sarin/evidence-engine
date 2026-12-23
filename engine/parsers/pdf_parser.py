@@ -852,6 +852,10 @@ def parse_pdf(
             exposure, audit_json = _audit_for_attempt(pdf_path, markdown, paper_id)
             verdict = assess(markdown, thresholds,
                              font_exposure_per_kchar=exposure)
+            # Page markers with nothing under them are not blank to `strip()`, but
+            # the gate reads them as empty, and an empty text is never selected.
+            if EMPTY_TEXT in verdict.criteria:
+                unusable.add(parser_used)
             judged += 1
             attempts.append(ParseAttempt(
                 attempt_index=len(attempts) + 1,

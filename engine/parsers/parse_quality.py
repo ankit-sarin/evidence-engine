@@ -223,6 +223,12 @@ def compute_metrics(text: str) -> dict[str, Any]:
     output against `sweep.jsonl` to the digit.
     """
     raw = text
+    # `parse_with_pymupdf` and `parse_with_vision` write a `<!-- Page N -->` line
+    # for every page, blank ones included, and `---` between pages. That framing
+    # is the engine's, not the paper's: what is left without it decides
+    # `is_empty`, and nothing else (INT-i12-17).
+    unframed = re.sub(r"^[ \t]*(?:<!-- Page \d+ -->|---)[ \t]*$", "", raw,
+                      flags=re.MULTILINE)
     lines = raw.splitlines()
     nonblank = [ln for ln in lines if ln.strip()]
     units = sentences(raw)
@@ -296,7 +302,7 @@ def compute_metrics(text: str) -> dict[str, Any]:
         "long_token_share_pct": (
             round(100.0 * glued_tokens / alpha_tokens, 3) if alpha_tokens else 0.0
         ),
-        "is_empty": not raw.strip(),
+        "is_empty": not unframed.strip(),
     }
 
 

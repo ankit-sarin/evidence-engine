@@ -1,7 +1,7 @@
 # Entry-point and authority-reader inventory
 
 **GENERATED — DO NOT EDIT.** Regenerate with `python -m engine.tools.inventory --write`.
-Generated at commit `308eb9e786d642b2ca2522e0d22e6ecfbf85e055` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
+Generated at commit `247ee7c4f113258486b2b33ff22aebcb43a9efd6` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
 A drift test at the standard gate fails if this file's JSON twin stops matching the tree.
 
 ## Summary
@@ -173,7 +173,7 @@ Strings carrying `review_specs`, `data/` or `.yaml` outside docstrings, argparse
 | `analysis/paper1/human_import.py` | 307 | literal | `extraction_codebook.yaml` |
 | `analysis/paper1/judge_loader.py` | 338 | literal | `extraction_codebook.yaml` |
 | `analysis/paper1/pi_audit_sampler_v2.py` | 124 | literal | `data/surgical_autonomy/exports/disagreement_pairs_3arm.csv` |
-| `engine/acquisition/pdf_quality_html.py` | 409 | f-string | `f'''<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>PDF Acqui...` |
+| `engine/acquisition/pdf_quality_html.py` | 378 | f-string | `f'''<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>PDF Acqui...` |
 | `engine/adjudication/categorizer.py` | 21 | literal | `adjudication_categories.yaml` |
 | `engine/adjudication/screening_adjudicator.py` | 28 | literal | `data/surgical_autonomy/expanded_search` |
 | `engine/adjudication/workflow.py` | 69 | literal | `Create or update adjudication_categories.yaml for this review.

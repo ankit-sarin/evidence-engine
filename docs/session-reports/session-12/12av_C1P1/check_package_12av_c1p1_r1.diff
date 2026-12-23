@@ -1,0 +1,148 @@
+--- committed/check_package_12av_c1p1.py
++++ check_package_12av_c1p1_r1.py
+@@ -1,27 +1,27 @@
+ #!/usr/bin/env python3
+-"""12av-C1P1 step 4: the program check over fast/12av-c1p1, base (the item-0 commit, main) to tip (FL4, R902(d) control 3 as R906(d) reads it).
++"""12av-C1P1-R1 step 3: the program check over fast/12av-c1p1 as resumed (R907(c)), two rows restored, base (main) to tip (FL4, R902(d) control 3 as R906(d) reads it).
+ checklib's O3 (nothing under scripts/, analysis/, review_specs/) and read_diff (4c(4)) are used where they apply; every other assertion has no
+-operation for it and is by hand, marked HAND (R890(c)). It checks out the base, each row's two commits and the tip in this checkout and ends on the
+-branch. A failure names its row; a crash is a stop. A row taken off by a commit whose subject begins "revert:" and names it is read as off.
+-usage (repository root, branch checked out, tree clean): check_package_12av_c1p1.py --evidence DIR"""
++operation for it and is by hand, marked HAND (R890(c)). It checks out the base, each row's test and fix commits and the tip in this checkout and ends
++on the branch. A failure names its row; a crash is a stop. A row is on by its "restore:" commit and off by a later "revert:" commit naming it.
++usage (repository root, branch checked out, tree clean): check_package_12av_c1p1_r1.py --evidence DIR"""
+ import argparse, ast, csv, importlib.util, io, os, re, shutil, subprocess, sys, tokenize
+ from collections import Counter
+ from pathlib import Path
+ 
+ BRANCH, S12, INV = "fast/12av-c1p1", "docs/session-reports/session-12", "docs/inventory/"
++BASE, EVD, TQH = "84a8cd9e73381c14283151184ad9144ac72d2d27", f"{S12}/12av_C1P1/", "tests/test_pdf_quality_html.py"
+ QC, QH = "engine/acquisition/pdf_quality_check.py", "engine/acquisition/pdf_quality_html.py"
+ PQ, PP = "engine/parsers/parse_quality.py", "engine/parsers/pdf_parser.py"
+ TPQ, TPF = "tests/test_parse_quality.py", "tests/test_parse_failures.py"
+ ROWS = {   # row: files ROWS names, new test ids
+     "INT-j12-9": ([QC, "tests/test_pdf_quality_check.py"], [f"tests/test_pdf_quality_check.py::{t}" for t in (
+         "test_a_confirmed_paper_is_not_checked_again", "test_a_paper_confirmed_while_the_run_is_under_way_stays_confirmed")]),
+-    "INT-j12-10": ([QH, "tests/test_pdf_quality_html.py"], [f"tests/test_pdf_quality_html.py::{t}" for t in (
+-        "test_a_paper_never_classified_is_named_in_a_group_of_its_own", "test_a_paper_checked_with_no_language_is_in_the_same_group",
+-        "test_the_total_counts_every_paper_with_a_pdf", "test_export_final_stays_off_while_a_paper_is_unclassified")]),
+     "INT-i12-17": ([PQ, PP, TPQ, TPF], [f"{TPQ}::test_page_markers_alone_are_empty_text[{n}]" for n in (1, 2, 3)]
+                    + [f"{TPF}::test_T1_branch_17_blank_pages_through_the_real_page_framing[{n}]" for n in (1, 2)]),
+ }
+-ENGINE4 = [QC, QH, PQ, PP]
++COMMITS = {"INT-j12-9": ("247ee7c4f113258486b2b33ff22aebcb43a9efd6", "1ee468cb2e5f06a4a135e00a3e6e082df499f9dc"),
++           "INT-i12-17": ("9abe1b78bcbc11ff715670ac35050ea3fe291c77", "cd659f9b248113b964899c8c3cdaf137fb5095e2")}   # test, fix
++ENGINE3 = [QC, PQ, PP]
+ SEEDS, LINECOLS = ("PATH", "RESCREEN", "MEASURE"), ("first", "last")
+ DEFS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+ ENV = {k: v for k, v in os.environ.items() if k not in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY")}
+@@ -39,9 +39,10 @@
+ 
+ 
+ def bad_paths(changed, allowed):
+-    """4a's reading of a list of (status, path): the entries that are neither a named file nor under docs/inventory/, and any deletion"""
+-    return [(s, p) for s, p in changed if s == "D" or not (p in allowed or p.startswith(INV))
+-            or (p.startswith("engine/") and p not in ENGINE4) or p.startswith(("scripts/", "analysis/", "review_specs/", "data/"))]
++    """4a's reading of a list of (status, path): the entries that are neither a named file nor under docs/inventory/ or
++    12av_C1P1/, and any deletion"""
++    return [(s, p) for s, p in changed if s == "D" or not (p in allowed or p.startswith((INV, EVD)))
++            or (p.startswith("engine/") and p not in ENGINE3) or p.startswith(("scripts/", "analysis/", "review_specs/", "data/"))]
+ 
+ 
+ def row_of(path): return next((r for r, (fs, _) in ROWS.items() if path in fs), None)
+@@ -64,7 +65,7 @@
+         b, t = B.get(k, []), T.get(k, [])
+         if not t: p2.append(k)
+         elif not b:
+-            if k[0] != QH or any(r[s] != "no" for r in t for s in SEEDS): p3.append(k)
++            p3.append(k)
+         elif [[r[c] for c in verdict] for r in b] != [[r[c] for c in verdict] for r in t]: p1.append(k)
+     return p1, p2, p3, f"base {len(base)} lines, tip {len(tip)}; tip only {sorted(k for k in T if k not in B)}; verdict columns {verdict}"
+ 
+@@ -102,12 +103,12 @@
+         if ln in skip[side]: continue
+         working += 1
+         rows = [r for r in tables[side] if r["path"] == path and int(r["first"]) <= ln <= int(r["last"])]
+-        defs = [r for r in rows if r["kind"] != "module"]; mod = [r for r in rows if r["kind"] == "module"]
++        defs = [r for r in rows if r["kind"] != "module"]
+         if any(a <= ln <= b for a, b in classes[side]): bad.append(f"(5) {path} {side} {ln}: inside a class statement: {text!r}")
+         if defs:
+             inner = max(defs, key=lambda r: int(r["first"]))
+             if any(inner[s] != "no" for s in SEEDS): bad.append(f"(4) {path} {side} {ln}: in {inner['qualname']}, REACHED: {text!r}")
+-        elif path != QH or len(mod) != 1 or any(mod[0][s] != "no" for s in SEEDS): bad.append(f"(4) {path} {side} {ln}: at module level: {text!r}")
++        else: bad.append(f"(4) {path} {side} {ln}: at module level: {text!r}")
+     return bad, working
+ 
+ 
+@@ -123,37 +124,39 @@
+         out.append(f"({item}) {how} | {text} | {bool(ok)}")
+         if not ok: (failed.setdefault(row, []) if row else whole_fail).append(item)
+     base, tip = git("rev-parse", "main").strip(), git("rev-parse", BRANCH).strip()
+-    assert git("rev-parse", "HEAD").strip() == tip and not git("status", "--porcelain") and git("merge-base", base, tip).strip() == base
+-    commits = git("log", "--reverse", "--format=%H %s", f"{base}..{tip}").splitlines(); own, off = {r: [] for r in ROWS}, set()
++    assert base == BASE and git("rev-parse", "HEAD").strip() == tip and not git("status", "--porcelain") and git("merge-base", base, tip).strip() == base
++    commits = git("log", "--reverse", "--format=%H %s", f"{base}..{tip}").splitlines(); own = {r: list(COMMITS[r]) for r in ROWS}; restored = {}
+     for line in commits:
+         h, subj = line.split(" ", 1); named = [r for r in ROWS if re.search(re.escape(r) + r"(?!\d)", subj)]
+-        if len(named) != 1: raise SystemExit(f"CRASH: a commit of no one row: {line}")
+-        if subj.startswith("revert:"): off.add(named[0])
+-        else: own[named[0]].append(h)
+-    on = [r for r in ROWS if r not in off]; assert all(len(own[r]) == 2 for r in on)
+-    out.append(f"base {base}; tip {tip}; commits {len(commits)}; rows on the branch {on}; off {sorted(off)}")
++        if subj.startswith("restore:"):
++            assert len(named) == 1 and named[0] not in restored; restored[named[0]] = h
++        elif subj.startswith("revert:") and named: restored.pop(named[0], None)
++    on = [r for r in ROWS if r in restored]; off = [r for r in ROWS if r not in restored]
++    out.append(f"base {base}; tip {tip}; commits {len(commits)}; rows on the branch {on}, restored by {[restored[r][:7] for r in on]}; off {off}")
+     sp = importlib.util.spec_from_file_location("checklib", "docs/session-reports/tools/checklib.py")
+     cl = importlib.util.module_from_spec(sp); sp.loader.exec_module(cl)
+     # 4a
+     whole = name_status(base, tip); allowed = [f for r in on for f in ROWS[r][0]]
+     (ev / "4a_paths.txt").write_text("\n".join(f"{s}\t{p}" for s, p in whole) + "\n")
+-    b = bad_paths(whole, allowed); rec("4a", "HAND", f"the branch's {len(whole)} changed paths are files ROWS names or under {INV}; outside: {b}", not b)
++    b = bad_paths(whole, allowed); rec("4a", "HAND", f"the branch's {len(whole)} changed paths are files ROWS names or under {INV} or 12av_C1P1/; outside: {b}", not b)
+     dirs = ["scripts", "analysis", "review_specs"]; o3 = cl.blobs_unchanged(".", dirs=dirs, ignored="not examined", rev=base)
+     rec("4a", "O3", f"{', '.join(dirs)} hold the base's blobs, as directories", o3.holds)
++    held = git("rev-parse", f"{tip}:{QH}") == git("rev-parse", f"{base}:{QH}"); gone = not git("ls-tree", tip, "--", TQH).strip()
++    rec("4a", "HAND", f"INT-j12-10 is off: {QH} has the base's blob id {held}; {TQH} absent {gone}", held and gone)
+     for r in on:
+-        for h in own[r]:
++        for h in [*own[r], restored[r]]:
+             b = bad_paths(name_status(h + "^", h), ROWS[r][0]); rec("4a", "HAND", f"{r} {h[:7]}: its files only; outside: {b}", not b, r)
+     # 4b, and the reach tables: commits checked out in this checkout
+     try:
+         for r in on:
+             ids = ROWS[r][1]
+-            for kind, h, want in (("test", own[r][0], "FAILED"), ("fix", own[r][1], "PASSED")):
++            for kind, h, want in (("test", own[r][0], "FAILED"), ("fix", own[r][1], "PASSED"), ("tip", tip, "PASSED")):
+                 git("checkout", "-q", "--detach", h)
+                 p = subprocess.run([".venv/bin/python", "-m", "pytest", *ids, "-v", "-p", "no:cacheprovider", "--tb=short", f"--basetemp={ev}/bt_{r}_{kind}"],
+                                    capture_output=True, text=True, env=ENV)
+                 (ev / f"4b_{r}_{kind}.txt").write_text(f"commit {h}\n{p.stdout}{p.stderr}\npytest exit {p.returncode}\n")
+                 got = {m.group(1): m.group(2) for m in re.finditer(r"^(tests/\S+) (PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)", p.stdout, re.M)}
+-                rec("4b", "HAND", f"{r} at its {kind} commit {h[:7]}: {dict(Counter(got.values()))} of {len(ids)} new ids (wanted every one {want}), exit {p.returncode}",
++                rec("4b", "HAND", f"{r} at {'the tip' if kind == 'tip' else f'its {kind} commit'} {h[:7]}: {dict(Counter(got.values()))} of {len(ids)} new ids (wanted every one {want}), exit {p.returncode}",
+                     set(got) == set(ids) and set(got.values()) == {want}, r)
+         for name, h in (("base", base), ("tip", tip)):
+             git("checkout", "-q", "--detach", h)
+@@ -167,9 +170,9 @@
+     B, T = table(ev / "reach_base.tsv"), table(ev / "reach_tip.tsv"); p1, p2, p3, said = reach_compare(B, T); out.append(f"(4c) reading: {said}")
+     rec("4c(1)", "HAND", f"a def in both tables has the same verdict columns; other: {p1}", not p1)
+     rec("4c(2)", "HAND", f"no def in the base's table alone; found: {p2}", not p2)
+-    rec("4c(3)", "HAND", f"a def in the tip's table alone is in {QH} and not REACHED; other: {p3}", not p3)
++    rec("4c(3)", "HAND", f"no def in the tip's table alone; found: {p3}", not p3)
+     src = {}
+-    for path in ENGINE4:
++    for path in ENGINE3:
+         src[path] = {"removed": git("show", f"{base}:{path}"), "added": git("show", f"{tip}:{path}")}
+         fds = cl.read_diff(git("diff", "--no-renames", base, tip, "--", path)); ch = positions(base, tip, path)
+         if not fds and not ch: out.append(f"(4c) reading: {path} not changed"); continue
+@@ -210,7 +213,7 @@
+         if not got: unproven.append(name)
+     ok = not (failed or whole_fail or unproven)
+     out.append(f"PACKAGE-CHECK {'PASS' if ok else 'FAIL'}; failed by row {failed}; failed whole {whole_fail}; unproven {unproven}")
+-    print("\n".join(out)); (ev / "check_package_12av_c1p1.txt").write_text("\n".join(out) + "\n")
++    print("\n".join(out)); (ev / "check_package_12av_c1p1_r1.txt").write_text("\n".join(out) + "\n")
+     return 0 if ok else 1
+ 
+ 

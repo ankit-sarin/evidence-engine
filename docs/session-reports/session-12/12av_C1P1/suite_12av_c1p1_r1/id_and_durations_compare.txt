@@ -1,0 +1,22 @@
+gate ids 3835 ref 3828
+only-gate: 7; only-ref: 0
+  only-gate tests/test_parse_failures.py::test_T1_branch_17_blank_pages_through_the_real_page_framing[1]
+  only-gate tests/test_parse_failures.py::test_T1_branch_17_blank_pages_through_the_real_page_framing[2]
+  only-gate tests/test_parse_quality.py::test_page_markers_alone_are_empty_text[1]
+  only-gate tests/test_parse_quality.py::test_page_markers_alone_are_empty_text[2]
+  only-gate tests/test_parse_quality.py::test_page_markers_alone_are_empty_text[3]
+  only-gate tests/test_pdf_quality_check.py::test_a_confirmed_paper_is_not_checked_again
+  only-gate tests/test_pdf_quality_check.py::test_a_paper_confirmed_while_the_run_is_under_way_stays_confirmed
+phases ref 2961 gate 3009
+slower by >10 s: 0
+-- summary line
+=== 3834 passed, 17 deselected, 1 xfailed, 2 warnings in 1255.67s (0:20:55) ====
+-- warnings
+===============================
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+    k = xp.sum(w_mat * confusion) / xp.sum(w_mat * expected)

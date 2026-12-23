@@ -1,0 +1,40 @@
+Wed Dec 23 22:12:09 UTC 2026
+ 22:12:09 up 23 days, 21:12,  5 users,  load average: 10.32, 5.32, 2.95
+top - 22:12:09 up 23 days, 21:12,  5 users,  load average: 10.32, 5.32, 2.95
+Tasks: 580 total,   1 running, 576 sleeping,   2 stopped,   1 zombie
+%Cpu(s):  1.9 us,  1.4 sy,  0.0 ni, 86.9 id,  9.9 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem : 122566.0 total,  33801.9 free,  12737.8 used,  80614.3 buff/cache     
+MiB Swap:  16384.0 total,  13802.0 free,   2582.0 used. 109828.2 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   2743 ollama    20   0 3463168 100172  14792 S 118.2   0.1  11:38.06 ollama
+   2738 ankitsa+  20   0 8993176 207060  18496 S   9.1   0.2 347:09.31 python
+ 689296 ankitsa+  20   0 1228608 184276  40824 D   9.1   0.1   0:03.60 python
+ 689301 ankitsa+  20   0 1230092 186072  40824 D   9.1   0.1   0:03.49 python
+ 692689 ankitsa+  20   0   26956   5476   3316 R   9.1   0.0   0:00.01 top
+      1 root      20   0   24864  12596   7120 S   0.0   0.0  22:21.88 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:04.49 kthreadd
+               total        used        free      shared  buff/cache   available
+Mem:          122566       12737       33801           9       80614      109828
+Swap:          16383        2581       13802
+6.17.0-1032-nvidia
+Python 3.12.3
+3.45.1-1ubuntu2.11
+580.173.02
+28c259b3-9066-4919-9662-d53ab21975ee
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-11-30 01:01:23 UTC
+earlyoom: active
+/usr/bin/earlyoom -r 3600 -m 6 -s 100,100 --avoid ^(sshd|tailscaled|cloudflared|systemd|systemd-journal|NetworkManager|Xorg|gnome-shell|gdm.*)$ --prefer ^ollama$
+vm.min_free_kbytes 1048576
+ollama pid 2743 oom_score_adj 0
+MemAvailable:   112464652 kB
+-- concurrent jobs (ffmpeg / nvenc / surgical-cv / uvicorn / pytest), this script and its ancestors excluded (R680(c))
+excluded pids: 692686 597504 2837 1 
+680541 Wed Dec 23 22:10:57 2026 venv/bin/python -B -m pytest -q -p no:cacheprovider --durations=8 tests/test_ui1_chat.py tests/test_loop_inflight.py tests/test_bench_scorer_calibration.py tests/test_chat_num_ctx.py tests/test_cancellation_ui.py tests
+680598 Wed Dec 23 22:10:57 2026 venv/bin/python -B -m pytest -q -p no:cacheprovider --durations=8 tests/test_cancellation.py tests/test_output_cap.py tests/test_web_server.py tests/test_trace_fidelity.py tests/test_bench_dataset.py tests/test_ui1_wir
+689296 Wed Dec 23 22:11:40 2026 /home/ankitsarin/worktrees/hello-ai-v2/venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_tool_failures.py
+689298 Wed Dec 23 22:11:40 2026 /home/ankitsarin/worktrees/hello-ai-v2/venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_tool_failures.py
+689301 Wed Dec 23 22:11:40 2026 /home/ankitsarin/worktrees/hello-ai-v2/venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_tool_failures.py
+689629 Wed Dec 23 22:11:40 2026 /home/ankitsarin/worktrees/hello-ai-v2/venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_tool_failures.py
+2573509 Sun Dec 20 08:05:40 2026 /home/ankitsarin/projects/surgical-cv/.venv/bin/python3 /home/ankitsarin/projects/surgical-cv/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 7865

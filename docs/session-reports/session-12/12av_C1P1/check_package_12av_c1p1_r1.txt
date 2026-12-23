@@ -1,0 +1,34 @@
+base 84a8cd9e73381c14283151184ad9144ac72d2d27; tip 488eff2a1c8cd2741b3a8bf4a19be10b22d70843; commits 16; rows on the branch ['INT-j12-9', 'INT-i12-17'], restored by ['266025b', '488eff2']; off []
+(4a) HAND | the branch's 23 changed paths are files ROWS names or under docs/inventory/ or 12av_C1P1/; outside: [] | True
+(4a) O3 | scripts, analysis, review_specs hold the base's blobs, as directories | True
+(4a) HAND | INT-j12-10 is off: engine/acquisition/pdf_quality_html.py has the base's blob id True; tests/test_pdf_quality_html.py absent True | True
+(4a) HAND | INT-j12-9 247ee7c: its files only; outside: [] | True
+(4a) HAND | INT-j12-9 1ee468c: its files only; outside: [] | True
+(4a) HAND | INT-j12-9 266025b: its files only; outside: [] | True
+(4a) HAND | INT-i12-17 9abe1b7: its files only; outside: [] | True
+(4a) HAND | INT-i12-17 cd659f9: its files only; outside: [] | True
+(4a) HAND | INT-i12-17 488eff2: its files only; outside: [] | True
+(4b) HAND | INT-j12-9 at its test commit 247ee7c: {'FAILED': 2} of 2 new ids (wanted every one FAILED), exit 1 | True
+(4b) HAND | INT-j12-9 at its fix commit 1ee468c: {'PASSED': 2} of 2 new ids (wanted every one PASSED), exit 0 | True
+(4b) HAND | INT-j12-9 at the tip 488eff2: {'PASSED': 2} of 2 new ids (wanted every one PASSED), exit 0 | True
+(4b) HAND | INT-i12-17 at its test commit 9abe1b7: {'FAILED': 5} of 5 new ids (wanted every one FAILED), exit 1 | True
+(4b) HAND | INT-i12-17 at its fix commit cd659f9: {'PASSED': 5} of 5 new ids (wanted every one PASSED), exit 0 | True
+(4b) HAND | INT-i12-17 at the tip 488eff2: {'PASSED': 5} of 5 new ids (wanted every one PASSED), exit 0 | True
+(4c) reading: base 2136 lines, tip 2136; tip only []; verdict columns ['path', 'qualname', 'kind', 'PATH', 'RESCREEN', 'MEASURE', 'SCHEMA', 'any_seed_12ap_trace_T2']
+(4c(1)) HAND | a def in both tables has the same verdict columns; other: [] | True
+(4c(2)) HAND | no def in the base's table alone; found: [] | True
+(4c(3)) HAND | no def in the tip's table alone; found: [] | True
+(4c(4)) read_diff + HAND | engine/acquisition/pdf_quality_check.py: +15 / -5, working lines 12; outside a not-REACHED def (or level): [] | True
+(4c(5)) read_diff + HAND | engine/acquisition/pdf_quality_check.py: +15 / -5, working lines 12; inside a class statement: [] | True
+(4c(4)) read_diff + HAND | engine/parsers/parse_quality.py: +7 / -1, working lines 4; outside a not-REACHED def (or level): [] | True
+(4c(5)) read_diff + HAND | engine/parsers/parse_quality.py: +7 / -1, working lines 4; inside a class statement: [] | True
+(4c(4)) read_diff + HAND | engine/parsers/pdf_parser.py: +4 / -0, working lines 2; outside a not-REACHED def (or level): [] | True
+(4c(5)) read_diff + HAND | engine/parsers/pdf_parser.py: +4 / -0, working lines 2; inside a class statement: [] | True
+(4d) HAND | tests/test_parse_quality.py: 97 assert statements at the base, 100 at the tip, missing: [] | True
+(4d) HAND | tests/test_parse_failures.py: 26 assert statements at the base, 31 at the tip, missing: [] | True
+(4e) HAND | pin_tuples.py at the tip byte-equal to 12au_close/pin_tuples_close.json | True
+CONTROL 4a, engine/acquisition/verify_downloads.py added to the changed paths: fails True (planted: True): [('M', 'engine/acquisition/verify_downloads.py')]
+CONTROL 4c(1), one PATH verdict changed: fails True (planted: True): [('engine/core/effective.py', 'load_absence_sentinels')]
+CONTROL 4c(4), one assignment added at module level of engine/parsers/parse_quality.py: fails True (planted: True): ["(4) engine/parsers/parse_quality.py added 371: at module level: 'PLANTED = 1'"]
+CONTROL 4d, one assert statement taken out of tests/test_parse_failures.py: fails True (planted: True): ['assert exc.value.reason_code == PS.REASON_PARSE_FILE_UNREADABLE']
+PACKAGE-CHECK PASS; failed by row {}; failed whole []; unproven []

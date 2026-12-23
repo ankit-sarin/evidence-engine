@@ -3174,7 +3174,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 287,
+            "line": 297,
             "names": [
               "--review"
             ],
@@ -3183,7 +3183,7 @@
           {
             "default": "None",
             "dest": null,
-            "line": 288,
+            "line": 298,
             "names": [
               "--spec"
             ],
@@ -3192,7 +3192,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 289,
+            "line": 299,
             "names": [
               "--dry-run"
             ],
@@ -3201,7 +3201,7 @@
           {
             "default": "None",
             "dest": null,
-            "line": 290,
+            "line": 300,
             "names": [
               "--limit"
             ],
@@ -3215,7 +3215,7 @@
         "path_construction": [
           {
             "kind": "literal",
-            "line": 288,
+            "line": 298,
             "role": "help_text",
             "text": "Override the Review Spec path. Defaults to review_specs/<review>.yaml; an override must carry the same review_id."
           }
@@ -3225,7 +3225,7 @@
         "spec_access": [
           {
             "func": "load_spec_for",
-            "line": 300,
+            "line": 310,
             "scope": "main"
           }
         ],
@@ -6644,7 +6644,7 @@
     "throwaway_copies": []
   },
   "meta": {
-    "generated_at_commit": "ce9520f7d61d813706d0834ce0b434c18bd45297",
+    "generated_at_commit": "247ee7c4f113258486b2b33ff22aebcb43a9efd6",
     "scan_roots": [
       "engine",
       "scripts",

@@ -151,7 +151,11 @@ def _classify_page(
 
 
 def _get_papers_to_check(conn: sqlite3.Connection, limit: int | None = None) -> list[dict]:
-    """Find papers with PDFs on disk that haven't been quality-checked yet."""
+    """Find papers with PDFs on disk that haven't been quality-checked yet.
+
+    A paper a person has confirmed is not selected: that decision outranks the
+    classifier's (INT-j12-9).
+    """
     query = """
         SELECT p.id, p.ee_identifier, p.title,
                COALESCE(ft.pdf_path, p.pdf_local_path) AS pdf_path
@@ -159,7 +163,7 @@ def _get_papers_to_check(conn: sqlite3.Connection, limit: int | None = None) -> 
         LEFT JOIN full_text_assets ft ON ft.paper_id = p.id
         WHERE (ft.pdf_path IS NOT NULL OR p.pdf_local_path IS NOT NULL)
           AND (p.pdf_quality_check_status IS NULL
-               OR p.pdf_quality_check_status != 'AI_CHECKED')
+               OR p.pdf_quality_check_status NOT IN ('AI_CHECKED', 'HUMAN_CONFIRMED'))
           AND p.status NOT IN ('ABSTRACT_SCREENED_OUT', 'REJECTED', 'PDF_EXCLUDED')
         ORDER BY p.id
     """
@@ -247,16 +251,22 @@ def run_quality_check(
             stats["results"].append(record)
 
             if not dry_run:
-                conn.execute(
+                # The papers were read once, at the start; a person may have
+                # confirmed this one since, and that confirmation stands.
+                written = conn.execute(
                     """UPDATE papers
                        SET pdf_ai_language = ?,
                            pdf_ai_content_type = ?,
                            pdf_ai_confidence = ?,
                            pdf_quality_check_status = 'AI_CHECKED'
-                       WHERE id = ?""",
+                       WHERE id = ?
+                         AND pdf_quality_check_status IS NOT 'HUMAN_CONFIRMED'""",
                     (lang, ctype, conf, pid),
-                )
+                ).rowcount
                 conn.commit()
+                if not written:
+                    logger.info("  %s: confirmed by a person during this run; "
+                                "classification not stored", ee)
 
             stats["checked"] += 1
             timed_out = []

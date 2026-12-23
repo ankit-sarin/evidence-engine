@@ -1,0 +1,48 @@
+# 12av-FL7 3a: what ran beside the gate (task-only; R887(e)). Two reads of /proc, every process on the host, of every user. The kind is the comm
+# name and nothing else; no command line, path, working directory or unit name of another lane is written.
+# A process that started and ended between the reads is not seen here; the user journal's count of units, below, stands beside that gap.
+read 1: 2026-12-23T22:40:10Z | loadavg 0.51 0.37 1.21 | processes 576
+read 2: 2026-12-23T23:02:06Z | loadavg 3.35 6.30 4.90 | processes 588
+seconds between the reads: 1315.6
+host CPU split between the reads: user 11.8%, nice 0.0%, system 2.4%, idle 81.7%, iowait 4.1%, irq 0.0%, softirq 0.0%, steal 0.0%; busy 2.82 of 20 cores on average
+
+## in both reads, 5 CPU s or more between them (CPU s is the use between the reads)
+pid 718723 | start 2026-12-23T22:23:39Z | kind ollama | CPU s 290.2 | another user
+pid 2743 | start 2026-11-30T01:01:23Z | kind ollama | CPU s 264.8 | another user
+pid 4088265 | start 2026-12-10T23:10:11Z | kind python | CPU s 24.1 | this user, another lane
+pid 2738 | start 2026-11-30T01:01:23Z | kind python | CPU s 22.7 | this user, another lane
+pid 759 | start 2026-11-30T00:59:38Z | kind jbd2/nvme0n1p2-8 | CPU s 22.4 | root
+pid 2744 | start 2026-11-30T01:01:23Z | kind python | CPU s 22.2 | this user, another lane
+pid 2573509 | start 2026-12-20T08:05:40Z | kind uvicorn | CPU s 20.8 | this user, another lane
+pid 698192 | start 2026-12-23T22:17:24Z | kind claude | CPU s 20.4 | this user, another lane
+pid 599222 | start 2026-12-23T21:57:21Z | kind claude | CPU s 20.2 | this user, another lane
+pid 2769 | start 2026-11-30T01:01:23Z | kind tailscaled | CPU s 16.1 | root
+pid 2750 | start 2026-11-30T01:01:23Z | kind python | CPU s 15.5 | this user, another lane
+pid 593310 | start 2026-12-23T21:46:42Z | kind MainThread | CPU s 10.0 | this user, another lane
+pid 593243 | start 2026-12-23T21:46:41Z | kind MainThread | CPU s 6.9 | this user, another lane
+pid 593172 | start 2026-12-23T21:46:35Z | kind code-5333c1dd67 | CPU s 6.7 | this user, another lane
+
+## in read 1 only, 5 CPU s or more at its read (CPU s is since its start)
+pid 699005 | start 2026-12-23T22:18:09Z | kind python | CPU s 20.7 | this user, another lane
+
+## in read 2 only, 5 CPU s or more at its read (CPU s is since its start)
+pid 813776 | start 2026-12-23T23:01:14Z | kind MainThread | CPU s 6.5 | this user, another lane
+
+## the user journal between launch 2026-12-23T22:40:17Z and exit 2026-12-23T23:01:41Z (15 s added for the unit's own end)
+units started | this lane's: gate-12av_fl7.service; the rest by kind: scope 164, service 56
+units stopped or ended | this lane's: gate-12av_fl7.service; the rest by kind: scope 164, service 54
+
+## J (pid 1483450, start 2026-12-19T21:08:07Z)
+read 1: not present; read 2: not present
+
+## proof, by the gate's own unit: its CPU time in the journal is 3min 55.077s (235.1 s): PROVED
+
+## the run time of the other lanes' user units inside the gate's window, from the journal, by kind (start and end lines paired by invocation)
+scope: 164 units overlapped the gate, 0 of them begun before it; run time inside the window, summed 823.3 s, longest 18.5 s, median 3.6 s; wall covered by at least one 412.6 s; CPU in the journal 701.7 s over 164 units; distinct names 164
+service: 54 units overlapped the gate, 0 of them begun before it; run time inside the window, summed 657.7 s, longest 194.5 s, median 0.2 s; wall covered by at least one 648.5 s; CPU in the journal 3.1 s over 1 units; distinct names 10
+all kinds together: 218 units, summed 1481.1 s, wall covered 753.5 s of the gate's 1284.2 s; begun in the window with no end line by 60 s after it: {'service': 2}
+scopes: first at +442 s, last at +1147 s from launch; start gaps median 1.8 s
+service runs longer than 5 s: six; five are start attempts of about 90 s that ended as failed, one a run of 194.5 s that ended normally
+the journal's text of none of the units names pytest or an encode; what the scopes ran is not shown by the journal
+
+## correction, 2026-12-23 (12av-FL7-R1, R909(d)): pids 593172, 593243 and 593310, each given above as "this user, another lane", are parents of this session's own process (pid 593843) and are this lane's. Nothing else above is changed by this line.

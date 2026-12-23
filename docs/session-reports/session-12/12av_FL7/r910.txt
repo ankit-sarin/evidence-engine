@@ -1,0 +1,74 @@
+RULING [evidence-engine 12av-R910] — the 12av-FL7-R1 report accepted, the third fast
+  package closed on its gate; the PI's two rulings on the findings R908(d) names: one
+  row opened, INT-av12-1, and no row for the other; the session is closed by the script,
+  with the recount
+STATUS: PI ruling, 2026-12-23 UTC, session 12av, on architect recommendation, on the PI's
+  words "1 A 2 A" and the 12av-FL7-R1 final report (item 0
+  6a2fafc132dfa2695643910c8b9db58648af4bcf; evidence
+  6f4fd06616abc97379a07593325eb9320e153418). Transcribe at item 0 of 12av-CLOSE by
+  transcribe_ruling.py, in the block after R909's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12av-FL7-R1 final report, quoted; wrapped lines joined):
+    "The gate's evidence is committed and pushed: 21 of its 22 files.";
+    "The one held out is gate_12av_fl7/host_snapshot_after_gate.txt, by the second (corrected) read.";
+    "The chain of parents holds all three pids, so the line was appended:";
+    "ITEM0-CHECK PASS";
+    "STEP3-CHECK PASS";
+    "Last fingerprint: IDENTICAL — schema, every table, and the overall hash all match."
+  READ (the architect's clone at origin main 6f4fd06616abc97379a07593325eb9320e153418): its
+    parent 6a2fafc132dfa2695643910c8b9db58648af4bcf, whose parent is
+    ad9da8f70d578fe6336076956a7c5e8c72626ba7, a straight chain; the plan's sha256
+    9ff6263c92d7d5b450b4d75ab784280266d02cd1ec6ec8fcd15d066f8e5bd786, last line
+    "The decision log in this file ends at R909."; 12av_FL7/ holding twenty-seven files,
+    its brief_12av_FL7_R1.md byte-identical to the architect's copy and no
+    host_snapshot_after_gate.txt among them; engine/parsers/pdf_parser.py, in whose
+    parse_with_vision the lines "page_text = response.message.content" and
+    "pages_md.append(f"<!-- Page {page_num + 1} -->\n{page_text}")" follow one another;
+    no row of the plan's Step 2 that names that reading; one row, INT-j12-9's, that
+    names _get_papers_to_check, and the note on INT-j12-8 that holds the second finding.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the two decisions (b) and (c) carry.
+
+R910(a) — The 12av-FL7-R1 final report is accepted as committed: item 0 6a2fafc (Block
+  307; r909.txt; the brief file), ledger bfad57b; the evidence 6f4fd06 (the gate's
+  files, twenty-one of twenty-two, with the dated correction on the read of what ran
+  beside it), ledger 6d2993d. One file is held out by the corrected read and is not
+  published (R835(b)): gate_12av_fl7/host_snapshot_after_gate.txt, sha256
+  4532e422269089bdc8c1b7b6b1a42b4a8d0efe489f9249cbe751e2f183f5313c, 2378 bytes, 36
+  lines; it stays where it lies in scratch and joins the held files. Its departures 1
+  and 2 are accepted. Its finding 2 is a reading that joins the tools item on the
+  launcher's snapshots (R908(c)). With FL7's gate accepted (R909(b)) and its evidence
+  committed, the third fast package is closed: two rows CLOSED, INT-j12-9 and
+  INT-i12-17.
+R910(b) — A model reply with no content: the PI's ruling, in his words quoted in STATUS,
+  on decision 1 as put, each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Open a row: Class 1, conditional, in P4 (recommended).** This matches how its sibling INT-i12-17 was classed: a text-free page accepted as text, with a trigger not yet seen. It adds one row to the count.
+  - **B. No row.** It stays as a line in the closed row's note, where nobody will pick it up.
+  *Confidence: moderately high* on A. The class mirrors the sibling row; a later read of that row may lower it.
+  ----- END decision 1 as put -----
+  What is ruled: option A. One row is opened at item 0 of the brief below, INT-av12-1,
+  Class 1, conditional, in P4, in a table of its own (R509, R541): parse_with_vision
+  writes a page's model reply into the page text as it comes, so a reply with no
+  content is written as the text "None" under its page marker and is text to the
+  gate; the trigger, a reply with no content, was not established. Its text cells are
+  the architect's, as the brief carries them. Its Phase A may lower the class. It is on
+  no lane list; it is counted slow until a lane read sorts it, and that is the
+  architect's call, not put to the PI.
+R910(c) — One paper selected twice: the PI's ruling, in the same words, on decision 2 as
+  put, each on one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. No row; it stays in the note on INT-j12-8 (recommended).** That slow-lane row changes how those file records are written, which is what would make this more or less frequent, so the two are best fixed together.
+  - **B. Open a row: Class 3, in P7.** It is tracked on its own, at the cost of one more row for a cosmetic fault.
+  *Confidence: high* on A.
+  ----- END decision 2 as put -----
+  What is ruled: option A. No row is opened for it; INT-j12-8's note of 12av-FL7 item 0
+  carries it, and no further note is written.
+R910(d) — Session 12av is closed by the script, by the brief below (R885(c)), with the
+  recount, a package having closed (R883(b), clause 7; R510): rows in one, INT-av12-1;
+  rows out two, INT-j12-9 and INT-i12-17; the closeout computes the band for the next
+  session under R864(a) and the wrap ruling records it. The count for session 12av: one
+  stop, at the 12av-FL7 brief's step 3d, upheld (R909(a)); three errors of the
+  architect's (R907(a), R909(c)); two gates, one entered with nothing beside it
+  (R905(b)) and one confounded (R909(b)); four rulings of the PI's on a package.

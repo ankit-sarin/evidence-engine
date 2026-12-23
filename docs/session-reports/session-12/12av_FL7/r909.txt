@@ -1,0 +1,88 @@
+RULING [evidence-engine 12av-R909] — the 12av-FL7 stop report accepted, its stop upheld;
+  the PI's ruling: FL7's gate, 1284.23 s, is accepted as green and enters the series
+  confounded, with no re-run; the corrected read of the evidence approved; a third
+  error of the architect's; the evidence commit resumes
+STATUS: PI ruling, 2026-12-23 UTC, session 12av, on architect recommendation, on the PI's
+  words "A yes" and the 12av-FL7 stop report (the fast-forward to
+  e5433d2ced2960353798668c12fd60347e4f3f15; item 0
+  ad9da8f70d578fe6336076956a7c5e8c72626ba7; step 4 not run). Transcribe at item 0 of
+  12av-FL7-R1 by transcribe_ruling.py, in the block after R908's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12av-FL7 stop report, quoted; wrapped lines joined):
+    "Commit ad9da8f70d578fe6336076956a7c5e8c72626ba7, pushed and level.";
+    "Collection: collected 3852 items / 17 deselected / 3835 selected";
+    "Summary: 3834 passed, 17 deselected, 1 xfailed, 2 warnings in 1279.99s (0:21:19)";
+    "Ids: 0 / 0 against the reference. All nineteen files are present by name.";
+    "Wall time: 1284.23 s with 3,835 tests selected, against 1144.90 s with 3,828 for the 12av-OPEN gate.";
+    "Ollama: 18 /api/chat, 1,600 /api/show, 158 /api/tags, 7 /api/ps, 7 HEAD /.";
+    "No model load is logged in the window.";
+    "Hold: not needed. The snapshot showed no full suite and no encode.";
+    "Launched at a hold's bound: no.";
+    "J: not present at either read.";
+    "A series that began and ended inside the window: yes, 164 scopes, first at +442 s and last at +1147 s, covering 412.6 s of wall time.";
+    "Last fingerprint: IDENTICAL — schema, every table, and the overall hash all match."
+  INFERRED (the same report's own inferences, said to be so there; expectations, on
+    which no step of the brief below rests): that the eighteen chat requests were
+    another lane's, the model having been loaded before the gate, no file of this
+    repository naming it and the suite's own guard recording no blocked call; and that
+    up to 63 test runs of other lanes began beside the gate, from the numbers of the
+    shared temp root's folders. The journal names no caller.
+  READ (the architect's clone at origin main ad9da8f70d578fe6336076956a7c5e8c72626ba7): its
+    parent e5433d2ced2960353798668c12fd60347e4f3f15, the branch's tip, a straight chain;
+    the plan's sha256 4cd6aeeab172eba1a8fd67824b34589d0c6de94c8e72b57380784d2190bb3672,
+    306 lines beginning "**Block ", last line "The decision log in this file ends at R908.";
+    12av_FL7/ holding four files, the brief file byte-identical to the architect's
+    copy; no gate file committed.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the decision and the correction (b) and (c) carry.
+
+R909(a) — The 12av-FL7 stop report is accepted, and its stop at step 3d is upheld: the
+  brief made a generate in the gate's window a stop, and eighteen were logged. What
+  stands, committed: the fast-forward of main to e5433d2 (FL7; R908(b)); item 0
+  ad9da8f (Blocks 305 and 306; the six notes, INT-j12-9 and INT-i12-17 CLOSED; r908.txt,
+  the notes program and its output, the brief file), ledger 6c83324. The gate's files
+  stand in scratch, uncommitted. Its departures 1 to 3 are accepted; on 1, the second
+  read was tried on five files while the gate ran and nothing was copied or staged.
+R909(b) — The gate: the PI's ruling, in his words quoted in STATUS, on the decision as
+  put, each on one line:
+  ----- BEGIN the decision as put -----
+  - **A. Accept it as green and enter it as confounded, with no re-run (recommended).** A confounded gate is still a valid pass or fail; only its time is set aside, so it stays in the series and out of the band's average. Your standing rule says a time outside the band is reported, not adapted to and not re-run. The cost is that the series then has nine confounded gates of twenty-one.
+  - **B. Re-run the gate on a quiet box.** This gives a clean time and a window with no foreign model traffic. It costs about 25 minutes and needs the other lane's work paused first. It adds nothing on correctness, since the counts and test list are already exact.
+  *Confidence: high* on A.
+  ----- END the decision as put -----
+  In it "your" is the PI's. What is ruled: option A. The 12av-FL7 gate, 1284.23 s, is
+  a standard gate on main at ad9da8f, green at the required counts, its ids 0 / 0
+  against the package's suite; it is FL7's gate for the third fast package. It enters
+  this host state's series, its twenty-first member, confounded: test runs of other
+  lanes began beside it, a series of 164 scopes began and ended inside its window, and
+  a model another lane had loaded answered chat requests through it. It is outside
+  the band in force, 1029–1256 s, by 28 s: reported, not adapted to and not re-run
+  (R864(a)). It stays in the series and out of the mean. The generate requests in its
+  window are ruled not the suite's, for this gate only, and R696(b)'s stop is not
+  changed by this. The durations reference stays the 12av-OPEN gate's (R892(c),
+  R905(b)). The series has twenty-one members, nine confounded.
+R909(c) — The read of the evidence: the PI's word "yes", quoted in STATUS, to the
+  correction as put, on one line:
+  ----- BEGIN the correction as put -----
+  The correction is small: the control's token is generated at run time, and paths under the repository or this brief's own scratch folder do not count. Claude Code proposed the same two changes. A corrected check runs only under a ruling, so I need your word for it.
+  ----- END the correction as put -----
+  What is ruled: the 12av-FL7 brief's second read of step 4 is withdrawn and the brief
+  below states the corrected one, which runs under this ruling (R705(d), R763(c)). The
+  error is the architect's, the third of session 12av: the read's control planted a
+  token the brief itself carried into the record, so it could not fail; the read took
+  this lane's own scratch path for another lane's; and neither was run on the
+  architect's dry run nor named as not run.
+R909(d) — Two readings of the report, each handled by the brief below: the after-gate
+  host snapshot holds another lane's command line, so the corrected read decides
+  whether that file is committed (R835(b)); and the read of what ran beside the gate
+  lists three processes of this session's own as another lane's, which a dated
+  correction appended to that file states before it is committed, the lines above it
+  left as written.
+R909(e) — Next, by the brief below: this ruling as Block 307, then the evidence commit.
+  Then the closeout by the script, with the recount, the third fast package having
+  closed on its gate; before it the architect puts to the PI the two findings R908(d)
+  names. The count for session 12av so far: one stop, at the 12av-FL7 brief's step 3d,
+  upheld ((a)); three errors of the architect's (R907(a), (c)); two gates, one entered
+  with nothing beside it (R905(b)) and one confounded ((b)); three rulings of the PI's
+  on a package.

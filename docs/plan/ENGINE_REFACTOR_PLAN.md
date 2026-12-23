@@ -31107,3 +31107,116 @@ R903(d) — Session 12au closes by the brief below, the closeout made by the scr
 | 2026-12-22 | R903(a) — The 12au-FL7 final report is accepted as committed: the fast-forward of main to 3f00007; item 0 fe63c55 (Block 300; eight row notes; two retention-ledger rows; r902.txt; the brief file), ledger 89f6f91; the evidence 301d118 (the hold snapshot; the read of what ran beside the gate; the gate; twenty-two files, none held out), ledger 3f65850. HK-12C, INT-m12-5, INT-p12-1 and INT-ad12-3 are CLOSED at fe63c55. Its finding 1 is taken up in (c). Its departures 1 to 3 are accepted; on 2, the program that measured the other units' run times and its raw reads stay in scratch, and its section of the committed file is a reading the launcher's change is to build from; on 3, "another lane's" in the evidence commit's message is read as "other lanes'". R903(b) — The gate, the PI's ruling, in his words quoted in STATUS. As put, each on one line: ----- BEGIN the two options and the recommendation as put ----- - **A. Confounded.** The gate stays in the series as a valid pass and stays out of the mean that sets the band. The band for the next session becomes 1029–1256 s, from the four clean gates before it. - **B. Clean.** It enters the mean, and the band becomes 1034–1262 s. This risks letting an unknown load shift the reference upward; this is the slowest of the recent clean gates. I recommend A. *Confidence: moderately high.* The correctness result is unaffected either way; only the timing reference is at stake, and the cautious choice costs nothing. I would rule this gate only, and leave the wider wording question for the launcher change, where it is already listed. ----- END the two options and the recommendation as put ----- In it "I" is the architect. What is ruled: the 12au-FL7 gate, 1163.47 s, is a standard gate, green at the required counts, and enters this host state's series, its nineteenth, as confounded: a series of fifty-three short units of other lanes ran inside its window, from 221 s after its launch to about 12 s before its exit, and what they ran is not known. It stays out of the mean. R864(a)'s lines and R893(b) do not settle such a series, so the decision was the PI's; it is ruled for this gate only, and whether R864(a) is to name a series inside a gate's window stays with the launcher's change (R887(e), R893(d)). The durations reference stays 12au_open/gate_12au_open/durations_12au_open.txt, the file of the last gate that entered with nothing beside it (R892(c), R900(b)). The series has nineteen members, eight confounded. The band for the next session is the closeout's to compute and the wrap ruling's to record; the two figures in the options are the architect's, from two-place values. R903(c) — One error of the architect's, the third of session 12au: the HK-ARCH note R902(c) ordered, written by the architect, says the modules.md entry for run_pipeline.py "lists flags the script no longer takes"; the script takes all three (finding 1). The note stands as written (R102), and a dated note correcting it is appended to HK-ARCH's row at the item 0 of the closeout, in the text the brief carries. The row stays OPEN. R903(d) — Session 12au closes by the brief below, the closeout made by the script (R885(c)) with the recount, the second fast package being closed in it (R883(b), clause 7). The count for session 12au: no stop; three errors of the architect's (R900(d), R902(a) and (c)); two gates, one entered with nothing beside it (R900(b)) and one confounded ((b)); one fast package merged, four rows CLOSED. This ruling states no standing rule and changes none. | PI, 2026-12-22, during session 12au, on architect recommendation, on the PI's words "A. Confounded." and the 12au-FL7 final report (item 0 fe63c55; evidence 301d118) |
 
 The decision log in this file ends at R903.
+
+**Block 302.** *Transcribed 2026-12-23 (item 0 of the 12av-OPEN brief), in its own commit with r904.txt, the lane-line copy and the brief file it orders, in the R597(e) form:* ruling R904, made by PI on architect recommendation on 2026-12-22 UTC, during session 12au, on the PI's word "wrap" and the 12au-CLOSE final report (item 0 `bf7ed9075f835332080c068cba86f624c368b665`; closeout `9c7493099ad11d88649baf701d61a7fc00ac3204`). The 12av-OPEN brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12au-R904] — wrap ruling: closeout accepted; the band for 12av
+  recorded, 1029–1256 s, as the closeout computed it under R864(a); the recount accepted,
+  203 rows; no stop in session 12au; three errors of the architect's in all; lane line
+  approved on its checks and applied; close now
+STATUS: PI ruling, 2026-12-22 UTC, session 12au, on architect recommendation, on the PI's
+  word "wrap" and the 12au-CLOSE final report (item 0
+  bf7ed9075f835332080c068cba86f624c368b665; closeout
+  9c7493099ad11d88649baf701d61a7fc00ac3204). Transcribe at the next item 0 by
+  transcribe_ruling.py, in the block after R903's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12au-CLOSE final report, quoted; wrapped lines joined):
+    "Commit: bf7ed9075f835332080c068cba86f624c368b665, parent 301d118; ledger eb27560c09256b42812a64c2362238bf0c169d17.";
+    "It ran once at both pinned hashes: exit 1, 22 lines, DIFF 4, READING 17, EXCUSED 0, REFUSED 0. Nothing on the stop list was printed.";
+    "2c, X3 held: rows in 0, rows out four: HK-12C, INT-ad12-3, INT-m12-5 and INT-p12-1. The two out-sets are equal.";
+    "Rows left are 203 (69 / 33 / 101), listed by package below.";
+    "By lane that is 133 SLOW and 70 FAST, or 134 and 69 with C38 counted slow.";
+    "The mean is 1142.669 s, so ×0.9 is 1028.402 and ×1.1 is 1256.935.";
+    "Rehearsal: 17 checks, exit 0 on the first run, with the summary line alone.";
+    "Controls: all four failed as planted, and the dry run equalled the real run.";
+    "Commit: 9c7493099ad11d88649baf701d61a7fc00ac3204, parent bf7ed90, 22:05:52 UTC, pushed and level.";
+    "Ledger: 7b7cb361390c9a12c862b728d7410bedd7fb6fea, one row, no other lane's.";
+    "This session: pid 3105989, started 2026-12-22 21:57:54 UTC.";
+    "By hand, pid 2851035 (started 18:17:57 UTC, stopped) is an earlier process of this same session, and I did not signal it.";
+    "00a486dbef5ee1450ab93eee1454c7d9ce9c373c54bb66c95360d6fb27c1c025, 12,325 bytes, 10 lines".
+  READ (the architect's clone at origin main 9c7493099ad11d88649baf701d61a7fc00ac3204):
+    the two commits in a straight chain on 301d118; 12au_CLOSE/brief_12au_CLOSE.md and
+    12au_FL7/r903.txt byte-identical to the architect's copies; the plan's sha256
+    9dbad07168ece7461f92a13407721bc96b9792c15ad7230f793628639b709639, 4969328 bytes, 31109
+    lines; 12au_close/ holding thirty files and no lane-line file; its
+    band_computation.txt reading "rounded inward: 1029–1256 s"; its
+    recount_12au_close.json reading 203 rows, 69 / 33 / 101, its own expectation
+    holding.
+  READ (the PI's messages of this architect session): his word quoted in STATUS.
+  INFERRED — BLOCKING (verified before R904(d) is carried out; false = STOP, nothing
+    applied): the lane-line file is the one the closeout drafted, and its text meets (d)'s
+    checks. The architect read it in the report's paste and has not read the file; it
+    lies in scratch.
+
+R904(a) — The 12au-CLOSE closeout is accepted as committed: item 0 bf7ed90 (Block 301; the
+  correcting note on HK-ARCH; r903.txt; the brief file), ledger eb27560; the closeout
+  9c74930 (the closure and the 12av expected-values block; 12au_close/'s thirty files;
+  the band computation; the script's run of record, exit 1 on the four differences the
+  brief predicted, all from the merge at 3f00007, and no other; the rehearsal, exit 0),
+  ledger 7b7cb36. X1 to X6 held. It is the fourth closeout made by sl1_check.py
+  (R885(c)) and the second with a recount.
+R904(b) — The band for session 12av is recorded: 1029–1256 s, as the closeout computed it
+  under R864(a): ±10% of the mean, 1142.669 s, of the last four standard gates on this host
+  state that entered the series with nothing beside them, 1142.38 (R863(c)), 1130.74
+  (R876(a)), 1152.90 (R898(b)) and 1144.65 s (R900(b)), rounded inward. The series has
+  nineteen members, eight confounded. This ruling records the band and does not choose
+  it.
+R904(c) — The recount at the second fast package's close is accepted (R883(b), clause 7;
+  R510): rows in none; rows out four, HK-12C, INT-m12-5, INT-p12-1 and INT-ad12-3, all
+  Class 3 in P7; 203 rows left, 69 / 33 / 101; by lane 133 SLOW and 70 FAST as the lane
+  list has them, or 134 and 69 with C38 counted slow (R901(d)), readings. The
+  architect's calls in the closeout brief, made without a ruling, are accepted: the
+  closeout written by its forms with its deltas; the four differences predicted in the
+  brief and no exception given (R883(b), clause 5); the stop on a nightly log dated
+  2026-12-23 or later, that brief's only; a new expected-nightly file from FL7's gate;
+  the durations reference left at the 12au-OPEN gate's; the rehearsal ordered again,
+  that closeout's only; the session's own process id and the line on other claude
+  processes in the report, that report's only. CC's findings are readings: 1, the
+  2026-12-22 nightly ran 1869.27 s against 1160.86 s the day before and passed, with
+  other runs' directories in the shared temp root across its window, which joins the
+  cross-lane item; 2, the package session's length is unrecorded in 12au_TA1/, its
+  commits running from 18:18:56 to 18:46:30 UTC; 3, a failed user unit of another lane,
+  its name kept out of the committed host file, which says a name was withheld. On 3,
+  the edit is accepted this once; that the needle list holds home folders and no unit
+  name joins the tools list with the launcher's change. Its departures 1 to 3 are
+  accepted. No error of the architect's is added: three for session 12au (R903(d)).
+  Session 12au had no stop.
+R904(d) — The lane line (~/scratch/12au-close/lane_line_12au.txt). The clock is read by
+  date -u first; inside the day's window (R812(a)), or within 15 minutes of its opening,
+  hold and say so. Then these checks, each run on the file and printed.
+  (i) Its sha256 is 00a486dbef5ee1450ab93eee1454c7d9ce9c373c54bb66c95360d6fb27c1c025.
+  (ii) It has ten lines, five that begin with the ASCII hyphen and five that begin "+";
+  its five hyphen lines, each without that first character, equal this lane's five lane
+  lines in ~/claude-config/primer.md, found by content as one run, present once
+  (R834(b)); its "+" lines hold each of 9c74930, R903, 12av and "203"; the file is
+  printed whole.
+  Any check false = STOP before anything is applied, and report what stands. Otherwise
+  apply it as R899(d) applied its own: the five lane lines replaced by the five "+"
+  lines, each without its first character, in primer.md, applied from the file;
+  primer.md committed with any uncommitted hook row, the staged names printed first;
+  push; level.
+R904(e) — The next session, 12av, opens by the script from a brief of its own (R883(b)).
+  That brief's item 0 writes this ruling as the next block (Block 302) and copies the
+  applied lane-line file into 12au_close/ with r904.txt beside it; this ruling changes no
+  rules file. claude-config is checked there at the commit the wrap leaves, level and
+  clean but for other lanes' pending ledger rows, the lane lines found by content. Then
+  the read of the first package that holds Class 1 rows, R902(d) joining the rules list
+  at that brief's item 0 (R902(e)).
+R904(f) — Session 12au closes now. After R904(d) has landed, run /wrap; this ruling
+  authorizes /wrap's own commits and pushes and nothing else. The project primer and the
+  global primer record the session as the lane line states it. Lane status: closed clean;
+  next, 12av-OPEN. No process is signalled by this session: pid 2851035, an earlier
+  process of this session that the closeout found stopped, is reported again with its
+  state, and ending it is the PI's. Report the lane-line checks, the lane-line commit's
+  full hash and its parent's, the lane-line file's sha256 and bytes, the wrap's
+  verdict, this session's process id and its state, pid 2851035's state, and the
+  archive command to be run after /exit.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-22 | R904(a) — The 12au-CLOSE closeout is accepted as committed: item 0 bf7ed90 (Block 301; the correcting note on HK-ARCH; r903.txt; the brief file), ledger eb27560; the closeout 9c74930 (the closure and the 12av expected-values block; 12au_close/'s thirty files; the band computation; the script's run of record, exit 1 on the four differences the brief predicted, all from the merge at 3f00007, and no other; the rehearsal, exit 0), ledger 7b7cb36. X1 to X6 held. It is the fourth closeout made by sl1_check.py (R885(c)) and the second with a recount. R904(b) — The band for session 12av is recorded: 1029–1256 s, as the closeout computed it under R864(a): ±10% of the mean, 1142.669 s, of the last four standard gates on this host state that entered the series with nothing beside them, 1142.38 (R863(c)), 1130.74 (R876(a)), 1152.90 (R898(b)) and 1144.65 s (R900(b)), rounded inward. The series has nineteen members, eight confounded. This ruling records the band and does not choose it. R904(c) — The recount at the second fast package's close is accepted (R883(b), clause 7; R510): rows in none; rows out four, HK-12C, INT-m12-5, INT-p12-1 and INT-ad12-3, all Class 3 in P7; 203 rows left, 69 / 33 / 101; by lane 133 SLOW and 70 FAST as the lane list has them, or 134 and 69 with C38 counted slow (R901(d)), readings. The architect's calls in the closeout brief, made without a ruling, are accepted: the closeout written by its forms with its deltas; the four differences predicted in the brief and no exception given (R883(b), clause 5); the stop on a nightly log dated 2026-12-23 or later, that brief's only; a new expected-nightly file from FL7's gate; the durations reference left at the 12au-OPEN gate's; the rehearsal ordered again, that closeout's only; the session's own process id and the line on other claude processes in the report, that report's only. CC's findings are readings: 1, the 2026-12-22 nightly ran 1869.27 s against 1160.86 s the day before and passed, with other runs' directories in the shared temp root across its window, which joins the cross-lane item; 2, the package session's length is unrecorded in 12au_TA1/, its commits running from 18:18:56 to 18:46:30 UTC; 3, a failed user unit of another lane, its name kept out of the committed host file, which says a name was withheld. On 3, the edit is accepted this once; that the needle list holds home folders and no unit name joins the tools list with the launcher's change. Its departures 1 to 3 are accepted. No error of the architect's is added: three for session 12au (R903(d)). Session 12au had no stop. R904(d) — The lane line (~/scratch/12au-close/lane_line_12au.txt). The clock is read by date -u first; inside the day's window (R812(a)), or within 15 minutes of its opening, hold and say so. Then these checks, each run on the file and printed. (i) Its sha256 is 00a486dbef5ee1450ab93eee1454c7d9ce9c373c54bb66c95360d6fb27c1c025. (ii) It has ten lines, five that begin with the ASCII hyphen and five that begin "+"; its five hyphen lines, each without that first character, equal this lane's five lane lines in ~/claude-config/primer.md, found by content as one run, present once (R834(b)); its "+" lines hold each of 9c74930, R903, 12av and "203"; the file is printed whole. Any check false = STOP before anything is applied, and report what stands. Otherwise apply it as R899(d) applied its own: the five lane lines replaced by the five "+" lines, each without its first character, in primer.md, applied from the file; primer.md committed with any uncommitted hook row, the staged names printed first; push; level. R904(e) — The next session, 12av, opens by the script from a brief of its own (R883(b)). That brief's item 0 writes this ruling as the next block (Block 302) and copies the applied lane-line file into 12au_close/ with r904.txt beside it; this ruling changes no rules file. claude-config is checked there at the commit the wrap leaves, level and clean but for other lanes' pending ledger rows, the lane lines found by content. Then the read of the first package that holds Class 1 rows, R902(d) joining the rules list at that brief's item 0 (R902(e)). R904(f) — Session 12au closes now. After R904(d) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12av-OPEN. No process is signalled by this session: pid 2851035, an earlier process of this session that the closeout found stopped, is reported again with its state, and ending it is the PI's. Report the lane-line checks, the lane-line commit's full hash and its parent's, the lane-line file's sha256 and bytes, the wrap's verdict, this session's process id and its state, pid 2851035's state, and the archive command to be run after /exit. | PI, 2026-12-22, during session 12au, on architect recommendation, on the PI's word "wrap" and the 12au-CLOSE final report (item 0 bf7ed90; closeout 9c74930) |
+
+The decision log in this file ends at R904.

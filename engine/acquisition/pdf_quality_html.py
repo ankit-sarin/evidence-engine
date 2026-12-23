@@ -54,7 +54,8 @@ def _query_section1(conn: sqlite3.Connection) -> list[dict]:
 def _query_section2(conn: sqlite3.Connection) -> list[dict]:
     """Papers with AI quality flags that still need review.
 
-    Excludes already-finalized papers (PDF_EXCLUDED, HUMAN_CONFIRMED).
+    Excludes already-finalized papers (PDF_EXCLUDED, HUMAN_CONFIRMED), and papers
+    whose language or content type is NULL: those are `_query_unclassified`'s.
     """
     rows = conn.execute("""
         SELECT p.id, p.ee_identifier, p.authors, p.year, p.title, p.doi,
@@ -62,6 +63,7 @@ def _query_section2(conn: sqlite3.Connection) -> list[dict]:
         FROM papers p
         WHERE p.pdf_quality_check_status = 'AI_CHECKED'
           AND (p.pdf_ai_language != 'English' OR p.pdf_ai_content_type != 'full_manuscript')
+          AND p.pdf_ai_language IS NOT NULL AND p.pdf_ai_content_type IS NOT NULL
           AND p.status != 'PDF_EXCLUDED'
         ORDER BY p.ee_identifier
     """).fetchall()
@@ -82,13 +84,42 @@ def _query_section3(conn: sqlite3.Connection) -> list[dict]:
     return [dict(r) for r in rows]
 
 
+def _query_unclassified(conn: sqlite3.Connection) -> list[dict]:
+    """Papers with a PDF and no AI classification that no person has confirmed.
+
+    The check failed on them, never ran, or stored no language or no content type.
+    They belong to none of the three sections, so the page names them on their own
+    and Export Final waits for them (INT-j12-10). Each paper once, however many
+    asset rows it has. PDF_EXCLUDED papers are finalized and counted there.
+    """
+    rows = conn.execute("""
+        SELECT p.id, p.ee_identifier, p.authors, p.year, p.title, p.doi,
+               p.status, p.pdf_quality_check_status
+        FROM papers p
+        WHERE (p.pdf_local_path IS NOT NULL
+               OR EXISTS (SELECT 1 FROM full_text_assets ft
+                          WHERE ft.paper_id = p.id AND ft.pdf_path IS NOT NULL))
+          AND p.status != 'PDF_EXCLUDED'
+          AND p.pdf_quality_check_status IS NOT 'HUMAN_CONFIRMED'
+          AND (p.pdf_quality_check_status IS NOT 'AI_CHECKED'
+               OR p.pdf_ai_language IS NULL OR p.pdf_ai_content_type IS NULL)
+        ORDER BY p.ee_identifier, p.id
+    """).fetchall()
+    return [dict(r) for r in rows]
+
+
 def _query_finalized(conn: sqlite3.Connection) -> dict:
-    """Count already-finalized papers (not shown in sections)."""
+    """Count already-finalized papers (not shown in sections).
+
+    A confirmed paper counts whatever its classification, a NULL one included;
+    the ones Section 3 lists are left to it.
+    """
     confirmed = conn.execute(
         """SELECT COUNT(*) FROM papers
            WHERE pdf_quality_check_status = 'HUMAN_CONFIRMED'
              AND status != 'PDF_EXCLUDED'
-             AND (pdf_ai_language != 'English' OR pdf_ai_content_type != 'full_manuscript')"""
+             AND (pdf_ai_language IS NOT 'English'
+                  OR pdf_ai_content_type IS NOT 'full_manuscript')"""
     ).fetchone()[0]
     excluded = conn.execute(
         "SELECT COUNT(*) FROM papers WHERE status = 'PDF_EXCLUDED'"
@@ -486,13 +517,29 @@ def generate_quality_html(
     s1 = _query_section1(conn)
     s2 = _query_section2(conn)
     s3 = _query_section3(conn)
+    unclassified = _query_unclassified(conn)
     finalized = _query_finalized(conn)
     conn.close()
 
-    # Total includes visible sections + finalized (already done, not shown)
-    total_visible = len(s1) + len(s2) + len(s3)
+    # Total includes the unclassified, visible sections + finalized (already done, not shown)
+    total_visible = len(unclassified) + len(s1) + len(s2) + len(s3)
     total_all = total_visible + finalized["confirmed"] + finalized["excluded"]
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Build the unclassified rows: named, with no disposition offered
+    unclassified_rows = []
+    for p in unclassified:
+        pid = p["id"]
+        unclassified_rows.append(f"""<tr data-section="unclassified" data-pid="{pid}">
+  <td class="ee">{_esc(p['ee_identifier'])}</td>
+  <td>{pid}</td>
+  <td>{_esc(_first_author(p['authors']))}</td>
+  <td>{_esc(str(p['year']) if p['year'] else '—')}</td>
+  <td class="title-cell" title="{_esc(p['title'])}">{_esc(p['title'])}</td>
+  {_links_cell(p['title'], p['doi'])}
+  <td>{_esc(p['status'])}</td>
+  <td class="flag">{_esc(p['pdf_quality_check_status'] or 'not checked')}</td>
+</tr>""")
 
     # Build section 1 rows
     s1_rows = []
@@ -584,12 +631,31 @@ def generate_quality_html(
   <div>
     <span class="stat">Ready to proceed: <span class="count-ok" id="countReady">0</span></span>
     <span class="stat">Needs disposition: <span class="count-warn" id="countNeeds">0</span></span>
+    <span class="stat">No AI classification: <span class="count-warn">{len(unclassified)}</span></span>
     <span class="stat">Excluded: <span class="count" id="countExcluded">0</span></span>
     <span class="stat">Will attempt: <span style="font-weight:600" id="countAttempt">0</span></span>
     <span class="stat">Already finalized: <span style="font-weight:600">{finalized['confirmed'] + finalized['excluded']}</span></span>
     <span class="stat">Total: <span style="font-weight:600">{total_all}</span></span>
   </div>
 </div>
+
+<!-- ── Unclassified: PDF, no AI classification ─────────────────── -->
+<h2>Papers With a PDF and No AI Classification ({len(unclassified)})</h2>
+<div class="section-desc">
+  The AI check failed on these papers, never ran on them, or stored no language or content type.
+  They cannot be decided on this page, and <strong>Export Final stays off while any is listed
+  here</strong>. Once they are dealt with, generate this page again.
+</div>
+
+<table id="tableUnclassified">
+<thead><tr>
+  <th>EE-ID</th><th>DB ID</th><th>First Author</th><th>Year</th><th>Title</th><th>Links</th>
+  <th>Paper Status</th><th>AI Check</th>
+</tr></thead>
+<tbody>
+{''.join(unclassified_rows)}
+</tbody>
+</table>
 
 <!-- ── Section 1: No PDFs ──────────────────────────────────────── -->
 <h2>Section 1: Papers Without PDFs ({len(s1)})</h2>
@@ -654,6 +720,7 @@ const MODE = "{mode}";
 const S3_IDS = {json.dumps([p['id'] for p in s3])};
 const FINALIZED_CONFIRMED = {finalized['confirmed']};
 const FINALIZED_EXCLUDED = {finalized['excluded']};
+const UNCLASSIFIED = {len(unclassified)};
 
 {_SHARED_JS}
 
@@ -670,7 +737,7 @@ function updateCounts() {{
   document.getElementById('countNeeds').textContent = needs;
   document.getElementById('countExcluded').textContent = excluded + FINALIZED_EXCLUDED;
   document.getElementById('countAttempt').textContent = attempt;
-  document.getElementById('finalBtn').disabled = (needs > 0);
+  document.getElementById('finalBtn').disabled = (needs > 0 || UNCLASSIFIED > 0);
 }}
 
 function toggleSection3() {{
@@ -702,6 +769,7 @@ highlightIncomplete();
         "section1": len(s1),
         "section2": len(s2),
         "section3": len(s3),
+        "unclassified": len(unclassified),
         "finalized_confirmed": finalized["confirmed"],
         "finalized_excluded": finalized["excluded"],
         "total": total_all,
@@ -742,6 +810,7 @@ def main():
         print(f"  Section 1 (no PDF):      {stats['section1']}  (needs disposition)")
         print(f"  Section 2 (AI flagged):  {stats['section2']}  (needs disposition)")
         print(f"  Section 3 (passed):      {stats['section3']}")
+        print(f"  No AI classification:    {stats['unclassified']}  (Export Final stays off while above 0)")
         print(f"  Already finalized:       {stats['finalized_confirmed']} confirmed + {stats['finalized_excluded']} excluded")
         print(f"  Total:                   {stats['total']}")
 

@@ -3238,7 +3238,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 719,
+            "line": 787,
             "names": [
               "--review"
             ],
@@ -3247,7 +3247,7 @@
           {
             "default": "'quality_check'",
             "dest": null,
-            "line": 720,
+            "line": 788,
             "names": [
               "--mode"
             ],
@@ -3256,7 +3256,7 @@
           {
             "default": "None",
             "dest": null,
-            "line": 725,
+            "line": 793,
             "names": [
               "--output"
             ],
@@ -3270,7 +3270,7 @@
         "path_construction": [
           {
             "kind": "f-string",
-            "line": 378,
+            "line": 409,
             "role": "code",
             "text": "f'''<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n<meta charset=\"utf-8\">\\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\\n<title>PDF Acqui..."
           }
@@ -6644,7 +6644,7 @@
     "throwaway_copies": []
   },
   "meta": {
-    "generated_at_commit": "247ee7c4f113258486b2b33ff22aebcb43a9efd6",
+    "generated_at_commit": "308eb9e786d642b2ca2522e0d22e6ecfbf85e055",
     "scan_roots": [
       "engine",
       "scripts",

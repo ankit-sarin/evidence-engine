@@ -31220,3 +31220,112 @@ R904(f) — Session 12au closes now. After R904(d) has landed, run /wrap; this r
 | 2026-12-22 | R904(a) — The 12au-CLOSE closeout is accepted as committed: item 0 bf7ed90 (Block 301; the correcting note on HK-ARCH; r903.txt; the brief file), ledger eb27560; the closeout 9c74930 (the closure and the 12av expected-values block; 12au_close/'s thirty files; the band computation; the script's run of record, exit 1 on the four differences the brief predicted, all from the merge at 3f00007, and no other; the rehearsal, exit 0), ledger 7b7cb36. X1 to X6 held. It is the fourth closeout made by sl1_check.py (R885(c)) and the second with a recount. R904(b) — The band for session 12av is recorded: 1029–1256 s, as the closeout computed it under R864(a): ±10% of the mean, 1142.669 s, of the last four standard gates on this host state that entered the series with nothing beside them, 1142.38 (R863(c)), 1130.74 (R876(a)), 1152.90 (R898(b)) and 1144.65 s (R900(b)), rounded inward. The series has nineteen members, eight confounded. This ruling records the band and does not choose it. R904(c) — The recount at the second fast package's close is accepted (R883(b), clause 7; R510): rows in none; rows out four, HK-12C, INT-m12-5, INT-p12-1 and INT-ad12-3, all Class 3 in P7; 203 rows left, 69 / 33 / 101; by lane 133 SLOW and 70 FAST as the lane list has them, or 134 and 69 with C38 counted slow (R901(d)), readings. The architect's calls in the closeout brief, made without a ruling, are accepted: the closeout written by its forms with its deltas; the four differences predicted in the brief and no exception given (R883(b), clause 5); the stop on a nightly log dated 2026-12-23 or later, that brief's only; a new expected-nightly file from FL7's gate; the durations reference left at the 12au-OPEN gate's; the rehearsal ordered again, that closeout's only; the session's own process id and the line on other claude processes in the report, that report's only. CC's findings are readings: 1, the 2026-12-22 nightly ran 1869.27 s against 1160.86 s the day before and passed, with other runs' directories in the shared temp root across its window, which joins the cross-lane item; 2, the package session's length is unrecorded in 12au_TA1/, its commits running from 18:18:56 to 18:46:30 UTC; 3, a failed user unit of another lane, its name kept out of the committed host file, which says a name was withheld. On 3, the edit is accepted this once; that the needle list holds home folders and no unit name joins the tools list with the launcher's change. Its departures 1 to 3 are accepted. No error of the architect's is added: three for session 12au (R903(d)). Session 12au had no stop. R904(d) — The lane line (~/scratch/12au-close/lane_line_12au.txt). The clock is read by date -u first; inside the day's window (R812(a)), or within 15 minutes of its opening, hold and say so. Then these checks, each run on the file and printed. (i) Its sha256 is 00a486dbef5ee1450ab93eee1454c7d9ce9c373c54bb66c95360d6fb27c1c025. (ii) It has ten lines, five that begin with the ASCII hyphen and five that begin "+"; its five hyphen lines, each without that first character, equal this lane's five lane lines in ~/claude-config/primer.md, found by content as one run, present once (R834(b)); its "+" lines hold each of 9c74930, R903, 12av and "203"; the file is printed whole. Any check false = STOP before anything is applied, and report what stands. Otherwise apply it as R899(d) applied its own: the five lane lines replaced by the five "+" lines, each without its first character, in primer.md, applied from the file; primer.md committed with any uncommitted hook row, the staged names printed first; push; level. R904(e) — The next session, 12av, opens by the script from a brief of its own (R883(b)). That brief's item 0 writes this ruling as the next block (Block 302) and copies the applied lane-line file into 12au_close/ with r904.txt beside it; this ruling changes no rules file. claude-config is checked there at the commit the wrap leaves, level and clean but for other lanes' pending ledger rows, the lane lines found by content. Then the read of the first package that holds Class 1 rows, R902(d) joining the rules list at that brief's item 0 (R902(e)). R904(f) — Session 12au closes now. After R904(d) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12av-OPEN. No process is signalled by this session: pid 2851035, an earlier process of this session that the closeout found stopped, is reported again with its state, and ending it is the PI's. Report the lane-line checks, the lane-line commit's full hash and its parent's, the lane-line file's sha256 and bytes, the wrap's verdict, this session's process id and its state, pid 2851035's state, and the archive command to be run after /exit. | PI, 2026-12-22, during session 12au, on architect recommendation, on the PI's word "wrap" and the 12au-CLOSE final report (item 0 bf7ed90; closeout 9c74930) |
 
 The decision log in this file ends at R904.
+
+**Block 303.** *Transcribed 2026-12-23 (item 0 of the 12av-C1READ brief), in its own commit with r905.txt, the id "A R902(d)" and its gloss, the regenerated rules file and the brief file it orders, in the R597(e) form:* ruling R905, made by PI on architect recommendation on 2026-12-23 UTC, during session 12av, on the PI's words "B. Approve with the three limits added (recommended)." and the 12av-OPEN final report (item 0 `599590af129ad086b7ccec302659c3fb3211dbb3`; evidence `b3bec7e316301d29483e74a904d3171512252e6b`). The 12av-C1READ brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12av-R905] — the 12av-OPEN report accepted; its gate, 1144.90 s,
+  enters the series with nothing beside it; the architect's wrap rule approved with three
+  limits; R902(d) joins the rules list; next, the read of a first package of five Class 1
+  rows
+STATUS: PI ruling, 2026-12-23 UTC, session 12av, on architect recommendation, on the PI's
+  words "B. Approve with the three limits added (recommended)." and the 12av-OPEN final
+  report (item 0 599590af129ad086b7ccec302659c3fb3211dbb3; evidence
+  b3bec7e316301d29483e74a904d3171512252e6b). R864(a)'s lines settle the gate, so that
+  decision was not put to the PI. Transcribe at item 0 of 12av-C1READ by
+  transcribe_ruling.py, in the block after R904's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12av-OPEN final report, quoted; wrapped lines joined):
+    "Commit: 599590af129ad086b7ccec302659c3fb3211dbb3, parent 9c74930.";
+    "Ledger: 4cb4fdd899afe512e0691314a5ca9ed626d91ebf, one row, none of another lane's.";
+    "Result: exit 0; DIFF 0, EXCUSED 0, READING 16, REFUSED 0; stderr empty.";
+    "Hold: not needed. The snapshot matched one process, another lane's long-running uvicorn.";
+    "Ids: 0 / 0. Wall: 1144.896 s, exit at 05:16:14 UTC, with 3,828 tests selected.";
+    "Durations: no phase slower by more than 10 s; the largest increase is 0.23 s.";
+    "Other lanes' other test runs: none seen, so 0 s together.";
+    "Launched at a hold's bound: no.";
+    "J: not present at either read.";
+    "Commit: b3bec7e316301d29483e74a904d3171512252e6b, parent 599590a, 05:17:05 UTC.";
+    "Ledger: fd68d01e655ab5118a9cac3707df431b5ddec3c4, one row, none of another lane's.";
+    "This session: pid 3612046, started 2026-12-23 04:54:51 UTC.";
+    "I did not signal it."
+  READ (the architect's clone at origin main b3bec7e316301d29483e74a904d3171512252e6b): its
+    parent 599590af129ad086b7ccec302659c3fb3211dbb3, whose parent is
+    9c7493099ad11d88649baf701d61a7fc00ac3204, a straight chain; the plan's sha256
+    1370eef0a6fbb64c20051b85ffea1b4216794e92ce5a258cd578525c6b0fa318, 4982994 bytes, 31222
+    lines, last line "The decision log in this file ends at R904."; 12av_open/ holding
+    twenty-five files; 12av_open/gate_12av_open/gate_wall.txt reading
+    "wall: 1144.896247354 s"; 12av_open/hold_snapshot.txt ending
+    "the hold (R805(f)): not needed — no full test suite of another lane and no encode in the snapshot above";
+    12av_open/beside_12av_open.txt reading
+    "service: 37 units overlapped the gate, 0 of them begun before it; run time inside the window, summed 10.5 s, longest 0.9 s, median 0.2 s; wall covered by at least one 6.6 s; CPU in the journal 0.0 s over 0 units; distinct names 6"
+    and "## proof, by the gate's own unit: its CPU time in the journal is 3min 16.814s (196.8 s): PROVED";
+    12au_open/r900.txt reading, of the gate R900(b) entered with nothing beside it,
+    "Series of batch units: none seen. The 37 other units were short services of six names, 10.2 s in total, the longest 0.8 s.";
+    git diff between 3f0000719580352613d2cdc934d288fd441e4306 and that HEAD empty on
+    engine, tests, scripts, analysis, review_specs and docs/inventory.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the three options (c) carries.
+
+R905(a) — The 12av-OPEN final report is accepted as committed: item 0 599590a (Block 302;
+  r904.txt and the lane-line copy; the brief file), ledger 4cb4fdd; the evidence b3bec7e
+  (the script's one run at the pinned bytes, exit 0, no difference, the sixteen readings
+  the brief predicted; the hold snapshot; the read of what ran beside the gate; the gate;
+  twenty-four files, none held out), ledger fd68d01. Its note that the brief did not
+  carry the expected-values block's line on the inventory is a reading, as R900(a) read
+  the same: docs/inventory and the five engine paths are byte-equal to 3f00007's. Its
+  finding 1 is a reading and joins the cross-lane item on Claude processes left stopped:
+  a claude process of another lane, pid 3496017, in state T after the gate, not
+  signalled. Its finding 2 is a reading: two processes of kind MainThread, started ten
+  minutes apart, each in one read only, 6.3 and 7.4 CPU s. Its departures 1 to 5 are
+  accepted; on 1, the pull in claude-config changed nothing.
+R905(b) — The gate: the 12av-OPEN gate, 1144.90 s, is a standard gate, green at the
+  required counts, and enters this host state's series, its twentieth, with nothing
+  beside it: no full suite of another lane and no encode in its window; no test run of
+  another lane seen; not launched at the bound of a hold; J not present; no job of J's
+  kind and no batch series running from before its launch to after its exit. The
+  thirty-seven short services of six names that began and ended inside its window, 10.5
+  s together, are the kind the 12au-OPEN gate also had beside it when R900(b) entered it
+  so, and are not the series R903(b) ruled on, which held fifty-three scopes. It enters
+  the mean. Its durations file, 12av_open/gate_12av_open/durations_12av_open.txt, is the
+  reference the next gate is set against (R892(c)). The band in force for session 12av
+  stays 1029–1256 s (R904(b)); the band for the next session is the closeout's to compute
+  and the wrap ruling's to record. The series has twenty members, eight confounded.
+R905(c) — The architect's wrap rule: the PI's ruling, in his words quoted in STATUS. As
+  put, each on one line:
+  ----- BEGIN the three options and the recommendation as put -----
+  - **A. Approve as written.** Shortest. It relies on Claude Code's judgement for ownership, which is the one place an error reaches another lane.
+  - **B. Approve with the three limits added (recommended).** It costs a few more lines in each wrap report, and you still end by hand any process Claude Code cannot prove is its own.
+  - **C. No standing rule yet.** Each wrap ruling carries its own term until the cause is known. Nothing is fixed prematurely, but you rule on it again at every wrap.
+  *Confidence: moderate to high* on B. The 12av-OPEN report will list every Claude process in the repository with its state, which will show whether "evidence of ownership" is practical on this box. If you would rather rule after seeing that, C holds until then at no cost, because the next wrap ruling carries the term either way.
+  ----- END the three options and the recommendation as put -----
+  In it "you" is the PI. What is ruled: option B, in the wording put with it, on one
+  line:
+  ----- BEGIN the wrap rule as approved -----
+  A wrap ruling has Claude Code list every Claude process of its own session before `/wrap`, printing for each the evidence that it belongs to that session, and end by process id each earlier one it finds stopped. It never signals the process it is running in or an ancestor of it, a process it cannot show to be its own session's, or any process of another session or lane; those it reports and leaves to the PI. It reports each process's id, start time and state before and after; a process that does not end is reported, not pursued.
+  ----- END the wrap rule as approved -----
+  It is a rule for the architect, on what a wrap ruling carries, and is kept with the
+  architect's rules as rule 11. It is not a clause of the rules file and no id joins the
+  list for it: each wrap ruling states its terms, the signal among them. This ruling
+  orders no process signalled. Whether a resumed session leaves its earlier process
+  behind stays a lead for the cross-lane item.
+R905(d) — R902(d) joins the standing rules: "A R902(d)" is entered in the id list at
+  item 0 of the brief below, the first brief of a package that holds a Class 1 row, with
+  its gloss, and the rules file is regenerated there, its diff classified (R754(c)(iii),
+  R766(b), R902(d), R904(e)). This clause changes no word of R902(d).
+R905(e) — Next, by the brief below: the package read (R869(d)), read only, of five rows
+  the architect proposes from the lane list of record, each Class 1, in P4, OPEN, FAST
+  and the only row of its unit key: INT-j12-7 and INT-j12-8 (verify_downloads), INT-j12-9
+  (a human PROCEED erased by the next quality-check run), INT-j12-10 (the quality review
+  page) and INT-i12-17 (marker-only parsed text). The proposal fixes no package: the PI
+  rules the package on the read-out. The lane list of record is not edited, and no row
+  is moved, marked, closed or noted by this ruling. The count for session 12av so far:
+  no stop; no error of the architect's; one gate, entered with nothing beside it ((b)).
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-23 | R905(a) — The 12av-OPEN final report is accepted as committed: item 0 599590a (Block 302; r904.txt and the lane-line copy; the brief file), ledger 4cb4fdd; the evidence b3bec7e (the script's one run at the pinned bytes, exit 0, no difference, the sixteen readings the brief predicted; the hold snapshot; the read of what ran beside the gate; the gate; twenty-four files, none held out), ledger fd68d01. Its note that the brief did not carry the expected-values block's line on the inventory is a reading, as R900(a) read the same: docs/inventory and the five engine paths are byte-equal to 3f00007's. Its finding 1 is a reading and joins the cross-lane item on Claude processes left stopped: a claude process of another lane, pid 3496017, in state T after the gate, not signalled. Its finding 2 is a reading: two processes of kind MainThread, started ten minutes apart, each in one read only, 6.3 and 7.4 CPU s. Its departures 1 to 5 are accepted; on 1, the pull in claude-config changed nothing. R905(b) — The gate: the 12av-OPEN gate, 1144.90 s, is a standard gate, green at the required counts, and enters this host state's series, its twentieth, with nothing beside it: no full suite of another lane and no encode in its window; no test run of another lane seen; not launched at the bound of a hold; J not present; no job of J's kind and no batch series running from before its launch to after its exit. The thirty-seven short services of six names that began and ended inside its window, 10.5 s together, are the kind the 12au-OPEN gate also had beside it when R900(b) entered it so, and are not the series R903(b) ruled on, which held fifty-three scopes. It enters the mean. Its durations file, 12av_open/gate_12av_open/durations_12av_open.txt, is the reference the next gate is set against (R892(c)). The band in force for session 12av stays 1029–1256 s (R904(b)); the band for the next session is the closeout's to compute and the wrap ruling's to record. The series has twenty members, eight confounded. R905(c) — The architect's wrap rule: the PI's ruling, in his words quoted in STATUS. As put, each on one line: ----- BEGIN the three options and the recommendation as put ----- - **A. Approve as written.** Shortest. It relies on Claude Code's judgement for ownership, which is the one place an error reaches another lane. - **B. Approve with the three limits added (recommended).** It costs a few more lines in each wrap report, and you still end by hand any process Claude Code cannot prove is its own. - **C. No standing rule yet.** Each wrap ruling carries its own term until the cause is known. Nothing is fixed prematurely, but you rule on it again at every wrap. *Confidence: moderate to high* on B. The 12av-OPEN report will list every Claude process in the repository with its state, which will show whether "evidence of ownership" is practical on this box. If you would rather rule after seeing that, C holds until then at no cost, because the next wrap ruling carries the term either way. ----- END the three options and the recommendation as put ----- In it "you" is the PI. What is ruled: option B, in the wording put with it, on one line: ----- BEGIN the wrap rule as approved ----- A wrap ruling has Claude Code list every Claude process of its own session before `/wrap`, printing for each the evidence that it belongs to that session, and end by process id each earlier one it finds stopped. It never signals the process it is running in or an ancestor of it, a process it cannot show to be its own session's, or any process of another session or lane; those it reports and leaves to the PI. It reports each process's id, start time and state before and after; a process that does not end is reported, not pursued. ----- END the wrap rule as approved ----- It is a rule for the architect, on what a wrap ruling carries, and is kept with the architect's rules as rule 11. It is not a clause of the rules file and no id joins the list for it: each wrap ruling states its terms, the signal among them. This ruling orders no process signalled. Whether a resumed session leaves its earlier process behind stays a lead for the cross-lane item. R905(d) — R902(d) joins the standing rules: "A R902(d)" is entered in the id list at item 0 of the brief below, the first brief of a package that holds a Class 1 row, with its gloss, and the rules file is regenerated there, its diff classified (R754(c)(iii), R766(b), R902(d), R904(e)). This clause changes no word of R902(d). R905(e) — Next, by the brief below: the package read (R869(d)), read only, of five rows the architect proposes from the lane list of record, each Class 1, in P4, OPEN, FAST and the only row of its unit key: INT-j12-7 and INT-j12-8 (verify_downloads), INT-j12-9 (a human PROCEED erased by the next quality-check run), INT-j12-10 (the quality review page) and INT-i12-17 (marker-only parsed text). The proposal fixes no package: the PI rules the package on the read-out. The lane list of record is not edited, and no row is moved, marked, closed or noted by this ruling. The count for session 12av so far: no stop; no error of the architect's; one gate, entered with nothing beside it ((b)). | PI, 2026-12-23, during session 12av, on architect recommendation, on the PI's words "B. Approve with the three limits added (recommended)." and the 12av-OPEN final report (item 0 599590a; evidence b3bec7e) |
+
+The decision log in this file ends at R905.

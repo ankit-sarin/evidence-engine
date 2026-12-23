@@ -3,9 +3,9 @@
 **Status: adopted under R754, selected by the committed id list.** A quoted clause is the rule's source; a figure, date, session condition or named commit inside it is that day's, and the current value is the "Expected values at session-N open" block's. A rule this file lacks is a rule a brief must restate. Clause text is the plan's, by script; only the lines headed "Gloss (CC's, not ruled):" are composed, and they rule nothing.
 
 - Generator: `docs/session-reports/tools/extract_rules.py`, sha256 `fc95e62a246a4571295a99180f61b93dd10fc11a528f98d4320dcb8bb82bd7f2`
-- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `9c29d4f47d741755d7716520aeed2976b3abc8817d87ba4cb01e408bc8ec2a81`
-- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `3234bbbebe8c2fb166eb0623b4f36ab7384498878da56076a1df3ad1a4fc8756`
-- Selection: the id list: Tier A 101, Tier B 8, 109 of 2211 clauses in the log.
+- Plan blob: `docs/plan/ENGINE_REFACTOR_PLAN.md`, sha256 `bbcb6b87efc65f0171ca63a8b846f4051dfb9062563b6e4c5763bbf730fbcde8`
+- Id list: `docs/plan/standing_rules_ids.txt`, sha256 `043652073d6bd7e4b01b09819b04de08063ada1b999f7a412ac682a9b374404d`
+- Selection: the id list: Tier A 102, Tier B 8, 110 of 2281 clauses in the log.
 - "Named by" lists later clauses that carry the exact id; a range or a bare ruling number does not count.
 
 # Tier A — process rules
@@ -30,7 +30,7 @@ Gloss (CC's, not ruled): The window with no live write to review.db is 07:00–1
 R102 — The in-place authority-cell edit on R90–R94 is accepted once, as the record of their confirmation; decision-log rows otherwise remain append-only.
 ```
 
-Named by: R372, R465, R575, R640(c), R653(a), R656(a), R656(b), R659(f), R678(b), R679(d), R720(b), R729(c), R730(b), R747(c), R757(d), R764(a), R777(a), R778(d), R779(d), R812(b), R880(d), R883(c), R883(d), R884(b), R887(b).
+Named by: R372, R465, R575, R640(c), R653(a), R656(a), R656(b), R659(f), R678(b), R679(d), R720(b), R729(c), R730(b), R747(c), R757(d), R764(a), R777(a), R778(d), R779(d), R812(b), R880(d), R883(c), R883(d), R884(b), R887(b), R903(c).
 
 Gloss (CC's, not ruled): Decision-log rows are append-only; the one in-place edit on R90–R94 is not a precedent.
 
@@ -161,7 +161,7 @@ R658(c) — The refused `rm -rf /tmp/pytest-of-ankitsarin`: nothing ran, and it 
   step with the PI's ruling. No row.
 ```
 
-Named by: R884(a).
+Named by: R884(a), R895(b), R901(c).
 
 Gloss (CC's, not ruled): No helper command deletes anything outside the session's scratch without its own named, PI-ruled step.
 
@@ -666,7 +666,7 @@ R705(d) — The tree check: the first version failed and was revised before the 
   at fault; the revised check is proposed in the report and run only under a ruling.
 ```
 
-Named by: R706(e), R716(a), R763(c), R769(a), R838(a), R852(a), R874(a), R875(a), R879(a), R888(a).
+Named by: R706(e), R716(a), R763(c), R769(a), R838(a), R852(a), R874(a), R875(a), R879(a), R888(a), R901(a).
 
 Gloss (CC's, not ruled): A failing check is a stop even if the check is what's wrong; a revised check runs only under a ruling.
 
@@ -1338,7 +1338,7 @@ R766(b) — The 17 "Named by" lines are accepted: each only appends ids, no exis
   classification is written by the check into its own evidence file, never by eye.
 ```
 
-Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c), R866(d), R869(f), R872(c), R883(d), R885(c), R890(d).
+Named by: R767(c), R768(a), R775(b), R783(g), R784(g), R805(h), R806(a), R806(b), R807(a), R808(f), R809(d), R811(c), R812(d), R813(a), R834(b), R836(g), R837(a), R863(f), R865(a), R865(c), R866(d), R869(f), R872(c), R883(d), R885(c), R890(d), R902(d), R905(d).
 
 Gloss (CC's, not ruled): A regeneration of STANDING_RULES.md after new blocks moves its derived "Named by" lines; the pre-commit check classifies every changed line and allows only the three header lines, a new section for an id the list gained, and a "Named by" line that only appends ids.
 
@@ -1487,7 +1487,7 @@ R812(a) — Rule from here, a standing rule, the PI's ruling in his words: "From
   the gate hold of R805(f), its "R86 clock", is the opening of the day's window.
 ```
 
-Named by: R813(a), R813(b), R877(e), R885(e).
+Named by: R813(a), R813(b), R877(e), R885(e), R892(e), R896(d), R899(d), R904(d).
 
 Gloss (CC's, not ruled): From session 12ah the no-live-write window is 09:00–10:35 UTC Monday to Saturday and 07:00–10:35 UTC on Sunday, by UTC day; a brief is valid outside the day's window, a gate exits before the day's window opens, and the clock that bounds R805(f)'s gate hold is that opening; this amends R86 and R749(b) in timing only.
 
@@ -1509,7 +1509,7 @@ R834(b) — The PI's ruling, in his word: "1". Rule from here, a standing rule (
   R833 alone and leaves the three rules files untouched, as its brief has it.
 ```
 
-Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b), R877(e), R885(e).
+Named by: R835(f), R836(d), R836(g), R837(a), R840(f), R841(f), R841(g), R842(e), R846(c), R847(h), R853(g), R860(f), R865(g), R866(b), R866(d), R871(b), R877(e), R885(e), R892(e), R896(d), R899(d), R904(d).
 
 Gloss (CC's, not ruled): In R654(d), R663(b) and every later clause, brief and wrap ruling of this lane, "primer.md lines 41–45" reads as this lane's lane lines in ~/claude-config/primer.md, the five lines the last wrap applied, found by content: one contiguous run, in order, each line byte-equal, the run present once; the line numbers they sit at are a reading (R805(c)); a change to any of the five, a missing line, a break in the run or a second copy of it stays a stop, and a wrap finds the five lines to replace by content, from the lane-line file's "−" lines, not by line number.
 
@@ -1540,7 +1540,7 @@ R864(a) — The band is cut from the last four standard gates on this host state
   of the mean selected; it is not adapted to.
 ```
 
-Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h), R876(a), R876(d), R877(b), R881(b), R885(b), R887(b), R887(c), R887(e).
+Named by: R865(a), R865(b), R865(c), R866(c), R866(d), R866(f), R866(h), R876(a), R876(d), R877(b), R881(b), R885(b), R887(b), R887(c), R887(e), R892(b), R893(b), R893(d), R896(b), R896(c), R899(b), R903(b), R904(b).
 
 Gloss (CC's, not ruled): R677(f) as amended: the band is ±10% of the mean of the last four standard gates on this host state that entered the series with nothing beside them, rounded inward, and a reading while there are fewer than four; a confounded gate stays in the series with its confounder recorded and does not enter the mean; the ruling that accepts a gate's report states once how it enters the series, from its hold snapshot, its two host snapshots and the temp root's listing after it; the closeout computes the band, with the figure from the last four standard gates of every kind beside it as a reading, and the wrap ruling records it and does not choose it.
 
@@ -1571,7 +1571,7 @@ R869(b) — From this ruling the fast lane is the text between the markers, adop
   ----- END the fast lane as adopted -----
 ```
 
-Named by: R890(e).
+Named by: R890(e), R901(c).
 
 Gloss (CC's, not ruled): The fast lane, FL1 to FL9: only rows the lane list of record marks fast; one package per unattended session on a branch; a failing test first, then the fix, one commit a row; a program check, one suite run, a second agent's review and one ruling a package; Class 1 rows only after the first fast package's results; a unit with rows in both lanes goes slow.
 
@@ -1618,7 +1618,7 @@ R869(d) — What (b) and (c) amend. R607's "one Phase A read-out per package cov
   the ruling that adopts SL1's script names it and amends it.
 ```
 
-Named by: R872(c), R873(e), R876(c).
+Named by: R872(c), R873(e), R876(c), R900(e), R905(e).
 
 Gloss (CC's, not ruled): R607(c)'s one handoff a unit holds for the slow lane and a fast package is one handoff; R508's per-row process holds for slow Class 1 rows and FL3 to FL8 replace it for fast ones; R510's close is a package close; an open's step SL1 removes stands until the ruling adopting SL1's script amends it.
 
@@ -1677,7 +1677,7 @@ R883(b) — The PI's rulings. On adoption, "1", of these as put, each on one lin
   ----- END the seven clauses as approved -----
 ```
 
-Named by: R884(e), R885(c), R885(d), R885(f), R886(c), R890(b).
+Named by: R884(e), R885(c), R885(d), R885(f), R886(c), R890(b), R892(a), R892(f), R896(a), R897(e), R898(d), R899(c), R899(e), R902(b), R903(d), R904(c), R904(e).
 
 Gloss (CC's, not ruled): SL1's script is adopted for opens from 12ar-OPEN: sl1_check.py with checklib.py makes an open's mechanical checks, once, after item 0, and session_open_check.py and the re-reading of earlier briefs stop; the brief keeps the rulings, item 0 and its check, the fetch, commits, pushes and ledger rows, the values file's five values, the gate and the evidence commit; every printed line is explained, and an unpredicted difference, a crash or a refusal is a stop; the two files are pinned by hash, and a change to either suspends adoption until every control fails as planted on the new bytes and a ruling names the new hashes; no exception goes in the values file; closeouts are not yet adopted; R747(b), R749(b) and R869(c) are read with it.
 
@@ -1726,7 +1726,7 @@ R885(c) — The script at closeouts: the PI's ruling, in his words "Adopt it as 
   line and no other. No other standing rule changes.
 ```
 
-Named by: R887(a), R890(d), R890(e).
+Named by: R887(a), R890(d), R890(e), R892(a), R895(c), R896(a), R899(a), R901(e), R903(d), R904(a).
 
 Gloss (CC's, not ruled): SL1's script is adopted for closeouts from the 12ar closeout, as the eighth clause of the rule R883(b) states: a closeout's pre-check and its comparisons against the last close directory are made by sl1_check.py at the bytes R883(c) pins, run once after item 0; the closeout brief still orders everything that is written (the new close directory's files, the band, the closure and expected-values blocks, the lane line); clauses 3, 4 and 5 of R883(b) apply to that run as to an open's; R883(b)'s clause 6 is met and no longer orders a run beside.
 
@@ -1752,7 +1752,7 @@ R890(b) — The pinned bytes: the PI's ruling, in his words "Approve 1 AND 2 AS
   clause names the hashes. The script is again an open's and a closeout's check.
 ```
 
-Named by: none.
+Named by: R892(f).
 
 Gloss (CC's, not ruled): The bytes R883(b)'s clause 4 pins, from 2026-12-21: sl1_check.py sha256 6a361bbfc57ee17340dd9c208364b9018e042ddf61f81ac0b950d2c133c2f162 and checklib.py sha256 db57a2c3fd2f52f99dc33b7f666394c087adf8483db10c1958bc631b3a673319; they replace R883(c)'s two hashes, "the pinned bytes" in any clause means these, and the suspension that began when checklib.py changed is lifted.
 
@@ -1776,9 +1776,43 @@ R890(c) — The library: the PI's ruling, in the same words. Item 2 as put, its
   no longer ordered; a brief may still order one.
 ```
 
-Named by: none.
+Named by: R892(f), R900(c).
 
 Gloss (CC's, not ruled): An item-0 check or a tree check is written from checklib.py's operations wherever one applies and by hand only where none does, each hand-written assertion named as such in the report; every check still proves itself with negative controls that must fail; checklib.py is changed only with its controls run before and after the change.
+
+## R902(d)
+
+2026-12-22, session 12au.
+
+```text
+R902(d) — FL8, Class 1 rows in the fast lane: the PI's ruling, in the same words, on
+  decision 3 as put, each on one line:
+  ----- BEGIN decision 3 as put -----
+  **3. Class 1 rows in the fast lane.** You now have the evidence you asked for: two packages, 22 rows fixed, none bounced by the program check or the suite. The three controls you agreed in principle are:
+  - you read the diff of every Class 1 row;
+  - the reviewer must say yes on fix and test with no reservation, or the row goes slow;
+  - a fix that touches more than the row's named files goes slow.
+  Under the second control, three of this package's four rows would have gone to the slow lane, so the control is a real filter.
+  - **A. Admit Class 1 rows now, under those three controls.** By my count this opens 28 rows to the fast lane. Your cost is reading each Class 1 diff. I would keep the first such package small, about five rows from one area.
+  - **B. Not yet; run one more non-Class 1 package first.** There are few such rows left: the wording remainders and about fifteen Class 2 rows.
+  - **C. Keep Class 1 slow for good.** All 28 go brief by brief.
+  I recommend A. *Confidence: moderately high.* These rows sit in code Run 7 cannot reach, by the lane rule, which bounds the risk. The residual risk is a wrong fix in screening, search or export code that reads as right; the reviewer control and your read are what stand against it.
+  ----- END decision 3 as put -----
+  In it "I" is the architect and "you" is the PI. What is ruled: option A. From this
+  ruling a Class 1 row that the lane list of record marks fast may be worked in a fast
+  package (FL8), under three controls beside FL1 to FL7 and FL9: (1) the PI reads the
+  diff of every Class 1 row before his package ruling; (2) the reviewer must answer yes
+  on the fix and yes on the test, with no reservation, or the row goes to the slow
+  lane; (3) a fix that touches more than the files the row names goes to the slow lane.
+  The "28" is the architect's count, not a committed figure. This clause is a standing
+  rule: "A R902(d)" joins the list at the item 0 of the first brief of a package that
+  holds a Class 1 row, the rules file regenerated there (R754(c)(iii), R766(b)); until
+  then a brief that needs it restates it.
+```
+
+Named by: R904(e), R905(d).
+
+Gloss (CC's, not ruled): A Class 1 row that the lane list of record marks fast may be worked in a fast package (FL8), under three controls beside FL1 to FL7 and FL9: the PI reads the diff of every Class 1 row before his package ruling; the reviewer answers yes on the fix and yes on the test, with no reservation, or the row goes to the slow lane; a fix that touches more than the files the row names goes to the slow lane.
 
 # Tier B — engine governance, pending the adoption ruling
 
@@ -1826,7 +1860,7 @@ Gloss (CC's, not ruled): No cloud extraction until sessions 8 and 9 land, and th
 R510 — **Y4.** "Each close records pre-tag rows in / out and counts by class."
 ```
 
-Named by: R540, R607, R632(a), R634(c), R635(a), R643(b), R648(e), R651(a), R659(d), R683(d), R692(d), R695(c), R698(g), R700(f), R705(e), R707(e), R720(e), R721(f), R728(e), R731(e), R736(e), R738(e), R747(b), R747(f), R751(a), R758(a), R763(f), R764(d), R767(a), R774(c), R779(a), R780(g), R781(i), R782(g), R784(a), R795(g), R796(g), R797(a), R803(g), R804(c), R811(g), R816(g), R827(a), R835(d), R863(d), R869(d), R873(e), R876(c).
+Named by: R540, R607, R632(a), R634(c), R635(a), R643(b), R648(e), R651(a), R659(d), R683(d), R692(d), R695(c), R698(g), R700(f), R705(e), R707(e), R720(e), R721(f), R728(e), R731(e), R736(e), R738(e), R747(b), R747(f), R751(a), R758(a), R763(f), R764(d), R767(a), R774(c), R779(a), R780(g), R781(i), R782(g), R784(a), R795(g), R796(g), R797(a), R803(g), R804(c), R811(g), R816(g), R827(a), R835(d), R863(d), R869(d), R873(e), R876(c), R898(d), R899(c), R904(c).
 
 Gloss (CC's, not ruled): Each close records pre-tag rows in and out and the counts by class.
 
@@ -1862,7 +1896,7 @@ Gloss (CC's, not ruled): The 12f triage table, as amended, is the pre-tag list, 
 R543 — **12g-OPEN.** E-TEST stays in P1 although it is Class 3: it is the acceptance test of the elicited path and lands with or immediately after INT-g6-1. A Class 3 item may ride with its subject; P7 holds the rest of the Class 3 batch.
 ```
 
-Named by: R609, R612, R624, R650(e), R869(d).
+Named by: R609, R612, R624, R650(e), R869(d), R901(d).
 
 Gloss (CC's, not ruled): A Class 3 item may ride with its subject, and P7 holds the rest of the Class 3 batch.
 

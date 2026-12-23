@@ -1,0 +1,95 @@
+RULING [evidence-engine 12av-R907] — the 12av-C1P1 report accepted; nothing merged; the
+  PI's two rulings: R902(d)'s second control counts only a doubt about the fix or the
+  test; INT-j12-9 and INT-i12-17 go back on the branch for a fresh review and the
+  suite, INT-j12-10 to the slow lane; two errors of the architect's
+STATUS: PI ruling, 2026-12-23 UTC, session 12av, on architect recommendation, on the PI's
+  words "1b 2b" and the 12av-C1P1 final report (item 0
+  84a8cd9e73381c14283151184ad9144ac72d2d27; branch tip
+  cc39cc9b13aa821fdf6801ca3f30b391113737bf). Not transcribed now: the brief below works
+  on the branch, where the plan is not changed. Transcribe at the next item 0 on main
+  by transcribe_ruling.py, in the block after R906's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12av-C1P1 final report, quoted; wrapped lines joined):
+    "Item 0: 84a8cd9e73381c14283151184ad9144ac72d2d27, three files, pushed, level.";
+    "With the three rows on: PACKAGE-CHECK PASS.";
+    "After the six reverts: PASS again, and the branch's code is identical to main's.";
+    "Evidence commit and branch tip: cc39cc9b13aa821fdf6801ca3f30b391113737bf, 13 files, STEP7-CHECK PASS.";
+    "Main: checked out at 84a8cd9, level and clean.";
+    "Fingerprint: "IDENTICAL — schema, every table, and the overall hash all match."";
+    "All 127 are ABSTRACT_SCREENED_OUT, which the quality check never selects."
+  READ (the architect's clone, origin main at 84a8cd9e73381c14283151184ad9144ac72d2d27
+    and origin fast/12av-c1p1 at cc39cc9b13aa821fdf6801ca3f30b391113737bf): the branch
+    thirteen commits on main's HEAD, six for the rows, six reverts and the evidence; no
+    difference between the two on engine, tests, scripts, analysis and docs/inventory;
+    12av_C1P1/brief_12av_C1P1.md on main byte-identical to the architect's copy; the
+    plan's sha256 9391ee8bf026e166eee412e2ce737eaf67af9a08e497ff89584f06c411adcb0f;
+    12av_C1P1/review_12av_c1p1.md on the branch, in which each of the three rows has a
+    line that begins "Fix: yes", a line that begins
+    "Test: yes, by reading, not by running." and a line that begins "Reservations: (1)";
+    engine/acquisition/pdf_quality_check.py on main, whose selection reads
+    "AND p.status NOT IN ('ABSTRACT_SCREENED_OUT', 'REJECTED', 'PDF_EXCLUDED')".
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the two decisions (b) and (c) carry.
+
+R907(a) — The 12av-C1P1 final report is accepted as committed: item 0 84a8cd9 (Block 304;
+  r906.txt; the brief file), ledger 1f3b514; the branch fast/12av-c1p1 to cc39cc9,
+  ledger acd7968. Nothing is merged and no row is marked. Three rows were fixed, each
+  with tests that failed first; the program check passed; the review answered yes on
+  every fix and every test and stated reservations on all three, and the brief's step
+  5 took all three off; no suite was run. Its departures 1 to 6 are accepted. Two
+  errors of the architect's, the first and second of session 12av: the brief's step 5
+  gave the reviewer an open line for reservations and took a row off for anything
+  written on it, which is wider than R902(d)'s words; and the wording the architect
+  recommended for INT-j12-10, ruled in R906(c), named every paper with a PDF and no
+  classification without the quality check's own selection having been read.
+R907(b) — R902(d)'s second control: the PI's ruling, in his words quoted in STATUS, on
+  decision 1 as put, each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. As it ran: any remark sends the row slow.** Safest on paper, but on this evidence almost no Class 1 row will pass, so the admission has little effect.
+  - **B. Only a reservation about the fix being right, or the test checking it, sends the row slow (recommended).** The reviewer answers two separate lines: doubts about this fix or test, and other observations. The first is applied mechanically. The second goes to you with the diff and becomes findings. The cost is that you read more remarks per package.
+  - **C. Drop the mechanical filter; you decide on your reading alone.** Simplest, but it removes the one control that does not depend on your time.
+  *Confidence: moderately high* on B. This loosens the control after it bit. I think that is justified because the filter that ran was wider than the words you approved, and no reservation said a fix was wrong.
+  ----- END decision 1 as put -----
+  In it "you" is the PI and "I" the architect. What is ruled: option B. In R902(d)'s
+  second control, "with no reservation" is read as: the reviewer states no doubt that
+  the fix addresses the row's problem and is right, and no doubt that the test checks
+  it and failed before the fix. The reviewer gives such doubts on a line of their
+  own, and that line is applied by program. Whatever else the reviewer notices (older
+  behaviour, what the commits did not touch, cases not tested) is given on another
+  line, sends no row to the slow lane, and goes to the PI with the row's diff as
+  findings. This is the PI's reading of that control and changes no word of R902(d);
+  it joins no list, and a brief that needs it cites this clause.
+R907(c) — The three rows: the PI's ruling, in the same words, on decision 2 as put, each
+  on one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. All three go slow as they stand.** Nothing further tonight. Three working fixes are redone brief by brief.
+  - **B. Restore two, send one slow (recommended).**
+    - INT-j12-9 (a human PROCEED erased) and INT-i12-17 (marker-only text) go back on the branch. A fresh review runs in the form of 1B, with the reviewer kept out of the session-report folders this time. Then the suite runs and you get the diffs to read.
+    - INT-j12-10 (the quality page) goes to the slow lane, because its design has to change.
+  - **C. Restore all three.** The page fix would need rewriting inside an unattended session before the scope question below is settled.
+  *Confidence: moderately high* on B. For INT-j12-9 the reviewer's one substantive remark is minor: the printed "Checked" count can exceed the rows stored when the new guard blocks a write. You would see that in the diff.
+  ----- END decision 2 as put -----
+  What is ruled: option B. INT-j12-9 and INT-i12-17 stay fast rows (FL1): their tests
+  and fixes are put back on the branch as their fix commits have them, reviewed afresh
+  in (b)'s form and run through the suite, by the brief below. INT-j12-10 needs slow
+  handling and moves to the slow lane (FL1); its commits stay reverted. R906(c)'s
+  statement of its minimum fix is not carried forward: which papers the page's new
+  group holds is put to the PI on that row's own read, and the architect's present
+  view, the papers the quality check itself selects, is not a ruling. The lane list of
+  record is not edited; the move is recorded by this clause and by a dated note at the
+  attended step. The fast rows are then 67 and the slow 136 as the lane list has them,
+  or 66 and 137 with C38 counted slow (R901(d)), readings.
+R907(d) — The report's findings 1 and 2 are readings and are carried to INT-j12-10's
+  note: built as R906(c) worded it, the page would list 127 live papers, all
+  ABSTRACT_SCREENED_OUT, and Export Final could not be switched on; and an AI_CHECKED
+  paper with a NULL language or type has no route off the page. The live database was
+  read once, read-only, for the first; that is accepted. The reviewer's own note that
+  its search returned lines from 12av_C1READ/ is a reading: the next review is made on
+  a copy of the tree that holds no session report.
+R907(e) — Next, by the brief below, a resume of the package on its branch: this ruling
+  written to r907.txt there, the two rows restored, the program check, the review, the
+  suite, the evidence. Nothing is merged; the PI reads the diff of every row left on
+  the branch and rules once (FL7, R902(d) control 1). The count for session 12av so
+  far: no stop; two errors of the architect's ((a)); one gate, entered with nothing
+  beside it (R905(b)); two rulings of the PI's on a package.

@@ -1,0 +1,19 @@
+base 84a8cd9e73381c14283151184ad9144ac72d2d27; tip 6a41ece8f523c21749190edce58ecf1e89a099fe; commits 12; rows on the branch []; off ['INT-i12-17', 'INT-j12-10', 'INT-j12-9']
+(4a) HAND | the branch's 0 changed paths are files ROWS names or under docs/inventory/; outside: [] | True
+(4a) O3 | scripts, analysis, review_specs hold the base's blobs, as directories | True
+(4c) reading: base 2136 lines, tip 2136; tip only []; verdict columns ['path', 'qualname', 'kind', 'PATH', 'RESCREEN', 'MEASURE', 'SCHEMA', 'any_seed_12ap_trace_T2']
+(4c(1)) HAND | a def in both tables has the same verdict columns; other: [] | True
+(4c(2)) HAND | no def in the base's table alone; found: [] | True
+(4c(3)) HAND | a def in the tip's table alone is in engine/acquisition/pdf_quality_html.py and not REACHED; other: [] | True
+(4c) reading: engine/acquisition/pdf_quality_check.py not changed
+(4c) reading: engine/acquisition/pdf_quality_html.py not changed
+(4c) reading: engine/parsers/parse_quality.py not changed
+(4c) reading: engine/parsers/pdf_parser.py not changed
+(4d) HAND | tests/test_parse_quality.py: 97 assert statements at the base, 97 at the tip, missing: [] | True
+(4d) HAND | tests/test_parse_failures.py: 26 assert statements at the base, 26 at the tip, missing: [] | True
+(4e) HAND | pin_tuples.py at the tip byte-equal to 12au_close/pin_tuples_close.json | True
+CONTROL 4a, engine/acquisition/verify_downloads.py added to the changed paths: fails True (planted: True): [('M', 'engine/acquisition/verify_downloads.py')]
+CONTROL 4c(1), one PATH verdict changed: fails True (planted: True): [('engine/core/effective.py', 'load_absence_sentinels')]
+CONTROL 4c(4), one assignment added at module level of engine/parsers/parse_quality.py: fails True (planted: True): ["(4) engine/parsers/parse_quality.py added 365: at module level: 'PLANTED = 1'"]
+CONTROL 4d, one assert statement taken out of tests/test_parse_failures.py: fails True (planted: True): ['assert exc.value.reason_code == PS.REASON_PARSE_FILE_UNREADABLE']
+PACKAGE-CHECK PASS; failed by row {}; failed whole []; unproven []

@@ -1,0 +1,95 @@
+The first lines of each row's failures at its test commit, from the run made at that commit (step 3a).
+
+== INT-j12-9, test commit 247ee7c4f113258486b2b33ff22aebcb43a9efd6
+
+test_a_confirmed_paper_is_not_checked_again
+  tests/test_pdf_quality_check.py:87: in test_a_confirmed_paper_is_not_checked_again
+      assert review.status(pid) == "HUMAN_CONFIRMED"
+  E   AssertionError: assert 'AI_CHECKED' == 'HUMAN_CONFIRMED'
+  E     
+  E     - HUMAN_CONFIRMED
+  E     + AI_CHECKED
+
+test_a_paper_confirmed_while_the_run_is_under_way_stays_confirmed
+  tests/test_pdf_quality_check.py:102: in test_a_paper_confirmed_while_the_run_is_under_way_stays_confirmed
+      assert review.status(first) == "HUMAN_CONFIRMED"
+  E   AssertionError: assert 'AI_CHECKED' == 'HUMAN_CONFIRMED'
+  E     
+  E     - HUMAN_CONFIRMED
+  E     + AI_CHECKED
+
+2 failed in 1.62s
+
+== INT-j12-10, test commit 308eb9e786d642b2ca2522e0d22e6ecfbf85e055
+
+test_a_paper_never_classified_is_named_in_a_group_of_its_own
+  tests/test_pdf_quality_html.py:87: in test_a_paper_never_classified_is_named_in_a_group_of_its_own
+      count, rows = _group(html)
+                    ^^^^^^^^^^^^
+  tests/test_pdf_quality_html.py:66: in _group
+      assert m, "the page has no group for papers with a PDF and no AI classification"
+  E   AssertionError: the page has no group for papers with a PDF and no AI classification
+
+test_a_paper_checked_with_no_language_is_in_the_same_group
+  tests/test_pdf_quality_html.py:100: in test_a_paper_checked_with_no_language_is_in_the_same_group
+      count, rows = _group(html)
+                    ^^^^^^^^^^^^
+  tests/test_pdf_quality_html.py:66: in _group
+      assert m, "the page has no group for papers with a PDF and no AI classification"
+  E   AssertionError: the page has no group for papers with a PDF and no AI classification
+
+test_the_total_counts_every_paper_with_a_pdf
+  tests/test_pdf_quality_html.py:119: in test_the_total_counts_every_paper_with_a_pdf
+      assert _total(html) == stats["total"] == with_pdf == 7
+  E   assert 4 == 7
+
+test_export_final_stays_off_while_a_paper_is_unclassified
+  tests/test_pdf_quality_html.py:153: in test_export_final_stays_off_while_a_paper_is_unclassified
+      assert 2 in terms.values(), f"the group's count does not hold the button off: {terms}"
+  E   AssertionError: the group's count does not hold the button off: {'needs': None}
+  E   assert 2 in dict_values([None])
+  E    +  where dict_values([None]) = <built-in method values of dict object at 0xf0c58f0cb640>()
+  E    +    where <built-in method values of dict object at 0xf0c58f0cb640> = {'needs': None}.values
+
+4 failed in 4.54s
+
+== INT-i12-17, test commit 9abe1b78bcbc11ff715670ac35050ea3fe291c77
+
+test_page_markers_alone_are_empty_text[1]
+  tests/test_parse_quality.py:411: in test_page_markers_alone_are_empty_text
+      assert v.passed is False
+  E   AssertionError: assert True is False
+  E    +  where True = Verdict(passed=True, failures=(), metrics={'chars': 16, 'lines': 1, 'nonblank_lines': 1, 'unique_nonblank_lines': 1, '...ar': 0.0, 'replacement_density_per_kchar': 0.0, 'uni_escape_count': 0, 'long_token_share_pct': 0.0, 'is_empty': False}).passed
+
+test_page_markers_alone_are_empty_text[2]
+  tests/test_parse_quality.py:412: in test_page_markers_alone_are_empty_text
+      assert v.criteria == (EMPTY_TEXT,)
+  E   AssertionError: assert ('SHATTERED',) == ('EMPTY_TEXT',)
+  E     
+  E     At index 0 diff: 'SHATTERED' != 'EMPTY_TEXT'
+  E     Use -v to get more diff
+
+test_page_markers_alone_are_empty_text[3]
+  tests/test_parse_quality.py:412: in test_page_markers_alone_are_empty_text
+      assert v.criteria == (EMPTY_TEXT,)
+  E   AssertionError: assert ('SHATTERED',) == ('EMPTY_TEXT',)
+  E     
+  E     At index 0 diff: 'SHATTERED' != 'EMPTY_TEXT'
+  E     Use -v to get more diff
+
+test_T1_branch_17_blank_pages_through_the_real_page_framing[1]
+  tests/test_parse_failures.py:159: in test_T1_branch_17_blank_pages_through_the_real_page_framing
+      with pytest.raises(ParseFailed) as exc:
+  E   Failed: DID NOT RAISE <class 'engine.parsers.pdf_parser.ParseFailed'>
+  ------------------------------ Captured log call -------------------------------
+  WARNING  engine.parsers.pdf_parser:pdf_parser.py:666 Paper 1 attempt 1: parser=docling_ocr RAISED error: RuntimeError: docling_ocr not stubbed in this test
+
+test_T1_branch_17_blank_pages_through_the_real_page_framing[2]
+  tests/test_parse_failures.py:159: in test_T1_branch_17_blank_pages_through_the_real_page_framing
+      with pytest.raises(ParseFailed) as exc:
+  E   Failed: DID NOT RAISE <class 'engine.parsers.pdf_parser.ParseFailed'>
+  ------------------------------ Captured log call -------------------------------
+  WARNING  engine.parsers.pdf_parser:pdf_parser.py:666 Paper 1 attempt 1: parser=docling_ocr RAISED error: RuntimeError: docling_ocr not stubbed in this test
+  WARNING  engine.parsers.pdf_parser:pdf_parser.py:666 Paper 1 attempt 3: parser=docling_ocr RAISED error: RuntimeError: docling_ocr not stubbed in this test
+
+5 failed, 61 passed in 43.26s

@@ -1,0 +1,17 @@
+Running as unit: gate-12av_open.service; invocation ID: b9d6729051484ce090907f42ddb6b6d4
+2026-12-23T04:57:09.626120713Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12av_open --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12av-open/gate_12av_open/run_gate.sh /home/ankitsarin/scratch/12av-open/gate_12av_open 12av_open docs/session-reports/session-12/12au_close/collected_ids_12au_close.txt docs/session-reports/session-12/12au_close/durations_12au_open.txt 
+● gate-12av_open.service - /usr/bin/bash /home/ankitsarin/scratch/12av-open/gate_12av_open/run_gate.sh /home/ankitsarin/scratch/12av-open/gate_12av_open 12av_open docs/session-reports/session-12/12au_close/collected_ids_12au_close.txt docs/session-reports/session-12/12au_close/durations_12au_open.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12av_open.service; transient)
+  Transient: yes
+     Active: active (running) since Wed 2026-12-23 04:57:09 UTC; 6ms ago
+   Main PID: 3613707 (bash)
+      Tasks: 2 (limit: 153552)
+     Memory: 1.8M (peak: 1.9M)
+        CPU: 5ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12av_open.service
+             ├─3613707 /usr/bin/bash /home/ankitsarin/scratch/12av-open/gate_12av_open/run_gate.sh /home/ankitsarin/scratch/12av-open/gate_12av_open 12av_open docs/session-reports/session-12/12au_close/collected_ids_12au_close.txt docs/session-reports/session-12/12au_close/durations_12au_open.txt
+             └─3613716 .venv/bin/python -m pytest tests/ -v --tb=short --durations=0 -m "not network and not ollama and not integration"
+
+Dec 23 04:57:09 spark-59e4 systemd[2837]: Started gate-12av_open.service - /usr/bin/bash /home/ankitsarin/scratch/12av-open/gate_12av_open/run_gate.sh /home/ankitsarin/scratch/12av-open/gate_12av_open 12av_open docs/session-reports/session-12/12au_close/collected_ids_12au_close.txt docs/session-reports/session-12/12au_close/durations_12au_open.txt.
+Linger=yes

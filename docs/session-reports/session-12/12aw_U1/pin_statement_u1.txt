@@ -1,0 +1,21 @@
+# 12aw-U1 2e, the pin (R608, R539), at the engine commit da7131064344f57942f5a3f18b8aa98e6a3ef03d, 2026-12-24T19:27:19Z
+R539's list, quoted from the plan: a change to what the elicited run sends (unit construction, prompts, format schemas, stage set) lands before the freeze smoke records the binding pin
+## every file under engine/, scripts/ and analysis/ that names verify_downloads, the changed file apart (/usr/bin/grep):
+engine/parsers/pdf_parser.py:1052:        # 1. Check full_text_assets.pdf_path (set by parser/verify_downloads)
+engine/parsers/pdf_parser.py:1066:        # 2. Check papers.pdf_local_path (set by downloader/verify_downloads)
+engine/acquisition/manual_list.py:194:    verify_cmd = f"python -m engine.acquisition.verify_downloads --review {review_name}"
+engine/acquisition/__init__.py:14:def verify_downloads(*args, **kwargs):
+engine/acquisition/__init__.py:15:    from engine.acquisition.verify_downloads import verify_downloads as _fn
+engine/acquisition/__init__.py:28:    "verify_downloads",
+## of these, in the elicitation, prompt, schema and stage modules (engine/elicitation/, engine/agents/, engine/core/):
+(none)
+## the changed files:
+ docs/inventory/entry_points.json                |  10 +-
+ docs/inventory/entry_points.md                  |   4 +-
+ engine/acquisition/verify_downloads.py          | 139 +++++++++++++-----
+ tests/test_u1_verify_downloads_name_and_path.py | 187 ++++++++++++++++++++++++
+ tests/test_verify_downloads.py                  |  37 ++---
+ 5 files changed, 316 insertions(+), 61 deletions(-)
+## pins: 12l_U04/pin_tuples.py with both arguments, at the engine commit's tree, against 12av_close/pin_tuples_close.json:
+byte-identical
+Statement: U1 changes engine/acquisition/verify_downloads.py only, a command a person runs after a PDF is saved. Under engine/, scripts/ and analysis/ it is imported by engine/acquisition/__init__.py alone, inside a function; the other lines above are comments, a command shown to a person, and the inventory's text. It builds no units, prompts, format schemas or stage set; no element of R539's list changes, and the pin tuples are byte-identical (R608: no pin effect).

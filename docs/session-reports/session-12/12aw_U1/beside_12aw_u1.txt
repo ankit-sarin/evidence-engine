@@ -1,0 +1,46 @@
+# 12aw-U1 3a: what ran beside the gate (task-only; R887(e)). Two reads of /proc, every process on the host, of every user. The kind is the comm
+# name and nothing else; no command line, path, working directory or unit name of another lane is written.
+# A process that started and ended between the reads is not seen here; the user journal's count of units, below, stands beside that gap.
+read 1: 2026-12-24T19:27:19Z | loadavg 2.61 0.91 0.38 | processes 550
+read 2: 2026-12-24T19:47:18Z | loadavg 1.51 2.47 2.49 | processes 560
+seconds between the reads: 1198.3
+host CPU split between the reads: user 3.4%, nice 0.0%, system 1.7%, idle 83.2%, iowait 11.7%, irq 0.0%, softirq 0.0%, steal 0.0%; busy 1.02 of 20 cores on average
+
+## in both reads, 5 CPU s or more between them (CPU s is the use between the reads)
+pid 759 | start 2026-11-30T00:59:38Z | kind jbd2/nvme0n1p2-8 | CPU s 18.9 | root
+pid 2927511 | start 2026-12-24T19:23:59Z | kind claude | CPU s 15.8 | this user, another lane
+pid 172 | start 2026-11-30T00:59:34Z | kind kswapd0 | CPU s 15.7 | root
+pid 2738 | start 2026-11-30T01:01:23Z | kind python | CPU s 15.2 | this user, another lane
+pid 4088265 | start 2026-12-10T23:10:11Z | kind python | CPU s 14.9 | this user, another lane
+pid 2744 | start 2026-11-30T01:01:23Z | kind python | CPU s 13.8 | this user, another lane
+pid 2250785 | start 2026-12-24T08:43:01Z | kind uvicorn | CPU s 13.1 | this user, another lane
+pid 149 | start 2026-11-30T00:59:33Z | kind kcompactd0 | CPU s 11.8 | root
+pid 2750 | start 2026-11-30T01:01:23Z | kind python | CPU s 8.4 | this user, another lane
+pid 2769 | start 2026-11-30T01:01:23Z | kind tailscaled | CPU s 5.9 | root
+pid 2925574 | start 2026-12-24T19:22:37Z | kind MainThread | CPU s 5.0 | this session
+
+## in read 1 only, 5 CPU s or more at its read (CPU s is since its start)
+none
+
+## in read 2 only, 5 CPU s or more at its read (CPU s is since its start)
+none
+
+## the user journal between launch 2026-12-24T19:27:26Z and exit 2026-12-24T19:47:02Z (15 s added for the unit's own end)
+units started | this lane's: gate-12aw_u1.service; the rest by kind: service 41
+units stopped or ended | this lane's: gate-12aw_u1.service; the rest by kind: service 38
+
+## J (pid 1483450, start 2026-12-19T21:08:07Z)
+read 1: not present; read 2: not present
+
+## proof, by the gate's own unit: its CPU time in the journal is 3min 32.194s (212.2 s): PROVED
+
+## other lanes' test runs and encodes inside the gate's window, from a read of /proc every 5 s (added by Claude Code; not one of the form's sections; pids, times and kinds only)
+sampled from +9 s to +729 s of the launch, 144 samples
+sampled from +732 s to +1192 s of the launch, 92 samples
+processes seen: 0 (no pytest run and no encode of another lane)
+a run shorter than 5 s can be missed, and nothing was sampled before +9 s or from +729 s to +732 s
+
+## the run time of the other lanes' user units inside the gate's window, from the journal, by kind (start and end lines paired by invocation)
+service: 38 units overlapped the gate, 0 of them begun before it; run time inside the window, summed 11.1 s, longest 0.8 s, median 0.2 s; wall covered by at least one 6.6 s; CPU in the journal 0.0 s over 0 units; distinct names 6
+all kinds together: 38 units, summed 11.1 s, wall covered 6.6 s of the gate's 1176.0 s; begun in the window with no end line by 60 s after it: service 3
+the journal's text of none of the units names pytest or an encode

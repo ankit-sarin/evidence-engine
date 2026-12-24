@@ -1,0 +1,49 @@
+# 12aw-U1 2c, the census of pins at 58e2d24ceed977b64a0585f246bc1fa2629677fe, 2026-12-24T19:25:49Z, before the edit: /usr/bin/grep over tests/, docs/architecture/, CLAUDE.md, engine/, scripts/ and analysis/
+## the old name form, "EE-000" and the old signature of canonical_filename, under tests/ (the new test file apart)
+tests/test_parse_sanitized_retry.py:40:P455_PDF = REPO / "data" / "surgical_autonomy" / "pdfs" / "EE-303_Bauzano_2013.pdf"
+tests/test_verify_downloads.py:137:        result = canonical_filename("EE-047", '["Lukas A", "Chen B"]', 2020)
+tests/test_verify_downloads.py:138:        assert result == "EE-047_Lukas_2020.pdf"
+tests/test_verify_downloads.py:141:        result = canonical_filename(None, '["Smith J"]', 2023)
+tests/test_verify_downloads.py:142:        assert result == "EE-000_Smith_2023.pdf"  # "Smith J" → last word "J" is 1 char → use "Smith"
+tests/test_verify_downloads.py:145:        result = canonical_filename("EE-001", '["Doe A"]', None)
+tests/test_verify_downloads.py:146:        assert result == "EE-001_Doe_XXXX.pdf"  # "Doe A" → "A" is 1 char → use "Doe"
+tests/test_verify_downloads.py:149:        result = canonical_filename("EE-005", None, 2021)
+tests/test_verify_downloads.py:150:        assert result == "EE-005_Unknown_2021.pdf"
+tests/test_verify_downloads.py:182:            "EE-047_Lukas_2020.pdf", self.paper_index, self.ee_index
+tests/test_verify_downloads.py:289:        assert (pdf_dir / "EE-001_Lukas_2020.pdf").exists()
+tests/test_verify_downloads.py:300:        assert "EE-001_Lukas_2020.pdf" in row["pdf_local_path"]
+tests/test_verify_downloads.py:318:        assert (pdf_dir / "EE-002_Chen_2021.pdf").exists()
+tests/test_verify_downloads.py:328:        _create_valid_pdf(pdf_dir / "EE-003_Kim_2022.pdf")
+tests/test_verify_downloads.py:392:        assert not (pdf_dir / "EE-006_Park_2024.pdf").exists()
+tests/test_verify_downloads.py:424:        _create_valid_pdf(pdf_dir / "EE-003_Gamma_2022.pdf") # canonical
+tests/test_verify_downloads.py:438:        assert (pdf_dir / "EE-001_Alpha_2020.pdf").exists()
+tests/test_verify_downloads.py:439:        assert (pdf_dir / "EE-002_Beta_2021.pdf").exists()
+tests/test_verify_downloads.py:440:        assert (pdf_dir / "EE-003_Gamma_2022.pdf").exists()
+tests/test_verify_downloads.py:490:        assert "EE-008_Wang_2024.pdf" in ft["pdf_path"]
+tests/test_parse_ocr_tier.py:41:P719_PDF = REPO / "data" / "surgical_autonomy" / "pdfs" / "EE-567_Bauzano_2010.pdf"
+## the summary's "renamed"
+tests/test_verify_downloads.py:284:        assert result["renamed"] == 1
+tests/test_verify_downloads.py:336:        assert result["renamed"] == 0
+tests/test_verify_downloads.py:387:        assert result["renamed"] == 1
+tests/test_verify_downloads.py:432:        assert result["renamed"] == 2  # pid1 and pid2 renamed
+## a stored path a skipped rename left: tests that make a file under the target name and one under another name
+(none: read by eye over the ten verify_downloads tests of tests/test_verify_downloads.py; each paper has one file)
+## test files that name verify_downloads or a key of its summary
+tests/test_verify_downloads.py
+tests/test_u1_verify_downloads_name_and_path.py
+## lines that state the name form or what is recorded: docs/architecture/ and CLAUDE.md (reported, not edited)
+docs/architecture/modules.md:184:- `canonical_filename(ee_identifier, authors_json, year)` — `EE-{nnn}_{Author}_{Year}.pdf`
+docs/architecture/modules.md:185:- `verify_downloads(review_name, pdf_dir, dry_run)` — 3 matching patterns (bare int, EE-prefix, rich name). Validates %PDF + ≥10 KB + no HTML
+docs/architecture/pipeline.md:107:3. **Verify/rename:** Match downloaded files to papers via 3 patterns (bare integer, EE-prefixed, rich name). Validate: %PDF header, ≥10 KB, no HTML error pages. Rename to canonical `EE-{nnn}_{Author}_{Year}.pdf`. Update `papers.pdf_local_path` + `full_text_assets.pdf_path`
+CLAUDE.md:143:- PDF verify/import: filename matching, canonical rename to `EE-{nnn}_{Author}_{Year}.pdf`, DB update
+## the same: the changed file's comments and docstrings (corrected in the engine commit)
+4:validates PDF integrity, renames to canonical EE-{nnn}_{Author}_{Year}.pdf
+80:    """Build canonical PDF filename: EE-{nnn}_{Author}_{Year}.pdf"""
+81:    ee_part = ee_identifier or "EE-000"
+96:    Accepts three patterns:
+103:    # Pattern 1: Bare integer (e.g., 47.pdf)
+110:    # Pattern 2/3: EE-prefixed (e.g., EE-047.pdf or EE-047_Lukas_2020.pdf)
+249:            # Handle collision: if target already exists, skip rename
+260:        # Update database for all valid files
+## canonical_filename or _match_file_to_paper named under engine/, scripts/ or analysis/ outside the changed file
+(none)

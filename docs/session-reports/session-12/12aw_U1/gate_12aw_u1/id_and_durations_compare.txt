@@ -1,0 +1,27 @@
+gate ids 3847 ref 3835
+only-gate: 12; only-ref: 0
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k1_the_canonical_name_is_built_on_the_papers_own_id
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k2_a_name_that_begins_with_an_id_is_matched_to_that_paper
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k2_a_name_that_begins_with_no_papers_id_is_unmatched
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k3_two_papers_of_one_surname_and_year_keep_a_file_each
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k4_the_stored_path_is_never_that_of_a_file_judged_invalid
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k5_a_taken_canonical_name_is_a_conflict_and_the_checked_file_is_recorded
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k6_a_valid_file_under_its_legacy_name_is_left_there
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k7_two_valid_files_of_one_paper_are_a_conflict_and_neither_is_renamed[else none]
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k7_two_valid_files_of_one_paper_are_a_conflict_and_neither_is_renamed[else the canonical name]
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k7_two_valid_files_of_one_paper_are_a_conflict_and_neither_is_renamed[else the legacy name]
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k7_two_valid_files_of_one_paper_are_a_conflict_and_neither_is_renamed[the stored one]
+  only-gate tests/test_u1_verify_downloads_name_and_path.py::test_k8_a_dry_run_reports_the_conflict_and_changes_nothing
+phases ref 2961 gate 3007
+slower by >10 s: 0
+-- summary line
+=== 3846 passed, 17 deselected, 1 xfailed, 2 warnings in 1174.06s (0:19:34) ====
+-- warnings
+===============================
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+    k = xp.sum(w_mat * confusion) / xp.sum(w_mat * expected)

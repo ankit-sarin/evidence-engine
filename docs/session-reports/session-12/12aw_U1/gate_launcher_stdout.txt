@@ -1,0 +1,17 @@
+Running as unit: gate-12aw_u1.service; invocation ID: bc4cdb80d0ee4303aac779050fb61f43
+2026-12-24T19:27:26.706565217Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12aw_u1 --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12aw-u1/gate_12aw_u1/run_gate.sh /home/ankitsarin/scratch/12aw-u1/gate_12aw_u1 12aw_u1 docs/session-reports/session-12/12av_close/collected_ids_12av_close.txt docs/session-reports/session-12/12av_close/durations_12av_open.txt 
+● gate-12aw_u1.service - /usr/bin/bash /home/ankitsarin/scratch/12aw-u1/gate_12aw_u1/run_gate.sh /home/ankitsarin/scratch/12aw-u1/gate_12aw_u1 12aw_u1 docs/session-reports/session-12/12av_close/collected_ids_12av_close.txt docs/session-reports/session-12/12av_close/durations_12av_open.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12aw_u1.service; transient)
+  Transient: yes
+     Active: active (running) since Thu 2026-12-24 19:27:26 UTC; 6ms ago
+   Main PID: 2930472 (bash)
+      Tasks: 1 (limit: 153552)
+     Memory: 1.4M (peak: 1.7M)
+        CPU: 5ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12aw_u1.service
+             ├─2930472 /usr/bin/bash /home/ankitsarin/scratch/12aw-u1/gate_12aw_u1/run_gate.sh /home/ankitsarin/scratch/12aw-u1/gate_12aw_u1 12aw_u1 docs/session-reports/session-12/12av_close/collected_ids_12av_close.txt docs/session-reports/session-12/12av_close/durations_12av_open.txt
+             └─2930480 date +%s.%N
+
+Dec 24 19:27:26 spark-59e4 systemd[2837]: Started gate-12aw_u1.service - /usr/bin/bash /home/ankitsarin/scratch/12aw-u1/gate_12aw_u1/run_gate.sh /home/ankitsarin/scratch/12aw-u1/gate_12aw_u1 12aw_u1 docs/session-reports/session-12/12av_close/collected_ids_12av_close.txt docs/session-reports/session-12/12av_close/durations_12av_open.txt.
+Linger=yes

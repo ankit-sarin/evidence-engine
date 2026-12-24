@@ -1,0 +1,99 @@
+============================= test session starts ==============================
+collecting ... collected 9 items
+
+tests/test_u1b_verify_downloads_exact_name.py::test_m1_a_publishers_name_is_not_read_as_a_papers_id FAILED [ 11%]
+tests/test_u1b_verify_downloads_exact_name.py::test_m2_a_name_that_begins_with_a_year_is_not_read_as_a_papers_id FAILED [ 22%]
+tests/test_u1b_verify_downloads_exact_name.py::test_m3_a_papers_own_canonical_name_is_read_back PASSED [ 33%]
+tests/test_u1b_verify_downloads_exact_name.py::test_m4_a_run_leaves_a_publishers_file_alone FAILED [ 44%]
+tests/test_u1b_verify_downloads_exact_name.py::test_m5_a_second_run_reads_back_the_names_the_first_one_gave PASSED [ 55%]
+tests/test_u1b_verify_downloads_exact_name.py::test_m6_a_canonical_name_the_paper_no_longer_has_is_unmatched FAILED [ 66%]
+tests/test_u1b_verify_downloads_exact_name.py::test_m7_a_paper_with_no_file_recorded_is_still_missing[run] FAILED [ 77%]
+tests/test_u1b_verify_downloads_exact_name.py::test_m7_a_paper_with_no_file_recorded_is_still_missing[dry run] FAILED [ 88%]
+tests/test_u1b_verify_downloads_exact_name.py::test_m8_conflicts_counts_papers_and_conflict_files_lists_files PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_m1_a_publishers_name_is_not_read_as_a_papers_id _____________
+tests/test_u1b_verify_downloads_exact_name.py:67: in test_m1_a_publishers_name_is_not_read_as_a_papers_id
+    assert _match_file_to_paper("464_2019_Article_6893.pdf", index, {}) == (None, "unmatched")
+E   AssertionError: assert (464, 'id_prefixed') == (None, 'unmatched')
+E     
+E     At index 0 diff: 464 != None
+E     
+E     Full diff:
+E       (
+E     -     None,
+E     -     'unmatched',...
+E     
+E     ...Full output truncated (3 lines hidden), use '-vv' to show
+______ test_m2_a_name_that_begins_with_a_year_is_not_read_as_a_papers_id _______
+tests/test_u1b_verify_downloads_exact_name.py:72: in test_m2_a_name_that_begins_with_a_year_is_not_read_as_a_papers_id
+    assert _match_file_to_paper("2020_robotics.pdf", _index(2020, "Smith J", 2018), {}) == (None, "unmatched")
+E   AssertionError: assert (2020, 'id_prefixed') == (None, 'unmatched')
+E     
+E     At index 0 diff: 2020 != None
+E     
+E     Full diff:
+E       (
+E     -     None,
+E     -     'unmatched',...
+E     
+E     ...Full output truncated (3 lines hidden), use '-vv' to show
+_________________ test_m4_a_run_leaves_a_publishers_file_alone _________________
+tests/test_u1b_verify_downloads_exact_name.py:87: in test_m4_a_run_leaves_a_publishers_file_alone
+    assert sorted(_files(folder)) == [name]
+E   AssertionError: assert ['1_Lukas_2020.pdf'] == ['1_2019_Article_6893.pdf']
+E     
+E     At index 0 diff: '1_Lukas_2020.pdf' != '1_2019_Article_6893.pdf'
+E     
+E     Full diff:
+E       [
+E     -     '1_2019_Article_6893.pdf',
+E     +     '1_Lukas_2020.pdf',
+E       ]
+________ test_m6_a_canonical_name_the_paper_no_longer_has_is_unmatched _________
+tests/test_u1b_verify_downloads_exact_name.py:118: in test_m6_a_canonical_name_the_paper_no_longer_has_is_unmatched
+    assert sorted(_files(folder)) == [f"{pid}_Doe_2021.pdf"]
+E   AssertionError: assert ['1_Doe_2022.pdf'] == ['1_Doe_2021.pdf']
+E     
+E     At index 0 diff: '1_Doe_2022.pdf' != '1_Doe_2021.pdf'
+E     
+E     Full diff:
+E       [
+E     -     '1_Doe_2021.pdf',
+E     ?               ^...
+E     
+E     ...Full output truncated (3 lines hidden), use '-vv' to show
+_________ test_m7_a_paper_with_no_file_recorded_is_still_missing[run] __________
+tests/test_u1b_verify_downloads_exact_name.py:132: in test_m7_a_paper_with_no_file_recorded_is_still_missing
+    assert (out["still_missing"], out["total_with_pdf"], out["total_included"]) == (1, 1, 2)
+E   AssertionError: assert (0, 2, 2) == (1, 1, 2)
+E     
+E     At index 0 diff: 0 != 1
+E     
+E     Full diff:
+E       (
+E     -     1,
+E     ?     ^...
+E     
+E     ...Full output truncated (8 lines hidden), use '-vv' to show
+_______ test_m7_a_paper_with_no_file_recorded_is_still_missing[dry run] ________
+tests/test_u1b_verify_downloads_exact_name.py:132: in test_m7_a_paper_with_no_file_recorded_is_still_missing
+    assert (out["still_missing"], out["total_with_pdf"], out["total_included"]) == (1, 1, 2)
+E   AssertionError: assert (0, 2, 2) == (1, 1, 2)
+E     
+E     At index 0 diff: 0 != 1
+E     
+E     Full diff:
+E       (
+E     -     1,
+E     ?     ^...
+E     
+E     ...Full output truncated (8 lines hidden), use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/test_u1b_verify_downloads_exact_name.py::test_m1_a_publishers_name_is_not_read_as_a_papers_id
+FAILED tests/test_u1b_verify_downloads_exact_name.py::test_m2_a_name_that_begins_with_a_year_is_not_read_as_a_papers_id
+FAILED tests/test_u1b_verify_downloads_exact_name.py::test_m4_a_run_leaves_a_publishers_file_alone
+FAILED tests/test_u1b_verify_downloads_exact_name.py::test_m6_a_canonical_name_the_paper_no_longer_has_is_unmatched
+FAILED tests/test_u1b_verify_downloads_exact_name.py::test_m7_a_paper_with_no_file_recorded_is_still_missing[run]
+FAILED tests/test_u1b_verify_downloads_exact_name.py::test_m7_a_paper_with_no_file_recorded_is_still_missing[dry run]
+========================= 6 failed, 3 passed in 4.04s ==========================

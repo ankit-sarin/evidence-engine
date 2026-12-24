@@ -1,0 +1,15 @@
+docs/architecture/modules.md:184
+  - - `canonical_filename(ee_identifier, authors_json, year)` — `EE-{nnn}_{Author}_{Year}.pdf`
+  + - `canonical_filename(paper_id, authors_json, year)` — `{papers.id}_{Author}_{Year}.pdf`; no stored identifier enters the name
+docs/architecture/modules.md:185
+  - - `verify_downloads(review_name, pdf_dir, dry_run)` — 3 matching patterns (bare int, EE-prefix, rich name). Validates %PDF + ≥10 KB + no HTML
+  + - `verify_downloads(review_name, pdf_dir, dry_run)` — matches a file by a bare id, by its paper's own canonical name, or by a stored `EE-` identifier. Validates %PDF + ≥10 KB + no HTML. Records the path of the file it validated; reports a conflict where the canonical name is taken or a paper has two valid files
+docs/architecture/pipeline.md:107
+  - 3. **Verify/rename:** Match downloaded files to papers via 3 patterns (bare integer, EE-prefixed, rich name). Validate: %PDF header, ≥10 KB, no HTML error pages. Rename to canonical `EE-{nnn}_{Author}_{Year}.pdf`. Update `papers.pdf_local_path` + `full_text_assets.pdf_path`
+  + 3. **Verify/rename:** Match downloaded files to papers by a bare id, by the paper's own canonical name, or by a stored `EE-` identifier. Validate: %PDF header, ≥10 KB, no HTML error pages. Rename to canonical `{papers.id}_{Author}_{Year}.pdf`; a file already under its stored `EE-` name is kept, a taken name is never overwritten, and conflicts are reported. Update `papers.pdf_local_path` + `full_text_assets.pdf_path` with the path of the file that was validated
+CLAUDE.md:143
+  - - PDF verify/import: filename matching, canonical rename to `EE-{nnn}_{Author}_{Year}.pdf`, DB update
+  + - PDF verify/import: filename matching, canonical rename to `{papers.id}_{Author}_{Year}.pdf` (a file under its stored `EE-` name is kept), DB update with the validated file's path, conflicts reported
+docs/architecture/modules.md lines that differ from HEAD: [184, 185] as replaced
+docs/architecture/pipeline.md lines that differ from HEAD: [107] as replaced
+CLAUDE.md lines that differ from HEAD: [143] as replaced

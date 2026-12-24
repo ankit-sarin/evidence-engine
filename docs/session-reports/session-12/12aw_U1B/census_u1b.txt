@@ -1,0 +1,41 @@
+# 12aw-U1B 2c, the census of pins at bfb6bf59fad6ddcd6bd38e27eac531925857292f, 2026-12-24T20:18:14Z, before the edit: /usr/bin/grep over tests/ and engine/acquisition/verify_downloads.py
+## tests that call the matcher, the new test file apart
+tests/test_verify_downloads.py:172:        pid, match_type = _match_file_to_paper("47.pdf", self.paper_index, self.ee_index)
+tests/test_verify_downloads.py:177:        pid, match_type = _match_file_to_paper("EE-047.pdf", self.paper_index, self.ee_index)
+tests/test_verify_downloads.py:182:        pid, match_type = _match_file_to_paper(
+tests/test_verify_downloads.py:189:        pid, match_type = _match_file_to_paper("999.pdf", self.paper_index, self.ee_index)
+tests/test_verify_downloads.py:194:        pid, match_type = _match_file_to_paper("EE-999.pdf", self.paper_index, self.ee_index)
+tests/test_verify_downloads.py:199:        pid, match_type = _match_file_to_paper("notes.pdf", self.paper_index, self.ee_index)
+tests/test_u1_verify_downloads_name_and_path.py:83:    assert _match_file_to_paper("47_Lukas_2020.pdf", {47: {"id": 47}}, {}) == (47, "id_prefixed")
+tests/test_u1_verify_downloads_name_and_path.py:88:    assert _match_file_to_paper("48_Lukas_2020.pdf", {47: {"id": 47}}, {"EE-048": 47}) == (None, "unmatched")
+## of these, an id-form name with an index that holds no authors and year: the two K2 cases of U1's test file. The first expects a match and is a pin; the second expects none and holds as it is
+## id-form file names in tests that run verify_downloads, read by eye against each paper's author and year: every one is its paper's canonical name
+tests/test_verify_downloads.py:143:        assert result == "9391_Smith_2023.pdf"  # "Smith J" → last word "J" is 1 char → use "Smith"
+tests/test_verify_downloads.py:290:        assert (pdf_dir / f"{pid}_Lukas_2020.pdf").exists()
+tests/test_verify_downloads.py:301:        assert f"{pid}_Lukas_2020.pdf" in row["pdf_local_path"]
+tests/test_verify_downloads.py:319:        assert (pdf_dir / f"{pid}_Chen_2021.pdf").exists()
+tests/test_verify_downloads.py:329:        _create_valid_pdf(pdf_dir / f"{pid}_Kim_2022.pdf")
+tests/test_verify_downloads.py:393:        assert not (pdf_dir / f"{pid}_Park_2024.pdf").exists()
+tests/test_verify_downloads.py:439:        assert (pdf_dir / f"{pid1}_Alpha_2020.pdf").exists()
+tests/test_verify_downloads.py:440:        assert (pdf_dir / f"{pid2}_Beta_2021.pdf").exists()
+tests/test_verify_downloads.py:491:        assert f"{pid}_Wang_2024.pdf" in ft["pdf_path"]
+tests/test_u1_verify_downloads_name_and_path.py:78:    assert _names(folder) == sorted(f"{pid}_Smith_2023.pdf" for pid in (a, b, c))
+tests/test_u1_verify_downloads_name_and_path.py:118:    assert stored == str(folder / f"{pid}_Chen_2021.pdf")
+tests/test_u1_verify_downloads_name_and_path.py:127:    taken = folder / f"{pid}_Doe_2022.pdf"
+tests/test_u1_verify_downloads_name_and_path.py:153:    (("{pid}.pdf", "{pid}_Park_2024.pdf"), "{pid}.pdf", "{pid}.pdf"),
+tests/test_u1_verify_downloads_name_and_path.py:154:    (("{pid}_Park_2024.pdf", "EE-006_Park_2024.pdf"), None, "{pid}_Park_2024.pdf"),
+tests/test_u1_verify_downloads_name_and_path.py:181:    (folder / f"{pid}_Doe_2022.pdf").write_bytes(HTML)
+## total_with_pdf and still_missing under tests/ (the paper of the one line has an invalid file and nothing recorded: counted missing before and after)
+tests/test_verify_downloads.py:436:        assert result["still_missing"] == 1  # pid4 (invalid doesn't count)
+## comments and docstrings of the changed file that state the id form's rule or what the two counts hold
+91:    The id makes the name one paper's own, and is read back by
+118:      - Id-prefixed: 47_Lukas_2020.pdf → paper_id 47
+131:    # Pattern 2: papers.id, an underscore, then anything (the canonical name)
+351:    # ── Papers still missing ────────────────────────────────────
+352:    verified_pids = {pid for _, pid in valid}
+354:    all_covered = verified_pids | already_success_pids
+## the four documentation lines (R916(e))
+docs/architecture/modules.md:184:- `canonical_filename(ee_identifier, authors_json, year)` — `EE-{nnn}_{Author}_{Year}.pdf`
+docs/architecture/modules.md:185:- `verify_downloads(review_name, pdf_dir, dry_run)` — 3 matching patterns (bare int, EE-prefix, rich name). Validates %PDF + ≥10 KB + no HTML
+docs/architecture/pipeline.md:107:3. **Verify/rename:** Match downloaded files to papers via 3 patterns (bare integer, EE-prefixed, rich name). Validate: %PDF header, ≥10 KB, no HTML error pages. Rename to canonical `EE-{nnn}_{Author}_{Year}.pdf`. Update `papers.pdf_local_path` + `full_text_assets.pdf_path`
+CLAUDE.md:143:- PDF verify/import: filename matching, canonical rename to `EE-{nnn}_{Author}_{Year}.pdf`, DB update

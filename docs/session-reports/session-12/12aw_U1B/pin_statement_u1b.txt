@@ -1,0 +1,17 @@
+# 12aw-U1B 2f, the pin (R608, R539), at the engine commit 77677a051638188ae3d5f94d684cd3233782d818, 2026-12-24T20:18:57Z
+R539's list, quoted from the plan: a change to what the elicited run sends (unit construction, prompts, format schemas, stage set) lands before the freeze smoke records the binding pin
+## files under engine/elicitation/, engine/agents/ and engine/core/ that name verify_downloads (/usr/bin/grep):
+(none)
+## the changed files:
+ CLAUDE.md                                       |   2 +-
+ docs/architecture/modules.md                    |   4 +-
+ docs/architecture/pipeline.md                   |   2 +-
+ docs/inventory/entry_points.json                |  10 +-
+ docs/inventory/entry_points.md                  |   4 +-
+ engine/acquisition/verify_downloads.py          |  15 ++-
+ tests/test_u1_verify_downloads_name_and_path.py |   5 +-
+ tests/test_u1b_verify_downloads_exact_name.py   | 143 ++++++++++++++++++++++++
+ 8 files changed, 167 insertions(+), 18 deletions(-)
+## pins: 12l_U04/pin_tuples.py with both arguments, at the engine commit's tree, against 12av_close/pin_tuples_close.json:
+byte-identical
+Statement: of the engine's code U1B changes engine/acquisition/verify_downloads.py only, the file U1 changed; 12aw_U1/pin_statement_u1.txt lists what names it, and no module that builds units, prompts, format schemas or the stage set does. No element of R539's list changes, and the pin tuples are byte-identical (R608: no pin effect).

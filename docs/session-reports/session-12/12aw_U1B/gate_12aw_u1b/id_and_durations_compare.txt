@@ -1,0 +1,24 @@
+gate ids 3856 ref 3847
+only-gate: 9; only-ref: 0
+  only-gate tests/test_u1b_verify_downloads_exact_name.py::test_m1_a_publishers_name_is_not_read_as_a_papers_id
+  only-gate tests/test_u1b_verify_downloads_exact_name.py::test_m2_a_name_that_begins_with_a_year_is_not_read_as_a_papers_id
+  only-gate tests/test_u1b_verify_downloads_exact_name.py::test_m3_a_papers_own_canonical_name_is_read_back
+  only-gate tests/test_u1b_verify_downloads_exact_name.py::test_m4_a_run_leaves_a_publishers_file_alone
+  only-gate tests/test_u1b_verify_downloads_exact_name.py::test_m5_a_second_run_reads_back_the_names_the_first_one_gave
+  only-gate tests/test_u1b_verify_downloads_exact_name.py::test_m6_a_canonical_name_the_paper_no_longer_has_is_unmatched
+  only-gate tests/test_u1b_verify_downloads_exact_name.py::test_m7_a_paper_with_no_file_recorded_is_still_missing[dry run]
+  only-gate tests/test_u1b_verify_downloads_exact_name.py::test_m7_a_paper_with_no_file_recorded_is_still_missing[run]
+  only-gate tests/test_u1b_verify_downloads_exact_name.py::test_m8_conflicts_counts_papers_and_conflict_files_lists_files
+phases ref 3007 gate 2953
+slower by >10 s: 0
+-- summary line
+=== 3855 passed, 17 deselected, 1 xfailed, 2 warnings in 1155.91s (0:19:15) ====
+-- warnings
+===============================
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+    k = xp.sum(w_mat * confusion) / xp.sum(w_mat * expected)

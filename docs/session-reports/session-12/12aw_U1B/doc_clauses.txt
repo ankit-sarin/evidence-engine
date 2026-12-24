@@ -1,0 +1,30 @@
+modules one: canonical_filename(paper_id, authors_json, year)
+    :87 `def canonical_filename(paper_id: int, authors_json: str | None,`
+modules one: {papers.id}_{Author}_{Year}.pdf; no stored identifier enters the name
+    :94 `return f"{paper_id}_{_author_year(authors_json, year)}"`
+modules two, pipeline: matched by a bare id
+    :126 `if stem.isdigit():`
+modules two, pipeline: by its paper's own canonical name
+    :138 `if paper and Path(filename).name == canonical_filename(`
+modules two, pipeline: by a stored EE- identifier
+    :148 `if ee_id in ee_index:`
+modules two, pipeline: validates %PDF, 10 KB, no HTML
+    :174 `if header != PDF_MAGIC:`
+    :185 `if size < MIN_PDF_SIZE:`
+    :180 `return False, "HTML error page saved as PDF"`
+pipeline, CLAUDE.md: renamed to the canonical name
+    :316 `path.rename(new_path)`
+pipeline, CLAUDE.md: a file under its stored EE- name is kept
+    :307 `if path.name in (canon, legacy):`
+pipeline: a taken name is never overwritten; modules two: conflict where the name is taken
+    :310 `elif os.path.lexists(new_path):`
+    :312 `conflicts.append((path, pid, f"not renamed, {canon} already exists"))`
+modules two: conflict where a paper has two valid files
+    :295 `if len(paths) > 1:`
+    :302 `conflicts.extend((path, pid, reason) for path in paths)`
+pipeline, CLAUDE.md: conflicts reported
+    :388 `print(f"\n  CONFLICTS ({n_conflicts}):")`
+all but modules one: the path recorded is the validated file's, in both places
+    :325 `for pid, actual_path in recorded.items():`
+    :329 `pdf_local_path = ?,`
+    :342 `"UPDATE full_text_assets SET pdf_path = ? WHERE paper_id = ?",`

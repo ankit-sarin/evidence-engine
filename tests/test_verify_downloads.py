@@ -134,20 +134,21 @@ class TestAuthorCleaning:
 class TestCanonicalFilename:
 
     def test_standard(self):
-        result = canonical_filename("EE-047", '["Lukas A", "Chen B"]', 2020)
-        assert result == "EE-047_Lukas_2020.pdf"
+        result = canonical_filename(47, '["Lukas A", "Chen B"]', 2020)
+        assert result == "47_Lukas_2020.pdf"
 
     def test_no_ee_id(self):
-        result = canonical_filename(None, '["Smith J"]', 2023)
-        assert result == "EE-000_Smith_2023.pdf"  # "Smith J" → last word "J" is 1 char → use "Smith"
+        # The name needs no stored identifier: it is built on papers.id, unpadded (U1, R915(c), (d))
+        result = canonical_filename(9391, '["Smith J"]', 2023)
+        assert result == "9391_Smith_2023.pdf"  # "Smith J" → last word "J" is 1 char → use "Smith"
 
     def test_no_year(self):
-        result = canonical_filename("EE-001", '["Doe A"]', None)
-        assert result == "EE-001_Doe_XXXX.pdf"  # "Doe A" → "A" is 1 char → use "Doe"
+        result = canonical_filename(1, '["Doe A"]', None)
+        assert result == "1_Doe_XXXX.pdf"  # "Doe A" → "A" is 1 char → use "Doe"
 
     def test_no_authors(self):
-        result = canonical_filename("EE-005", None, 2021)
-        assert result == "EE-005_Unknown_2021.pdf"
+        result = canonical_filename(5, None, 2021)
+        assert result == "5_Unknown_2021.pdf"
 
 
 # ── File Matching Tests ──────────────────────────────────────────
@@ -286,7 +287,7 @@ class TestVerifyDownloadsIntegration:
         assert result["unmatched"] == 0
 
         # Canonical file should exist
-        assert (pdf_dir / "EE-001_Lukas_2020.pdf").exists()
+        assert (pdf_dir / f"{pid}_Lukas_2020.pdf").exists()
         # Original should be gone
         assert not (pdf_dir / f"{pid}.pdf").exists()
 
@@ -297,7 +298,7 @@ class TestVerifyDownloadsIntegration:
             (pid,),
         ).fetchone()
         assert row["download_status"] == "success"
-        assert "EE-001_Lukas_2020.pdf" in row["pdf_local_path"]
+        assert f"{pid}_Lukas_2020.pdf" in row["pdf_local_path"]
         db2.close()
 
     def test_ee_prefixed_match(self, tmp_path):
@@ -315,7 +316,7 @@ class TestVerifyDownloadsIntegration:
         result = verify_downloads("test_verify", pdf_dir=pdf_dir, data_root=tmp_path)
 
         assert result["valid"] == 1
-        assert (pdf_dir / "EE-002_Chen_2021.pdf").exists()
+        assert (pdf_dir / f"{pid}_Chen_2021.pdf").exists()
 
     def test_already_canonical_name(self, tmp_path):
         """File already in canonical name is not renamed."""
@@ -325,7 +326,7 @@ class TestVerifyDownloadsIntegration:
 
         pdf_dir = tmp_path / "test_verify" / "pdfs"
         pdf_dir.mkdir(parents=True, exist_ok=True)
-        _create_valid_pdf(pdf_dir / "EE-003_Kim_2022.pdf")
+        _create_valid_pdf(pdf_dir / f"{pid}_Kim_2022.pdf")
 
         db.close()
 
@@ -389,7 +390,7 @@ class TestVerifyDownloadsIntegration:
         # Original file should still exist (not renamed)
         assert (pdf_dir / f"{pid}.pdf").exists()
         # Canonical file should NOT exist
-        assert not (pdf_dir / "EE-006_Park_2024.pdf").exists()
+        assert not (pdf_dir / f"{pid}_Park_2024.pdf").exists()
 
         # DB should NOT be updated
         db2 = ReviewDatabase("test_verify", data_root=tmp_path)
@@ -409,7 +410,7 @@ class TestVerifyDownloadsIntegration:
         # Paper 2: EE-prefixed
         pid2 = _add_included_paper(db, 2, ee_id="EE-002",
                                    authors=["Beta B"], year=2021)
-        # Paper 3: rich name (already canonical)
+        # Paper 3: rich name (its legacy name, counted as already canonical)
         pid3 = _add_included_paper(db, 3, ee_id="EE-003",
                                    authors=["Gamma C"], year=2022)
         # Paper 4: invalid HTML
@@ -421,7 +422,7 @@ class TestVerifyDownloadsIntegration:
 
         _create_valid_pdf(pdf_dir / f"{pid1}.pdf")           # bare integer
         _create_valid_pdf(pdf_dir / "EE-002.pdf")            # EE-prefixed
-        _create_valid_pdf(pdf_dir / "EE-003_Gamma_2022.pdf") # canonical
+        _create_valid_pdf(pdf_dir / "EE-003_Gamma_2022.pdf") # legacy name, kept
         _create_html_error_page(pdf_dir / f"{pid4}.pdf")     # invalid
 
         db.close()
@@ -435,8 +436,8 @@ class TestVerifyDownloadsIntegration:
         assert result["still_missing"] == 1  # pid4 (invalid doesn't count)
 
         # Verify renames happened
-        assert (pdf_dir / "EE-001_Alpha_2020.pdf").exists()
-        assert (pdf_dir / "EE-002_Beta_2021.pdf").exists()
+        assert (pdf_dir / f"{pid1}_Alpha_2020.pdf").exists()
+        assert (pdf_dir / f"{pid2}_Beta_2021.pdf").exists()
         assert (pdf_dir / "EE-003_Gamma_2022.pdf").exists()
 
         # Verify DB updated for valid files
@@ -487,7 +488,7 @@ class TestVerifyDownloadsIntegration:
             "SELECT pdf_path FROM full_text_assets WHERE paper_id = ?", (pid,),
         ).fetchone()
         assert ft is not None
-        assert "EE-008_Wang_2024.pdf" in ft["pdf_path"]
+        assert f"{pid}_Wang_2024.pdf" in ft["pdf_path"]
         db2.close()
 
 

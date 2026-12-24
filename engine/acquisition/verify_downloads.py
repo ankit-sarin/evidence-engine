@@ -1,8 +1,9 @@
 """Verify, rename, and register manually downloaded PDFs.
 
 Scans the PDF directory for downloaded files, matches them to paper records,
-validates PDF integrity, renames to canonical EE-{nnn}_{Author}_{Year}.pdf
-format, and updates the database.
+validates PDF integrity, renames to the canonical {papers.id}_{Author}_{Year}.pdf,
+and records in the database the path of the file that was validated. A valid file
+under its paper's older EE-{nnn}_{Author}_{Year}.pdf name stays under that name.
 
 CLI:
     python -m engine.acquisition.verify_downloads --review surgical_autonomy
@@ -12,6 +13,7 @@ CLI:
 import argparse
 import json
 import logging
+import os
 import re
 import sys
 import unicodedata
@@ -75,13 +77,31 @@ def _first_author_last_name(authors_json: str | None) -> str:
     return "Unknown"
 
 
-def canonical_filename(ee_identifier: str, authors_json: str | None,
-                       year: int | None) -> str:
-    """Build canonical PDF filename: EE-{nnn}_{Author}_{Year}.pdf"""
-    ee_part = ee_identifier or "EE-000"
+def _author_year(authors_json: str | None, year: int | None) -> str:
+    """The {Author}_{Year}.pdf that ends both forms of name."""
     author_part = _first_author_last_name(authors_json)
     year_part = str(year) if year else "XXXX"
-    return f"{ee_part}_{author_part}_{year_part}.pdf"
+    return f"{author_part}_{year_part}.pdf"
+
+
+def canonical_filename(paper_id: int, authors_json: str | None,
+                       year: int | None) -> str:
+    """Build canonical PDF filename: {papers.id}_{Author}_{Year}.pdf
+
+    The id makes the name one paper's own, and is read back by
+    _match_file_to_paper. No stored identifier enters it (R915(c), (d)).
+    """
+    return f"{paper_id}_{_author_year(authors_json, year)}"
+
+
+def _legacy_filename(ee_identifier: str | None, authors_json: str | None,
+                     year: int | None) -> str | None:
+    """The EE-{nnn}_{Author}_{Year}.pdf name of a paper with a stored
+    ee_identifier, or None. A file already under it is left there; no file is
+    renamed to it."""
+    if not ee_identifier:
+        return None
+    return f"{ee_identifier}_{_author_year(authors_json, year)}"
 
 
 # ── File Matching ───────────────────────────────────────────────────
@@ -93,8 +113,9 @@ def _match_file_to_paper(filename: str, paper_index: dict, ee_index: dict
 
     Returns (paper_id, match_type) or (None, "unmatched").
 
-    Accepts three patterns:
+    Accepts four patterns:
       - Bare integer: 47.pdf → paper_id 47
+      - Id-prefixed: 47_Lukas_2020.pdf → paper_id 47
       - EE-prefixed: EE-047.pdf → look up by ee_identifier
       - Rich name: EE-047_Lukas_2020.pdf → look up by ee_identifier prefix
     """
@@ -107,7 +128,15 @@ def _match_file_to_paper(filename: str, paper_index: dict, ee_index: dict
             return pid, "bare_integer"
         return None, "unmatched"
 
-    # Pattern 2/3: EE-prefixed (e.g., EE-047.pdf or EE-047_Lukas_2020.pdf)
+    # Pattern 2: papers.id, an underscore, then anything (the canonical name)
+    id_match = re.match(r"^([0-9]+)_", stem)
+    if id_match:
+        pid = int(id_match.group(1))
+        if pid in paper_index:
+            return pid, "id_prefixed"
+        return None, "unmatched"
+
+    # Pattern 3/4: EE-prefixed (e.g., EE-047.pdf or EE-047_Lukas_2020.pdf)
     ee_match = re.match(r"^(EE-\d+)", stem)
     if ee_match:
         ee_id = ee_match.group(1)
@@ -152,6 +181,21 @@ def _validate_pdf(path: Path) -> tuple[bool, str]:
         return False, f"too small ({size} bytes, minimum {MIN_PDF_SIZE})"
 
     return True, "valid"
+
+
+# ── Which File Is Recorded ──────────────────────────────────────────
+
+
+def _choose_recorded(paths: list[Path], stored: str | None, canon: str,
+                     legacy: str | None) -> Path | None:
+    """Of a paper's two or more valid files, the one to record: the one already
+    recorded, else the canonical name, else the legacy name, else none."""
+    if stored:
+        for path in paths:
+            if os.path.abspath(path) == os.path.abspath(stored):
+                return path
+    by_name = {path.name: path for path in paths}
+    return by_name.get(canon) or by_name.get(legacy)
 
 
 # ── Main Verify/Import ──────────────────────────────────────────────
@@ -206,9 +250,11 @@ def verify_downloads(
     matched = []       # (path, paper_id, match_type)
     unmatched = []     # (path, reason)
     invalid = []       # (path, paper_id, reason)
-    valid = []         # (path, paper_id, canonical_name)
-    renamed = []       # (old_path, new_path, paper_id)
+    valid = []         # (path, paper_id)
+    renamed = []       # (old_path, new_path, paper_id): renames made, or in a dry run to be made
     already_canonical = []  # (path, paper_id)
+    conflicts = []     # (path, paper_id, reason)
+    recorded = {}      # paper_id → the validated file, as named when the run ends
 
     for pdf_path in pdf_files:
         pid, match_type = _match_file_to_paper(
@@ -227,39 +273,51 @@ def verify_downloads(
             invalid.append((pdf_path, pid, reason))
             continue
 
-        # Build canonical name
+        valid.append((pdf_path, pid))
+
+    # ── Name each paper's file and choose the one to record ─────
+    files_of = {}      # paper_id → its valid files
+    for path, pid in valid:
+        files_of.setdefault(pid, []).append(path)
+
+    for pid, paths in files_of.items():
         paper = paper_index[pid]
-        canon = canonical_filename(
+        canon = canonical_filename(pid, paper["authors"], paper["year"])
+        legacy = _legacy_filename(
             paper["ee_identifier"], paper["authors"], paper["year"]
         )
 
-        if pdf_path.name == canon:
-            already_canonical.append((pdf_path, pid))
-            valid.append((pdf_path, pid, canon))
-        else:
-            canonical_path = pdf_dir / canon
-            valid.append((pdf_path, pid, canon))
-            renamed.append((pdf_path, canonical_path, pid))
+        if len(paths) > 1:
+            # Two or more valid files: a person decides, so none is renamed
+            choice = _choose_recorded(paths, paper["pdf_local_path"], canon, legacy)
+            if choice is not None:
+                recorded[pid] = choice
+            kept = f"{choice.name} is recorded" if choice else "none is recorded"
+            reason = f"{len(paths)} valid files for one paper, {kept}"
+            conflicts.extend((path, pid, reason) for path in paths)
+            continue
 
-    # ── Apply changes (unless dry-run) ──────────────────────────
+        path = paths[0]
+        new_path = pdf_dir / canon
+        if path.name in (canon, legacy):
+            already_canonical.append((path, pid))
+            recorded[pid] = path
+        elif os.path.lexists(new_path):
+            # The name is taken: nothing is overwritten or moved
+            conflicts.append((path, pid, f"not renamed, {canon} already exists"))
+            recorded[pid] = path
+        else:
+            if not dry_run:
+                path.rename(new_path)
+                logger.info("Renamed: %s → %s", path.name, new_path.name)
+            renamed.append((path, new_path, pid))
+            recorded[pid] = new_path
+
+    # ── Update the database (unless dry-run) ────────────────────
     now = datetime.now(timezone.utc).isoformat()
 
     if not dry_run:
-        for old_path, new_path, pid in renamed:
-            # Handle collision: if target already exists, skip rename
-            if new_path.exists() and new_path != old_path:
-                logger.warning(
-                    "Paper %d: target %s already exists, keeping %s",
-                    pid, new_path.name, old_path.name,
-                )
-                continue
-
-            old_path.rename(new_path)
-            logger.info("Renamed: %s → %s", old_path.name, new_path.name)
-
-        # Update database for all valid files
-        for path, pid, canon in valid:
-            actual_path = pdf_dir / canon
+        for pid, actual_path in recorded.items():
             conn.execute(
                 """UPDATE papers
                    SET download_status = 'success',
@@ -288,8 +346,10 @@ def verify_downloads(
 
         conn.commit()
 
+    n_conflicts = len({pid for _, pid, _ in conflicts})  # papers, not files
+
     # ── Papers still missing ────────────────────────────────────
-    verified_pids = {pid for _, pid, _ in valid}
+    verified_pids = {pid for _, pid in valid}
     already_success_pids = {p["id"] for p in all_papers if p["download_status"] == "success"}
     all_covered = verified_pids | already_success_pids
     still_missing = [p for p in all_papers if p["id"] not in all_covered]
@@ -317,6 +377,11 @@ def verify_downloads(
     if invalid:
         print(f"\n  INVALID FILES ({len(invalid)}):")
         for path, pid, reason in invalid:
+            print(f"    {path.name} (paper_id={pid}): {reason}")
+
+    if conflicts:
+        print(f"\n  CONFLICTS ({n_conflicts}):")
+        for path, pid, reason in conflicts:
             print(f"    {path.name} (paper_id={pid}): {reason}")
 
     if unmatched:
@@ -350,6 +415,8 @@ def verify_downloads(
         "already_canonical": len(already_canonical),
         "invalid": len(invalid),
         "invalid_files": [(str(p.name), pid, reason) for p, pid, reason in invalid],
+        "conflicts": n_conflicts,
+        "conflict_files": [(p.name, pid, reason) for p, pid, reason in conflicts],
         "unmatched": len(unmatched),
         "unmatched_files": [str(p.name) for p, _ in unmatched],
         "still_missing": len(still_missing),

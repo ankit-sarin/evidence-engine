@@ -32577,3 +32577,125 @@ R915(g) — No standing rule is stated or changed. The count for session 12aw so
 | 2026-12-24 | R915(a) — The 12aw-KEYREAD final report is accepted as committed: item 0 0876922 (Block 312; r914.txt; the brief file), ledger 33909cd; the read-out 2be8bb1 (12aw_KEYREAD.md, its table and three programs), ledger f887e51. Its departures 1 to 3 are accepted. Two errors of the architect's in that brief, neither of which changed a result: X4 expected every place at its old line on a comparison of two files only, and one place in a third file had moved; and 2e's words supposed that canonical_filename pads a number, which it does not. The read-out's findings in its section 8 are readings: no row is opened, noted or changed by this ruling, and each is set beside the inventory by the architect before a disposition is proposed. The lane's first timing is recorded as the report gives it: step 0 at 08:08:25 UTC and the last commit at 08:20:28 UTC, nothing held. R915(b) — INT-i12-77's class and lane. The architect's call under R596(c), not put to the PI: the class is not lowered, one path's trigger being YES. The lane: the PI's ruling, in his words quoted in STATUS, on decision 4 as put, each on one line: ----- BEGIN decision 4 as put ----- **4. Does INT-i12-77 move to the slow lane?** The lane list marks it fast and no ruling has moved it. - **A. Yes, the whole row (recommended).** Every unit of it waits on a design decision, and one unit shares a fix with the slow `verify_downloads` rows. The lanes become 138 slow and 64 fast. - **B. No; its importer units run as a fast package later.** That is faster in sessions, but these are design choices, which the fast lane was not meant to make unattended. ----- END decision 4 as put ----- What is ruled: option A. INT-i12-77 needs slow handling and moves to the slow lane, whole (FL1). Its class and package are not changed. The lane list of record is not edited; the move is recorded by this clause and by a dated note at the item 0 that next writes row notes. The slow rows are then 138 and the fast 64, or 139 and 63 with C38 counted slow (R901(d)), readings. R915(c) — papers.ee_identifier: the PI's ruling, in the same words, on decision 1 as put, each on one line: ----- BEGIN decision 1 as put ----- **1. Does `papers.ee_identifier` get a writer?** Nothing in the engine writes it; 648 papers have one and 9,391 do not. A new review has none, so every file name there would begin `EE-000`. - **a. Add a writer.** Two numberings continue, in every future review. - **b. No writer; nothing joins on it (recommended).** It stays a stored label of this review only. - **c. Retire it from file names, pages and workbooks.** This is the clean end state, but it changes human-facing pages now. ----- END decision 1 as put ----- What is ruled: option b. No writer is built. No new join is made on the column and no new name is built from it. The joins and the pages that read it today are not changed by this clause: each is its own unit's. R915(d) — The canonical name: the PI's ruling, in the same words, on decision 2 as put, each on one line: ----- BEGIN decision 2 as put ----- **2. What form of PDF file name holds the paper's own id?** All 381 PDFs on disk carry an `EE-` number from the stored column. - **a. `EE-{papers.id}_Author_Year.pdf`.** One numbering for people and engine, but every file now on disk must be renamed first, with its stored path, on live data. - **b. `{papers.id}_Author_Year.pdf` (recommended).** No file is renamed, and the parser already looks for this form. Existing `EE-` names keep working through the stored column; the wrong-paper risk above stays open until the later unit that compares a PDF with its paper. - **c. Stored value where there is one, id form where there is none.** No rename, but two forms continue in new work. - **d. Both numbers in the name.** Longer names, and a file a person saves still has one. ----- END decision 2 as put ----- What is ruled: option b, as put. The canonical name of a paper's PDF is its papers.id, an underscore, the first author's name and the year as they are built today, and ".pdf"; it is read back on the leading number. The architect's reading of "No file is renamed", stated to the PI beside this ruling: a valid file that is matched through the stored column and already bears the name HEAD's rule gives its paper is left under that name and recorded there, so no file now in the folder is renamed by this change. The match of an EE- name through the stored column stays as it is until the unit that compares a PDF with its paper. R915(e) — The path recorded: the PI's ruling, in the same words, on decision 3 as put, each on one line: ----- BEGIN decision 3 as put ----- **3. What is recorded when the canonical name is already taken by another file?** - **a. The file that was actually checked, under the name it has, with the conflict reported (recommended).** The stored path is always a file that passed; the name is not canonical and the bad file stays on disk. - **b. Nothing; the paper is reported as a conflict.** Nothing wrong is stored, but the paper stalls until a person acts, and there is no page for that yet. - **c. Move the invalid file aside.** The program then moves files on its own judgement. Where both files are valid, I would keep what is already recorded and report the conflict, not pick by file time. ----- END decision 3 as put ----- In it "I" is the architect. What is ruled: option a, with its last sentence. The path stored for a paper is always that of a file this run validated, under the name the file has when the run ends. A name that is taken is never overwritten and the file under it is never moved; the conflict is reported. R915(f) — U1, a slow-lane unit under SL3, by the brief below, for INT-j12-7 and for the first finding of INT-j12-8 (success recorded against a file just judged invalid): failing tests first, on the parent; then the fix, inside canonical_filename, _match_file_to_paper and verify_downloads of engine/acquisition/verify_downloads.py; then a gate. The contract is the brief's, written by the architect to (c), (d) and (e); where a paper has two valid files and neither is recorded, the brief's rule is the architect's design and not the PI's ruling. No row is marked by that brief: the marks follow its report. The other seven units the read proposes are not made, and its design choices D3 to D9 and D11 are not ruled. R915(g) — No standing rule is stated or changed. The count for session 12aw so far: no stop; six errors of the architect's (R914(c), (a)); one gate, confounded (R914(b)); two rulings of the PI's. | PI, 2026-12-24, during session 12aw, on architect recommendation, on the PI's words "agree with your recommendations" and the 12aw-KEYREAD final report (item 0 0876922; read-out 2be8bb1) |
 
 The decision log in this file ends at R915.
+
+**Block 314.** *Transcribed 2026-12-24 (item 0 of the 12aw-U1B brief), in its own commit with r916.txt and the brief file it orders, in the R597(e) form:* ruling R916, made by PI on architect recommendation on 2026-12-24 UTC, during session 12aw, on the PI's words "1A 2A" and "Update them unless they belong to another lane" and the 12aw-U1 final report (item 0 `58e2d24ceed977b64a0585f246bc1fa2629677fe`; engine commit `da7131064344f57942f5a3f18b8aa98e6a3ef03d`; evidence `300fa2d2e982783c06b326d58967a07a508679e5`). The 12aw-U1B brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12aw-R916] — the 12aw-U1 final report accepted; the PI's rulings:
+  U1's gate, 1175.99 s, enters the series with nothing beside it; the name match U1
+  built is narrowed now, by one follow-up unit, U1B; four documentation lines are
+  updated with it; one more error of the architect's
+STATUS: PI ruling, 2026-12-24 UTC, session 12aw, on architect recommendation, on the PI's
+  words "1A 2A" and "Update them unless they belong to another lane" and the 12aw-U1
+  final report (item 0 58e2d24ceed977b64a0585f246bc1fa2629677fe; engine commit
+  da7131064344f57942f5a3f18b8aa98e6a3ef03d; evidence
+  300fa2d2e982783c06b326d58967a07a508679e5). Transcribe at item 0 of 12aw-U1B by
+  transcribe_ruling.py, in the block after R915's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12aw-U1 final report, quoted):
+    "U1 is built, its gate is green, and everything is pushed.";
+    "Engine commit: da7131064344f57942f5a3f18b8aa98e6a3ef03d.";
+    "Evidence commit: 300fa2d2e982783c06b326d58967a07a508679e5, pushed and level.";
+    "Ledger: c929a6b, 8f39514, eaeaa52, one row each and no foreign rows.";
+    "Summary: 3846 passed, 17 deselected, 1 xfailed, 2 warnings in 1174.06s; exit 0.";
+    "Ids: only-gate 12, all from the new test file; only-ref 0. The third package's seven are already in the reference.";
+    "Wall time (E5 held): 1175.99 s, inside 1029–1257 s.";
+    "No full suite and no encode of another lane was seen, and other lanes' other test runs total 0 s as sampled.";
+    "Other lanes' 38 short service units began and ended inside the window, 11.1 s together. Three more began in it with no end line by 60 s after the exit.";
+    "Ollama journal, launch to exit: no entries, so there are no requests to count by endpoint."
+  READ (the architect's clone at origin main 300fa2d2e982783c06b326d58967a07a508679e5): its
+    parent da7131064344f57942f5a3f18b8aa98e6a3ef03d, whose parent is
+    58e2d24ceed977b64a0585f246bc1fa2629677fe, whose parent is
+    2be8bb1997f7cf940049232853461f3c47dc45d5, a straight chain; 12aw_U1/brief_12aw_U1.md
+    byte-identical to the architect's copy, sha256
+    61e502c9aabad3878d7625365fae8d0a40f9efd8029e3ea734e16f895f3076af;
+    12aw_U1/gate_12aw_u1/gate_wall.txt reading "wall: 1175.994336160 s" and its
+    collected_ids.txt holding 3847 lines; engine/acquisition/verify_downloads.py, sha256
+    5c8d48aa630f5596f288e3ef69edd56ce5f620b6cab87adcb84251ea35d5bb00, holding in
+    _match_file_to_paper "id_match = re.match(r"^([0-9]+)_", stem)" and in
+    verify_downloads "verified_pids = {pid for _, pid in valid}" and
+    "all_covered = verified_pids | already_success_pids"; and the four lines (e) names,
+    each present once in its file.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the two decisions (b) and (c) carry and to the architect's sentence
+    that the fourth of the four lines is in his file.
+  INFERRED — BLOCKING (verified at the unit's read, before any edit; false = STOP): that
+    (d)'s contract can be met inside _match_file_to_paper and verify_downloads and
+    their tests, and that the cases its brief calls red fail on the parent for the
+    reason given.
+
+R916(a) — The 12aw-U1 final report is accepted as committed: item 0 58e2d24 (Block 313;
+  r915.txt; the brief file), ledger c929a6b; the engine commit da71310, ledger 8f39514;
+  the evidence 300fa2d (twenty-seven files), ledger eaeaa52. One file was held out by
+  the path read and stays in ~/scratch/12aw-u1/, unedited: b0_parent_acceptance.txt,
+  the parent's run, whose own paths pytest had shortened; it joins the held files at
+  the next closeout's list and is not opened. Its results stand in the committed
+  read-out. The report's five departures are accepted. Its finding 4 is a reading: a
+  path stored wrongly before U1 stays until a run finds a valid file for its paper.
+  The first paste of the U1 brief stopped at step 0 on TIMING with nothing written;
+  it is counted as one stop, upheld. The lane's timing as the report gives it: step 0
+  at 19:22:56 UTC, the engine commit at 19:27:00, the gate from 19:27:26 to 19:47:02,
+  the last commit at 19:48:20.
+R916(b) — The gate: the PI's ruling, in his words "1A 2A", on decision 2 as put, each on
+  one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. Enter it with nothing beside it (recommended).** The next band moves to about 1040–1270 s (my arithmetic; the closeout computes it).
+  - **B. Enter it as confounded.** The band stays 1029–1257 s; eleven of twenty-three gates are then set aside.
+  *Confidence: moderately high* on A. One caution: the host showed more disk wait than at the morning gate (11.7% against 3.9%), cause unknown.
+  ----- END decision 2 as put -----
+  In it "my" is the architect. What is ruled: option A. The 12aw-U1 gate, 1175.99 s,
+  is a standard gate on main at da71310, 3847 tests selected, green, its ids
+  accounted for by the unit's twelve new ones, inside the band in force. No full
+  suite and no encode of another lane ran beside it, no test run of another lane was
+  seen, and it was not launched at a hold's bound. The 38 short service units of
+  other lanes inside its window, 11.1 s together, do not make this gate confounded:
+  a ruling on this gate only, which changes no word of R864(a). It enters this host
+  state's series, its twenty-third member, with nothing beside it. The series has
+  twenty-three members, ten confounded. The band for the next session is the
+  closeout's to compute under R864(a). From here the gate of record for counts and
+  ids is 12aw_U1/gate_12aw_u1/: 3864 collected, 3847 selected, 3846 passed, 1
+  xfailed, 17 deselected.
+R916(c) — The name match: an error of the architect's, the seventh of this session, and
+  the PI's ruling, in the same words, on decision 1 as put, each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Narrow it now, as one small follow-up unit (recommended).** The id form is accepted only when the whole name equals the canonical name the tool itself builds for that paper (id, author and year). The tool can still read back its own files; a publisher's name no longer matches. It costs one more unit of about half an hour.
+  - **B. Leave it for the later unit that compares a PDF with its paper.** No work now, but a known wrong-paper path sits on main until that unit is ruled and built, and it needs three more design decisions first.
+  - **C. Revert U1.** This removes the new risk and brings back the two defects U1 fixed.
+  *Confidence: high* on A.
+  ----- END decision 1 as put -----
+  The error: the U1 brief's C2 had the matcher read a name that is digits, then an
+  underscore, then anything, as a paper's id, so a file a publisher or a person named
+  that way is taken as that paper's, renamed and recorded, where before U1 it was
+  unmatched (the report's finding 1). What is ruled: option A. Until U1B has landed,
+  verify_downloads is not run on the live review.
+R916(d) — U1B, a slow-lane unit under SL3, by the brief below: failing tests first, on
+  the parent; then the fix, inside _match_file_to_paper and verify_downloads; then a
+  gate. The id form is matched only where the file's whole name is the canonical name
+  of the paper its leading number names; every other name of that shape is unmatched.
+  With it, two calls of the architect's, not put to the PI. One: a paper is counted
+  as having a PDF only where a file is recorded for it in the run or its
+  download_status was already success, so a paper with two valid files and none
+  recorded is counted as missing (the report's finding 3). Two: "conflicts" counts
+  papers and "conflict_files" has one entry a file, as built, and a test now says so
+  (finding 2).
+R916(e) — The four documentation lines of the report's finding 5, on the PI's words
+  "Update them unless they belong to another lane". All four are lines of this
+  repository's own files, none another lane's: two in docs/architecture/modules.md,
+  one in docs/architecture/pipeline.md and one in CLAUDE.md, the PI's file, for which
+  his words are the approval of that one line's change (R859(d)). Each is replaced
+  whole in U1B's engine commit by the text the brief carries, written by the
+  architect to what the code does after U1B. No other line of those files changes,
+  and HK-ARCH's remainders are not touched.
+R916(f) — No row is marked by the U1B brief: INT-j12-7's close, the notes on INT-j12-8
+  and the lane note on INT-i12-77 (R915(b)) follow its report. No standing rule is
+  stated or changed. The count for session 12aw so far: one stop, upheld; seven
+  errors of the architect's; two gates, one confounded and one with nothing beside
+  it; three rulings of the PI's.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-24 | R916(a) — The 12aw-U1 final report is accepted as committed: item 0 58e2d24 (Block 313; r915.txt; the brief file), ledger c929a6b; the engine commit da71310, ledger 8f39514; the evidence 300fa2d (twenty-seven files), ledger eaeaa52. One file was held out by the path read and stays in ~/scratch/12aw-u1/, unedited: b0_parent_acceptance.txt, the parent's run, whose own paths pytest had shortened; it joins the held files at the next closeout's list and is not opened. Its results stand in the committed read-out. The report's five departures are accepted. Its finding 4 is a reading: a path stored wrongly before U1 stays until a run finds a valid file for its paper. The first paste of the U1 brief stopped at step 0 on TIMING with nothing written; it is counted as one stop, upheld. The lane's timing as the report gives it: step 0 at 19:22:56 UTC, the engine commit at 19:27:00, the gate from 19:27:26 to 19:47:02, the last commit at 19:48:20. R916(b) — The gate: the PI's ruling, in his words "1A 2A", on decision 2 as put, each on one line: ----- BEGIN decision 2 as put ----- - **A. Enter it with nothing beside it (recommended).** The next band moves to about 1040–1270 s (my arithmetic; the closeout computes it). - **B. Enter it as confounded.** The band stays 1029–1257 s; eleven of twenty-three gates are then set aside. *Confidence: moderately high* on A. One caution: the host showed more disk wait than at the morning gate (11.7% against 3.9%), cause unknown. ----- END decision 2 as put ----- In it "my" is the architect. What is ruled: option A. The 12aw-U1 gate, 1175.99 s, is a standard gate on main at da71310, 3847 tests selected, green, its ids accounted for by the unit's twelve new ones, inside the band in force. No full suite and no encode of another lane ran beside it, no test run of another lane was seen, and it was not launched at a hold's bound. The 38 short service units of other lanes inside its window, 11.1 s together, do not make this gate confounded: a ruling on this gate only, which changes no word of R864(a). It enters this host state's series, its twenty-third member, with nothing beside it. The series has twenty-three members, ten confounded. The band for the next session is the closeout's to compute under R864(a). From here the gate of record for counts and ids is 12aw_U1/gate_12aw_u1/: 3864 collected, 3847 selected, 3846 passed, 1 xfailed, 17 deselected. R916(c) — The name match: an error of the architect's, the seventh of this session, and the PI's ruling, in the same words, on decision 1 as put, each on one line: ----- BEGIN decision 1 as put ----- - **A. Narrow it now, as one small follow-up unit (recommended).** The id form is accepted only when the whole name equals the canonical name the tool itself builds for that paper (id, author and year). The tool can still read back its own files; a publisher's name no longer matches. It costs one more unit of about half an hour. - **B. Leave it for the later unit that compares a PDF with its paper.** No work now, but a known wrong-paper path sits on main until that unit is ruled and built, and it needs three more design decisions first. - **C. Revert U1.** This removes the new risk and brings back the two defects U1 fixed. *Confidence: high* on A. ----- END decision 1 as put ----- The error: the U1 brief's C2 had the matcher read a name that is digits, then an underscore, then anything, as a paper's id, so a file a publisher or a person named that way is taken as that paper's, renamed and recorded, where before U1 it was unmatched (the report's finding 1). What is ruled: option A. Until U1B has landed, verify_downloads is not run on the live review. R916(d) — U1B, a slow-lane unit under SL3, by the brief below: failing tests first, on the parent; then the fix, inside _match_file_to_paper and verify_downloads; then a gate. The id form is matched only where the file's whole name is the canonical name of the paper its leading number names; every other name of that shape is unmatched. With it, two calls of the architect's, not put to the PI. One: a paper is counted as having a PDF only where a file is recorded for it in the run or its download_status was already success, so a paper with two valid files and none recorded is counted as missing (the report's finding 3). Two: "conflicts" counts papers and "conflict_files" has one entry a file, as built, and a test now says so (finding 2). R916(e) — The four documentation lines of the report's finding 5, on the PI's words "Update them unless they belong to another lane". All four are lines of this repository's own files, none another lane's: two in docs/architecture/modules.md, one in docs/architecture/pipeline.md and one in CLAUDE.md, the PI's file, for which his words are the approval of that one line's change (R859(d)). Each is replaced whole in U1B's engine commit by the text the brief carries, written by the architect to what the code does after U1B. No other line of those files changes, and HK-ARCH's remainders are not touched. R916(f) — No row is marked by the U1B brief: INT-j12-7's close, the notes on INT-j12-8 and the lane note on INT-i12-77 (R915(b)) follow its report. No standing rule is stated or changed. The count for session 12aw so far: one stop, upheld; seven errors of the architect's; two gates, one confounded and one with nothing beside it; three rulings of the PI's. | PI, 2026-12-24, during session 12aw, on architect recommendation, on the PI's words "1A 2A" and "Update them unless they belong to another lane" and the 12aw-U1 final report (item 0 58e2d24; engine commit da71310; evidence 300fa2d) |
+
+The decision log in this file ends at R916.

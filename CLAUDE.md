@@ -140,7 +140,7 @@ INGESTED → ABSTRACT_SCREENED_IN / ABSTRACT_SCREENED_OUT / ABSTRACT_SCREEN_FLAG
 - LOW_YIELD detection: post-audit quality gate, configurable threshold, PRISMA-reported
 - Absence sentinels come from the codebook only: `absence_sentinels` plus a declared `canonical_absence_sentinel` ("NR", R132) — the one sentinel the engine itself writes — read through `Codebook.is_absence_sentinel`; LOW_YIELD counts a field absent only for a sentinel or a non-value token, so any other declared value (e.g. "Not assessable") counts as populated (R136)
 - PDF acquisition: 5-strategy cascade, %PDF validation, publisher grouping, --background tmux support
-- PDF verify/import: filename matching, canonical rename to `EE-{nnn}_{Author}_{Year}.pdf`, DB update
+- PDF verify/import: filename matching, canonical rename to `{papers.id}_{Author}_{Year}.pdf` (a file under its stored `EE-` name is kept), DB update with the validated file's path, conflicts reported
 - DB-driven PDF path resolution: `full_text_assets.pdf_path` → `papers.pdf_local_path` → glob fallback
 - PRISMA reconciliation: validates terminal + in-progress = total, no double-counting
 - Three-tier PDF parsing: Docling → PyMuPDF fallback (hyperlink/structure errors) → Qwen2.5-VL:7b (scanned). Sparse threshold <100 chars after both text parsers

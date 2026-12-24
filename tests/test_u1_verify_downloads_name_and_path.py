@@ -79,8 +79,9 @@ def test_k1_the_canonical_name_is_built_on_the_papers_own_id(tmp_path):
 
 
 def test_k2_a_name_that_begins_with_an_id_is_matched_to_that_paper():
-    """K2 (C2; R915(d)): digits, an underscore, then anything, is read back on papers.id as "id_prefixed"."""
-    assert _match_file_to_paper("47_Lukas_2020.pdf", {47: {"id": 47}}, {}) == (47, "id_prefixed")
+    """K2 (C2 as N1 narrows it; R915(d), R916(c)): the paper's canonical name is read back on papers.id as "id_prefixed"."""
+    index = {47: {"id": 47, "authors": '["Lukas A"]', "year": 2020}}
+    assert _match_file_to_paper("47_Lukas_2020.pdf", index, {}) == (47, "id_prefixed")
 
 
 def test_k2_a_name_that_begins_with_no_papers_id_is_unmatched():

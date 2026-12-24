@@ -115,7 +115,8 @@ def _match_file_to_paper(filename: str, paper_index: dict, ee_index: dict
 
     Accepts four patterns:
       - Bare integer: 47.pdf → paper_id 47
-      - Id-prefixed: 47_Lukas_2020.pdf → paper_id 47
+      - Id-prefixed: 47_Lukas_2020.pdf → paper_id 47, only where the whole name
+        is paper 47's canonical name; any other 47_... name is unmatched
       - EE-prefixed: EE-047.pdf → look up by ee_identifier
       - Rich name: EE-047_Lukas_2020.pdf → look up by ee_identifier prefix
     """
@@ -128,11 +129,15 @@ def _match_file_to_paper(filename: str, paper_index: dict, ee_index: dict
             return pid, "bare_integer"
         return None, "unmatched"
 
-    # Pattern 2: papers.id, an underscore, then anything (the canonical name)
+    # Pattern 2: the paper's own canonical name, whole. A publisher's name can
+    # begin with a number too (464_2019_Article_6893.pdf), and is not an id (R916(c))
     id_match = re.match(r"^([0-9]+)_", stem)
     if id_match:
         pid = int(id_match.group(1))
-        if pid in paper_index:
+        paper = paper_index.get(pid)
+        if paper and Path(filename).name == canonical_filename(
+            pid, paper["authors"], paper["year"]
+        ):
             return pid, "id_prefixed"
         return None, "unmatched"
 
@@ -349,9 +354,9 @@ def verify_downloads(
     n_conflicts = len({pid for _, pid, _ in conflicts})  # papers, not files
 
     # ── Papers still missing ────────────────────────────────────
-    verified_pids = {pid for _, pid in valid}
+    # A paper has a PDF where this run records one for it, or it was at success
     already_success_pids = {p["id"] for p in all_papers if p["download_status"] == "success"}
-    all_covered = verified_pids | already_success_pids
+    all_covered = set(recorded) | already_success_pids
     still_missing = [p for p in all_papers if p["id"] not in all_covered]
 
     db.close()

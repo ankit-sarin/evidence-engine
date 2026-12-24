@@ -181,8 +181,8 @@ All acquisition modules use `ReviewDatabase` as a context manager. Terminal stat
 
 ### `verify_downloads.py`
 **Purpose:** Match, validate, rename to canonical format.
-- `canonical_filename(ee_identifier, authors_json, year)` — `EE-{nnn}_{Author}_{Year}.pdf`
-- `verify_downloads(review_name, pdf_dir, dry_run)` — 3 matching patterns (bare int, EE-prefix, rich name). Validates %PDF + ≥10 KB + no HTML
+- `canonical_filename(paper_id, authors_json, year)` — `{papers.id}_{Author}_{Year}.pdf`; no stored identifier enters the name
+- `verify_downloads(review_name, pdf_dir, dry_run)` — matches a file by a bare id, by its paper's own canonical name, or by a stored `EE-` identifier. Validates %PDF + ≥10 KB + no HTML. Records the path of the file it validated; reports a conflict where the canonical name is taken or a paper has two valid files
 
 ### `manual_list.py`
 **Purpose:** Legacy manual download list generator (superseded by `pdf_quality_html.py --mode acquisition`).

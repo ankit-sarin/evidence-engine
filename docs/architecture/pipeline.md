@@ -104,7 +104,7 @@ python scripts/screen_expanded.py --verify-only  # verification pass only
    - Strategy 5: DOI redirect with content negotiation + `/pdf` suffix
    - Invalid PDFs quarantined to `{pdf_dir}/quarantine/` (not deleted)
    - 2s delay between downloads
-3. **Verify/rename:** Match downloaded files to papers via 3 patterns (bare integer, EE-prefixed, rich name). Validate: %PDF header, ≥10 KB, no HTML error pages. Rename to canonical `EE-{nnn}_{Author}_{Year}.pdf`. Update `papers.pdf_local_path` + `full_text_assets.pdf_path`
+3. **Verify/rename:** Match downloaded files to papers by a bare id, by the paper's own canonical name, or by a stored `EE-` identifier. Validate: %PDF header, ≥10 KB, no HTML error pages. Rename to canonical `{papers.id}_{Author}_{Year}.pdf`; a file already under its stored `EE-` name is kept, a taken name is never overwritten, and conflicts are reported. Update `papers.pdf_local_path` + `full_text_assets.pdf_path` with the path of the file that was validated
 4. **AI quality check:** First-page rendering (PyMuPDF, configurable DPI) → base64 PNG → qwen2.5vl:7b classification → JSON `{language, content_type, confidence}`. Content types: full_manuscript, abstract_only, trial_registration, editorial_erratum, conference_poster, other
 5. **HTML review:** Interactive page with sticky summary bar, disposition dropdowns, localStorage draft saves. Two modes: acquisition (papers without PDFs) and quality_check (three sections: needs disposition, flagged by AI, passed)
 6. **Import dispositions:** Atomic two-pass validation → DB writes:

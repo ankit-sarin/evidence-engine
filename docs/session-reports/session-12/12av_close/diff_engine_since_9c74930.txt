@@ -1,0 +1,8 @@
+# git diff --stat 9c74930 HEAD -- engine tests scripts analysis review_specs, at 2026-12-23T23:43:56Z, HEAD 948138fb8d52b2bea5b769e4dcfd1b070127827f
+ engine/acquisition/pdf_quality_check.py |  20 +++++++++++++++-----
+ engine/parsers/parse_quality.py         |   8 +++++++-
+ engine/parsers/pdf_parser.py            |   4 ++++
+ tests/test_parse_failures.py            |  29 +++++++++++++++++++++++++++++
+ tests/test_parse_quality.py             |  12 ++++++++++++
+ tests/test_pdf_quality_check.py         | 103 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 170 insertions(+), 6 deletions(-)

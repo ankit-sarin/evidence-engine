@@ -1,0 +1,10 @@
+# collected_ids_12av_close.txt (the 12av-FL7 gate's, 3835) against 12au_close/collected_ids_12au_close.txt (3828); a set comparison (D5)
+only-12av: 7; only-12au: 0; shared 3828; net +7
+only-12av by file: tests/test_parse_failures.py 2; tests/test_parse_quality.py 3; tests/test_pdf_quality_check.py 2
+  only-12av tests/test_parse_failures.py::test_T1_branch_17_blank_pages_through_the_real_page_framing[1]
+  only-12av tests/test_parse_failures.py::test_T1_branch_17_blank_pages_through_the_real_page_framing[2]
+  only-12av tests/test_parse_quality.py::test_page_markers_alone_are_empty_text[1]
+  only-12av tests/test_parse_quality.py::test_page_markers_alone_are_empty_text[2]
+  only-12av tests/test_parse_quality.py::test_page_markers_alone_are_empty_text[3]
+  only-12av tests/test_pdf_quality_check.py::test_a_confirmed_paper_is_not_checked_again
+  only-12av tests/test_pdf_quality_check.py::test_a_paper_confirmed_while_the_run_is_under_way_stays_confirmed

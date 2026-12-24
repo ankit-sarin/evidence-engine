@@ -1,0 +1,1 @@
+# git diff --stat 9c74930 HEAD -- docs/session-reports/tools, at 2026-12-23T23:43:56Z, HEAD 948138fb8d52b2bea5b769e4dcfd1b070127827f

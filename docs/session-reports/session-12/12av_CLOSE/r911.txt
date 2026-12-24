@@ -1,0 +1,75 @@
+RULING [evidence-engine 12av-R911] — the 12av-CLOSE stop report accepted, the stop upheld;
+  the PI's ruling: the health-job read is committed as it stands, and a path scan
+  passes the health job's own dated log; the closeout is resumed; the session's count
+  corrected to two stops and four errors of the architect's
+STATUS: PI ruling, 2026-12-23 UTC, session 12av, on architect recommendation, on the PI's
+  word "A" and the 12av-CLOSE stop report (item 0
+  948138fb8d52b2bea5b769e4dcfd1b070127827f; no closeout commit). Not transcribed now: a
+  block would put a commit between the script's run of record and the closeout commit.
+  Transcribe at the next item 0 on main by transcribe_ruling.py, in the block after
+  R910's and before the wrap ruling's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12av-CLOSE stop report, quoted; wrapped lines joined):
+    "12av-CLOSE is stopped before the closeout commit, by D14's own term.";
+    "D14's read held one of the 29 files, health_job_20261223.txt (sha256 487289fa…4a47, 1,960 B, 34 lines).";
+    "The path that failed: /home/ankitsarin/logs/ollama_health_20261223.log, the health job's own dated log, on line 1.";
+    "The needle list: no hits in this file.";
+    "Script, run once: exit 1, DIFF 4, READING 15, nothing on the stop list.";
+    "Result: exit 3, a crash in the ollama check after 14 checks, with no differences up to that point.";
+    "Correction: I rewrote that one line of ollama_reads.txt, and the reader's own expression now parses it."
+  READ (the architect's clone at origin main 948138fb8d52b2bea5b769e4dcfd1b070127827f): its
+    parent 6f4fd06616abc97379a07593325eb9320e153418; the plan's sha256
+    c5e1660ca0239aa17322736596241ac925b985bbeaa81edd6316998481fd5da7, 5069218 bytes, 31844
+    lines, last line "The decision log in this file ends at R910.";
+    12av_CLOSE/brief_12av_CLOSE.md byte-identical to the architect's copy; sixty-eight
+    tracked files under docs/ that hold a path made of
+    "/home/ankitsarin/logs/ollama_health_", eight digits and ".log", and none that
+    holds it for 20261223.
+  READ (the architect's own program, written to the first brief's D14 term, run over
+    12au_close/ as 9c7493099ad11d88649baf701d61a7fc00ac3204 holds it, against the files
+    that commit's parent tracks): 28 candidates in eight of thirty files; one, in
+    health_job_20261222.txt, passes by neither root and not by the record, and passes
+    by (b)'s reading; no other fails. The stop is reproduced and (b) removes it.
+  READ (the PI's messages of this architect session): his word quoted in STATUS, given
+    in reply to the decision (b) carries.
+
+R911(a) — The 12av-CLOSE stop report is accepted: item 0 948138f (Block 308; the row
+  INT-av12-1 in its own table; r910.txt; the brief file), its ledger commit as the
+  report gives it, 62da990; the script's run of record, exit 1 with the four
+  differences predicted, stands and is not made again; steps 2a to 2e stand in
+  scratch. The stop is upheld: the brief's own term held the file, and no line was
+  changed to pass it. It is an error of the architect's, the fourth of session 12av:
+  the term gave no pass to a path whose name carries the day's date, which the record
+  cannot hold before that day's file is committed, and the architect had not run the
+  term on a health-job read before issue. The report's departures 1 to 3 are accepted.
+  The two lines its P5 printed are readings.
+R911(b) — The health-job read: the PI's ruling, in his word quoted in STATUS, on the
+  decision as put, each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Commit it as it stands, and read the scan from now on as passing the health job's own dated log, matched exactly (recommended).** The next open needs a health file in this directory. Every later closeout that carries the scan would stop the same way without this reading.
+  - **B. Commit it this once, with no reading.** The next closeout stops on the same line and you rule again.
+  - **C. Hold it out.** Nothing is published, but the next open's script has no health file to read and will fail on it.
+  *Confidence: high* on A. The allowance is one exact path form, not a general pass for dated names.
+  ----- END decision 1 as put -----
+  In it "you" is the PI. What is ruled: option A. health_job_20261223.txt is committed
+  as it stands, unedited, with the closeout. And a reading: in a scan for home-folder
+  paths made under R908(c), or as a brief's own term in the form of the 12av-FL7-R1
+  brief's 3b, a candidate passes if it is, whole and exactly,
+  "/home/ankitsarin/logs/ollama_health_", then eight digits, then ".log": the health
+  job's own dated log. No other dated name passes by this clause. This is the PI's
+  reading; it changes no word of R835(b) or R908(c), joins no list, and a brief that
+  needs it cites this clause.
+R911(c) — The architect's calls, not put to the PI. The rehearsal's one rerun comes
+  after the closure and the expected-values block are in the working plan and before
+  the closeout commit. The line of ollama_reads.txt that was rewritten is set beside
+  the read it came from before it is committed. The closeout signals no process; the
+  processes the report lists are for the wrap ruling.
+R911(d) — The count for session 12av, in place of the last sentence of R910(d): two
+  stops, at the 12av-FL7 brief's step 3d (R909(a)) and at the 12av-CLOSE brief's D14
+  term ((a)), both upheld; four errors of the architect's (R907(a), R909(c), (a)); two
+  gates, one entered with nothing beside it (R905(b)) and one confounded (R909(b));
+  five rulings of the PI's, four on a package and this one.
+R911(e) — Next, by the brief below, a resume of the closeout from its stop. It appends
+  no block and makes no commit before the closeout commit, which carries this ruling's
+  file and the brief file with it. The closeout is not the wrap.

@@ -1,0 +1,95 @@
+# temp root at the 12av closeout, 2026-12-23T23:43:56Z (R647(c)); a reading, nothing emptied
+total 816
+drwx------  46 ankitsarin ankitsarin  4096 2026-12-23 23:43:42.905434966 +0000 .
+drwxrwxrwt 718 root       root       81920 2026-12-23 23:43:57.227689752 +0000 ..
+drwx------ 346 ankitsarin ankitsarin 36864 2026-12-22 09:02:11.661388549 +0000 pytest-3011
+drwx------ 251 ankitsarin ankitsarin 24576 2026-12-22 09:02:11.809102237 +0000 pytest-3012
+drwx------ 250 ankitsarin ankitsarin 24576 2026-12-22 09:02:11.848102400 +0000 pytest-3013
+drwx------  69 ankitsarin ankitsarin  4096 2026-12-22 09:02:11.891102579 +0000 pytest-3016
+drwx------   8 ankitsarin ankitsarin  4096 2026-12-22 09:02:11.866102475 +0000 pytest-3017
+drwx------ 238 ankitsarin ankitsarin 24576 2026-12-22 09:09:27.518242564 +0000 pytest-3207
+drwx------ 240 ankitsarin ankitsarin 24576 2026-12-22 09:09:27.581013939 +0000 pytest-3208
+drwx------ 232 ankitsarin ankitsarin 24576 2026-12-22 09:09:27.592153744 +0000 pytest-3209
+drwx------ 193 ankitsarin ankitsarin 20480 2026-12-22 09:09:27.564028798 +0000 pytest-3211
+drwx------ 192 ankitsarin ankitsarin 20480 2026-12-22 09:09:27.571006010 +0000 pytest-3212
+drwx------ 111 ankitsarin ankitsarin 12288 2026-12-22 09:09:27.542891816 +0000 pytest-3213
+drwx------  90 ankitsarin ankitsarin 12288 2026-12-22 09:09:27.508339820 +0000 pytest-3214
+drwx------  58 ankitsarin ankitsarin  4096 2026-12-22 09:09:27.516263564 +0000 pytest-3215
+drwx------ 343 ankitsarin ankitsarin 36864 2026-12-22 09:26:17.708708280 +0000 pytest-3565
+drwx------ 200 ankitsarin ankitsarin 20480 2026-12-22 09:26:17.693172817 +0000 pytest-3566
+drwx------ 163 ankitsarin ankitsarin 20480 2026-12-22 09:26:17.734236909 +0000 pytest-3567
+drwx------  99 ankitsarin ankitsarin 12288 2026-12-22 09:26:17.720775449 +0000 pytest-3568
+drwx------  98 ankitsarin ankitsarin 12288 2026-12-22 09:26:17.736775472 +0000 pytest-3569
+drwx------  44 ankitsarin ankitsarin  4096 2026-12-22 09:26:17.694990596 +0000 pytest-3570
+drwx------  27 ankitsarin ankitsarin  4096 2026-12-22 09:26:17.702175806 +0000 pytest-3571
+drwx------ 312 ankitsarin ankitsarin 36864 2026-12-22 09:34:29.049770683 +0000 pytest-3668
+drwx------ 307 ankitsarin ankitsarin 32768 2026-12-22 09:34:29.102890461 +0000 pytest-3671
+drwx------ 314 ankitsarin ankitsarin 36864 2026-12-22 09:34:29.081421112 +0000 pytest-3673
+drwx------ 285 ankitsarin ankitsarin 32768 2026-12-22 09:34:29.057770702 +0000 pytest-3676
+drwx------ 285 ankitsarin ankitsarin 32768 2026-12-22 09:34:29.080666583 +0000 pytest-3677
+drwx------  35 ankitsarin ankitsarin  4096 2026-12-23 23:43:36.069959112 +0000 pytest-5104
+drwx------  36 ankitsarin ankitsarin  4096 2026-12-23 23:43:37.345964294 +0000 pytest-5105
+drwx------  36 ankitsarin ankitsarin  4096 2026-12-23 23:43:36.603961281 +0000 pytest-5106
+drwx------  29 ankitsarin ankitsarin  4096 2026-12-23 23:43:57.228531580 +0000 pytest-5107
+drwx------  34 ankitsarin ankitsarin  4096 2026-12-23 23:43:56.954733321 +0000 pytest-5108
+drwx------  34 ankitsarin ankitsarin  4096 2026-12-23 23:43:57.127409971 +0000 pytest-5109
+drwx------  29 ankitsarin ankitsarin  4096 2026-12-23 23:43:56.810043137 +0000 pytest-5110
+drwx------  29 ankitsarin ankitsarin  4096 2026-12-23 23:43:57.079191632 +0000 pytest-5111
+drwx------  30 ankitsarin ankitsarin  4096 2026-12-23 23:43:56.988658226 +0000 pytest-5112
+drwx------  33 ankitsarin ankitsarin  4096 2026-12-23 23:43:57.098727231 +0000 pytest-5113
+drwx------  30 ankitsarin ankitsarin  4096 2026-12-23 23:43:57.051350272 +0000 pytest-5114
+drwx------  29 ankitsarin ankitsarin  4096 2026-12-23 23:43:57.107348194 +0000 pytest-5115
+drwx------  32 ankitsarin ankitsarin  4096 2026-12-23 23:43:57.171647094 +0000 pytest-5116
+drwx------ 281 ankitsarin ankitsarin 32768 2026-12-22 07:21:56.368577762 +0000 pytest-909
+drwx------ 218 ankitsarin ankitsarin 20480 2026-12-22 07:21:56.367489390 +0000 pytest-915
+drwx------ 213 ankitsarin ankitsarin 20480 2026-12-22 07:21:56.473281337 +0000 pytest-916
+drwx------ 142 ankitsarin ankitsarin 16384 2026-12-22 07:21:56.496578279 +0000 pytest-917
+drwx------  23 ankitsarin ankitsarin  4096 2026-12-22 07:21:56.485578235 +0000 pytest-918
+drwx------  19 ankitsarin ankitsarin  4096 2026-12-22 07:21:56.462578142 +0000 pytest-919
+lrwxrwxrwx   1 ankitsarin ankitsarin    37 2026-12-23 23:43:42.905403349 +0000 pytest-current -> /tmp/pytest-of-ankitsarin/pytest-5116
+5746758	/tmp/pytest-of-ankitsarin/pytest-3011
+4152520	/tmp/pytest-of-ankitsarin/pytest-3012
+4127944	/tmp/pytest-of-ankitsarin/pytest-3013
+1082968	/tmp/pytest-of-ankitsarin/pytest-3016
+98900	/tmp/pytest-of-ankitsarin/pytest-3017
+3927500	/tmp/pytest-of-ankitsarin/pytest-3207
+3943998	/tmp/pytest-of-ankitsarin/pytest-3208
+3800293	/tmp/pytest-of-ankitsarin/pytest-3209
+3180498	/tmp/pytest-of-ankitsarin/pytest-3211
+3160018	/tmp/pytest-of-ankitsarin/pytest-3212
+1825744	/tmp/pytest-of-ankitsarin/pytest-3213
+1468913	/tmp/pytest-of-ankitsarin/pytest-3214
+927060	/tmp/pytest-of-ankitsarin/pytest-3215
+5693892	/tmp/pytest-of-ankitsarin/pytest-3565
+3290639	/tmp/pytest-of-ankitsarin/pytest-3566
+2646768	/tmp/pytest-of-ankitsarin/pytest-3567
+1595927	/tmp/pytest-of-ankitsarin/pytest-3568
+1567255	/tmp/pytest-of-ankitsarin/pytest-3569
+688619	/tmp/pytest-of-ankitsarin/pytest-3570
+414638	/tmp/pytest-of-ankitsarin/pytest-3571
+5179854	/tmp/pytest-of-ankitsarin/pytest-3668
+5094212	/tmp/pytest-of-ankitsarin/pytest-3671
+5212622	/tmp/pytest-of-ankitsarin/pytest-3673
+4736118	/tmp/pytest-of-ankitsarin/pytest-3676
+4736118	/tmp/pytest-of-ankitsarin/pytest-3677
+19764093	/tmp/pytest-of-ankitsarin/pytest-5104
+27004318	/tmp/pytest-of-ankitsarin/pytest-5105
+22175798	/tmp/pytest-of-ankitsarin/pytest-5106
+14712032	/tmp/pytest-of-ankitsarin/pytest-5107
+14908575	/tmp/pytest-of-ankitsarin/pytest-5108
+12532516	/tmp/pytest-of-ankitsarin/pytest-5109
+14690701	/tmp/pytest-of-ankitsarin/pytest-5110
+14612739	/tmp/pytest-of-ankitsarin/pytest-5111
+14641321	/tmp/pytest-of-ankitsarin/pytest-5112
+14864181	/tmp/pytest-of-ankitsarin/pytest-5113
+14105441	/tmp/pytest-of-ankitsarin/pytest-5114
+14739455	/tmp/pytest-of-ankitsarin/pytest-5115
+14921990	/tmp/pytest-of-ankitsarin/pytest-5116
+4622337	/tmp/pytest-of-ankitsarin/pytest-909
+3615068	/tmp/pytest-of-ankitsarin/pytest-915
+3525151	/tmp/pytest-of-ankitsarin/pytest-916
+2301116	/tmp/pytest-of-ankitsarin/pytest-917
+340895	/tmp/pytest-of-ankitsarin/pytest-918
+278943	/tmp/pytest-of-ankitsarin/pytest-919
+37	/tmp/pytest-of-ankitsarin/pytest-current
+306825341	/tmp/pytest-of-ankitsarin   (du -sb of the root alone, read 2026-12-23T23:43:56Z)

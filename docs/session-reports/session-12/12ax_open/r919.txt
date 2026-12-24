@@ -1,0 +1,116 @@
+RULING [evidence-engine 12ax-R919] — the 12ax-OPEN final report accepted; the PI's two
+  rulings: the opening gate, 1160.13 s, is green and enters the series with nothing
+  beside it, and a reading of R864(a) for short test runs is adopted; next, the slow
+  lane's U2, begun by a read-only read for D3 and D4; one error of the architect's
+STATUS: PI ruling, 2026-12-24 UTC, session 12ax, on architect recommendation, on the PI's
+  words "1 A2A" and "B" and the 12ax-OPEN final report (item 0
+  dad394f4ac394ba9e2cce1bd2fa6f656c137ecea; evidence
+  99187fc2f5cf25daf65d37b8ca21ce212bf554d0). Transcribe at item 0 of 12ax-U2READ by
+  transcribe_ruling.py, in the block after R918's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ax-OPEN final report, quoted; wrapped lines joined):
+    "evidence-engine is at 99187fc2f5cf25daf65d37b8ca21ce212bf554d0 and claude-config at 04c9b4cdb123719e87a6c4c236de935a4dc68beb, both pushed and level.";
+    "Gate: 3,855 passed / 1 xfailed / 17 deselected in 1160.13 s, inside 1041–1271 s.";
+    "Result: exit 0, 18 lines: DIFF 0, EXCUSED 0, READING 17, one summary; stderr empty.";
+    "Ids and time: ids 0 / 0. Wall 1160.13 s. No phase slower by more than 10 s. All nineteen files are present.";
+    "Ollama journal in the window: no entries, so no requests by any endpoint.";
+    "Held out: none. By hand, I saw no unit, worktree or project name the record does not already hold.";
+    "Ledger: 867661c0e36e284f83a27a62b6ef1e230f88f0c1, this lane's row and one pending row of another lane, counted and named.";
+    "Ledger: 04c9b4cdb123719e87a6c4c236de935a4dc68beb, one row, none of another lane.";
+    "This session is pid 3352239, started 2026-12-24T22:43:07Z. Other claude processes in the repository: none."
+  READ (the architect's clone at origin main 99187fc2f5cf25daf65d37b8ca21ce212bf554d0): its
+    parent dad394f4ac394ba9e2cce1bd2fa6f656c137ecea, whose parent is
+    b29aeb6207a406ae3332cbc5ed62fe171fef6799, a straight chain; the plan's sha256
+    31fe1c35aa4053829b10e7235f68f3bdc853af5fc26acd9fa9e37c2d7e3a7471, 5265928 bytes, 33121
+    lines, last line "The decision log in this file ends at R918.", the dry run's figure
+    for the date 2026-12-24; 12ax_open/brief_12ax_OPEN.md byte-identical to the
+    architect's copy, sha256
+    c5fefd6c37993efc90ec096c514c2ce98169cdd1aee9c0a2c9f6971d999468eb; 12ax_open/ holding
+    twenty-five files; its gate_wall.txt reading "wall: 1160.131336447 s"; its
+    beside_12ax_open.txt reading "encodes seen: 0",
+    "pytest processes seen: 1 | pid 3361747 | start 2026-12-24T22:58:30Z | kind pytest, no file named",
+    "all kinds together: 32 units, summed 8.0 s, wall covered 5.2 s of the gate's 1160.1 s; begun in the window with no end line at the read: none"
+    and "the journal's text of none of the units names pytest or an encode"; the lines
+    for pid 2250785 in the two host snapshots of 12aw_U1/gate_12aw_u1/ and of
+    12aw_U1B/gate_12aw_u1b/, the gates R916(b) and R917(b) entered with nothing beside
+    them; and the line for pid 2943309 in 12aw_U1B/beside_12aw_u1b.txt.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, the
+    first given in reply to the two decisions (d) carries, the second in reply to the
+    decision (b) carries.
+  INFERRED — expectation (nothing below rests on it): that the pytest run of (b) lived
+    4.5 to 9.5 s is the report's reading of one sample of a read made every 5 s.
+
+R919(a) — The 12ax-OPEN final report is accepted as committed: item 0 dad394f (Block 316;
+  r918.txt; the 12aw lane-line copy; the brief file), ledger 867661c; the evidence
+  99187fc (twenty-four files: the script's printed and explained files, the read of
+  what ran beside the gate, the launcher's output, the hold snapshot and the gate's
+  nineteen files), ledger 04c9b4c. The script's run of record, exit 0 with seventeen
+  readings and no difference, stands: it is the open's check (R883(b)). No file was
+  held out. The 2026-12-25 nightly had not run at the script's read and stays for the
+  closeout's. The report's four departures are accepted: the rules clauses read just
+  after the first clock and fetch; one section added to the beside file, on services
+  that did not both begin and end inside the window; the 5 s read made by two
+  samplers that overlap; and the explaining program a corrected copy, the script
+  itself run once.
+R919(b) — The gate, and a reading of R864(a): the PI's ruling, in his word "B", on the
+  decision as put, each on one line:
+  ----- BEGIN the gate decision as put -----
+  - **A. With nothing beside it, this gate only.** The next band moves to about 1045–1276 s (my arithmetic; the closeout computes it). I ask you again the next time a short test run appears.
+  - **B. The same, and a standing reading so I stop asking (recommended).** Proposed wording: "Under R864(a), test runs of other lanes inside a gate's window do not make the gate confounded where their run time, summed, is under 60 s, whether or not any of them was a full suite. Anything more goes to the PI." Like R917(b), it stands beside the rules file and changes no word of R864(a). The cost is that a short but heavy run under 60 s would enter a mean uncounted; against a band 115 s wide either way, I judge that small.
+  - **C. As confounded.** The band stays 1041–1271 s. A gate whose timing shows no disturbance leaves the mean over a seven-second event, and eleven of twenty-five gates are then confounded.
+  ----- END the gate decision as put -----
+  In it "I" and "my" are the architect and "you" the PI. What is ruled: option B. The
+  12ax-OPEN gate, 1160.13 s, is a standard gate on main at dad394f, on an engine tree
+  equal to 77677a0's, 3856 tests selected, green at the required counts, its ids 0 / 0
+  against 12aw_close/collected_ids_12aw_close.txt, inside the band in force,
+  1041–1271 s. No encode was seen beside it; one pytest run of another lane, which
+  named no file and lasted under 10 s, was; it was not launched at a hold's bound. It
+  enters this host state's series, its twenty-fifth member, with nothing beside it.
+  The series has twenty-five members, ten confounded. The reading, in the words put
+  and approved, stands from here: under R864(a), test runs of other lanes inside a
+  gate's window do not make the gate confounded where their run time, summed, is
+  under 60 s, whether or not any of them was a full suite; anything more goes to the
+  PI. It is a reading for the rulings that enter gates, made by the architect and
+  said to be so; it changes no word of R864(a) and is not entered in the rules file,
+  as R917(b) is not; a brief or ruling that needs it cites it. From here the
+  durations a gate is set against are 12ax_open/gate_12ax_open/durations_12ax_open.txt
+  (R892(c)); the gate of record for counts and ids stays 12aw_U1B/gate_12aw_u1b/.
+R919(c) — The architect's calls, not put to the PI, and one error of the architect's.
+  Two services of other lanes ran beside the gate and are recorded, not confounding,
+  under R864(a)'s line on a service that the snapshots of earlier clean gates also
+  name: a system service of the kind uvicorn, pid 2250785, which the host snapshots
+  of the 12aw-U1 and 12aw-U1B gates name, and which was restarted inside the window
+  as pid 3361658; and a user service that ran from before the launch to after the
+  exit, its child pid 2943309, which the 12aw-U1B gate's read names. The second rests
+  on that gate's read and not on a snapshot of it, and is the architect's reading,
+  said to be so. Neither disturbs the entry of the 12aw-U1B gate or R917(b). The
+  report's finding 2 is a tools item: the program that sums other lanes' unit times
+  skips a unit that began before the launch and has no end line; until it is
+  changed, a brief that launches a gate orders the section Claude Code added here.
+  Finding 3 is the architect's error: the plan's block for this open expects
+  inventory --check in sync, and the 12ax-OPEN brief did not carry it; the engine
+  tree is 77677a0's, where 12aw-U1B ran it, and the brief below runs it at its step
+  0. Finding 1 is answered by (b).
+R919(d) — What comes next: the PI's ruling, in his words "1 A2A", on decisions 1 and 2
+  as put, each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Slow lane: U2 on the paper key (recommended).** U2 fixes what a replaced PDF does to a paper's other records: findings F4 and F5 of INT-j12-8. It keeps the paper-key work moving while the read-out is one day old, and gives a second timing of the slow lane. The cost: U2 alone closes no row. INT-j12-8 closes only with U7, which also needs D6 and D9. It also needs two design rulings from you.
+  - **B. Fast lane: a Class 1 package** of about five rows from an area other than acquisition. One ruling from you, after reading each diff. The last such package closed two of five rows.
+  - **C. Fast lane: a wording package** (HK-ARCH's and A-5's remainders and the three documentation clauses on `verify_downloads`). This is the least of your time, and it removes three documentation lines that are true in one reading only.
+  ----- END decision 1 as put -----
+  ----- BEGIN decision 2 as put -----
+  - **A. A read-only read first (recommended).** About the size of the KEYREAD's 12 minutes on the box. Then I put D3 and D4 to you with those counts. *Confidence: high.*
+  - **B. Rule now.** My lean, unverified: D3 (b), change only the rows whose hash is the file's own; D4 (a), clear the confirmation when the hash differs. D4 (d) is the most exact but needs a migration, which belongs to P6. *Confidence: low* until the read.
+  ----- END decision 2 as put -----
+  In them "I" and "my" are the architect and "you" the PI. What is ruled: option A of
+  each. Session 12ax works in the slow lane (FL2: no fast package runs in it), on U2
+  of 12aw_KEYREAD/12aw_KEYREAD.md, the unit for findings F4 and F5 of INT-j12-8. D3
+  and D4 are not ruled. The work begins with one read-only read, by the brief below:
+  a unit's own Phase A, the package read not having measured what D3 and D4 turn on
+  (SL3). It decides nothing and recommends no ruling. D3 and D4 are put to the PI on
+  its read-out, and U2's brief follows his ruling on them. Each report from here
+  gives its clock at its first step and at its last commit.
+R919(e) — The count for session 12ax so far: no stop; one error of the architect's
+  ((c)); one gate, with nothing beside it ((b)); two rulings of the PI's, on three
+  decisions.

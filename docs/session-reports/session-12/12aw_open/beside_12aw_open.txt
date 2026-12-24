@@ -1,0 +1,48 @@
+# 12aw-OPEN 3a: what ran beside the gate (task-only; R887(e)). Two reads of /proc, every process on the host, of every user. The kind is the comm
+# name and nothing else; no command line, path, working directory or unit name of another lane is written.
+# A process that started and ended between the reads is not seen here; the user journal's count of units, below, stands beside that gap.
+read 1: 2026-12-24T07:31:17Z | loadavg 0.44 1.11 0.95 | processes 600
+read 2: 2026-12-24T07:51:26Z | loadavg 1.26 1.61 1.62 | processes 566
+seconds between the reads: 1208.3
+host CPU split between the reads: user 1.9%, nice 0.0%, system 0.5%, idle 93.7%, iowait 3.9%, irq 0.0%, softirq 0.0%, steal 0.0%; busy 0.48 of 20 cores on average
+
+## in both reads, 5 CPU s or more between them (CPU s is the use between the reads)
+pid 759 | start 2026-11-30T00:59:38Z | kind jbd2/nvme0n1p2-8 | CPU s 19.6 | root
+pid 4088265 | start 2026-12-10T23:10:11Z | kind python | CPU s 15.3 | this user, another lane
+pid 2738 | start 2026-11-30T01:01:23Z | kind python | CPU s 14.7 | this user, another lane
+pid 2744 | start 2026-11-30T01:01:23Z | kind python | CPU s 13.7 | this user, another lane
+pid 2004786 | start 2026-12-24T06:48:33Z | kind uvicorn | CPU s 12.9 | this user, another lane
+pid 1820873 | start 2026-12-24T04:56:18Z | kind claude | CPU s 10.0 | this user, another lane
+pid 2750 | start 2026-11-30T01:01:23Z | kind python | CPU s 8.2 | this user, another lane
+
+## in read 1 only, 5 CPU s or more at its read (CPU s is since its start)
+none
+
+## in read 2 only, 5 CPU s or more at its read (CPU s is since its start)
+none
+
+## the user journal between launch 2026-12-24T07:31:24Z and exit 2026-12-24T07:51:14Z (15 s added for the unit's own end)
+units started | this lane's: gate-12aw_open.service; the rest by kind: scope 1, service 40
+units stopped or ended | this lane's: gate-12aw_open.service; the rest by kind: scope 3, service 41
+
+## J (pid 1483450, start 2026-12-19T21:08:07Z)
+read 1: not present; read 2: not present
+
+## proof, by the gate's own unit: its CPU time in the journal is 3min 24.541s (204.5 s): PROVED
+
+## other lanes' test runs and encodes inside the gate's window, from a read of /proc every 5 s (added by Claude Code; not one of the form's sections; pids, times and kinds only)
+sampled from +26 s to +726 s of the launch, 140 samples
+sampled from +734 s to +1374 s of the launch, 128 samples
+pytest, a selection: 26 processes, summed 850 s, longest 137 s, wall covered 334 s of 1190; first +0 s, last end +384 s; .py arguments per run [1, 3, 4, 5, 6, 48]
+encode: 1 processes, summed 4 s, longest 4 s, wall covered 4 s of 1190; first +300 s, last end +304 s; .py arguments per run [0]
+processes seen: 27
+a run shorter than 5 s can be missed, and nothing was sampled from +726 s to +734 s; a run's end is its last sighting plus 2.5 s
+the run that named 48 files lasted about 1 s, and the ten that began 4 s after it name 48 files between them (4, 3, 4, 5, 5, 5, 5, 6, 5, 6), side by side, the longest about 59 s: whether that is a full test suite of that lane is not known from this read
+
+## the run time of the other lanes' user units inside the gate's window, from the journal, by kind (start and end lines paired by invocation)
+scope: 3 units overlapped the gate, 2 of them begun before it; run time inside the window, summed 293.4 s, longest 130.1 s, median 115.8 s; wall covered by at least one 245.9 s; CPU in the journal 37.4 s over 3 units; distinct names 3
+service: 41 units overlapped the gate, 1 of them begun before it; run time inside the window, summed 117.3 s, longest 90.2 s, median 0.2 s; wall covered by at least one 112.1 s; CPU in the journal 0.0 s over 0 units; distinct names 8
+all kinds together: 44 units, summed 410.7 s, wall covered 250.7 s of the gate's 1189.7 s; begun in the window with no end line by 60 s after it: none
+scopes: first at +0 s, last at +127 s from launch; start gaps median 0.0 s
+service runs longer than 5 s: two; each is a start attempt of 90.2 s that ended as failed, one of them begun 73 s before the launch
+the journal's text of none of the units names pytest or an encode; what the scopes ran is not shown by the journal

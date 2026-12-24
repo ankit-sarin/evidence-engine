@@ -1,0 +1,17 @@
+Running as unit: gate-12aw_open.service; invocation ID: 720593355a8c4e8093df1e7c6f706db5
+2026-12-24T07:31:24.656862994Z launched by the line below, written into the evidence directory at launch (R731(b), R738(c), R808(d)); the unit has no memory cap (R808(b)(2)); its open-files limit is the smaller of the launching shell's soft limit 524288 and the user manager's hard limit 500000 (R809(b))
+systemd-run --user --unit=gate-12aw_open --collect --property=LimitNOFILE=500000 --setenv=LANG=C.UTF-8 bash /home/ankitsarin/scratch/12aw-open/gate_12aw_open/run_gate.sh /home/ankitsarin/scratch/12aw-open/gate_12aw_open 12aw_open docs/session-reports/session-12/12av_close/collected_ids_12av_close.txt docs/session-reports/session-12/12av_close/durations_12av_open.txt 
+● gate-12aw_open.service - /usr/bin/bash /home/ankitsarin/scratch/12aw-open/gate_12aw_open/run_gate.sh /home/ankitsarin/scratch/12aw-open/gate_12aw_open 12aw_open docs/session-reports/session-12/12av_close/collected_ids_12av_close.txt docs/session-reports/session-12/12av_close/durations_12av_open.txt
+     Loaded: loaded (/run/user/1000/systemd/transient/gate-12aw_open.service; transient)
+  Transient: yes
+     Active: active (running) since Thu 2026-12-24 07:31:24 UTC; 6ms ago
+   Main PID: 2085121 (bash)
+      Tasks: 1 (limit: 153552)
+     Memory: 1.5M (peak: 1.7M)
+        CPU: 5ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gate-12aw_open.service
+             ├─2085121 /usr/bin/bash /home/ankitsarin/scratch/12aw-open/gate_12aw_open/run_gate.sh /home/ankitsarin/scratch/12aw-open/gate_12aw_open 12aw_open docs/session-reports/session-12/12av_close/collected_ids_12av_close.txt docs/session-reports/session-12/12av_close/durations_12av_open.txt
+             └─2085129 date +%s.%N
+
+Dec 24 07:31:24 spark-59e4 systemd[2837]: Started gate-12aw_open.service - /usr/bin/bash /home/ankitsarin/scratch/12aw-open/gate_12aw_open/run_gate.sh /home/ankitsarin/scratch/12aw-open/gate_12aw_open 12aw_open docs/session-reports/session-12/12av_close/collected_ids_12av_close.txt docs/session-reports/session-12/12av_close/durations_12av_open.txt.
+Linger=yes

@@ -1,0 +1,101 @@
+RULING [evidence-engine 12aw-R917] — the 12aw-U1B final report accepted; the PI's rulings:
+  U1B's gate, 1159.15 s, enters the series with nothing beside it, and a reading of
+  R864(a) for short service units is adopted; INT-j12-7 is marked closed; session 12aw
+  closes now; two more errors of the architect's
+STATUS: PI ruling, 2026-12-24 UTC, session 12aw, on architect recommendation, on the PI's
+  words "Close the session now" and "1b 2 A" and the 12aw-U1B final report (item 0
+  bfb6bf59fad6ddcd6bd38e27eac531925857292f; engine commit
+  77677a051638188ae3d5f94d684cd3233782d818; evidence
+  210e98128e46262e94a7351c38cc22c6d9e6ac02). Transcribe at item 0 of 12aw-CLOSE by
+  transcribe_ruling.py, in the block after R916's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12aw-U1B final report, quoted; wrapped lines joined):
+    "U1B is built, its gate is green, and everything is pushed.";
+    "Engine commit: 77677a051638188ae3d5f94d684cd3233782d818.";
+    "Evidence commit: 210e98128e46262e94a7351c38cc22c6d9e6ac02, pushed and level.";
+    "Ledger: dbb6ce0, 8616a63, 2c4c2a6, one row each and no foreign rows.";
+    "Summary: 3855 passed, 17 deselected, 1 xfailed, 2 warnings in 1155.91s; exit 0.";
+    "Ids: only-gate 9, the new file's M1 to M8 with M7 twice; only-ref 0.";
+    "Wall time (E5 held): 1159.15 s, inside 1029–1257 s.";
+    "Other lanes' 37 short service units began and ended inside the window, 9.8 s together.";
+    "Ollama journal, launch to exit: no entries, so there are no requests to count by endpoint.";
+    "Hold-out reads: 30 files, none held out, every control as required."
+  READ (the architect's clone at origin main 210e98128e46262e94a7351c38cc22c6d9e6ac02): its
+    parent 77677a051638188ae3d5f94d684cd3233782d818, whose parent is
+    bfb6bf59fad6ddcd6bd38e27eac531925857292f, whose parent is
+    300fa2d2e982783c06b326d58967a07a508679e5, a straight chain;
+    12aw_U1B/brief_12aw_U1B.md byte-identical to the architect's copy, sha256
+    412ff355689f9eab731cf8cbf25d5db21f3457d9c6bc541d8f96507d6fc93997;
+    12aw_U1B/gate_12aw_u1b/gate_wall.txt reading "wall: 1159.150732067 s";
+    engine/acquisition/verify_downloads.py holding, in _match_file_to_paper,
+    "if paper and Path(filename).name == canonical_filename("; and CLAUDE.md and
+    docs/architecture/ differing from 300fa2d in three files, four lines put in and
+    four taken out.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the three decisions (b), (c) and (d) carry; and his terminal's lines,
+    pasted, for (a)'s last sentence: ps for pid 2074882 printed
+    "2074882 Thu Dec 24 07:25:33 2026 Tl   claude", and after his own
+    "kill -TERM 2074882 && kill -CONT 2074882" the same ps printed its header alone.
+  INFERRED: none that a clause below rests on.
+
+R917(a) — The 12aw-U1B final report is accepted as committed: item 0 bfb6bf5 (Block 314;
+  r916.txt; the brief file), ledger dbb6ce0; the engine commit 77677a0, ledger 8616a63;
+  the evidence 210e981 (thirty files, none held out), ledger 2c4c2a6. Its five
+  departures are accepted. Its findings 1 and 2 are readings: the first is noted on
+  INT-j12-8 at the next item 0. Its finding 3 is an error of the architect's, the
+  eighth of this session: three clauses of the documentation lines R916(e) carried
+  are true in one reading only; no line is changed now, and the three are carried to
+  the next wording package's read. The lane's timing as the report gives it: step 0
+  at 20:16:38 UTC, the engine commit at 20:18:45, the gate from 20:19:12 to 20:38:32,
+  the last commit at 20:39:21. The earlier process of this CC session, pid 2074882,
+  started 2026-12-24 07:25:33 UTC, was found stopped and was ended by the PI himself,
+  from his own terminal, before the U1B brief was pasted; no wrap looks for it.
+R917(b) — The gate, and a reading of R864(a): the PI's ruling, in his words "1b 2 A", on
+  decision 1 as put, each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Enter this gate with nothing beside it, this gate only.** I keep asking each time.
+  - **B. The same, and adopt a standing reading so I stop asking (recommended).** Proposed wording: "Under R864(a), service units of other lanes that begin and end inside a gate's window do not make the gate confounded where their run time inside the window, summed, is under 60 s and the journal's text of none names pytest or an encode. Anything more goes to the PI."
+  ----- END decision 1 as put -----
+  In it "I" is the architect. What is ruled: option B. The 12aw-U1B gate, 1159.15 s,
+  is a standard gate on main at 77677a0, 3856 tests selected, green, its ids
+  accounted for by the unit's nine new ones, inside the band in force; no full suite,
+  no encode and no test run of another lane was seen beside it, and it was not
+  launched at a hold's bound. It enters this host state's series, its twenty-fourth
+  member, with nothing beside it. The series has twenty-four members, ten confounded.
+  The reading, in the words put and approved, stands from here: under R864(a),
+  service units of other lanes that begin and end inside a gate's window do not make
+  the gate confounded where their run time inside the window, summed, is under 60 s
+  and the journal's text of none names pytest or an encode; anything more goes to the
+  PI. It is a reading for the rulings that enter gates, made by the architect and
+  said to be so; it changes no word of R864(a) and is not entered in the rules file,
+  as R887(b) and R893(b) are not; a brief or ruling that needs it cites it. From here
+  the gate of record for counts and ids is 12aw_U1B/gate_12aw_u1b/: 3873 collected,
+  3856 selected, 3855 passed, 1 xfailed, 17 deselected.
+R917(c) — INT-j12-7: the PI's ruling, in the same words, on decision 2 as put, each on
+  one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. Mark it CLOSED (recommended).** The list goes to 201 rows.
+  - **B. Keep it open** until the later unit that compares a PDF with its paper.
+  ----- END decision 2 as put -----
+  What is ruled: option A. INT-j12-7 is marked closed on U1 and U1B, by a closing
+  note at the item 0 of the brief below. With it, two dated notes there, the
+  architect's texts: on INT-j12-8, which stays open, its first finding fixed and
+  three standing; and on INT-i12-77, its read and its move to the slow lane
+  (R915(b)). No other row is marked or noted.
+R917(d) — The close: the PI's ruling, in his words "Close the session now", on decision
+  3 as put, each on one line:
+  ----- BEGIN decision 3 as put -----
+  - **A. Close the session now (recommended).** One brief writes the row notes and runs the closeout with its recount. Tonight's 09:00 UTC nightly (01:00 Pacific) will run on the new engine tree, and a closeout issued after that must first write a file saying what that nightly should show.
+  - **B. One more unit first (U2: what a replaced PDF does to a paper's other records).** It needs two more design decisions from you before I can write it, on older file records and on whether a replaced PDF clears a person's confirmation.
+  ----- END decision 3 as put -----
+  What is ruled: option A. Session 12aw closes by the brief below, the closeout made
+  by SL1's script (R885(c)). The recount that the option as put names is not made:
+  R883(b)'s clause 7 has the recount and the row count made at package close only, and
+  no package closed in this session. That wording was an error of the architect's,
+  the ninth of the session. The closure gives the rows by arithmetic on the 12av
+  recount, as a reading. The wrap ruling follows the closeout's report.
+R917(e) — The count for session 12aw: one stop, upheld; nine errors of the
+  architect's; three gates, one confounded and two with nothing beside them; four
+  rulings of the PI's. One reading is adopted, (b)'s; no clause of the rules file is
+  stated or changed.

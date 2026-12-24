@@ -1,0 +1,6 @@
+# git diff --stat 2216d99 HEAD -- engine tests scripts analysis review_specs, at 2026-12-24T21:57:05Z, HEAD ad25d3c2b40182e756ce286352ddb8197014e2ac
+ engine/acquisition/verify_downloads.py          | 146 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----------------------------
+ tests/test_u1_verify_downloads_name_and_path.py | 188 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_u1b_verify_downloads_exact_name.py   | 143 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_verify_downloads.py                  |  37 +++++++++++++++--------------
+ 4 files changed, 459 insertions(+), 55 deletions(-)

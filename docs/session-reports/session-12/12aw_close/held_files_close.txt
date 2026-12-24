@@ -1,0 +1,34 @@
+# held files at the 12aw closeout, 2026-12-24T21:57:10Z (R847(e), R851(d), R866(f), R884(d), R887(d), R893(c), R910(a), R914(a), R916(a)): every file held in scratch and not published, measured where it lies by sha256sum and wc; nothing of a file's content is here. The list is the count of record.
+# ruling | path | sha256 | bytes | lines
+R832(f) | ~/scratch/12aj-open/between_sessions_read.txt | 7fd1a1724e3aa88b8cf341fba87a40f1f33de742849a1ffca44a0987d62d462b | 22029 | 311
+R832(f) | ~/scratch/12aj-u31r/crontab_l.txt | 2dad51473c9562ec38ecee8333cc22b75ab33cdbf37f0d87271abe47ca02fdca | 827 | 8
+R832(f) | ~/scratch/12aj-u31r/timers.txt | 5924d33a780362a7c08d430d3cea96d8a96cf40bfcc7d445b83b7c2727f2126e | 4788 | 39
+R835(b) | ~/scratch/12ak-open/hold_snapshot.txt | 248353be52d6a57260bee2d11758d1f0f762de0416fd92b8c1cf57bf05f215c7 | 781 | 5
+R837(e) | ~/scratch/12ak-u31b/hold_snapshot.txt | 283627a886df8d8c1d619ad1195e68bfdbc39faeb1ceb30e0c816aee57145cfe | 2069 | 11
+R837(e) | ~/scratch/12ak-u31b/gate_u31b/host_snapshot_before_gate.txt | 350555d6038ccca4225622205428ac34ce4d780cf5c81c422583d5d171e44cf5 | 3292 | 39
+R837(e) | ~/scratch/12ak-u31b/gate_u31b/host_snapshot_after_gate.txt | 56034f3ed3caeedcd1a81b556b77b5c66ab96ee04906d5a1efcfecf92f1448eb | 2861 | 38
+R840(d) | ~/scratch/12ak-u32b/hold_snapshot.txt | 5dc225e792317cb097d81ed69bc1b6a787147927695c47874d6efaefe86c6118 | 607 | 4
+R840(d) | ~/scratch/12ak-u32b/gate_u32b/host_snapshot_before_gate.txt | 43251fad29c06fd51b381b8536af95c922f3b794648ddcddb6081ec8018093e9 | 2389 | 35
+R851(d) | ~/scratch/12am-u34b/gate_u34b/host_snapshot_after_gate.txt | f772636c791841099675a913b0a10b20b9d094f7ecb892ca89946b7a9a951c54 | 2907 | 39
+R866(f) | ~/scratch/12ap-open/hold_snapshot.txt | f6cf358a44494c80f0afbe7177fbd99b22c276f85bcfc6b7a10ce32135c4a16b | 5559 | 43
+R866(f) | ~/scratch/12ap-open/gate_12ap_open/host_snapshot_before_gate.txt | c15bc85e7f0fbefd899e81b144746927baf1506ccc72384e4efb974fd99a6d88 | 2583 | 36
+R866(f) | ~/scratch/12ap-open/gate_12ap_open/host_snapshot_after_gate.txt | dedf0e9eeb0ebaed20b90a5ddafe3044b3cc76bd13656c6abdd9e85aca86ee2f | 2627 | 37
+R910(a) | ~/scratch/12av-fl7/gate_12av_fl7/host_snapshot_after_gate.txt | 4532e422269089bdc8c1b7b6b1a42b4a8d0efe489f9249cbe751e2f183f5313c | 2378 | 36
+R914(a) | ~/scratch/12aw-open/hold_snapshot.txt | 9b6b30616af212e55b1e7a629901b146de703196cfe0d3af5800b12c900e7643 | 2553 | 12
+R914(a) | ~/scratch/12aw-open/gate_12aw_open/host_snapshot_before_gate.txt | 044078af81696534fbd9c279a1725073bf638dc39f750b7309fb3e323a8a1582 | 3659 | 41
+R916(a) | ~/scratch/12aw-u1/b0_parent_acceptance.txt | 544f6113b3adbf446d7d4320a3fce443d81997736e4d0b6a4e046bd265916449 | 26919 | 502
+# count: 14 of 14 found where the rulings name them; the 14 of 12av_close/held_files_close.txt at its values (14 of 14 equal); three held out in 12aw, the fifteenth to the seventeenth, the last three lines above (R914(a), R916(a), R835(b)), each hashed where it lies and not opened
+# beside the list, not held files: the twelve beside 12av_close/'s list (0h(vii) of the 12ak to 12aq opens, R836(f); the 12ao build's backup read, R862(e)(4); R866(f); R884(d); R887(d); R893(c)); none added in 12aw
+R836(f) | ~/scratch/12ak-open/lane_models_read.txt | cb9050b1fa12159c7ccdf6bcec31091b4074480ed83ead3448c5f566aab85609 | 948 | 14
+R836(f) | ~/scratch/12al-open/lane_models_read.txt | de2c8b11b677f04f957c449d3e1a5a96bf9fd43cbe2f9c75ea0b7bed663ad4fe | 1034 | 14
+R849(f) | ~/scratch/12am-open/lane_models_read.txt | 7d7c4135a69be598d3a68b756550897ce32f9381f66a6d1eb97e10f3f4ef3f7a | 671 | 12
+R854(e) | ~/scratch/12an-open/lane_models_read.txt | 1105667c4dae2b4aaaa7ff40a312cc49bb7ecbd47a50db95584762dd0ac27840 | 677 | 12
+R861(d) | ~/scratch/12ao-open/lane_models_read.txt | fc4eea849b3ba92f1b7bc5156f459ce998de1fd5273dbe05cfa3d8b71a4d8043 | 1404 | 21
+R862(e)(4) | ~/scratch/12ao-u36b/scratch_backup_read.txt | 304ff481909a7630653050182fb69d58491d26b1b9d564a028296b723360d6aa | 26686 | 553
+R866(f) | ~/scratch/12ap-open/lane_models_read.txt | dff346679598233cbbe0029145f11acbe3fc16d8827e6b74059194ca0954600c | 765 | 14
+R866(f) | ~/scratch/12ap-open/3e_beside.txt | ecadc81dcdfb68c8537b148dbd9d68412f58aa7dd23ad1792fda9c0692a1ac5e | 3610 | 13
+R884(d) | ~/scratch/12aq-open/lane_models_read.txt | f5237b6927de78edd9b78ecd74b7d3ef20ec30be0786edc672c2aaae9115f095 | 1255 | 20
+R884(d) | ~/scratch/12aq-open/3e_beside.txt | 297aade0d4b0ceab1867a516935468ddaa83ad719ae79e1ecae46f67e27e5426 | 49 | 1
+R887(d) | ~/scratch/12ar-gateread/job_detail.txt | 1810fcc6c878300be156b0ff9b56c370d7f739215903a33a992de6fa5b0cbb63 | 732 | 7
+R893(c) | /home/ankitsarin/scratch/12as-gateread/process_detail.txt | 44d38f3e7ae9dab77d25cc8841ea33344ccc3b90d23d2ee3a58bd989a4008073 | 5256 | 29
+# backup (R863(g)): none of the files above is in a backup. The user-tier snapshot job copies a fixed list of sources and ~/scratch is not among them (the 12ao-U36B build's 0k reading); adding the directories of the held files to that job's list is a change to the dgx-infra lane's files, that lane's or the PI's, not this lane's.

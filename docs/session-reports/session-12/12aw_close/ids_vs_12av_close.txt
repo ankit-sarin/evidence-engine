@@ -1,0 +1,24 @@
+# collected_ids_12aw_close.txt (the 12aw-U1B gate's, 3856) against 12av_close/collected_ids_12av_close.txt (3835); a set comparison (D5)
+only-12aw: 21; only-12av: 0; shared 3835; net +21
+only-12aw by file: tests/test_u1_verify_downloads_name_and_path.py 12; tests/test_u1b_verify_downloads_exact_name.py 9
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k1_the_canonical_name_is_built_on_the_papers_own_id
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k2_a_name_that_begins_with_an_id_is_matched_to_that_paper
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k2_a_name_that_begins_with_no_papers_id_is_unmatched
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k3_two_papers_of_one_surname_and_year_keep_a_file_each
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k4_the_stored_path_is_never_that_of_a_file_judged_invalid
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k5_a_taken_canonical_name_is_a_conflict_and_the_checked_file_is_recorded
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k6_a_valid_file_under_its_legacy_name_is_left_there
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k7_two_valid_files_of_one_paper_are_a_conflict_and_neither_is_renamed[else none]
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k7_two_valid_files_of_one_paper_are_a_conflict_and_neither_is_renamed[else the canonical name]
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k7_two_valid_files_of_one_paper_are_a_conflict_and_neither_is_renamed[else the legacy name]
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k7_two_valid_files_of_one_paper_are_a_conflict_and_neither_is_renamed[the stored one]
+  only-12aw tests/test_u1_verify_downloads_name_and_path.py::test_k8_a_dry_run_reports_the_conflict_and_changes_nothing
+  only-12aw tests/test_u1b_verify_downloads_exact_name.py::test_m1_a_publishers_name_is_not_read_as_a_papers_id
+  only-12aw tests/test_u1b_verify_downloads_exact_name.py::test_m2_a_name_that_begins_with_a_year_is_not_read_as_a_papers_id
+  only-12aw tests/test_u1b_verify_downloads_exact_name.py::test_m3_a_papers_own_canonical_name_is_read_back
+  only-12aw tests/test_u1b_verify_downloads_exact_name.py::test_m4_a_run_leaves_a_publishers_file_alone
+  only-12aw tests/test_u1b_verify_downloads_exact_name.py::test_m5_a_second_run_reads_back_the_names_the_first_one_gave
+  only-12aw tests/test_u1b_verify_downloads_exact_name.py::test_m6_a_canonical_name_the_paper_no_longer_has_is_unmatched
+  only-12aw tests/test_u1b_verify_downloads_exact_name.py::test_m7_a_paper_with_no_file_recorded_is_still_missing[dry run]
+  only-12aw tests/test_u1b_verify_downloads_exact_name.py::test_m7_a_paper_with_no_file_recorded_is_still_missing[run]
+  only-12aw tests/test_u1b_verify_downloads_exact_name.py::test_m8_conflicts_counts_papers_and_conflict_files_lists_files

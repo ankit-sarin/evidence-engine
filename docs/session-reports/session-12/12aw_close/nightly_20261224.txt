@@ -1,0 +1,21 @@
+-- lines
+12:collecting ... collected 3852 items / 17 deselected / 3835 selected
+6820:=== 3834 passed, 17 deselected, 1 xfailed, 2 warnings in 1145.59s (0:19:05) ====
+6822:pytest exit code: 0
+last line: pytest exit code: 0
+durations: 2957 lines, 328158 B
+-- journal ollama 09:00–09:25
+-- No entries --
+-- warnings
+3850:=============================== warnings summary ===============================
+3852:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+3856:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+-- the HEAD it ran on (read at 12aw-CLOSE): log Run line; reflog: HEAD@ last move before the run, and the first after it
+Run: 2026-12-24 09:00:01 UTC
+2be8bb1 HEAD@{2026-12-24 08:20:28 +0000}: commit: docs(session-reports): 12aw-KEYREAD — the read of INT-i12-77, INT-j12-7 and INT-j12-8 (56 paths, one that can mis-join, 8 proposed units, 11 design choices)
+next move: 58e2d24 HEAD@{2026-12-24 19:23:48 +0000}: commit: docs(plan): 12aw-U1 item 0 — R915 as Block 313; the brief file
+so the 2026-12-24 09:00:01 UTC run read 2be8bb1's tree; git diff --stat e5433d2 2be8bb1 -- engine tests scripts analysis review_specs: (empty) (I2)
+-- lock
+2026-07-27 23:22:08.906609268 +0000 /home/ankitsarin/.ollama_experiment.lock
+-- governed by 12av_close/expected_nightly_20261224.md (new at 12av-CLOSE, from FL7's gate): 'collected 3852 items / 17 deselected / 3835 selected', '3834 passed, 17 deselected, 1 xfailed, 2 warnings', 'pytest exit code: 0' last; ids against 12av_close/collected_ids_12av_close.txt
+-- match: collection True; summary True; exit-last True; durations True; journal-empty True; lock True; ids True; head True

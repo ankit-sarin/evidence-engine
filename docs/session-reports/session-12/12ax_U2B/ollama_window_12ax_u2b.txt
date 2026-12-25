@@ -1,0 +1,29 @@
+# 12ax-U2B step 3: the Ollama journal inside the gate's window, the lines of `journalctl -u ollama` between the launch and the exit
+# (taken just after the gate, held in scratch, read here by a program). The journal names no caller, and none is named here.
+launch 2026-12-25T19:58:42.443180899Z | exit 2026-12-25T20:20:22.106711951Z
+journal lines 195, of them request lines 163, first 2026-12-25T19:58:47Z, last 2026-12-25T20:19:13Z
+
+## the requests by method and endpoint
+POST /api/show: 140
+GET /api/tags: 14
+GET /api/ps: 5
+POST /api/chat: 4
+
+## each POST /api/chat, as the journal has it (time UTC, status, duration, client address)
+2026-12-25 20:00:48 | 200 | 12.037766197s | 127.0.0.1
+2026-12-25 20:00:58 | 200 | 7.933078482s | 127.0.0.1
+2026-12-25 20:01:09 | 200 | 3.373206735s | 127.0.0.1
+2026-12-25 20:01:17 | 200 | 6.697141237s | 127.0.0.1
+
+## load and runner lines (starting runner, llama runner, loading model, llama_model_load, starting llama): 6
+(the six lines as the journal has them)
+2026-12-25T20:00:36+00:00 spark-59e4 ollama[2743]: time=2026-12-25T20:00:36.875Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/local/bin/ollama runner --ollama-engine --port 38415"
+2026-12-25T20:00:37+00:00 spark-59e4 ollama[2743]: time=2026-12-25T20:00:37.362Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/local/bin/ollama runner --ollama-engine --model /usr/share/ollama/.ollama/models/blobs/sha256-f5ee307a2982106a6eb82b62b2c00b575c9072145a759ae4660378acda8dcf2d --port 46721"
+2026-12-25T20:00:37+00:00 spark-59e4 ollama[2743]: time=2026-12-25T20:00:37.363Z level=INFO source=server.go:771 msg="loading model" "model layers"=41 requested=-1
+2026-12-25T20:00:40+00:00 spark-59e4 ollama[2743]: time=2026-12-25T20:00:40.767Z level=INFO source=server.go:1364 msg="waiting for llama runner to start responding"
+2026-12-25T20:00:40+00:00 spark-59e4 ollama[2743]: time=2026-12-25T20:00:40.768Z level=INFO source=server.go:1398 msg="waiting for server to become available" status="llm server loading model"
+2026-12-25T20:00:45+00:00 spark-59e4 ollama[2743]: time=2026-12-25T20:00:45.036Z level=INFO source=server.go:1402 msg="llama runner started in 7.67 seconds"
+
+## the models resident, by the gate's own two reads of /api/ps (gate_12ax_u2b/ollama_reads_before.txt and ollama_reads_after.txt)
+before the launch, read 2026-12-25T19:58:35.851043349Z: none
+after the exit, read 2026-12-25T20:20:29.260015239Z: qwen3.6:35b-a3b | digest 07d35212591f… | size 27074548864 | expires at 2026-12-25T20:31:17.272387504Z

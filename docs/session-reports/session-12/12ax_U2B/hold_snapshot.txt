@@ -1,0 +1,4 @@
+Fri Dec 25 19:58:35 UTC 2026
+3814257 ppid 1 start 2026-12-25T02:22:17Z /home/ankitsarin/projects/surgical-cv/.venv/bin/python3 /home/ankitsarin/projects/surgical-cv/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 7865
+user processes scanned 77 (ancestry [2769, 722899, 722908, 722918, 722936, 722954, 723005, 723009, 723152, 724169, 724564, 766101, 766189, 766205] excluded); matching 1
+the hold (R805(f)): not needed — no full test suite of another lane and no encode in the snapshot above

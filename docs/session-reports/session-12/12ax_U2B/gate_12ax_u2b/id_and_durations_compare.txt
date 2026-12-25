@@ -1,0 +1,26 @@
+gate ids 3876 ref 3869
+only-gate: 9; only-ref: 2
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k1_a_replaced_pdf_is_reported_and_leaves_a_persons_confirmation
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k2_a_replaced_pdf_is_reported_and_leaves_the_models_check
+  only-gate tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n1_a_replaced_pdf_leaves_a_persons_confirmation
+  only-gate tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n2_a_replaced_pdf_leaves_the_models_check
+  only-gate tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n3_every_run_reports_the_replacement_and_leaves_the_check
+  only-gate tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n4_an_entry_is_the_file_the_paper_and_its_status
+  only-gate tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n5_the_report_says_the_status_is_left_as_it_is[a dry run]
+  only-gate tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n5_the_report_says_the_status_is_left_as_it_is[a run]
+  only-gate tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n6_a_run_does_not_load_the_parser_module
+  only-ref tests/test_u2_verify_downloads_replaced_pdf.py::test_k1_a_replaced_pdf_does_not_keep_a_persons_confirmation
+  only-ref tests/test_u2_verify_downloads_replaced_pdf.py::test_k2_a_replaced_pdf_does_not_keep_the_models_check
+phases ref 2973 gate 3108
+slower by >10 s: 0
+-- summary line
+=== 3875 passed, 17 deselected, 1 xfailed, 2 warnings in 1297.73s (0:21:37) ====
+-- warnings
+===============================
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+    k = xp.sum(w_mat * confusion) / xp.sum(w_mat * expected)

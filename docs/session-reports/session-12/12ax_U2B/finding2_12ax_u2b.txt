@@ -1,0 +1,26 @@
+# Source: ~/scratch/12ax-u2b/after_parse_out.txt, the output as the run left it in scratch on 2026-12-25, between 19:58:08 and 19:58:13 UTC, straight after the engine commit. Not run again (R923, V5 of the 12ax-U2BFIN brief).
+# It shows finding 2 of the 12ax-U2B stop report, on a throwaway database made in scratch: once the new file's hash is stored, the paper is no longer reported, and its status stands.
+# The output is whole but for log lines beginning INFO, which the command took out.
+
+## the command, run in the repository at the engine commit d585949, both provider key names removed from the environment; X is the unit's scratch directory
+PYTHONPATH=. .venv/bin/python -B $X/after_parse.py $X 2>&1 | /usr/bin/grep -v '^INFO' > $X/after_parse_out.txt
+
+## after_parse.py
+import sys, tempfile, pathlib, io, contextlib
+sys.path.insert(0,'.'); sys.path.insert(0,'tests')
+import test_u2_verify_downloads_replaced_pdf as T
+from engine.core.database import ReviewDatabase
+root=pathlib.Path(tempfile.mkdtemp(dir=sys.argv[1]))
+pid,folder=T._paper(root,fields=T.CONFIRMED,rows=[T._sha(T.A)]); (folder/f"{pid}_Chen_2021.pdf").write_bytes(T.B)
+def run():
+    with contextlib.redirect_stdout(io.StringIO()): o=T._run(root,folder)
+    print("run: replaced",o["replaced_files"],"-> status",T._fields(root,pid)[0])
+def setx(sql,*a):
+    db=ReviewDatabase(T.REVIEW,data_root=root); db._conn.execute(sql,a); db._conn.commit(); db.close()
+run()
+setx("INSERT INTO full_text_assets (paper_id,pdf_path,pdf_hash) VALUES (?,?,?)",pid,"x",T._sha(T.B)); print("the new file is parsed (its hash stored); nobody has checked it"); run()
+
+## the output
+run: replaced [('1_Chen_2021.pdf', 1, 'HUMAN_CONFIRMED')] -> status HUMAN_CONFIRMED
+the new file is parsed (its hash stored); nobody has checked it
+run: replaced [] -> status HUMAN_CONFIRMED

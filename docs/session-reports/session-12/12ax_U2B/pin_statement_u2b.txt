@@ -1,0 +1,14 @@
+# 12ax-U2B 2e, the pin (R608, R539), at the engine commit d585949b250448786b7dd88a8dd2f19659a9a6c2, 2026-12-25T19:58:51Z
+R539's list, quoted from the plan: a change to what the elicited run sends (unit construction, prompts, format schemas, stage set) lands before the freeze smoke records the binding pin
+## files under engine/elicitation/, engine/agents/ and engine/core/ that name verify_downloads (/usr/bin/grep):
+(none)
+## the changed files:
+ docs/inventory/entry_points.json                   | 10 +--
+ docs/inventory/entry_points.md                     |  4 +-
+ engine/acquisition/verify_downloads.py             | 60 +++++++------
+ tests/test_u2_verify_downloads_replaced_pdf.py     | 67 ++++++++-------
+ ...t_u2b_verify_downloads_reports_a_replacement.py | 97 ++++++++++++++++++++++
+ 5 files changed, 170 insertions(+), 68 deletions(-)
+## pins: 12l_U04/pin_tuples.py with both arguments, at the engine commit's tree, against 12av_close/pin_tuples_close.json:
+byte-identical
+Statement: of the engine's code U2B changes engine/acquisition/verify_downloads.py only, a command a person runs after a PDF is saved. It no longer imports anything from engine.parsers. No module that builds units, prompts, format schemas or the stage set names it or is changed. No element of R539's list changes, and the pin tuples are byte-identical (R608: no pin effect).

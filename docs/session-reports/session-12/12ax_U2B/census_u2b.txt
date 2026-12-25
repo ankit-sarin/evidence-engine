@@ -1,0 +1,102 @@
+# 12ax-U2B 2c, the census of pins at 2d9281d38e0c8609473d1a2cd567ac52f31f189b, 2026-12-25T19:56:10Z, before the edit: /usr/bin/grep over tests/, docs/architecture/, CLAUDE.md and engine/acquisition/verify_downloads.py; this unit's new test file apart
+## test files that name verify_downloads
+tests/test_u1_verify_downloads_name_and_path.py
+tests/test_u1b_verify_downloads_exact_name.py
+tests/test_u2_verify_downloads_replaced_pdf.py
+tests/test_verify_downloads.py
+## (1) the four fields after a run, in these files
+tests/test_u2_verify_downloads_replaced_pdf.py:20:CLEARED = (None, None, None, None)
+tests/test_u2_verify_downloads_replaced_pdf.py:35:def _paper(root, *, fields=CLEARED, rows=(), content_hash=None, name="{pid}_Chen_2021.pdf"):
+tests/test_u2_verify_downloads_replaced_pdf.py:48:        "pdf_quality_check_status = ?, pdf_ai_language = ?, pdf_ai_content_type = ?, pdf_ai_confidence = ? WHERE id = ?",
+tests/test_u2_verify_downloads_replaced_pdf.py:66:def _fields(root, pid):
+tests/test_u2_verify_downloads_replaced_pdf.py:67:    return _read(root, "SELECT pdf_quality_check_status, pdf_ai_language, pdf_ai_content_type, pdf_ai_confidence "
+tests/test_u2_verify_downloads_replaced_pdf.py:84:    assert _fields(tmp_path, pid) == CLEARED
+tests/test_u2_verify_downloads_replaced_pdf.py:92:    assert _fields(tmp_path, pid) == CLEARED
+tests/test_u2_verify_downloads_replaced_pdf.py:100:    assert _fields(tmp_path, pid) == CLEARED
+tests/test_u2_verify_downloads_replaced_pdf.py:109:    assert _fields(tmp_path, pid) == fields
+tests/test_u2_verify_downloads_replaced_pdf.py:118:    assert _fields(tmp_path, pid) == CONFIRMED
+tests/test_u2_verify_downloads_replaced_pdf.py:164:    assert _fields(tmp_path, pid) == fields
+tests/test_u2_verify_downloads_replaced_pdf.py:192:    assert _fields(tmp_path, pid) == CONFIRMED
+tests/test_u2_verify_downloads_replaced_pdf.py:201:    assert _fields(tmp_path, pid) == CLEARED
+## (2) an entry of replaced_files
+tests/test_u2_verify_downloads_replaced_pdf.py:120:    assert (out["replaced"], out["replaced_files"]) == (0, [])
+tests/test_u2_verify_downloads_replaced_pdf.py:144:    assert (out["replaced"], out["replaced_files"]) == (1, [(name, pid, "HUMAN_CONFIRMED", True)])
+tests/test_u2_verify_downloads_replaced_pdf.py:152:    assert (out["replaced"], out["replaced_files"], out["unchecked"]) == (0, [], 0)
+tests/test_u2_verify_downloads_replaced_pdf.py:165:    assert (out["replaced"], out["replaced_files"]) == (1, [(name, pid, None, False)])
+tests/test_u2_verify_downloads_replaced_pdf.py:177:    assert (out["replaced"], out["replaced_files"]) == (1, [(f"{pid}_Chen_2021.pdf", pid, "HUMAN_CONFIRMED", True)])
+## (3) a printed line that states a clearing, or any read of the word
+tests/test_u2_verify_downloads_replaced_pdf.py:20:CLEARED = (None, None, None, None)
+tests/test_u2_verify_downloads_replaced_pdf.py:35:def _paper(root, *, fields=CLEARED, rows=(), content_hash=None, name="{pid}_Chen_2021.pdf"):
+tests/test_u2_verify_downloads_replaced_pdf.py:80:    """K1 (C2, C4; R920(c); F5): other valid bytes under the same name clear HUMAN_CONFIRMED."""
+tests/test_u2_verify_downloads_replaced_pdf.py:84:    assert _fields(tmp_path, pid) == CLEARED
+tests/test_u2_verify_downloads_replaced_pdf.py:92:    assert _fields(tmp_path, pid) == CLEARED
+tests/test_u2_verify_downloads_replaced_pdf.py:100:    assert _fields(tmp_path, pid) == CLEARED
+tests/test_u2_verify_downloads_replaced_pdf.py:147:    assert "REPLACED (1):" in printed and f"{name} (paper_id={pid}): " in printed and "HUMAN_CONFIRMED cleared" in printed
+tests/test_u2_verify_downloads_replaced_pdf.py:158:    """K8 (C4): there is no checked status, so nothing is cleared, and the entry says so."""
+tests/test_u2_verify_downloads_replaced_pdf.py:201:    assert _fields(tmp_path, pid) == CLEARED
+tests/test_u2_verify_downloads_replaced_pdf.py:204:def test_a_file_that_cannot_be_hashed_clears_nothing(tmp_path):
+## (4) the parser's hash, patched or imported
+tests/test_u2_verify_downloads_replaced_pdf.py:14:from engine.parsers.pdf_parser import compute_pdf_hash
+tests/test_u2_verify_downloads_replaced_pdf.py:181:    """K10 (C1): a row whose hash compute_pdf_hash made from the paper's file is that file's. Asserted by the summary."""
+tests/test_u2_verify_downloads_replaced_pdf.py:187:                     (pid, str(path), compute_pdf_hash(str(path))))
+tests/test_u2_verify_downloads_replaced_pdf.py:205:    """C2: compute_pdf_hash gives None for a file that has gone. That is no hash, so it is not a replacement: the run stops."""
+tests/test_u2_verify_downloads_replaced_pdf.py:209:    with patch("engine.parsers.pdf_parser.compute_pdf_hash", return_value=None), pytest.raises(FileNotFoundError):
+## other test files that name one of the four fields (none names verify_downloads)
+tests/test_pdf_quality_check.py
+tests/test_pdf_quality_import.py
+tests/test_u41_restart_opt_in.py
+## the defs of tests/test_u2_verify_downloads_replaced_pdf.py, by line
+79:def test_k1_a_replaced_pdf_does_not_keep_a_persons_confirmation(tmp_path):
+87:def test_k2_a_replaced_pdf_does_not_keep_the_models_check(tmp_path):
+95:def test_k3_the_papers_own_content_hash_is_a_stored_hash(tmp_path):
+103:def test_k4_the_same_file_keeps_its_confirmation(tmp_path):
+112:def test_k5_a_paper_with_no_stored_hash_is_left_and_listed(tmp_path, capsys):
+125:def test_k6_every_row_gets_the_path_and_keeps_what_its_parse_recorded(tmp_path):
+138:def test_k7_the_summary_and_the_report_name_a_replaced_paper(tmp_path, capsys):
+157:def test_k8_a_replaced_paper_that_was_never_checked_is_reported_and_left(tmp_path):
+168:@pytest.mark.parametrize("found", ["{pid}_Chen_2021.pdf", "{pid}.pdf"], ids=["its own name", "a name to be changed"])
+169:def test_k9_a_dry_run_reports_the_replacement_and_changes_nothing(tmp_path, found):
+180:def test_k10_the_hash_compared_is_the_parsers(tmp_path):
+195:def test_k11_of_two_valid_files_the_recorded_one_is_compared(tmp_path):
+204:def test_a_file_that_cannot_be_hashed_clears_nothing(tmp_path):
+## docs/architecture/ and CLAUDE.md: lines that name verify_downloads or its report, and any that state a clearing
+docs/architecture/modules.md:182:### `verify_downloads.py`
+docs/architecture/modules.md:185:- `verify_downloads(review_name, pdf_dir, dry_run)` — matches a file by a bare id, by its paper's own canonical name, or by a stored `EE-` identifier. Validates %PDF + ≥10 KB + no HTML. Records the path of the file it validated; reports a conflict where the canonical name is taken or a paper has two valid files
+docs/architecture/modules.md:542:| `test_verify_downloads.py` | PDF verify/rename/match |
+docs/architecture/pipeline.md:94:**Modules:** `engine/acquisition/check_oa.py`, `engine/acquisition/download.py`, `engine/acquisition/verify_downloads.py`, `engine/acquisition/pdf_quality_check.py`, `engine/acquisition/pdf_quality_html.py`, `engine/acquisition/pdf_quality_import.py`
+docs/architecture/pipeline.md:107:3. **Verify/rename:** Match downloaded files to papers by a bare id, by the paper's own canonical name, or by a stored `EE-` identifier. Validate: %PDF header, ≥10 KB, no HTML error pages. Rename to canonical `{papers.id}_{Author}_{Year}.pdf`; a file already under its stored `EE-` name is kept, a taken name is never overwritten, and conflicts are reported. Update `papers.pdf_local_
+docs/architecture/pipeline.md:123:python -m engine.acquisition.verify_downloads --review surgical_autonomy [--dry-run]
+CLAUDE.md:143:- PDF verify/import: filename matching, canonical rename to `{papers.id}_{Author}_{Year}.pdf` (a file under its stored `EE-` name is kept), DB update with the validated file's path, conflicts reported
+CLAUDE.md:582:python -m engine.acquisition.verify_downloads --review surgical_autonomy [--dry-run]
+clearing, beside verify, replaced or a quality check:
+## the changed file: lines that state a clearing, or feed it
+8:replaced: the paper is reported, and a quality check made of the old file is cleared.
+34:CHECKED_STATUSES = ("HUMAN_CONFIRMED", "AI_CHECKED")  # a quality check was made of the PDF
+219:    check is to be cleared) where there are stored hashes and none is the file's.
+222:    # Imported here: the parser module loads docling, which only this step needs
+223:    from engine.parsers.pdf_parser import compute_pdf_hash
+267:    reported, and its quality check, if it had one, is cleared (R920(b), (c)).
+381:    to_clear = {pid for _, pid, _, cleared in replaced if cleared}
+396:            if pid in to_clear:
+397:                # The check was made of the file that was replaced
+468:        for path, pid, status, cleared in replaced:
+469:            if cleared:
+470:                outcome = f"{status} {'would be cleared' if dry_run else 'cleared'}"
+472:                outcome = "no confirmation to clear"
+514:        "replaced_files": [(p.name, pid, status, cleared) for p, pid, status, cleared in replaced],
+## what was done with each (read by eye; line numbers are those above; every pin is in tests/test_u2_verify_downloads_replaced_pdf.py, as E3 expected)
+K1, line 84, and its name | the fields after a run are the paper's own, and it is reported | RENAMED test_k1_a_replaced_pdf_does_not_keep_a_persons_confirmation -> test_k1_a_replaced_pdf_is_reported_and_leaves_a_persons_confirmation
+K2, line 92, and its name | the same | RENAMED test_k2_a_replaced_pdf_does_not_keep_the_models_check -> test_k2_a_replaced_pdf_is_reported_and_leaves_the_models_check
+K3, line 100 | the replacement is now seen in the summary, not in cleared fields | id kept
+K7, lines 144 and 147 | an entry of three elements; the printed line names the status and states no clearing | id kept
+K8, line 165, and its docstring | an entry of three elements | id kept
+K9, line 177 | an entry of three elements | both ids kept
+K11, line 201 | which file was compared is now seen in the summary, not in cleared fields | id kept
+the added case, line 209 | not a pin of the clearing: it patched compute_pdf_hash in the parser module, which D4 no longer calls. The file is now removed between its validation and its hash | id kept: it clears nothing, still true
+K4, line 109 | not a pin the change turns red, but its purpose rested on the clearing: with none, unchanged fields prove nothing. "replaced" == 0 is now asserted too | id kept
+the constant CLEARED | no longer what a run leaves: NO_CHECK | (no id)
+K5, K6, K10 | untouched
+tests/test_verify_downloads.py, tests/test_u1_*, tests/test_u1b_* | no pin
+docs/architecture/ and CLAUDE.md | no line states a clearing; none made false, none edited
+the changed file: lines 8, 219, 222, 223, 267, 381, 396, 397, 468 to 472 and 514 | corrected or removed (D1 to D5); line 34 stands, it states no clearing
+ids removed 2, added by renaming 2, added by the new file 7

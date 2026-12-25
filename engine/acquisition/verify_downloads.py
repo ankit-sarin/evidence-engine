@@ -4,6 +4,8 @@ Scans the PDF directory for downloaded files, matches them to paper records,
 validates PDF integrity, renames to the canonical {papers.id}_{Author}_{Year}.pdf,
 and records in the database the path of the file that was validated. A valid file
 under its paper's older EE-{nnn}_{Author}_{Year}.pdf name stays under that name.
+Where that file is not one the paper's stored hashes describe, the PDF has been
+replaced: the paper is reported, and a quality check made of the old file is cleared.
 
 CLI:
     python -m engine.acquisition.verify_downloads --review surgical_autonomy
@@ -29,6 +31,7 @@ logger = logging.getLogger(__name__)
 
 PDF_MAGIC = b"%PDF"
 MIN_PDF_SIZE = 10 * 1024  # 10KB
+CHECKED_STATUSES = ("HUMAN_CONFIRMED", "AI_CHECKED")  # a quality check was made of the PDF
 
 
 # ── Filename Helpers ────────────────────────────────────────────────
@@ -203,6 +206,49 @@ def _choose_recorded(paths: list[Path], stored: str | None, canon: str,
     return by_name.get(canon) or by_name.get(legacy)
 
 
+# ── Was the PDF Replaced ────────────────────────────────────────────
+
+
+def _compare_with_stored_hashes(conn, recorded: dict[int, Path], on_disk: dict[int, Path],
+                                paper_index: dict) -> tuple[list, list]:
+    """Hash each recorded file and compare it with its paper's stored hashes: the
+    pdf_hash of its asset rows and its pdf_content_hash, those not NULL (R920(c)).
+
+    on_disk gives a file's present path where that is not yet the recorded one.
+    Returns (replaced, unchecked). Replaced: (path, paper_id, status, whether the
+    check is to be cleared) where there are stored hashes and none is the file's.
+    Unchecked: (path, paper_id, status) for a checked paper with no stored hash.
+    """
+    # Imported here: the parser module loads docling, which only this step needs
+    from engine.parsers.pdf_parser import compute_pdf_hash
+
+    stored = {}  # paper_id → its stored hashes
+    for row in conn.execute(
+        "SELECT paper_id, pdf_hash FROM full_text_assets WHERE pdf_hash IS NOT NULL"
+    ):
+        stored.setdefault(row["paper_id"], set()).add(row["pdf_hash"])
+
+    replaced, unchecked = [], []
+    for pid, path in recorded.items():
+        paper = paper_index[pid]
+        status = paper["pdf_quality_check_status"]
+        hashes = stored.get(pid, set())
+        if paper["pdf_content_hash"] is not None:
+            hashes = hashes | {paper["pdf_content_hash"]}
+
+        source = on_disk.get(pid, path)
+        file_hash = compute_pdf_hash(str(source))
+        if file_hash is None:  # gone since it was validated; not a replacement
+            raise FileNotFoundError(f"PDF not found when hashed: {source}")
+
+        if not hashes:
+            if status in CHECKED_STATUSES:
+                unchecked.append((path, pid, status))
+        elif file_hash not in hashes:
+            replaced.append((path, pid, status, status in CHECKED_STATUSES))
+    return replaced, unchecked
+
+
 # ── Main Verify/Import ──────────────────────────────────────────────
 
 
@@ -213,6 +259,12 @@ def verify_downloads(
     data_root: str | Path | None = None,
 ) -> dict:
     """Verify, rename, and register downloaded PDFs.
+
+    A full_text_assets row's pdf_path is where the paper's PDF is now, and is
+    written to every row of the paper. A row's pdf_hash says which bytes that
+    row's parse was made from, and this function never writes it. A recorded file
+    that matches none of the paper's stored hashes is a replacement: the paper is
+    reported, and its quality check, if it had one, is cleared (R920(b), (c)).
 
     Returns summary dict with counts and details.
     """
@@ -233,7 +285,8 @@ def verify_downloads(
     # Build lookup indices from DB
     all_papers = conn.execute(
         """SELECT id, ee_identifier, title, authors, year, status,
-                  download_status, pdf_local_path
+                  download_status, pdf_local_path, pdf_content_hash,
+                  pdf_quality_check_status
            FROM papers
            WHERE status NOT IN ('ABSTRACT_SCREENED_OUT', 'REJECTED')"""
     ).fetchall()
@@ -318,6 +371,15 @@ def verify_downloads(
             renamed.append((path, new_path, pid))
             recorded[pid] = new_path
 
+    # ── Compare each recorded file with the paper's stored hashes ─
+    # Before the first write, so that no lock is held while files are hashed. In a
+    # dry run no rename was made: the file is still under its old name.
+    on_disk = {pid: old for old, _, pid in renamed} if dry_run else {}
+    replaced, unchecked = _compare_with_stored_hashes(
+        conn, recorded, on_disk, paper_index
+    )
+    to_clear = {pid for _, pid, _, cleared in replaced if cleared}
+
     # ── Update the database (unless dry-run) ────────────────────
     now = datetime.now(timezone.utc).isoformat()
 
@@ -331,8 +393,20 @@ def verify_downloads(
                    WHERE id = ?""",
                 (str(actual_path), now, pid),
             )
+            if pid in to_clear:
+                # The check was made of the file that was replaced
+                conn.execute(
+                    """UPDATE papers
+                       SET pdf_quality_check_status = NULL,
+                           pdf_ai_language = NULL,
+                           pdf_ai_content_type = NULL,
+                           pdf_ai_confidence = NULL
+                       WHERE id = ?""",
+                    (pid,),
+                )
 
-            # Also update/insert full_text_assets if not present
+            # Also update/insert full_text_assets if not present: the path on every
+            # row, and no row's pdf_hash (see the docstring)
             existing = conn.execute(
                 "SELECT id FROM full_text_assets WHERE paper_id = ?",
                 (pid,),
@@ -389,6 +463,20 @@ def verify_downloads(
         for path, pid, reason in conflicts:
             print(f"    {path.name} (paper_id={pid}): {reason}")
 
+    if replaced:
+        print(f"\n  REPLACED ({len(replaced)}):")
+        for path, pid, status, cleared in replaced:
+            if cleared:
+                outcome = f"{status} {'would be cleared' if dry_run else 'cleared'}"
+            else:
+                outcome = "no confirmation to clear"
+            print(f"    {path.name} (paper_id={pid}): matches no stored hash, {outcome}")
+
+    if unchecked:
+        print(f"\n  NOT COMPARED ({len(unchecked)}):")
+        for path, pid, status in unchecked:
+            print(f"    {path.name} (paper_id={pid}): the paper has no stored hash, {status} left as it is")
+
     if unmatched:
         print(f"\n  UNMATCHED FILES ({len(unmatched)}):")
         for path, reason in unmatched:
@@ -422,6 +510,10 @@ def verify_downloads(
         "invalid_files": [(str(p.name), pid, reason) for p, pid, reason in invalid],
         "conflicts": n_conflicts,
         "conflict_files": [(p.name, pid, reason) for p, pid, reason in conflicts],
+        "replaced": len(replaced),
+        "replaced_files": [(p.name, pid, status, cleared) for p, pid, status, cleared in replaced],
+        "unchecked": len(unchecked),
+        "unchecked_files": [(p.name, pid, status) for p, pid, status in unchecked],
         "unmatched": len(unmatched),
         "unmatched_files": [str(p.name) for p, _ in unmatched],
         "still_missing": len(still_missing),

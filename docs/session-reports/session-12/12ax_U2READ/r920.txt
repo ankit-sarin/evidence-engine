@@ -1,0 +1,93 @@
+RULING [evidence-engine 12ax-R920] — the 12ax-U2READ final report accepted; the PI's two
+  rulings on the design choices of U2: D3, the path write of verify_downloads stays
+  and a replaced PDF is made detectable; D4, a replaced PDF clears a confirmation
+  where a stored hash shows it; next, U2
+STATUS: PI ruling, 2026-12-25 UTC, session 12ax, on architect recommendation, on the PI's
+  words "1 A 2A" and the 12ax-U2READ final report (item 0
+  75b2b9ed31b01c787eb121d964def3ef68b341a0; read-out
+  6829a1bd4c18b94de959b85557febc8de346e780). Transcribe at item 0 of 12ax-U2 by
+  transcribe_ruling.py, in the block after R919's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ax-U2READ final report, quoted; wrapped lines joined):
+    "evidence-engine is at 6829a1bd4c18b94de959b85557febc8de346e780 and claude-config at c7f7fba8825552eb3731c549251abc51d04b1275, both pushed and level.";
+    "Commit: 75b2b9ed31b01c787eb121d964def3ef68b341a0: M the plan, A 12ax_open/r919.txt, A 12ax_U2READ/brief_12ax_U2READ.md.";
+    "Ledger: ce31bfc503208fee39e6adb4a2ebe1e24954beff, this lane's row and one pending row of another lane, counted and named.";
+    "Ledger: c7f7fba8825552eb3731c549251abc51d04b1275, one row, none of another lane."
+  READ (the architect's clone at origin main 6829a1bd4c18b94de959b85557febc8de346e780): its
+    parent 75b2b9ed31b01c787eb121d964def3ef68b341a0, whose parent is
+    99187fc2f5cf25daf65d37b8ca21ce212bf554d0, a straight chain; the plan's sha256
+    31accd5c5401cd86f98b292f3e59fd199a0aa4b09e70e6bee62aeb6de3c64ed8, 5284172 bytes, 33248
+    lines, last line "The decision log in this file ends at R919.", the dry run's figure
+    for the date 2026-12-24; 12ax_U2READ/brief_12ax_U2READ.md byte-identical to the
+    architect's copy, sha256
+    3d87ab9cc59e6f329e6f0eb7b5ef4bcb2a79856a0dc881437e4619b5475b5b29; 12ax_U2READ/ holding
+    six files; its counts_12ax.txt reading "hash not equal to the file's: 0",
+    "their rows hold more than one distinct pdf_path: 0",
+    "pdf_local_path differing from their newest row's pdf_path: 0",
+    "HUMAN_CONFIRMED: of those, every stored hash equal to the file's: 363",
+    "HUMAN_CONFIRMED: with no stored hash of either kind: 1" and
+    "AI_CHECKED: with no stored hash of either kind: 14"; and 12ax_U2READ.md, its
+    sections (3) and (5) read whole: twenty-five readers, of which none takes a row's
+    path and that row's hash as a pair; the parser's reader RD1, which takes any row
+    that holds the file's hash as an accepted parse; the reader RD19, which takes the
+    newest row's parsed text; and the account of each option of D3 and D4.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the two decisions (b) and (c) carry.
+
+R920(a) — The 12ax-U2READ final report is accepted as committed: item 0 75b2b9e (Block
+  317; r919.txt; the brief file), ledger ce31bfc; the read-out 6829a1b (five files:
+  the read-out, the counts program and its output, and the two programs of the
+  search), ledger c7f7fba. The brief's expectation X5 did not hold and is a reading:
+  there is a third stored hash, parse_attempts.pdf_hash, which nothing reads. The
+  report's four departures are accepted: the live database opened more than once,
+  each time read-only and with no row's content printed; the pin tuples run again
+  after a wrong file name, a measurement and not a check; the program that assembled
+  the read-out not committed, computing no figure; and the two rules clauses read
+  earlier in the session. The findings of the read-out's section (10) are not acted
+  on: each is set beside the inventory by the architect before a disposition is
+  proposed, as R915(a) has the package read's.
+R920(b) — D3: the PI's ruling, in his words quoted in STATUS, on decision 1 as put, each
+  on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Keep the path write as it is, and make a replacement detectable (recommended; my addition).** `verify_downloads` hashes the file it records. Where the paper has stored hashes and none matches, it reports the paper as replaced and Decision 2 acts on it. The rows' paths go on meaning "where the PDF is now". You get every reader still working after a rename or a replacement, and no new rows. You give up the literal fix: an old row's path will name the new file, and only its hash says it describes the old one. This reads finding F4 differently from R602's note: the fault becomes the silent replacement, not the path write.
+  - **B. The read-out's (c): a rename changes every row, a replacement adds a row with an empty hash.** Rows with a hash are never repointed. The cost is on the readers. The added row is the paper's newest, so the full-text adjudication page shows an empty excerpt for that paper, and the quality check sees one more row. Since a re-parse may never come, that state can last.
+  - **C. The read-out's (d): no asset row is touched.** This is the simplest code. But after a rename the rows name a file that is gone, and two readers that look at the row first then fail.
+  ----- END decision 1 as put -----
+  In it "my" is the architect and "you" the PI. What is ruled: option A, an option
+  the architect added to the read-out's four. The path of every asset row of a paper
+  is where that paper's PDF is now, and verify_downloads goes on writing it to every
+  row; a row's pdf_hash, and nothing else, says which bytes that row's parse was made
+  from. verify_downloads writes no hash and changes no row's hash, parsed text,
+  version, parser or time. It hashes the file it records for a paper, and where the
+  paper has stored hashes and none is that file's, the paper is reported as
+  replaced. Finding F4 of INT-j12-8 is read so from here: what was wrong is that a
+  replacement passed in silence, not that the path was written. This reads R602's
+  note on that row otherwise than its words, on what the read measured: no reader
+  pairs a row's path with its hash, and no paper's rows hold two paths.
+R920(c) — D4: the PI's ruling, in the same words, on decision 2 as put, each on one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. Yes, when the file's hash matches none of the paper's stored hashes (recommended; the read-out's (a)).** The status and the three AI fields are emptied, so the quality check takes the new file and a person can decide again. A paper with no stored hash cannot be judged, so it is left as it is and listed in the report: 1 of the 364 confirmed papers today. AI_CHECKED is treated the same way: 17 papers, 14 with no hash. The known gap: a file replaced and then parsed before `verify_downloads` runs is not seen. Binding a confirmation to a hash, (d), goes on migration 023's question list and is not built now.
+  - **B. No; the paper is only listed for a person, (c).** Nothing is ever cleared by a program. But the importer skips a paper that is already confirmed, so the person's new decision would not be taken.
+  - **C. Bind the confirmation to a hash now, (d).** This is the most exact going forward. It needs a column, so a migration, which moves U2 into P6. All 364 existing confirmations would start unbound.
+  ----- END decision 2 as put -----
+  What is ruled: option A. Where a paper is replaced, as (b) has it, and its
+  pdf_quality_check_status is HUMAN_CONFIRMED or AI_CHECKED, verify_downloads sets
+  that status and pdf_ai_language, pdf_ai_content_type and pdf_ai_confidence to
+  NULL. A paper at either status that has no stored hash is left as it is and listed
+  in the report. Made exact by the architect and said to be so: a paper's stored
+  hashes are the pdf_hash values of its asset rows that are not NULL, and its
+  pdf_content_hash; parse_attempts.pdf_hash is not read. The gap put to the PI
+  stands: a file replaced and then parsed before verify_downloads runs matches its
+  newest row and is not seen. A column that binds a confirmation to a file's hash
+  joins the questions for migration 023.
+R920(d) — U2 is worked by the brief below, under SL3: tests that fail on the parent,
+  the fix in one engine commit with its inventory regeneration, a full gate, an
+  evidence commit. It changes engine/acquisition/verify_downloads.py and tests, and
+  no other engine file; it needs no migration and no live write, and no def it
+  changes is one Run 7's command reaches. No row is marked or noted by that brief:
+  INT-j12-8's note for F4 and F5 is written at a later item 0, on the unit's report,
+  and the row stays OPEN for its finding F3.
+R920(e) — The count for session 12ax so far: no stop; one error of the architect's
+  (R919(c)); one gate, with nothing beside it; three rulings of the PI's, on five
+  decisions.

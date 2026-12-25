@@ -1,0 +1,104 @@
+RULING [evidence-engine 12ax-R924] — the 12ax-U2BFIN final report accepted, its stop at
+  step 3 upheld and the PI's word in the Claude Code session recorded; the model the
+  journal gives by a digest is looked up at the closeout; one row note, on INT-j12-8;
+  the PI's ruling that session 12ax closes now
+STATUS: PI ruling, 2026-12-25 UTC, session 12ax, on architect recommendation, on the PI's
+  words "Close the session. after this" and "YES" and the 12ax-U2BFIN final report (item
+  0 077292c10953919863a6f750110ee2179fe12fe5; evidence
+  909f59b18ca98fde9c8b676126b3056fad1f2133). Transcribe at item 0 of 12ax-CLOSE by
+  transcribe_ruling.py, in the block after R923's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ax-U2BFIN report, its stop and its resumed end, quoted; wrapped lines
+    joined):
+    "12ax-U2BFIN stopped at step 3, before the evidence commit: my step-3 check crashed.";
+    "I ported the script from 12ax-U2 by substitution, which missed the two names without the 12ax_ prefix.";
+    "The script: ~/scratch/12ax-u2b/check_step3_fin.py, sha256 556a1c2b4d836d275c0d5f9880b871561b4020d8ec3eb9e7ed5b33ccee6956dd.";
+    "May I correct those two file names in the scratch check script, re-run it on the 30 staged files, and if it passes commit and push them to evidence-engine main with their ledger row?";
+    "12ax-U2BFIN is finished: U2B's evidence is committed and pushed.";
+    "The corrected check: ~/scratch/12ax-u2b/check_step3_fin.py, sha256 2e3edf661fa008aeee20830b5ef6fe0c1e6b8f8bae5503a34eeb7657822e700e.";
+    "Before running it, a program confirmed that its file list equals the step's.";
+    "STEP3-CHECK PASS, with the same output in both runs:";
+    "Origin main read back: d585949b250448786b7dd88a8dd2f19659a9a6c2, level.";
+    "Each ledger commit carries one row of this lane and none of another.";
+    "The check: ITEM0-CHECK PASS, the same in the dry run and the commit's chain.";
+    "Hold-out reads ("4a PROVED"): nothing held out.";
+    "Both repositories are clean and level with origin, and the live database is IDENTICAL.";
+    "The committed evidence does not mention the crashed check.";
+    and, from its table of commits: the engine commit's ledger commit
+    e0504c359c565c2aad7e31fb2aa17abf95b92206, item 0's
+    926d2eb80ecb8647727c2fc0871352575af1a6e0 and the evidence's
+    013fcf1546ae6f6b96babd6fea383cc5da207fd3; and, from its first finding, that the
+    journal gives the model loaded in the U2B gate's window by a file digest and not
+    by a name, and that no name was looked up.
+  READ (the architect's clone at origin main 909f59b18ca98fde9c8b676126b3056fad1f2133): its
+    parent 077292c10953919863a6f750110ee2179fe12fe5, whose parent is
+    d585949b250448786b7dd88a8dd2f19659a9a6c2, whose parent is
+    2d9281d38e0c8609473d1a2cd567ac52f31f189b, a straight chain; the plan's sha256
+    cd7e0885be84a9a6ec6a558d80e33e74b27a568eadb13794e60d717f93ffa4fc, 5338985 bytes, 33660
+    lines, last line "The decision log in this file ends at R923.", the dry run's
+    figures; 12ax_U2B/r923.txt and 12ax_U2B/brief_12ax_U2BFIN.md byte-identical to the
+    architect's copies; 12ax_U2B/ holding thirty-three files; the diff of
+    engine/acquisition/verify_downloads.py between 3d0bbda and d585949, read whole: no
+    UPDATE of a paper's quality-check fields is left, the hash is made by a def of the
+    file's own, _file_sha256, and nothing is imported from engine.parsers;
+    12ax_U2/12ax_U2.md, whose line that begins "**Held out.** One file," names
+    hold_snapshot_needed.txt; and 12ax_U2B/gate_12ax_u2b/gate_wall.txt reading
+    "wall: 1299.661078566 s".
+  READ (the PI's messages of this architect session, and the Claude Code session's
+    lines as the PI pasted them): his words "Close the session. after this", given on
+    the question R923(e) left to him; and his word "YES", typed in the Claude Code
+    session in reply to its question quoted above.
+  INFERRED — expectation (the closeout measures it): that the 2026-12-25 nightly ran at
+    09:00 UTC on the box's tree at 3d0bbdaf0b2ae27b1b8c3bc5155faef0fb808609, U2's engine
+    commit, which was made at 00:36 UTC that day and pushed at 19:40 UTC.
+
+R924(a) — The 12ax-U2BFIN final report is accepted as committed: the engine commit
+  d585949 pushed as gated, ledger e0504c3; item 0 077292c (Block 321; r923.txt; the
+  brief file), ledger 926d2eb; the evidence 909f59b (thirty files, none held out),
+  ledger 013fcf1. Its stop at step 3 is upheld: a check that crashes is a stop, its
+  own fault included (R705(d), R763(c)), and the check crashed on two file names of
+  Claude Code's own porting, before it printed a result or ran a control. The ruling
+  under which the corrected check ran is the PI's word "YES", given in the Claude
+  Code session to the question quoted above; no block holds it but this one. The
+  corrected script differs from the crashed one in those two names; it passed in its
+  dry run and in the commit's chain. The evidence commit and its read-out were
+  written before the crash and say nothing of it; they are not edited, and this
+  clause and the session's closure are its record. The report's three departures
+  are accepted. One file was held out in this session and is listed with
+  the held files at the closeout: ~/scratch/12ax-u2/hold_snapshot_needed.txt, of the
+  12ax-U2 unit, as its read-out gives it. The architect has read the pushed engine
+  commit, and its diff is as the 12ax-U2B stop report said.
+R924(b) — The report's first finding, on R923(c). The journal gives the model loaded in
+  the U2B gate's window by the digest of a file, and its name was not established;
+  the model resident after the exit is one this repository names nowhere under its
+  five engine paths. R923(b) entered that gate on the PI's ruling of it and is not
+  touched. The closeout makes the look-up R923(c) names, once and read-only: a
+  request that shows a model's record, never one that loads, generates or pulls. It
+  is a reading, written to the closeout's directory. If it shows the loaded file to
+  be a model this repository names, that is a finding for the PI and nothing is
+  changed by the closeout. From the next gate the look-up is part of the gate's own
+  evidence.
+R924(c) — INT-j12-8 gets one dated note at the item 0 of the brief below, the
+  architect's text: its finding F4 read as R920(b) reads it and met by U2; its
+  finding F5 open, in R923(d)'s terms; its finding on a file matched on the key
+  alone standing. The row stays OPEN. No other row is marked or noted.
+R924(d) — The close: the PI's ruling, in his words "Close the session. after this", on
+  the choice as put, each on one line; it was put with no recommendation:
+  ----- BEGIN the choice as put -----
+  - **Close the session.** The closeout writes the expected nightly values for the new engine tree and the row notes for INT-j12-8.
+  - **Another unit.** The next on the paper key is U7, which needs your rulings on D6 and D9 first.
+  ----- END the choice as put -----
+  In it "your" is the PI. What is ruled: session 12ax closes by the brief below, the
+  closeout made by SL1's script (R885(c)). No recount is made: no package closed in
+  this session (R883(b), clause 7). One note is written, not several: the words
+  "row notes" in the choice as put were loose. The 2026-12-25 nightly is read by the
+  closeout against the gate of the tree it ran on, no committed file governing that
+  tree; the script's one difference for it is predicted in the brief. The wrap
+  ruling follows the closeout's report.
+R924(e) — The count for session 12ax: four stops, all upheld; four errors of the
+  architect's (R919(c), R921(c), R922(a), R923(d)); three gates, one with nothing
+  beside it and two confounded; eight rulings of the PI's, on thirteen decisions,
+  one of them given in the Claude Code session. Two readings are adopted, R919(b)'s
+  and R923(c)'s, and one instruction of the PI's binds the architect's briefs
+  (R922(d)); no clause of the rules file is stated or changed.

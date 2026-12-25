@@ -3336,7 +3336,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 532,
+            "line": 530,
             "names": [
               "--review"
             ],
@@ -3345,7 +3345,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 533,
+            "line": 531,
             "names": [
               "--pdf-dir"
             ],
@@ -3354,7 +3354,7 @@
           {
             "default": "unset",
             "dest": null,
-            "line": 534,
+            "line": 532,
             "names": [
               "--dry-run"
             ],
@@ -3369,7 +3369,7 @@
         "review_database": [
           {
             "data_root_passed": true,
-            "line": 272,
+            "line": 282,
             "scope": "verify_downloads"
           }
         ],
@@ -6644,7 +6644,7 @@
     "throwaway_copies": []
   },
   "meta": {
-    "generated_at_commit": "fd8ee074407c0446974bc71923ae6d9f7ff4fc77",
+    "generated_at_commit": "2d9281d38e0c8609473d1a2cd567ac52f31f189b",
     "scan_roots": [
       "engine",
       "scripts",

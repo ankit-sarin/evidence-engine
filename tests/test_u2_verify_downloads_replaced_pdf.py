@@ -1,8 +1,8 @@
-"""U2 (R920(b), (c); INT-j12-8, findings F4 and F5): verify_downloads says when a paper's PDF has been replaced, and a
-replaced PDF does not keep the check that was made of the old one.
+"""U2 (R920(b), (c); INT-j12-8, findings F4 and F5): verify_downloads says when a paper's PDF has been replaced. The check
+that was made of the old one is left as it is (R921(c), which reverses C4's clearing).
 
-C1 to C8 are the contract lines of the 12ax-U2 brief. A paper is replaced where it has stored hashes and the file recorded
-for it matches none. Every database and folder here is made under tmp_path."""
+C1 to C8 are the contract lines of the 12ax-U2 brief, D1 to D4 those of 12ax-U2B's. A paper is replaced where it has stored
+hashes and the file recorded for it matches none. Every database and folder here is made under tmp_path."""
 
 import hashlib
 from unittest.mock import patch
@@ -17,7 +17,7 @@ from engine.search.models import Citation
 REVIEW = "test_u2"
 CONFIRMED = ("HUMAN_CONFIRMED", None, None, None)
 FLAGGED = ("AI_CHECKED", "en", "abstract_only", 0.9)
-CLEARED = (None, None, None, None)
+NO_CHECK = (None, None, None, None)
 
 
 def _pdf(tag: str) -> bytes:
@@ -32,7 +32,7 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _paper(root, *, fields=CLEARED, rows=(), content_hash=None, name="{pid}_Chen_2021.pdf"):
+def _paper(root, *, fields=NO_CHECK, rows=(), content_hash=None, name="{pid}_Chen_2021.pdf"):
     """One selected paper by Chen, 2021, its PDF recorded under `name`, with the four check fields and one asset row for
     each entry of `rows`: a hash for a parsed row, None for a row that has a path alone. Returns its id and the folder."""
     db = ReviewDatabase(REVIEW, data_root=root)
@@ -76,37 +76,38 @@ def _everything(root):
     return _read(root, "SELECT * FROM papers"), _read(root, "SELECT * FROM full_text_assets ORDER BY id")
 
 
-def test_k1_a_replaced_pdf_does_not_keep_a_persons_confirmation(tmp_path):
-    """K1 (C2, C4; R920(c); F5): other valid bytes under the same name clear HUMAN_CONFIRMED."""
-    pid, folder = _paper(tmp_path, fields=("HUMAN_CONFIRMED", "en", "full_manuscript", 0.8), rows=[_sha(A)])
+def test_k1_a_replaced_pdf_is_reported_and_leaves_a_persons_confirmation(tmp_path):
+    """K1 (C2, D1; R921(c); F5): other valid bytes under the same name are a replacement. HUMAN_CONFIRMED stands."""
+    fields = ("HUMAN_CONFIRMED", "en", "full_manuscript", 0.8)
+    pid, folder = _paper(tmp_path, fields=fields, rows=[_sha(A)])
     (folder / f"{pid}_Chen_2021.pdf").write_bytes(B)
-    _run(tmp_path, folder)
-    assert _fields(tmp_path, pid) == CLEARED
+    out = _run(tmp_path, folder)
+    assert (out["replaced"], _fields(tmp_path, pid)) == (1, fields)
 
 
-def test_k2_a_replaced_pdf_does_not_keep_the_models_check(tmp_path):
-    """K2 (C2, C4; R920(c); F5): the same at AI_CHECKED, with the three AI fields set."""
+def test_k2_a_replaced_pdf_is_reported_and_leaves_the_models_check(tmp_path):
+    """K2 (C2, D1; R921(c); F5): the same at AI_CHECKED, with the three AI fields set."""
     pid, folder = _paper(tmp_path, fields=FLAGGED, rows=[_sha(A)])
     (folder / f"{pid}_Chen_2021.pdf").write_bytes(B)
-    _run(tmp_path, folder)
-    assert _fields(tmp_path, pid) == CLEARED
+    out = _run(tmp_path, folder)
+    assert (out["replaced"], _fields(tmp_path, pid)) == (1, FLAGGED)
 
 
 def test_k3_the_papers_own_content_hash_is_a_stored_hash(tmp_path):
-    """K3 (C2, C4; R920(c), "and its pdf_content_hash"): the one stored hash is on the papers row."""
+    """K3 (C2, D1; R920(c), "and its pdf_content_hash"): the one stored hash is on the papers row."""
     pid, folder = _paper(tmp_path, fields=CONFIRMED, rows=[None], content_hash=_sha(A))
     (folder / f"{pid}_Chen_2021.pdf").write_bytes(B)
-    _run(tmp_path, folder)
-    assert _fields(tmp_path, pid) == CLEARED
+    out = _run(tmp_path, folder)
+    assert (out["replaced"], out["unchecked"], _fields(tmp_path, pid)) == (1, 0, CONFIRMED)
 
 
 def test_k4_the_same_file_keeps_its_confirmation(tmp_path):
-    """K4 (C4; R920(c)): a file whose hash is a stored one is not a replacement. One stored hash of two is enough."""
+    """K4 (C2, D1; R920(c)): a file whose hash is a stored one is not a replacement. One stored hash of two is enough."""
     fields = ("HUMAN_CONFIRMED", "en", "full_manuscript", 0.8)
     pid, folder = _paper(tmp_path, fields=fields, rows=[_sha(A), None, _sha(B)])
     (folder / f"{pid}_Chen_2021.pdf").write_bytes(A)
-    _run(tmp_path, folder)
-    assert _fields(tmp_path, pid) == fields
+    out = _run(tmp_path, folder)
+    assert (out["replaced"], _fields(tmp_path, pid)) == (0, fields)
 
 
 def test_k5_a_paper_with_no_stored_hash_is_left_and_listed(tmp_path, capsys):
@@ -141,10 +142,10 @@ def test_k7_the_summary_and_the_report_name_a_replaced_paper(tmp_path, capsys):
     name = f"{pid}_Chen_2021.pdf"
     (folder / name).write_bytes(B)
     out = _run(tmp_path / "k1", folder)
-    assert (out["replaced"], out["replaced_files"]) == (1, [(name, pid, "HUMAN_CONFIRMED", True)])
+    assert (out["replaced"], out["replaced_files"]) == (1, [(name, pid, "HUMAN_CONFIRMED")])
     assert (out["unchecked"], out["unchecked_files"]) == (0, [])
     printed = capsys.readouterr().out
-    assert "REPLACED (1):" in printed and f"{name} (paper_id={pid}): " in printed and "HUMAN_CONFIRMED cleared" in printed
+    assert "REPLACED (1):" in printed and f"{name} (paper_id={pid}): " in printed and "HUMAN_CONFIRMED" in printed
 
     pid, folder = _paper(tmp_path / "k4", fields=CONFIRMED, rows=[_sha(A)])
     (folder / name).write_bytes(A)
@@ -155,14 +156,14 @@ def test_k7_the_summary_and_the_report_name_a_replaced_paper(tmp_path, capsys):
 
 
 def test_k8_a_replaced_paper_that_was_never_checked_is_reported_and_left(tmp_path):
-    """K8 (C4): there is no checked status, so nothing is cleared, and the entry says so."""
+    """K8 (D1, D2): there is no checked status, and the entry says so."""
     fields = (None, "en", "full_manuscript", 0.8)
     pid, folder = _paper(tmp_path, fields=fields, rows=[_sha(A)])
     name = f"{pid}_Chen_2021.pdf"
     (folder / name).write_bytes(B)
     out = _run(tmp_path, folder)
     assert _fields(tmp_path, pid) == fields
-    assert (out["replaced"], out["replaced_files"]) == (1, [(name, pid, None, False)])
+    assert (out["replaced"], out["replaced_files"]) == (1, [(name, pid, None)])
 
 
 @pytest.mark.parametrize("found", ["{pid}_Chen_2021.pdf", "{pid}.pdf"], ids=["its own name", "a name to be changed"])
@@ -174,7 +175,7 @@ def test_k9_a_dry_run_reports_the_replacement_and_changes_nothing(tmp_path, foun
     out = _run(tmp_path, folder, dry_run=True)
     assert _everything(tmp_path) == before
     assert [p.name for p in folder.iterdir()] == [found.format(pid=pid)]
-    assert (out["replaced"], out["replaced_files"]) == (1, [(f"{pid}_Chen_2021.pdf", pid, "HUMAN_CONFIRMED", True)])
+    assert (out["replaced"], out["replaced_files"]) == (1, [(f"{pid}_Chen_2021.pdf", pid, "HUMAN_CONFIRMED")])
 
 
 def test_k10_the_hash_compared_is_the_parsers(tmp_path):
@@ -197,15 +198,21 @@ def test_k11_of_two_valid_files_the_recorded_one_is_compared(tmp_path):
     pid, folder = _paper(tmp_path, fields=CONFIRMED, rows=[_sha(A)])
     (folder / f"{pid}_Chen_2021.pdf").write_bytes(B)
     (folder / "EE-002.pdf").write_bytes(A)
-    _run(tmp_path, folder)
-    assert _fields(tmp_path, pid) == CLEARED
+    out = _run(tmp_path, folder)
+    assert out["replaced_files"] == [(f"{pid}_Chen_2021.pdf", pid, "HUMAN_CONFIRMED")]
+    assert _fields(tmp_path, pid) == CONFIRMED
 
 
 def test_a_file_that_cannot_be_hashed_clears_nothing(tmp_path):
-    """C2: compute_pdf_hash gives None for a file that has gone. That is no hash, so it is not a replacement: the run stops."""
+    """C2, D4: a file that has gone when it is hashed has no hash, so it is not a replacement: the run stops."""
     pid, folder = _paper(tmp_path, fields=CONFIRMED, rows=[_sha(A)])
     (folder / f"{pid}_Chen_2021.pdf").write_bytes(A)
     before = _everything(tmp_path)
-    with patch("engine.parsers.pdf_parser.compute_pdf_hash", return_value=None), pytest.raises(FileNotFoundError):
+
+    def valid_and_then_gone(path):
+        path.unlink()
+        return True, "valid"
+
+    with patch("engine.acquisition.verify_downloads._validate_pdf", valid_and_then_gone), pytest.raises(FileNotFoundError):
         _run(tmp_path, folder)
     assert _everything(tmp_path) == before

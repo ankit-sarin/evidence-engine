@@ -1,7 +1,7 @@
 # Entry-point and authority-reader inventory
 
 **GENERATED — DO NOT EDIT.** Regenerate with `python -m engine.tools.inventory --write`.
-Generated at commit `fd8ee074407c0446974bc71923ae6d9f7ff4fc77` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
+Generated at commit `2d9281d38e0c8609473d1a2cd567ac52f31f189b` by `engine/tools/inventory.py`, AST only — no scanned module is imported and no database is opened.
 A drift test at the standard gate fails if this file's JSON twin stops matching the tree.
 
 ## Summary
@@ -100,7 +100,7 @@ Two figures deliberately have no baseline row. **entry points** (79) counts anyt
 | `engine/acquisition/pdf_quality_check.py` | `--review` required; `--spec`=None; `--dry-run`; `--limit`=None | load_spec_for | — | — |
 | `engine/acquisition/pdf_quality_html.py` | `--review` required; `--mode`='quality_check'; `--output`=None | — | — | — |
 | `engine/acquisition/pdf_quality_import.py` | `--review` required; `--input` required; `--dry-run` | — | — | — |
-| `engine/acquisition/verify_downloads.py` | `--review` required; `--pdf-dir`; `--dry-run` | — | 272 | — |
+| `engine/acquisition/verify_downloads.py` | `--review` required; `--pdf-dir`; `--dry-run` | — | 282 | — |
 | `engine/adjudication/abstract_adjudication_html.py` | `--review` required; `--output`=None | — | — | — |
 | `engine/adjudication/advance_stage.py` | `--review` required; `--stage`; `--note`; `--force`; `--status` | — | 73 | — |
 | `engine/adjudication/ft_adjudication_html.py` | `--review` required; `--output`=None | — | — | — |

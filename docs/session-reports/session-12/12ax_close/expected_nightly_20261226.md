@@ -1,0 +1,16 @@
+# Expected values for the 09:00 UTC nightlies on the engine tree of U2 and U2B, from the 12ax closeout's read
+
+This file is written under R749(b) and R876(d): the engine tree's five paths changed twice during session 12ax, at `3d0bbda`, U2's engine commit (R920(d)), and at `d585949`, U2B's (R921(c)): one file under `engine/` changed and two test files added (`12ax_close/diff_engine_since_b29aeb6.txt`; `12ax_U2/12ax_U2.md`, `12ax_U2B/12ax_U2B.md`). No earlier file therefore governs a nightly on `d585949`'s tree; `12aw_close/expected_nightly_20261225.md` governed only a tree equal to `77677a0`'s, and is not edited. The 2026-12-25 nightly ran on `3d0bbda`'s tree, which no committed file governed, and was read by the 12ax closeout against that tree's own gate, U2's (`12ax_close/nightly_20261225.txt`; R924(d)). No nightly had run on `d585949`'s tree when this file was written. This file governs every nightly on a tree equal to `d585949`'s, the first being 2026-12-26's if this closeout's commit, or its item 0, is HEAD at 09:00 UTC, with that date in the log and durations file names (R749(b)). Its name carries the date of the first nightly it is to govern, 2026-12-26; the read that wrote it is of 2026-12-25.
+
+The tree at this writing: HEAD the 12ax closeout's item 0, `861e956`, whose engine tree equals `d585949`'s; every commit after `d585949` touches `docs/` only (`git diff --stat d585949 HEAD -- engine tests scripts analysis review_specs` is empty). The values are therefore those of U2B's gate, on the same code (3,875 passed / 1 xfailed / 17 deselected, collected 3,893, selected 3,876, exit 0; `12ax_U2B/gate_12ax_u2b/`). That gate entered the series confounded (R923(b)): this file takes its counts and its ids, and not its time. Written at 12ax-CLOSE step 2; the next open or brief after a nightly runs checks its log against this table.
+
+| Value | Expected | Where to read it |
+| --- | --- | --- |
+| Collection line | `collected 3893 items / 17 deselected / 3876 selected` | `logs/nightly_test_<date>.log` |
+| Summary line | `3875 passed, 17 deselected, 1 xfailed, 2 warnings` | the same log |
+| Exit-code line | `pytest exit code: 0`, the log's last line | the same log |
+| Durations file | present, one line per test phase | `logs/nightly_durations_<date>.txt` |
+| Ollama journal, 09:00–09:25 UTC | no entries (a read-only request is a reading, R696(b); a model load is not) | `journalctl -u ollama --utc` |
+| The real lock file's mtime | unchanged (2026-07-27 23:22:08 UTC) | `stat` only |
+
+The collected set is `12ax_close/collected_ids_12ax_close.txt` (3,876 ids, a copy of `12ax_U2B/gate_12ax_u2b/collected_ids.txt`, cmp equal). Against the set before it, `12aw_close/collected_ids_12aw_close.txt`, it holds twenty more, thirteen of U2's new test file, two of them under the names U2B gave them, and seven of U2B's, and none fewer (`12ax_close/ids_vs_12aw_close.txt`). The two warnings are sklearn's, from `tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one` (R641(c)). The HEAD each nightly ran on is found by the reflog method and read with the lock line (R779(c)); a nightly on a tree that is not `d585949`'s is read against that tree's own gate.

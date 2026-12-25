@@ -1,0 +1,5 @@
+# git diff --stat b29aeb6 HEAD -- engine tests scripts analysis review_specs, at 2026-12-25T21:22:03Z, HEAD 861e956032969515476d5110196f3a022c1243d8
+ engine/acquisition/verify_downloads.py             |  94 ++++++++-
+ tests/test_u2_verify_downloads_replaced_pdf.py     | 218 +++++++++++++++++++++
+ ...t_u2b_verify_downloads_reports_a_replacement.py |  97 +++++++++
+ 3 files changed, 407 insertions(+), 2 deletions(-)

@@ -1,0 +1,9 @@
+# 12ax-CLOSE D17 (R924(b)): the model loaded in the 12ax-U2B gate's window, looked up by its file's digest; a reading, made once
+# requests made: GET /api/tags once and POST /api/show once for each installed model, and no other; no model was loaded, run, pulled, created, copied or deleted by this read
+read from 2026-12-25T21:22:30Z to 2026-12-25T21:22:32Z
+digest: sha256-f5ee307a2982106a6eb82b62b2c00b575c9072145a759ae4660378acda8dcf2d (the second "starting runner" line of 12ax_U2B/ollama_window_12ax_u2b.txt, read by program)
+tried first: qwen3.6:35b-a3b, the model the gate's after-read found resident (installed at this read)
+installed models read: 20; whose record names no file by a digest: 0
+name found: qwen3.6:35b-a3b
+qwen3.6:35b-a3b as a fixed string in the files tracked under engine, tests, scripts, analysis or review_specs at d585949: found in none
+so, under R923(c)'s reading: a model this repository names nowhere under its five engine paths

@@ -1,0 +1,23 @@
+# collected_ids_12ax_close.txt (the 12ax-U2B gate's, 3876) against 12aw_close/collected_ids_12aw_close.txt (3856); a set comparison (D5)
+only-12ax: 20; only-12aw: 0; shared 3856; net +20
+only-12ax by file: tests/test_u2_verify_downloads_replaced_pdf.py 13; tests/test_u2b_verify_downloads_reports_a_replacement.py 7
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_a_file_that_cannot_be_hashed_clears_nothing
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k10_the_hash_compared_is_the_parsers
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k11_of_two_valid_files_the_recorded_one_is_compared
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k1_a_replaced_pdf_is_reported_and_leaves_a_persons_confirmation
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k2_a_replaced_pdf_is_reported_and_leaves_the_models_check
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k3_the_papers_own_content_hash_is_a_stored_hash
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k4_the_same_file_keeps_its_confirmation
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k5_a_paper_with_no_stored_hash_is_left_and_listed
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k6_every_row_gets_the_path_and_keeps_what_its_parse_recorded
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k7_the_summary_and_the_report_name_a_replaced_paper
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k8_a_replaced_paper_that_was_never_checked_is_reported_and_left
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[a name to be changed]
+  only-12ax tests/test_u2_verify_downloads_replaced_pdf.py::test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[its own name]
+  only-12ax tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n1_a_replaced_pdf_leaves_a_persons_confirmation
+  only-12ax tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n2_a_replaced_pdf_leaves_the_models_check
+  only-12ax tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n3_every_run_reports_the_replacement_and_leaves_the_check
+  only-12ax tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n4_an_entry_is_the_file_the_paper_and_its_status
+  only-12ax tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n5_the_report_says_the_status_is_left_as_it_is[a dry run]
+  only-12ax tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n5_the_report_says_the_status_is_left_as_it_is[a run]
+  only-12ax tests/test_u2b_verify_downloads_reports_a_replacement.py::test_n6_a_run_does_not_load_the_parser_module

@@ -1,0 +1,21 @@
+-- lines
+12:collecting ... collected 3886 items / 17 deselected / 3869 selected
+6896:=== 3868 passed, 17 deselected, 1 xfailed, 2 warnings in 1170.41s (0:19:30) ====
+6898:pytest exit code: 0
+last line: pytest exit code: 0
+durations: 2999 lines, 333290 B
+-- journal ollama 09:00–09:25
+-- No entries --
+-- warnings
+3884:=============================== warnings summary ===============================
+3886:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+3890:  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+-- the HEAD it ran on (read at 12ax-CLOSE): log Run line; reflog: HEAD@ last move before the run, and the first after it
+Run: 2026-12-25 09:00:01 UTC
+3d0bbda HEAD@{2026-12-25 00:36:35 +0000}: commit: fix(acquisition): U2 — a replaced PDF is reported and does not keep the quality check made of the old one
+next move: 2e47ea1 HEAD@{2026-12-25 19:40:11 +0000}: commit: docs(plan): 12ax-U2FIN item 0 — R921 as Block 319 and R922 as Block 320; the two brief files
+so the 2026-12-25 09:00:01 UTC run read 3d0bbda's tree; git diff --stat 3d0bbda 3d0bbda -- engine tests scripts analysis review_specs: (empty) (I2)
+-- lock
+2026-07-27 23:22:08.906609268 +0000 /home/ankitsarin/.ollama_experiment.lock
+-- governed by no committed expected file: the tree is 3d0bbda's, and its gate is 12ax_U2/gate_12ax_u2/ (R921(b); 12ax-CLOSE D10(a)): 'collected 3886 items / 17 deselected / 3869 selected', '3868 passed, 17 deselected, 1 xfailed, 2 warnings', 'pytest exit code: 0' last; ids against 12ax_U2/gate_12ax_u2/collected_ids.txt
+-- match: collection True; summary True; exit-last True; durations True; journal-empty True; lock True; ids True; head True

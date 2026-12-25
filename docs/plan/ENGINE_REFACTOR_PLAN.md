@@ -33547,3 +33547,114 @@ R922(f) — The count for session 12ax so far: two stops, both upheld; three err
 
 *Dated line, no note (R869(c), SL2), 2026-12-25, session 12ax:* the 12ax-U2FIN final report (item 0 `2e47ea18b75b89a49e3c18c01590f4328e9cfee2`; evidence `e98d3c29f7fac0a08c5093b58d94ff6278719e90`) is accepted; nothing to decide.
 The decision log in this file ends at R922.
+
+**Block 321.** *Transcribed 2026-12-25 (item 0 of the 12ax-U2BFIN brief), in its own commit with r923.txt and the brief file it orders, in the R597(e) form:* ruling R923, made by PI on architect recommendation on 2026-12-25 UTC, during session 12ax, on the PI's words "A on both" and the 12ax-U2B stop report (item 0 `2d9281d38e0c8609473d1a2cd567ac52f31f189b`; engine commit, not pushed, `d585949b250448786b7dd88a8dd2f19659a9a6c2`). The 12ax-U2BFIN brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ax-R923] — the 12ax-U2B stop report accepted and its stop
+  upheld; the PI's two rulings: the U2B gate, 1299.66 s, stands as a valid pass and
+  enters the series confounded, with no re-run; and a reading of R696(b) is adopted
+  for a model of another lane; a correction to R921(c)'s words and a fourth error of
+  the architect's; U2B is pushed as gated and its evidence committed
+STATUS: PI ruling, 2026-12-25 UTC, session 12ax, on architect recommendation, on the PI's
+  words "A on both" and the 12ax-U2B stop report (item 0
+  2d9281d38e0c8609473d1a2cd567ac52f31f189b; engine commit, not pushed,
+  d585949b250448786b7dd88a8dd2f19659a9a6c2). Transcribe at item 0 of 12ax-U2BFIN by
+  transcribe_ruling.py, in the block after R922's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ax-U2B stop report, quoted; wrapped lines joined):
+    "The U2B fix is committed as d585949 and not pushed.";
+    "Engine commit: d585949b250448786b7dd88a8dd2f19659a9a6c2. Its ledger row is written and uncommitted.";
+    "Ledger commit 5c625f9b4f6b8135fee52287345d45cbef750676: one row of this lane, plus 3 rows of other lanes, counted and named.";
+    "Ids: 9 only in the gate (the 7 added and 2 renamed); 2 only in the reference (the 2 removed).";
+    "Arithmetic (+9 − 2 = +7): collected 3886 to 3893, selected 3869 to 3876, passed 3868 to 3875.";
+    "Wall time (E5 not met): 1,299.66 s against 1041–1271 s. Not re-run.";
+    "Load: a runner started at 20:00:36, 114 s after launch.";
+    "Generates: all returned 200, logged at 20:00:48, 20:00:58, 20:01:09 and 20:01:17.";
+    "Caller: the journal names none. The gate's own log holds no OllamaCallBlocked.";
+    "Launch at the bound of a hold: no.";
+    "Units that began and ended inside the window: 155, 1,179.4 s summed. No journal text names pytest or an encode.";
+    and, from its facts for the ruling: nine test runs of other lanes, 1,155 s summed,
+    covering 851 s of the gate's wall time, one of them of 547 s naming no file; no
+    model resident before the launch, and after the exit one that is not this lane's.
+  READ (the architect's clone at origin main 2d9281d38e0c8609473d1a2cd567ac52f31f189b): its
+    parent e98d3c29f7fac0a08c5093b58d94ff6278719e90; the plan's sha256
+    b74e430a0db41617eb52e7f000120f8fc8bc77c4a0c9d0c7e847e24aed2fba6b, last line
+    "The decision log in this file ends at R922."; 12ax_U2B/brief_12ax_U2B.md
+    byte-identical to the architect's copy, sha256
+    774ed02ff1a2873d20ca2a396a89bf058269fe1642144960d85ede0c682e41a9; no file under its
+    five engine paths names the model the report gives as resident after the exit;
+    and R696(b), read whole.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the two decisions (b) and (c) carry, each put with its recommendation.
+  INFERRED — expectation (the architect has not read the engine commit, which is not
+    pushed): what the report says of its diff, its defs and its tests.
+
+R923(a) — The 12ax-U2B stop report is accepted and its stop upheld: a load or a generate
+  in a gate's window is the stop (R696(b)), and a load and four generates fell in
+  this one. What stands as committed: item 0 2d9281d (SL2's dated line for the
+  12ax-U2FIN report; the brief file), ledger 5c625f9. What stands on the box, not
+  pushed: the engine commit d585949 (U2B: verify_downloads clears no field, reports a
+  replacement with three elements, and makes its hash by a def of its own; seven new
+  ids in a new file; two ids of U2's file renamed; the inventory regenerated). The
+  report's six departures are accepted. Its finding 3, the printed words for a
+  replaced paper at no checked status, stands as built.
+R923(b) — The gate: the PI's ruling, in his words quoted in STATUS, on decision 1 as put,
+  each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. It stands as a valid pass and enters the series confounded, with no re-run (recommended).** Load from other lanes can make a test fail that should pass; it cannot make a failing test pass. Here the suite exited 0 with every id accounted for, and its fence logged no blocked call. The slow wall time is explained by what ran beside it, and a confounded gate's time does not enter the band.
+  - **B. Re-run on a quiet box.** This gives a clean time. It costs about 22 minutes and needs your other lanes paused for that long, which is what you told me you do not want.
+  ----- END decision 1 as put -----
+  In it "you" and "your" are the PI. What is ruled: option A. The 12ax-U2B gate,
+  1299.66 s, is a standard gate on the engine commit d585949, 3876 tests selected,
+  green at 3875 passed, 1 xfailed and 17 deselected, its ids those of
+  12ax_U2/gate_12ax_u2/collected_ids.txt less two removed and with nine more, seven
+  added and two renamed, all this unit's; it is U2B's gate and is not run again. It
+  is outside the band in force, 1041–1271 s, by 28.7 s, reported and not adapted to
+  (R864(a)). It enters this host state's series, its twenty-seventh member,
+  confounded: beside it ran a model load and four generates of another lane's, nine
+  test runs of other lanes of 1,155 s together, one of them of 547 s that named no
+  file, and 155 units of other lanes of 1,179.4 s together. The series has
+  twenty-seven members, twelve confounded. The band is not moved by it. From here the
+  gate of record for counts and ids is 12ax_U2B/gate_12ax_u2b/: collected 3893,
+  selected 3876, 3875 passed, 1 xfailed, 17 deselected. The durations a gate is set
+  against stay 12ax_open/gate_12ax_open/durations_12ax_open.txt (R892(c)).
+R923(c) — A reading of R696(b): the PI's ruling, in the same words, on decision 2 as
+  put, each on one line:
+  ----- BEGIN decision 2 as put -----
+  Proposed reading, to be carried in each gate brief: "A model load or a generate in a gate's window is a reading and not a stop where every model the journal's load lines name, and every model resident at the gate's two reads, is one this repository names nowhere under its five engine paths, and the gate's log holds no blocked call. The gate then enters the series confounded. A load or a generate of a model this repository names stays a stop."
+  - **A. Adopt it (recommended).** The stop stays for the case the rule was written for: this lane's own suite, or the health job, touching one of the engine's models. Another lane's model becomes a recorded confounder.
+  - **B. Leave the rule as it is.** Every gate that overlaps another lane's model use stops and waits for you.
+  ----- END decision 2 as put -----
+  What is ruled: option A. The reading, in the words put and approved, stands from
+  here. It is a reading for the briefs that launch gates and the rulings that enter
+  them; it changes no word of R696(b) and is not entered in the rules file, as
+  R917(b) and R919(b) are not; a brief that launches a gate states it in full and
+  cites this clause. Made exact by the architect and said to be so: a model is one
+  this repository names where its name, as a fixed string, is found in a file tracked
+  under engine, tests, scripts, analysis or review_specs at the gate's commit; where
+  the journal gives a load by a digest, its name is taken from a read-only request to
+  Ollama; a model whose name cannot be established is treated as one this repository
+  names.
+R923(d) — A correction, and the architect's fourth error. R921(c)'s decision as put said
+  a replaced PDF on a confirmed paper is listed on every run. The report's finding 2
+  shows that it is listed on every run only until the new file is parsed: the parse
+  stores the new hash, the paper then reads as the same file, and the check made of
+  the old file stands with no report. R921(c)'s ruling stands; its words on this
+  point are read as this clause has them. Finding F5 of INT-j12-8 stays open, and the
+  row's note says so in these terms; a column that binds a check to a file's hash
+  (R920(c)) is what closes it.
+R923(e) — The brief below finishes U2B's step 4 under this ruling: the engine commit
+  pushed, this ruling transcribed, the evidence committed. It builds nothing and
+  launches no gate. Then what the PI rules next: another unit, or the closeout.
+R923(f) — The count for session 12ax so far: three stops, all upheld; four errors of
+  the architect's (R919(c), R921(c), R922(a) and (d) above); three gates, one with
+  nothing beside it and two confounded; six rulings of the PI's, on eleven decisions.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-25 | R923(a) — The 12ax-U2B stop report is accepted and its stop upheld: a load or a generate in a gate's window is the stop (R696(b)), and a load and four generates fell in this one. What stands as committed: item 0 2d9281d (SL2's dated line for the 12ax-U2FIN report; the brief file), ledger 5c625f9. What stands on the box, not pushed: the engine commit d585949 (U2B: verify_downloads clears no field, reports a replacement with three elements, and makes its hash by a def of its own; seven new ids in a new file; two ids of U2's file renamed; the inventory regenerated). The report's six departures are accepted. Its finding 3, the printed words for a replaced paper at no checked status, stands as built. R923(b) — The gate: the PI's ruling, in his words quoted in STATUS, on decision 1 as put, each on one line: ----- BEGIN decision 1 as put ----- - **A. It stands as a valid pass and enters the series confounded, with no re-run (recommended).** Load from other lanes can make a test fail that should pass; it cannot make a failing test pass. Here the suite exited 0 with every id accounted for, and its fence logged no blocked call. The slow wall time is explained by what ran beside it, and a confounded gate's time does not enter the band. - **B. Re-run on a quiet box.** This gives a clean time. It costs about 22 minutes and needs your other lanes paused for that long, which is what you told me you do not want. ----- END decision 1 as put ----- In it "you" and "your" are the PI. What is ruled: option A. The 12ax-U2B gate, 1299.66 s, is a standard gate on the engine commit d585949, 3876 tests selected, green at 3875 passed, 1 xfailed and 17 deselected, its ids those of 12ax_U2/gate_12ax_u2/collected_ids.txt less two removed and with nine more, seven added and two renamed, all this unit's; it is U2B's gate and is not run again. It is outside the band in force, 1041–1271 s, by 28.7 s, reported and not adapted to (R864(a)). It enters this host state's series, its twenty-seventh member, confounded: beside it ran a model load and four generates of another lane's, nine test runs of other lanes of 1,155 s together, one of them of 547 s that named no file, and 155 units of other lanes of 1,179.4 s together. The series has twenty-seven members, twelve confounded. The band is not moved by it. From here the gate of record for counts and ids is 12ax_U2B/gate_12ax_u2b/: collected 3893, selected 3876, 3875 passed, 1 xfailed, 17 deselected. The durations a gate is set against stay 12ax_open/gate_12ax_open/durations_12ax_open.txt (R892(c)). R923(c) — A reading of R696(b): the PI's ruling, in the same words, on decision 2 as put, each on one line: ----- BEGIN decision 2 as put ----- Proposed reading, to be carried in each gate brief: "A model load or a generate in a gate's window is a reading and not a stop where every model the journal's load lines name, and every model resident at the gate's two reads, is one this repository names nowhere under its five engine paths, and the gate's log holds no blocked call. The gate then enters the series confounded. A load or a generate of a model this repository names stays a stop." - **A. Adopt it (recommended).** The stop stays for the case the rule was written for: this lane's own suite, or the health job, touching one of the engine's models. Another lane's model becomes a recorded confounder. - **B. Leave the rule as it is.** Every gate that overlaps another lane's model use stops and waits for you. ----- END decision 2 as put ----- What is ruled: option A. The reading, in the words put and approved, stands from here. It is a reading for the briefs that launch gates and the rulings that enter them; it changes no word of R696(b) and is not entered in the rules file, as R917(b) and R919(b) are not; a brief that launches a gate states it in full and cites this clause. Made exact by the architect and said to be so: a model is one this repository names where its name, as a fixed string, is found in a file tracked under engine, tests, scripts, analysis or review_specs at the gate's commit; where the journal gives a load by a digest, its name is taken from a read-only request to Ollama; a model whose name cannot be established is treated as one this repository names. R923(d) — A correction, and the architect's fourth error. R921(c)'s decision as put said a replaced PDF on a confirmed paper is listed on every run. The report's finding 2 shows that it is listed on every run only until the new file is parsed: the parse stores the new hash, the paper then reads as the same file, and the check made of the old file stands with no report. R921(c)'s ruling stands; its words on this point are read as this clause has them. Finding F5 of INT-j12-8 stays open, and the row's note says so in these terms; a column that binds a check to a file's hash (R920(c)) is what closes it. R923(e) — The brief below finishes U2B's step 4 under this ruling: the engine commit pushed, this ruling transcribed, the evidence committed. It builds nothing and launches no gate. Then what the PI rules next: another unit, or the closeout. R923(f) — The count for session 12ax so far: three stops, all upheld; four errors of the architect's (R919(c), R921(c), R922(a) and (d) above); three gates, one with nothing beside it and two confounded; six rulings of the PI's, on eleven decisions. | PI, 2026-12-25, during session 12ax, on architect recommendation, on the PI's words "A on both" and the 12ax-U2B stop report (item 0 2d9281d; engine commit d585949) |
+
+The decision log in this file ends at R923.

@@ -1,0 +1,70 @@
+RULING [evidence-engine 12ax-R922] — the 12ax-U2FIN stop report accepted and its stop
+  upheld; the PI's rulings: another session's ledger commit is accepted as found for
+  the engine commit 3d0bbda; the output behind the earlier report's finding 1 is
+  recovered from the session's transcript; and the PI's instruction that the state
+  other lanes leave does not block this lane's briefs; a third error of the
+  architect's; the 12ax-U2FIN brief resumed
+STATUS: PI ruling, 2026-12-25 UTC, session 12ax, on architect recommendation, on the PI's
+  words "A on both" and "i run multiple lanes at a time so in your brief these cannot block the work here"
+  and the 12ax-U2FIN stop report (stopped at its step 0; no commit). Transcribe at
+  the resumed item 0, by transcribe_ruling.py, in the block after R921's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ax-U2FIN stop report, quoted; wrapped lines joined):
+    "Nothing was pushed, committed or written; the only effect was a git fetch in both repositories.";
+    "Commit: 20751458ff58325eb22fc9879290e778b1c6ad91, parent 2d6be88e9a387c53643f690be3cbc53a009cea1e.";
+    "The chain from 2d6be88 is one commit, 2075145, another session's ledger commit carrying only this lane's row.";
+    "The output of the run that showed finding 1 is not; only its script, again.py, is there.";
+    "The paste is whole."
+  READ (the architect's clone, fetched at 19:35 UTC on 2026-12-25): origin main is at
+    fd8ee074407c0446974bc71923ae6d9f7ff4fc77, so the engine commit is not on origin; and
+    R654(b), read whole, which holds
+    "The symmetric case — another lane's wrap committing this lane's rows — was accepted as found at R637 and R646".
+  READ (the PI's messages of this architect session): his words quoted in STATUS, the
+    first given in reply to the two decisions (b) and (c) carry, the second sent a
+    minute after it.
+  INFERRED — expectation: the architect cannot read claude-config; what the report says
+    of commit 2075145 is the report's.
+
+R922(a) — The 12ax-U2FIN stop report is accepted and its stop upheld: the brief made a
+  false B3 a stop, and B3 was false. Nothing was pushed, committed or written. B3 was
+  the architect's error: it made blocking a state of the shared ledger that another
+  lane's wrap changes in the ordinary course, where the record accepts that case as
+  found (R654(b)). The report's one departure, a read-only call after the stop, is
+  accepted.
+R922(b) — The ledger: the PI's ruling, in his words "A on both", on decision 1 as put,
+  each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Yes, accepted as found (recommended).** The row is intact and pushed, and R654(b) is the precedent. Step 1 becomes the engine push alone, and steps 2 and 3 run as written. The ledger names a commit that origin lacked for some hours; the push closes that gap.
+  - **B. No.** I see no sound way to do this. The row cannot be committed twice, and rewriting a shared ledger is worse than the gap.
+  ----- END decision 1 as put -----
+  In it "I" is the architect. What is ruled: option A. The claude-config commit
+  20751458ff58325eb22fc9879290e778b1c6ad91, another session's, which carries this
+  lane's row for 3d0bbda and no other row, is the ledger commit of that engine
+  commit, accepted as found. This lane makes no ledger commit for 3d0bbda.
+R922(c) — The lost output: the PI's ruling, in the same words, on decision 2 as put, each
+  on one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. Recover it from this session's transcript, with the source named (recommended).** No new run is needed. If it is not in the transcript, the file says it is missing.
+  - **B. Run the script again.** This gives a clean output file, but my brief said it is not run again, and a new run is not the evidence the stop report cited.
+  ----- END decision 2 as put -----
+  What is ruled: option A. The file of the 12ax-U2FIN brief's 3c holds the output as
+  this session's transcript has it, with the command that made it and a line that
+  names the transcript as its source; or one line saying it was not found there. The
+  script is not run again.
+R922(d) — The PI's instruction to the architect, in his words quoted in STATUS. From
+  here a brief of the architect's makes no blocking item and no stop of a state that
+  another lane's ordinary work changes: the pending rows of the shared ledger,
+  another lane's commits in claude-config, and a row of this lane's that another
+  lane's commit has carried. Each is read, classed and reported, and the work goes
+  on. What stays blocking in claude-config is what R663(b) orders: that no ledger row
+  of this lane is removed or altered and that this lane's lane lines stand. This
+  binds the architect's briefs and changes no rules file; a stop that a standing
+  rule orders is not changed by it, and whether a generate of another lane's in a
+  gate's window should go on being a stop (R696(b)) is put to the PI apart.
+R922(e) — The 12ax-U2FIN brief is resumed by the text below, with the amendments it
+  states. This ruling and R921 are transcribed together at its item 0, R921 as Block
+  319 and this one as Block 320.
+R922(f) — The count for session 12ax so far: two stops, both upheld; three errors of
+  the architect's (R919(c), R921(c) and (a) above); two gates, one with nothing
+  beside it and one confounded; five rulings of the PI's, on nine decisions.

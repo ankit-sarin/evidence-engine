@@ -33350,3 +33350,199 @@ R920(e) — The count for session 12ax so far: no stop; one error of the archite
 | 2026-12-25 | R920(a) — The 12ax-U2READ final report is accepted as committed: item 0 75b2b9e (Block 317; r919.txt; the brief file), ledger ce31bfc; the read-out 6829a1b (five files: the read-out, the counts program and its output, and the two programs of the search), ledger c7f7fba. The brief's expectation X5 did not hold and is a reading: there is a third stored hash, parse_attempts.pdf_hash, which nothing reads. The report's four departures are accepted: the live database opened more than once, each time read-only and with no row's content printed; the pin tuples run again after a wrong file name, a measurement and not a check; the program that assembled the read-out not committed, computing no figure; and the two rules clauses read earlier in the session. The findings of the read-out's section (10) are not acted on: each is set beside the inventory by the architect before a disposition is proposed, as R915(a) has the package read's. R920(b) — D3: the PI's ruling, in his words quoted in STATUS, on decision 1 as put, each on one line: ----- BEGIN decision 1 as put ----- - **A. Keep the path write as it is, and make a replacement detectable (recommended; my addition).** `verify_downloads` hashes the file it records. Where the paper has stored hashes and none matches, it reports the paper as replaced and Decision 2 acts on it. The rows' paths go on meaning "where the PDF is now". You get every reader still working after a rename or a replacement, and no new rows. You give up the literal fix: an old row's path will name the new file, and only its hash says it describes the old one. This reads finding F4 differently from R602's note: the fault becomes the silent replacement, not the path write. - **B. The read-out's (c): a rename changes every row, a replacement adds a row with an empty hash.** Rows with a hash are never repointed. The cost is on the readers. The added row is the paper's newest, so the full-text adjudication page shows an empty excerpt for that paper, and the quality check sees one more row. Since a re-parse may never come, that state can last. - **C. The read-out's (d): no asset row is touched.** This is the simplest code. But after a rename the rows name a file that is gone, and two readers that look at the row first then fail. ----- END decision 1 as put ----- In it "my" is the architect and "you" the PI. What is ruled: option A, an option the architect added to the read-out's four. The path of every asset row of a paper is where that paper's PDF is now, and verify_downloads goes on writing it to every row; a row's pdf_hash, and nothing else, says which bytes that row's parse was made from. verify_downloads writes no hash and changes no row's hash, parsed text, version, parser or time. It hashes the file it records for a paper, and where the paper has stored hashes and none is that file's, the paper is reported as replaced. Finding F4 of INT-j12-8 is read so from here: what was wrong is that a replacement passed in silence, not that the path was written. This reads R602's note on that row otherwise than its words, on what the read measured: no reader pairs a row's path with its hash, and no paper's rows hold two paths. R920(c) — D4: the PI's ruling, in the same words, on decision 2 as put, each on one line: ----- BEGIN decision 2 as put ----- - **A. Yes, when the file's hash matches none of the paper's stored hashes (recommended; the read-out's (a)).** The status and the three AI fields are emptied, so the quality check takes the new file and a person can decide again. A paper with no stored hash cannot be judged, so it is left as it is and listed in the report: 1 of the 364 confirmed papers today. AI_CHECKED is treated the same way: 17 papers, 14 with no hash. The known gap: a file replaced and then parsed before `verify_downloads` runs is not seen. Binding a confirmation to a hash, (d), goes on migration 023's question list and is not built now. - **B. No; the paper is only listed for a person, (c).** Nothing is ever cleared by a program. But the importer skips a paper that is already confirmed, so the person's new decision would not be taken. - **C. Bind the confirmation to a hash now, (d).** This is the most exact going forward. It needs a column, so a migration, which moves U2 into P6. All 364 existing confirmations would start unbound. ----- END decision 2 as put ----- What is ruled: option A. Where a paper is replaced, as (b) has it, and its pdf_quality_check_status is HUMAN_CONFIRMED or AI_CHECKED, verify_downloads sets that status and pdf_ai_language, pdf_ai_content_type and pdf_ai_confidence to NULL. A paper at either status that has no stored hash is left as it is and listed in the report. Made exact by the architect and said to be so: a paper's stored hashes are the pdf_hash values of its asset rows that are not NULL, and its pdf_content_hash; parse_attempts.pdf_hash is not read. The gap put to the PI stands: a file replaced and then parsed before verify_downloads runs matches its newest row and is not seen. A column that binds a confirmation to a file's hash joins the questions for migration 023. R920(d) — U2 is worked by the brief below, under SL3: tests that fail on the parent, the fix in one engine commit with its inventory regeneration, a full gate, an evidence commit. It changes engine/acquisition/verify_downloads.py and tests, and no other engine file; it needs no migration and no live write, and no def it changes is one Run 7's command reaches. No row is marked or noted by that brief: INT-j12-8's note for F4 and F5 is written at a later item 0, on the unit's report, and the row stays OPEN for its finding F3. R920(e) — The count for session 12ax so far: no stop; one error of the architect's (R919(c)); one gate, with nothing beside it; three rulings of the PI's, on five decisions. | PI, 2026-12-25, during session 12ax, on architect recommendation, on the PI's words "1 A 2A" and the 12ax-U2READ final report (item 0 75b2b9e; read-out 6829a1b) |
 
 The decision log in this file ends at R920.
+
+**Block 319.** *Transcribed 2026-12-25 (item 0 of the 12ax-U2FIN brief, as resumed), in its own commit with r921.txt, r922.txt and the two brief files they order, in the R597(e) form:* ruling R921, made by PI on architect recommendation on 2026-12-25 UTC, during session 12ax, on the PI's words "As recommended" and the 12ax-U2 stop report (item 0 `fd8ee074407c0446974bc71923ae6d9f7ff4fc77`; engine commit, not pushed, `3d0bbdaf0b2ae27b1b8c3bc5155faef0fb808609`). The 12ax-U2FIN brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ax-R921] — the 12ax-U2 stop report accepted and its stop
+  upheld; the PI's two rulings: the U2 gate, 1222.87 s, stands as a valid pass and
+  enters the series confounded, with no re-run; and R920(c) is reversed in one part,
+  verify_downloads clearing no confirmation until one can be bound to a file; U2 is
+  pushed as gated and its evidence committed; a second error of the architect's
+STATUS: PI ruling, 2026-12-25 UTC, session 12ax, on architect recommendation, on the PI's
+  words "As recommended" and the 12ax-U2 stop report (item 0
+  fd8ee074407c0446974bc71923ae6d9f7ff4fc77; engine commit, not pushed,
+  3d0bbdaf0b2ae27b1b8c3bc5155faef0fb808609). Transcribe at item 0 of 12ax-U2FIN by
+  transcribe_ruling.py, in the block after R920's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ax-U2 stop report, quoted; wrapped lines joined):
+    "The engine commit 3d0bbda is made but not pushed, and there is no evidence commit.";
+    "Engine commit: 3d0bbdaf0b2ae27b1b8c3bc5155faef0fb808609";
+    "Tests at the commit: 13, 42, 12 and 9 passed. Inventory in sync.";
+    "Ids: 13 only in the gate, all U2's; none missing.";
+    "Wall time: 1222.87 s, inside 1041–1271 s.";
+    "Counts: 3873 + 13 = 3886, 3856 + 13 = 3869, 3855 + 13 = 3868.";
+    "No model load: 0 load or runner lines in the window.";
+    "Other requests in the window: 140 POST /api/show, 13 GET /api/tags, 1 GET /api/ps, 1 HEAD /.";
+    "Seven test runs of other lanes did, each naming files (1, 20 or 21). Together they ran 609 s, the longest 214 s, covering 249 s of the gate.";
+    "71 units of other lanes began and ended inside the window, 326.9 s summed, also over 60 s.";
+    "The launch was not made at the hold's bound.";
+    "J was not present.";
+    "Reach (E4): "no" for every def of the file, under all three seeds.";
+    and, from its table of the stop: four POST /api/chat requests, each status 200 from
+    127.0.0.1, logged at 00:43:22, 00:43:30, 00:43:35 and 00:43:46 UTC, taking 3.90,
+    7.09, 4.39 and 9.70 s; the gate launched at 00:37:53 and exited at 00:58:16.
+  READ (the architect's clone at origin main fd8ee074407c0446974bc71923ae6d9f7ff4fc77): its
+    parent 6829a1bd4c18b94de959b85557febc8de346e780; the plan's sha256
+    a6b4a2e96eb31325dfcb17d9c088e940bb73847c0b29d3a935d365a4e8d7f68b, last line
+    "The decision log in this file ends at R920."; 12ax_U2/brief_12ax_U2.md
+    byte-identical to the architect's copy, sha256
+    afeb16246b65349995ae46176686d518313c933d15ebf0468c05480afe30da32; no file under
+    engine/, tests/, scripts/, analysis/ or review_specs/ there names the model that
+    the report says was resident before and after the gate; and R696(b), R864(a) and
+    R909(b), each read whole.
+  READ (the PI's messages of this architect session): his words quoted in STATUS, given
+    in reply to the two decisions (b) and (c) carry, each put with its recommendation.
+  INFERRED — expectation (the architect has not read the engine commit, which is not
+    pushed): what the report says of its diff and its defs.
+
+R921(a) — The 12ax-U2 stop report is accepted and its stop upheld: a generate in a
+  gate's window is the stop (R696(b)), and four reached Ollama in this one. What
+  stands as committed: item 0 fd8ee07 (Block 318; r920.txt; the brief file), ledger
+  2d6be88. What stands on the box, not pushed: the engine commit 3d0bbda (U2: the
+  def verify_downloads changed, one def added, thirteen tests in a new file, the
+  inventory regenerated). The report's four departures are accepted: one test added,
+  for a file that cannot be hashed, with a second case of K9 and three rows in K4;
+  two further test runs; a helper that failed in item 0's first script before the
+  plan was touched, mended and run on; and the first launch script halted at the
+  hold as written. Its finding 3, the heading of the report's section for papers
+  that could not be compared, stands as built.
+R921(b) — The gate: the PI's ruling, in his words quoted in STATUS, on decision 1 as put,
+  each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. It stands as a valid pass and enters the series as confounded, with no re-run (recommended).** A confounded gate still proves correctness; only its time is set aside. You ruled the same way on the same kind of traffic in R909(b). The band for the next session is then unchanged by it.
+  - **B. Re-run on the same commit.** This costs about 20 minutes, and the other lane is still using that model, so the same could happen again. It adds nothing on correctness.
+  ----- END decision 1 as put -----
+  In it "you" is the PI. What is ruled: option A. The 12ax-U2 gate, 1222.87 s, is a
+  standard gate on the engine commit 3d0bbda, 3869 tests selected, green at 3868
+  passed, 1 xfailed and 17 deselected, every id of
+  12aw_close/collected_ids_12aw_close.txt collected and thirteen more, all this
+  unit's; it is U2's gate and is not run again. The four generate requests are
+  recorded as another lane's: no model was loaded in the window, a model of another
+  lane was resident before and after it, and this repository names that model
+  nowhere under its five engine paths. The gate enters this host state's series, its
+  twenty-sixth member, confounded: beside it ran those four requests, seven test
+  runs of other lanes of 609 s together, and seventy-one service units of other
+  lanes of 326.9 s together. The series has twenty-six members, eleven confounded.
+  The band in force is not moved by it. From here the gate of record for counts and
+  ids is 12ax_U2/gate_12ax_u2/: collected 3886, selected 3869, 3868 passed, 1
+  xfailed, 17 deselected. The durations a gate is set against stay
+  12ax_open/gate_12ax_open/durations_12ax_open.txt (R892(c)), which lack this
+  unit's thirteen tests.
+R921(c) — R920(c) reversed in one part: the PI's ruling, in the same words, on decision 2
+  as put, each on one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. Report, do not clear, until the confirmation can be bound to a file (recommended).** A short follow-up unit (U2B) removes the clearing and keeps everything else. A replaced PDF on a confirmed paper is listed on every run as "confirmed on a file that has since been replaced". The clearing returns with the hash column at migration 023, where it can happen once and correctly. Finding F5 stays open on the row, but it is no longer silent. The cost is one more unit and gate, about 45 minutes. Until P6 the quality check does not re-check a replaced file by itself.
+  - **B. Land it as built.** The first clearing is right. But a person's re-confirmation is undone on every later run, and they must confirm again each time. Each clearing is reported.
+  - **C. Clear once, by comparing the file's modification time with the last run's time.** This needs no column, but a copied file can keep an old time, and then the replacement is missed. I do not recommend it.
+  ----- END decision 2 as put -----
+  In it "I" is the architect. What is ruled: option A. The report's finding 1 is
+  true of the contract R920(c) made: verify_downloads writes no hash, so a paper it
+  has cleared is seen as replaced again on every later run until its new file is
+  parsed, and a person's new confirmation is cleared each time. That is the
+  architect's error: option A of D4 was recommended to the PI without it. From here
+  verify_downloads clears no field of a paper. A replaced paper at HUMAN_CONFIRMED or
+  AI_CHECKED is listed on every run, its status left as it is. R920(b) stands whole,
+  and so does the rest of R920(c): what a stored hash is, the listing of a paper
+  that has none, and the column for migration 023, with which the clearing returns.
+  Finding F5 of INT-j12-8 stays open. The change is U2B's, a unit of its own with
+  its own gate, by a brief the architect writes after reading the pushed engine
+  commit; in U2B the hash is also made inside verify_downloads.py, so that the
+  acquisition code does not load the parser module (the report's finding 2; the
+  architect's call, said to be so). U2 is pushed as it was gated. No brief runs
+  verify_downloads on the live review.
+R921(d) — The brief below finishes U2's step 4 under this ruling: the engine commit
+  pushed, this ruling transcribed, the evidence committed. It builds nothing. Its
+  report, if clean, is accepted by SL2's dated line at U2B's item 0.
+R921(e) — The count for session 12ax so far: one stop, upheld; two errors of the
+  architect's (R919(c) and (c) above); two gates, one with nothing beside it and one
+  confounded; four rulings of the PI's, on seven decisions.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-25 | R921(a) — The 12ax-U2 stop report is accepted and its stop upheld: a generate in a gate's window is the stop (R696(b)), and four reached Ollama in this one. What stands as committed: item 0 fd8ee07 (Block 318; r920.txt; the brief file), ledger 2d6be88. What stands on the box, not pushed: the engine commit 3d0bbda (U2: the def verify_downloads changed, one def added, thirteen tests in a new file, the inventory regenerated). The report's four departures are accepted: one test added, for a file that cannot be hashed, with a second case of K9 and three rows in K4; two further test runs; a helper that failed in item 0's first script before the plan was touched, mended and run on; and the first launch script halted at the hold as written. Its finding 3, the heading of the report's section for papers that could not be compared, stands as built. R921(b) — The gate: the PI's ruling, in his words quoted in STATUS, on decision 1 as put, each on one line: ----- BEGIN decision 1 as put ----- - **A. It stands as a valid pass and enters the series as confounded, with no re-run (recommended).** A confounded gate still proves correctness; only its time is set aside. You ruled the same way on the same kind of traffic in R909(b). The band for the next session is then unchanged by it. - **B. Re-run on the same commit.** This costs about 20 minutes, and the other lane is still using that model, so the same could happen again. It adds nothing on correctness. ----- END decision 1 as put ----- In it "you" is the PI. What is ruled: option A. The 12ax-U2 gate, 1222.87 s, is a standard gate on the engine commit 3d0bbda, 3869 tests selected, green at 3868 passed, 1 xfailed and 17 deselected, every id of 12aw_close/collected_ids_12aw_close.txt collected and thirteen more, all this unit's; it is U2's gate and is not run again. The four generate requests are recorded as another lane's: no model was loaded in the window, a model of another lane was resident before and after it, and this repository names that model nowhere under its five engine paths. The gate enters this host state's series, its twenty-sixth member, confounded: beside it ran those four requests, seven test runs of other lanes of 609 s together, and seventy-one service units of other lanes of 326.9 s together. The series has twenty-six members, eleven confounded. The band in force is not moved by it. From here the gate of record for counts and ids is 12ax_U2/gate_12ax_u2/: collected 3886, selected 3869, 3868 passed, 1 xfailed, 17 deselected. The durations a gate is set against stay 12ax_open/gate_12ax_open/durations_12ax_open.txt (R892(c)), which lack this unit's thirteen tests. R921(c) — R920(c) reversed in one part: the PI's ruling, in the same words, on decision 2 as put, each on one line: ----- BEGIN decision 2 as put ----- - **A. Report, do not clear, until the confirmation can be bound to a file (recommended).** A short follow-up unit (U2B) removes the clearing and keeps everything else. A replaced PDF on a confirmed paper is listed on every run as "confirmed on a file that has since been replaced". The clearing returns with the hash column at migration 023, where it can happen once and correctly. Finding F5 stays open on the row, but it is no longer silent. The cost is one more unit and gate, about 45 minutes. Until P6 the quality check does not re-check a replaced file by itself. - **B. Land it as built.** The first clearing is right. But a person's re-confirmation is undone on every later run, and they must confirm again each time. Each clearing is reported. - **C. Clear once, by comparing the file's modification time with the last run's time.** This needs no column, but a copied file can keep an old time, and then the replacement is missed. I do not recommend it. ----- END decision 2 as put ----- In it "I" is the architect. What is ruled: option A. The report's finding 1 is true of the contract R920(c) made: verify_downloads writes no hash, so a paper it has cleared is seen as replaced again on every later run until its new file is parsed, and a person's new confirmation is cleared each time. That is the architect's error: option A of D4 was recommended to the PI without it. From here verify_downloads clears no field of a paper. A replaced paper at HUMAN_CONFIRMED or AI_CHECKED is listed on every run, its status left as it is. R920(b) stands whole, and so does the rest of R920(c): what a stored hash is, the listing of a paper that has none, and the column for migration 023, with which the clearing returns. Finding F5 of INT-j12-8 stays open. The change is U2B's, a unit of its own with its own gate, by a brief the architect writes after reading the pushed engine commit; in U2B the hash is also made inside verify_downloads.py, so that the acquisition code does not load the parser module (the report's finding 2; the architect's call, said to be so). U2 is pushed as it was gated. No brief runs verify_downloads on the live review. R921(d) — The brief below finishes U2's step 4 under this ruling: the engine commit pushed, this ruling transcribed, the evidence committed. It builds nothing. Its report, if clean, is accepted by SL2's dated line at U2B's item 0. R921(e) — The count for session 12ax so far: one stop, upheld; two errors of the architect's (R919(c) and (c) above); two gates, one with nothing beside it and one confounded; four rulings of the PI's, on seven decisions. | PI, 2026-12-25, during session 12ax, on architect recommendation, on the PI's words "As recommended" and the 12ax-U2 stop report (item 0 fd8ee07; engine commit 3d0bbda) |
+
+The decision log in this file ends at R921.
+
+**Block 320.** *Transcribed 2026-12-25 (item 0 of the 12ax-U2FIN brief, as resumed), in its own commit with r921.txt, r922.txt and the two brief files they order, in the R597(e) form:* ruling R922, made by PI on architect recommendation on 2026-12-25 UTC, during session 12ax, on the PI's words "A on both" and "i run multiple lanes at a time so in your brief these cannot block the work here" and the 12ax-U2FIN stop report (stopped at its step 0; no commit). The resume of the 12ax-U2FIN brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ax-R922] — the 12ax-U2FIN stop report accepted and its stop
+  upheld; the PI's rulings: another session's ledger commit is accepted as found for
+  the engine commit 3d0bbda; the output behind the earlier report's finding 1 is
+  recovered from the session's transcript; and the PI's instruction that the state
+  other lanes leave does not block this lane's briefs; a third error of the
+  architect's; the 12ax-U2FIN brief resumed
+STATUS: PI ruling, 2026-12-25 UTC, session 12ax, on architect recommendation, on the PI's
+  words "A on both" and "i run multiple lanes at a time so in your brief these cannot block the work here"
+  and the 12ax-U2FIN stop report (stopped at its step 0; no commit). Transcribe at
+  the resumed item 0, by transcribe_ruling.py, in the block after R921's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ax-U2FIN stop report, quoted; wrapped lines joined):
+    "Nothing was pushed, committed or written; the only effect was a git fetch in both repositories.";
+    "Commit: 20751458ff58325eb22fc9879290e778b1c6ad91, parent 2d6be88e9a387c53643f690be3cbc53a009cea1e.";
+    "The chain from 2d6be88 is one commit, 2075145, another session's ledger commit carrying only this lane's row.";
+    "The output of the run that showed finding 1 is not; only its script, again.py, is there.";
+    "The paste is whole."
+  READ (the architect's clone, fetched at 19:35 UTC on 2026-12-25): origin main is at
+    fd8ee074407c0446974bc71923ae6d9f7ff4fc77, so the engine commit is not on origin; and
+    R654(b), read whole, which holds
+    "The symmetric case — another lane's wrap committing this lane's rows — was accepted as found at R637 and R646".
+  READ (the PI's messages of this architect session): his words quoted in STATUS, the
+    first given in reply to the two decisions (b) and (c) carry, the second sent a
+    minute after it.
+  INFERRED — expectation: the architect cannot read claude-config; what the report says
+    of commit 2075145 is the report's.
+
+R922(a) — The 12ax-U2FIN stop report is accepted and its stop upheld: the brief made a
+  false B3 a stop, and B3 was false. Nothing was pushed, committed or written. B3 was
+  the architect's error: it made blocking a state of the shared ledger that another
+  lane's wrap changes in the ordinary course, where the record accepts that case as
+  found (R654(b)). The report's one departure, a read-only call after the stop, is
+  accepted.
+R922(b) — The ledger: the PI's ruling, in his words "A on both", on decision 1 as put,
+  each on one line:
+  ----- BEGIN decision 1 as put -----
+  - **A. Yes, accepted as found (recommended).** The row is intact and pushed, and R654(b) is the precedent. Step 1 becomes the engine push alone, and steps 2 and 3 run as written. The ledger names a commit that origin lacked for some hours; the push closes that gap.
+  - **B. No.** I see no sound way to do this. The row cannot be committed twice, and rewriting a shared ledger is worse than the gap.
+  ----- END decision 1 as put -----
+  In it "I" is the architect. What is ruled: option A. The claude-config commit
+  20751458ff58325eb22fc9879290e778b1c6ad91, another session's, which carries this
+  lane's row for 3d0bbda and no other row, is the ledger commit of that engine
+  commit, accepted as found. This lane makes no ledger commit for 3d0bbda.
+R922(c) — The lost output: the PI's ruling, in the same words, on decision 2 as put, each
+  on one line:
+  ----- BEGIN decision 2 as put -----
+  - **A. Recover it from this session's transcript, with the source named (recommended).** No new run is needed. If it is not in the transcript, the file says it is missing.
+  - **B. Run the script again.** This gives a clean output file, but my brief said it is not run again, and a new run is not the evidence the stop report cited.
+  ----- END decision 2 as put -----
+  What is ruled: option A. The file of the 12ax-U2FIN brief's 3c holds the output as
+  this session's transcript has it, with the command that made it and a line that
+  names the transcript as its source; or one line saying it was not found there. The
+  script is not run again.
+R922(d) — The PI's instruction to the architect, in his words quoted in STATUS. From
+  here a brief of the architect's makes no blocking item and no stop of a state that
+  another lane's ordinary work changes: the pending rows of the shared ledger,
+  another lane's commits in claude-config, and a row of this lane's that another
+  lane's commit has carried. Each is read, classed and reported, and the work goes
+  on. What stays blocking in claude-config is what R663(b) orders: that no ledger row
+  of this lane is removed or altered and that this lane's lane lines stand. This
+  binds the architect's briefs and changes no rules file; a stop that a standing
+  rule orders is not changed by it, and whether a generate of another lane's in a
+  gate's window should go on being a stop (R696(b)) is put to the PI apart.
+R922(e) — The 12ax-U2FIN brief is resumed by the text below, with the amendments it
+  states. This ruling and R921 are transcribed together at its item 0, R921 as Block
+  319 and this one as Block 320.
+R922(f) — The count for session 12ax so far: two stops, both upheld; three errors of
+  the architect's (R919(c), R921(c) and (a) above); two gates, one with nothing
+  beside it and one confounded; five rulings of the PI's, on nine decisions.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-25 | R922(a) — The 12ax-U2FIN stop report is accepted and its stop upheld: the brief made a false B3 a stop, and B3 was false. Nothing was pushed, committed or written. B3 was the architect's error: it made blocking a state of the shared ledger that another lane's wrap changes in the ordinary course, where the record accepts that case as found (R654(b)). The report's one departure, a read-only call after the stop, is accepted. R922(b) — The ledger: the PI's ruling, in his words "A on both", on decision 1 as put, each on one line: ----- BEGIN decision 1 as put ----- - **A. Yes, accepted as found (recommended).** The row is intact and pushed, and R654(b) is the precedent. Step 1 becomes the engine push alone, and steps 2 and 3 run as written. The ledger names a commit that origin lacked for some hours; the push closes that gap. - **B. No.** I see no sound way to do this. The row cannot be committed twice, and rewriting a shared ledger is worse than the gap. ----- END decision 1 as put ----- In it "I" is the architect. What is ruled: option A. The claude-config commit 20751458ff58325eb22fc9879290e778b1c6ad91, another session's, which carries this lane's row for 3d0bbda and no other row, is the ledger commit of that engine commit, accepted as found. This lane makes no ledger commit for 3d0bbda. R922(c) — The lost output: the PI's ruling, in the same words, on decision 2 as put, each on one line: ----- BEGIN decision 2 as put ----- - **A. Recover it from this session's transcript, with the source named (recommended).** No new run is needed. If it is not in the transcript, the file says it is missing. - **B. Run the script again.** This gives a clean output file, but my brief said it is not run again, and a new run is not the evidence the stop report cited. ----- END decision 2 as put ----- What is ruled: option A. The file of the 12ax-U2FIN brief's 3c holds the output as this session's transcript has it, with the command that made it and a line that names the transcript as its source; or one line saying it was not found there. The script is not run again. R922(d) — The PI's instruction to the architect, in his words quoted in STATUS. From here a brief of the architect's makes no blocking item and no stop of a state that another lane's ordinary work changes: the pending rows of the shared ledger, another lane's commits in claude-config, and a row of this lane's that another lane's commit has carried. Each is read, classed and reported, and the work goes on. What stays blocking in claude-config is what R663(b) orders: that no ledger row of this lane is removed or altered and that this lane's lane lines stand. This binds the architect's briefs and changes no rules file; a stop that a standing rule orders is not changed by it, and whether a generate of another lane's in a gate's window should go on being a stop (R696(b)) is put to the PI apart. R922(e) — The 12ax-U2FIN brief is resumed by the text below, with the amendments it states. This ruling and R921 are transcribed together at its item 0, R921 as Block 319 and this one as Block 320. R922(f) — The count for session 12ax so far: two stops, both upheld; three errors of the architect's (R919(c), R921(c) and (a) above); two gates, one with nothing beside it and one confounded; five rulings of the PI's, on nine decisions. | PI, 2026-12-25, during session 12ax, on architect recommendation, on the PI's words "A on both", his instruction on other lanes, and the 12ax-U2FIN stop report (no commit) |
+
+The decision log in this file ends at R922.

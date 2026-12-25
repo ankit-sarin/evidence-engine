@@ -1,0 +1,170 @@
+
+## (i) asset rows
+full_text_assets rows: 794
+rows with pdf_hash NULL: 350
+rows with pdf_hash not NULL: 444
+rows with pdf_hash an empty string: 0
+rows with pdf_path NULL or empty: 0
+rows with parsed_text_path NULL: 350
+rows with parsed_text_path not NULL: 444
+papers with a row: 455
+papers with one row: 119
+papers with two rows: 333
+papers with three or more rows: 3
+papers whose newest row by id is not their newest by parsed_text_version: 0
+
+## (ii) papers with more than one row
+papers with more than one row: 336
+their rows hold one distinct pdf_path: 336
+their rows hold more than one distinct pdf_path: 0
+their non-NULL hashes are of one value: 336
+their non-NULL hashes are of more than one value: 0
+their hashes are all NULL: 0
+one hash value, held by every row: 1
+one hash value, and at least one row with a NULL hash: 335
+more than one distinct pdf_path and one hash value: 0
+
+## (iii) rows whose pdf_path names a file that is not on disk
+rows: 74
+papers they belong to: 74
+their paper's newest row by id: 74
+their paper has another row whose file is on disk: 0
+their paper's pdf_local_path is on disk: 0
+with a hash: 74
+with a parsed_text_path: 74
+under the review's own directory by their path's text: 74
+elsewhere by their path's text: 0
+of the newest rows, the paper is one verify_downloads selects: 0
+
+## (iv) stored hash against the file, by row and by paper
+rows with a file on disk: 720
+rows with a file on disk and a hash: 370
+rows with a file on disk outside the review's directory, not opened: 0
+hash equal to the file's: 370
+hash not equal to the file's: 0
+rows with a file on disk and no hash: 350
+papers with more than one row and a file on disk (the file: the newest row's that is on disk): 336
+their newest row's hash is the file's: 336
+only an older row's hash is the file's: 0
+no row's hash is the file's: 0
+their rows' files on disk are of more than one content: 0
+papers with one row and a file on disk: 45
+their row's hash is the file's: 30
+their row's hash is NULL: 15
+their row's hash is another: 0
+
+## (v) papers
+papers: 10039
+with pdf_content_hash: 4
+with pdf_local_path: 504
+with pdf_local_path on disk: 381
+pdf_local_path equal to their newest row's pdf_path: 451
+pdf_local_path differing from their newest row's pdf_path: 0
+of those that differ, both paths resolve to one file on disk: 0
+pdf_local_path and no asset row: 53
+an asset row and no pdf_local_path: 4
+pdf_content_hash equal to the hash of the file at pdf_local_path: 4
+pdf_content_hash not equal to it: 0
+pdf_content_hash, and pdf_local_path names a file that is missing: 0
+pdf_content_hash, and no pdf_local_path: 0
+no pdf_content_hash, and pdf_local_path on disk: 377
+papers with an asset row, for the next three: 455
+pdf_content_hash equal to their newest row's pdf_hash: 4
+pdf_content_hash not equal to it: 0
+one of the two NULL, or both: 451
+  only pdf_content_hash NULL: 436
+  only the newest row's pdf_hash NULL: 0
+  both NULL: 15
+pdf_content_hash and no asset row: 0
+
+## (vi) papers by confirmation
+HUMAN_CONFIRMED: papers: 364
+HUMAN_CONFIRMED: with a pdf_content_hash: 4
+HUMAN_CONFIRMED: with a hash on at least one asset row: 363
+HUMAN_CONFIRMED: with no stored hash of either kind: 1
+HUMAN_CONFIRMED: with the file at pdf_local_path on disk: 364
+HUMAN_CONFIRMED: with that file and a stored hash: 363
+HUMAN_CONFIRMED: of those, every stored hash equal to the file's: 363
+HUMAN_CONFIRMED: of those, some: 0
+HUMAN_CONFIRMED: of those, none: 0
+HUMAN_CONFIRMED: with that file and no stored hash: 1
+HUMAN_CONFIRMED: with no asset row: 0
+HUMAN_CONFIRMED: with more than one asset row: 336
+HUMAN_CONFIRMED: with more than one distinct hash among their rows: 0
+HUMAN_CONFIRMED: selected by verify_downloads: 362
+AI_CHECKED: papers: 17
+AI_CHECKED: with a pdf_content_hash: 0
+AI_CHECKED: with a hash on at least one asset row: 3
+AI_CHECKED: with no stored hash of either kind: 14
+AI_CHECKED: with the file at pdf_local_path on disk: 17
+AI_CHECKED: with that file and a stored hash: 3
+AI_CHECKED: of those, every stored hash equal to the file's: 3
+AI_CHECKED: of those, some: 0
+AI_CHECKED: of those, none: 0
+AI_CHECKED: with that file and no stored hash: 14
+AI_CHECKED: with no asset row: 0
+AI_CHECKED: with more than one asset row: 0
+AI_CHECKED: with more than one distinct hash among their rows: 0
+AI_CHECKED: selected by verify_downloads: 17
+papers with any other value or NULL: 9658
+
+## (vii) the papers verify_downloads selects
+papers: 392
+with an asset row: 379
+with more than one asset row: 336
+with every row's pdf_path equal to pdf_local_path: 379
+with at least one row whose pdf_path differs from pdf_local_path: 0
+  of those, pdf_local_path NULL: 0
+at HUMAN_CONFIRMED: 362
+at AI_CHECKED: 17
+
+## added by the read: parse_attempts, and what verify_hashes takes
+parse_attempts rows: 8
+parse_attempts rows with pdf_hash not NULL: 8
+papers with a parse_attempts row: 4
+papers with a parse_attempts hash that no asset row of theirs holds: 0
+verify_hashes, restated: papers it reads: 4
+of them with more than one asset row: 4
+of those, the row met first in this one run is the newest by id: 0
+of those, it is the oldest by id: 4
+the path it takes is on disk and the hash is equal: 4
+on disk and not equal: 0
+no path, or no file there: it would report a mismatch: 0
+of those last, the paper's newest row or pdf_local_path is on disk: 0
+files opened and hashed: 381
+files named, on disk and outside the review's directory, not opened: 0
+
+## added by the read, for the options: the papers verify_downloads selects, their rows and names
+their asset rows: 718
+  that are not their paper's newest: 339
+  with a NULL hash: 350
+  with a hash: 368
+  with a hash that is the hash of the file at the row's pdf_path: 368
+  not the newest and with a hash: 4
+selected papers with no asset row: 13
+papers whose newest row has a NULL hash: 15
+papers with an asset row and no hash on any: 15
+papers with a stored hash of either kind: 364
+papers with a pdf_content_hash: 4
+papers with a row whose hash is the hash of the file at pdf_local_path: parse_pdf would skip that file: 364
+papers with pdf_local_path on disk: 379
+  their file lies in the review's pdfs/ folder: 379
+  stored as an absolute path: 0
+  stored as a relative path: 379
+  the file's name is the canonical one: 0
+  the file's name is the legacy one: 379
+  the file's name is neither: 0
+  HUMAN_CONFIRMED, and the path text a run would record for that same file differs from the stored text: 362
+    of those, because the file would be renamed: 0
+  AI_CHECKED, and the path text a run would record for that same file differs from the stored text: 17
+    of those, because the file would be renamed: 0
+note, no count: the pdfs/ folder is not listed; a second file of a paper there, which would make a conflict and stop a rename, is not seen
+papers by status, of those at HUMAN_CONFIRMED: ABSTRACT_SCREENED_OUT 2, AI_AUDIT_COMPLETE 190, FT_SCREENED_OUT 171, PDF_EXCLUDED 1
+papers at PDF_ACQUIRED or ABSTRACT_SCREENED_IN, which the parse stage or parse_expanded_corpus could still take: 0
+
+## (viii) from the schema, names only
+columns of papers: id, pmid, doi, title, abstract, authors, journal, year, source, status, created_at, updated_at, rejected_reason, ee_identifier, oa_status, pdf_url, download_status, pdf_local_path, acquisition_date, pdf_exclusion_reason, pdf_exclusion_detail, pdf_quality_check_status, pdf_ai_language, pdf_ai_content_type, pdf_ai_confidence, pdf_content_hash
+columns of full_text_assets: id, paper_id, pdf_path, pdf_hash, parsed_text_path, parsed_text_version, parser_used, parsed_at
+columns of any table whose name holds pdf, confirm, quality or disposition: full_text_assets.pdf_path; full_text_assets.pdf_hash; papers.pdf_url; papers.pdf_local_path; papers.pdf_exclusion_reason; papers.pdf_exclusion_detail; papers.pdf_quality_check_status; papers.pdf_ai_language; papers.pdf_ai_content_type; papers.pdf_ai_confidence; papers.pdf_content_hash; parse_attempts.pdf_hash
+tables whose name holds pdf, quality, confirm, disposition or acquisition: none
+tables: abstract_screening_adjudication, abstract_screening_decisions, abstract_verification_decisions, arms, audit_verdicts, claim_inputs, cloud_evidence_spans, cloud_extractions, evidence_spans, extractions, fabrication_verifications, field_event_against, field_event_against_decisions, field_events, ft_screening_adjudication, ft_screening_decisions, ft_verification_decisions, full_text_assets, judge_pair_ratings, judge_ratings, judge_run_audit, judge_runs, paper_events, papers, parse_attempts, parsed_text_refs, provenance_census_runs, provenance_classifications, review_identities, review_runs, run_calls, run_manifests, run_stage_configs, schema_migrations, sqlite_sequence, workflow_state

@@ -1,0 +1,23 @@
+# 12ax-U2, from 12ax-U2FIN 3b: the Ollama journal inside the gate's window, the lines of `journalctl -u ollama` between the launch and the exit
+# (taken just after the gate, held in scratch, read here by a program). The journal names no caller, and none is named here.
+launch 2026-12-25T00:37:53.774899409Z | exit 2026-12-25T00:58:16.644602381Z
+journal lines 159, of them request lines 159, first 2026-12-25T00:43:15Z, last 2026-12-25T00:51:00Z
+
+## the requests by method and endpoint
+POST /api/show: 140
+GET /api/tags: 13
+POST /api/chat: 4
+HEAD /: 1
+GET /api/ps: 1
+
+## each POST /api/chat, as the journal has it (time UTC, status, duration, client address)
+2026-12-25 00:43:22 | 200 | 3.897378051s | 127.0.0.1
+2026-12-25 00:43:30 | 200 | 7.094197044s | 127.0.0.1
+2026-12-25 00:43:35 | 200 | 4.390036491s | 127.0.0.1
+2026-12-25 00:43:46 | 200 | 9.696201161s | 127.0.0.1
+
+## load and runner lines (starting runner, llama runner, loading model, llama_model_load, starting llama): 0
+
+## the models resident, by the gate's own two reads of /api/ps (gate_12ax_u2/ollama_reads_before.txt and ollama_reads_after.txt)
+before the launch, read 2026-12-25T00:37:45.507055795Z: qwen3.6:35b-a3b | digest 07d35212591f… | size 27074548864 | expires at 2026-12-25T00:58:01.481364711Z
+after the exit, read 2026-12-25T00:58:23.206906706Z: qwen3.6:35b-a3b | digest 07d35212591f… | size 27074548864 | expires at 2026-12-25T01:13:46.924087592Z

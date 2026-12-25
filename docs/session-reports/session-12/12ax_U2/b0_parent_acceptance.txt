@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+collecting ... collected 13 items
+
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k1_a_replaced_pdf_does_not_keep_a_persons_confirmation FAILED [  7%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k2_a_replaced_pdf_does_not_keep_the_models_check FAILED [ 15%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k3_the_papers_own_content_hash_is_a_stored_hash FAILED [ 23%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k4_the_same_file_keeps_its_confirmation PASSED [ 30%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k5_a_paper_with_no_stored_hash_is_left_and_listed FAILED [ 38%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k6_every_row_gets_the_path_and_keeps_what_its_parse_recorded PASSED [ 46%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k7_the_summary_and_the_report_name_a_replaced_paper FAILED [ 53%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k8_a_replaced_paper_that_was_never_checked_is_reported_and_left FAILED [ 61%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[its own name] FAILED [ 69%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[a name to be changed] FAILED [ 76%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k10_the_hash_compared_is_the_parsers FAILED [ 84%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_k11_of_two_valid_files_the_recorded_one_is_compared FAILED [ 92%]
+tests/test_u2_verify_downloads_replaced_pdf.py::test_a_file_that_cannot_be_hashed_clears_nothing FAILED [100%]
+
+=================================== FAILURES ===================================
+_________ test_k1_a_replaced_pdf_does_not_keep_a_persons_confirmation __________
+tests/test_u2_verify_downloads_replaced_pdf.py:84: in test_k1_a_replaced_pdf_does_not_keep_a_persons_confirmation
+    assert _fields(tmp_path, pid) == CLEARED
+E   AssertionError: assert ('HUMAN_CONFI...uscript', 0.8) == (None, None, None, None)
+E     
+E     At index 0 diff: 'HUMAN_CONFIRMED' != None
+E     
+E     Full diff:
+E       (
+E     -     None,
+E     -     None,...
+E     
+E     ...Full output truncated (7 lines hidden), use '-vv' to show
+____________ test_k2_a_replaced_pdf_does_not_keep_the_models_check _____________
+tests/test_u2_verify_downloads_replaced_pdf.py:92: in test_k2_a_replaced_pdf_does_not_keep_the_models_check
+    assert _fields(tmp_path, pid) == CLEARED
+E   AssertionError: assert ('AI_CHECKED'...ct_only', 0.9) == (None, None, None, None)
+E     
+E     At index 0 diff: 'AI_CHECKED' != None
+E     
+E     Full diff:
+E       (
+E     -     None,
+E     -     None,...
+E     
+E     ...Full output truncated (7 lines hidden), use '-vv' to show
+_____________ test_k3_the_papers_own_content_hash_is_a_stored_hash _____________
+tests/test_u2_verify_downloads_replaced_pdf.py:100: in test_k3_the_papers_own_content_hash_is_a_stored_hash
+    assert _fields(tmp_path, pid) == CLEARED
+E   AssertionError: assert ('HUMAN_CONFI...e, None, None) == (None, None, None, None)
+E     
+E     At index 0 diff: 'HUMAN_CONFIRMED' != None
+E     
+E     Full diff:
+E       (
+E     -     None,
+E     +     'HUMAN_CONFIRMED',...
+E     
+E     ...Full output truncated (4 lines hidden), use '-vv' to show
+____________ test_k5_a_paper_with_no_stored_hash_is_left_and_listed ____________
+tests/test_u2_verify_downloads_replaced_pdf.py:119: in test_k5_a_paper_with_no_stored_hash_is_left_and_listed
+    assert (out["unchecked"], out["unchecked_files"]) == (1, [(name, pid, "HUMAN_CONFIRMED")])
+            ^^^^^^^^^^^^^^^^
+E   KeyError: 'unchecked'
+___________ test_k7_the_summary_and_the_report_name_a_replaced_paper ___________
+tests/test_u2_verify_downloads_replaced_pdf.py:144: in test_k7_the_summary_and_the_report_name_a_replaced_paper
+    assert (out["replaced"], out["replaced_files"]) == (1, [(name, pid, "HUMAN_CONFIRMED", True)])
+            ^^^^^^^^^^^^^^^
+E   KeyError: 'replaced'
+_____ test_k8_a_replaced_paper_that_was_never_checked_is_reported_and_left _____
+tests/test_u2_verify_downloads_replaced_pdf.py:165: in test_k8_a_replaced_paper_that_was_never_checked_is_reported_and_left
+    assert (out["replaced"], out["replaced_files"]) == (1, [(name, pid, None, False)])
+            ^^^^^^^^^^^^^^^
+E   KeyError: 'replaced'
+_ test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[its own name] __
+tests/test_u2_verify_downloads_replaced_pdf.py:177: in test_k9_a_dry_run_reports_the_replacement_and_changes_nothing
+    assert (out["replaced"], out["replaced_files"]) == (1, [(f"{pid}_Chen_2021.pdf", pid, "HUMAN_CONFIRMED", True)])
+            ^^^^^^^^^^^^^^^
+E   KeyError: 'replaced'
+_ test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[a name to be changed] _
+tests/test_u2_verify_downloads_replaced_pdf.py:177: in test_k9_a_dry_run_reports_the_replacement_and_changes_nothing
+    assert (out["replaced"], out["replaced_files"]) == (1, [(f"{pid}_Chen_2021.pdf", pid, "HUMAN_CONFIRMED", True)])
+            ^^^^^^^^^^^^^^^
+E   KeyError: 'replaced'
+__________________ test_k10_the_hash_compared_is_the_parsers ___________________
+tests/test_u2_verify_downloads_replaced_pdf.py:191: in test_k10_the_hash_compared_is_the_parsers
+    assert (out["replaced"], out["unchecked"]) == (0, 0)
+            ^^^^^^^^^^^^^^^
+E   KeyError: 'replaced'
+___________ test_k11_of_two_valid_files_the_recorded_one_is_compared ___________
+tests/test_u2_verify_downloads_replaced_pdf.py:201: in test_k11_of_two_valid_files_the_recorded_one_is_compared
+    assert _fields(tmp_path, pid) == CLEARED
+E   AssertionError: assert ('HUMAN_CONFI...e, None, None) == (None, None, None, None)
+E     
+E     At index 0 diff: 'HUMAN_CONFIRMED' != None
+E     
+E     Full diff:
+E       (
+E     -     None,
+E     +     'HUMAN_CONFIRMED',...
+E     
+E     ...Full output truncated (4 lines hidden), use '-vv' to show
+_______________ test_a_file_that_cannot_be_hashed_clears_nothing _______________
+tests/test_u2_verify_downloads_replaced_pdf.py:209: in test_a_file_that_cannot_be_hashed_clears_nothing
+    with patch("engine.parsers.pdf_parser.compute_pdf_hash", return_value=None), pytest.raises(FileNotFoundError):
+E   Failed: DID NOT RAISE <class 'FileNotFoundError'>
+=========================== short test summary info ============================
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k1_a_replaced_pdf_does_not_keep_a_persons_confirmation
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k2_a_replaced_pdf_does_not_keep_the_models_check
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k3_the_papers_own_content_hash_is_a_stored_hash
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k5_a_paper_with_no_stored_hash_is_left_and_listed
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k7_the_summary_and_the_report_name_a_replaced_paper
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k8_a_replaced_paper_that_was_never_checked_is_reported_and_left
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[its own name]
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[a name to be changed]
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k10_the_hash_compared_is_the_parsers
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_k11_of_two_valid_files_the_recorded_one_is_compared
+FAILED tests/test_u2_verify_downloads_replaced_pdf.py::test_a_file_that_cannot_be_hashed_clears_nothing
+======================== 11 failed, 2 passed in 16.45s =========================
+exit 1

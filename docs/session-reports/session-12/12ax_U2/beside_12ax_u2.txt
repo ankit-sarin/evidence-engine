@@ -1,0 +1,64 @@
+# 12ax-U2 3a: what ran beside the gate (task-only; R887(e)). Two reads of /proc, every process on the host, of every user. The kind is the comm
+# name and nothing else; no command line, path, working directory or unit name of another lane is written.
+# A process that started and ended between the reads is not seen here; the user journal's count of units, below, stands beside that gap.
+read 1: 2026-12-25T00:37:45Z | loadavg 1.95 2.38 2.11 | processes 593
+read 2: 2026-12-25T00:58:27Z | loadavg 1.57 2.14 2.15 | processes 585
+seconds between the reads: 1242.5
+host CPU split between the reads: user 2.6%, nice 0.0%, system 0.7%, idle 93.1%, iowait 3.7%, irq 0.0%, softirq 0.0%, steal 0.0%; busy 0.64 of 20 cores on average
+
+## in both reads, 5 CPU s or more between them (CPU s is the use between the reads)
+pid 3533989 | start 2026-12-25T00:10:25Z | kind ollama | CPU s 33.1 | another user
+pid 2743 | start 2026-11-30T01:01:23Z | kind ollama | CPU s 23.7 | another user
+pid 759 | start 2026-11-30T00:59:38Z | kind jbd2/nvme0n1p2-8 | CPU s 20.1 | root
+pid 4088265 | start 2026-12-10T23:10:11Z | kind python | CPU s 15.7 | this user, another lane
+pid 2744 | start 2026-11-30T01:01:23Z | kind python | CPU s 14.7 | this user, another lane
+pid 2738 | start 2026-11-30T01:01:23Z | kind python | CPU s 14.1 | this user, another lane
+pid 3361658 | start 2026-12-24T22:57:51Z | kind uvicorn | CPU s 12.2 | this user, another lane
+pid 3607213 | start 2026-12-25T00:32:56Z | kind claude | CPU s 10.9 | this user, another lane
+pid 2750 | start 2026-11-30T01:01:23Z | kind python | CPU s 9.8 | this user, another lane
+pid 2769 | start 2026-11-30T01:01:23Z | kind tailscaled | CPU s 7.3 | root
+
+## in read 1 only, 5 CPU s or more at its read (CPU s is since its start)
+none
+
+## in read 2 only, 5 CPU s or more at its read (CPU s is since its start)
+none
+
+## the user journal between launch 2026-12-25T00:37:53Z and exit 2026-12-25T00:58:16Z (15 s added for the unit's own end)
+units started | this lane's: gate-12ax_u2.service; the rest by kind: scope 26, service 46
+units stopped or ended | this lane's: gate-12ax_u2.service; the rest by kind: scope 26, service 45
+
+## J (pid 1483450, start 2026-12-19T21:08:07Z)
+read 1: not present; read 2: not present
+
+## proof, by the gate's own unit: its CPU time in the journal is 3min 34.628s (214.6 s): PROVED
+
+## other lanes' test runs and encodes inside the gate's window, from a read of /proc every 5 s (pids, times and kinds only)
+written at 12ax-U2FIN step 3a from the measurements taken beside the gate and held in scratch; nothing in this section or the two below was measured anew
+sampled from 10 s before the launch to +830 s, 168 samples
+sampled from +791 s to +1231 s of the launch, 88 samples; the two overlap, and together they cover the whole window
+encodes seen: 0
+pytest processes seen: 7, each a selection: its arguments name .py files | pid, start, last seen (UTC, 2026-12-25), .py arguments:
+pid 3628916 | 00:48:44 | 00:48:48 | 1
+pid 3628980 | 00:48:48 | 00:48:53 | 1
+pid 3629183 | 00:49:18 | 00:52:09 | 21
+pid 3629184 | 00:49:18 | 00:52:49 | 20
+pid 3629185 | 00:49:18 | 00:52:04 | 21
+pid 3631000 | 00:49:50 | 00:50:03 | 1
+pid 3642343 | 00:53:02 | 00:53:24 | 1
+those runs: first began +651 s, last ended by +933 s; summed 609 s, longest 214 s, wall covered by at least one 249 s of 1223, each by the program's estimate (an end is taken as 2.5 s after the last sample that saw the run)
+a run shorter than 5 s can be missed; a pytest started under another program's name, or by a worker process alone, is not seen
+
+## services of other lanes that did not both begin and end inside the gate's window (read from systemctl after the gate; pids, times and kinds only)
+user service: 1 began inside the window and was still running at the read | main pid 3626765 | entered 2026-12-25T00:38:49Z | kind bash
+user service: 1, running from before the launch to after the exit | main pid 2943306 | entered 2026-12-24T19:45:55Z | kind python
+user services of the login session itself (message bus, sound, desktop portals): 8, all entered 2026-11-30T01:01:23Z, before the launch
+system services run as this user: 6, all entered before the launch, 0 restarts each | main pids 2738, 2744, 2750 and 4088265, kind python; 3361658, kind uvicorn; 2930841, its kind not written because its process name is a project's
+the read lists services running after the gate; one that began before the launch and ended inside the window is not seen by it
+
+## the run time of the other lanes' user units inside the gate's window, from the journal, by kind (start and end lines paired by invocation)
+scope: 26 units overlapped the gate, 0 of them begun before it; run time inside the window, summed 104.0 s, longest 13.1 s, median 3.5 s; wall covered by at least one 98.8 s; CPU in the journal 78.7 s over 26 units; distinct names 26
+service: 45 units overlapped the gate, 0 of them begun before it; run time inside the window, summed 222.9 s, longest 90.2 s, median 0.2 s; wall covered by at least one 217.9 s; CPU in the journal 1.5 s over 1 units; distinct names 9
+all kinds together: 71 units, summed 326.9 s, wall covered 247.3 s of the gate's 1222.9 s; begun in the window with no end line by 60 s after it: 1 service, the one named above, not in these figures
+scopes: first at +712 s, last at +887 s from launch; start gaps median 3.6 s
+MISSING: the output of the read of the journal's text for the words pytest and encode is not held in scratch, and that read was not made again. The 12ax-U2 stop report says of it: "The journal's text of none names pytest or an encode."

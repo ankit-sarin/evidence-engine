@@ -1,0 +1,104 @@
+# 12ax-U2 2c, the census of pins at fd8ee074407c0446974bc71923ae6d9f7ff4fc77, 2026-12-25T00:35:31Z, before the edit: /usr/bin/grep over tests/, docs/architecture/, CLAUDE.md and engine/acquisition/verify_downloads.py; the new test file apart
+## test files that name verify_downloads
+tests/test_u1_verify_downloads_name_and_path.py
+tests/test_u1b_verify_downloads_exact_name.py
+tests/test_verify_downloads.py
+## the summary dict: every line of these that reads a key of it, or compares or lists its keys
+tests/test_verify_downloads.py:105:        assert result == "Muller"
+tests/test_verify_downloads.py:138:        assert result == "47_Lukas_2020.pdf"
+tests/test_verify_downloads.py:143:        assert result == "9391_Smith_2023.pdf"  # "Smith J" → last word "J" is 1 char → use "Smith"
+tests/test_verify_downloads.py:147:        assert result == "1_Doe_XXXX.pdf"  # "Doe A" → "A" is 1 char → use "Doe"
+tests/test_verify_downloads.py:151:        assert result == "5_Unknown_2021.pdf"
+tests/test_verify_downloads.py:284:        assert result["valid"] == 1
+tests/test_verify_downloads.py:285:        assert result["renamed"] == 1
+tests/test_verify_downloads.py:286:        assert result["invalid"] == 0
+tests/test_verify_downloads.py:287:        assert result["unmatched"] == 0
+tests/test_verify_downloads.py:318:        assert result["valid"] == 1
+tests/test_verify_downloads.py:335:        assert result["valid"] == 1
+tests/test_verify_downloads.py:336:        assert result["already_canonical"] == 1
+tests/test_verify_downloads.py:337:        assert result["renamed"] == 0
+tests/test_verify_downloads.py:353:        assert result["valid"] == 0
+tests/test_verify_downloads.py:354:        assert result["invalid"] == 1
+tests/test_verify_downloads.py:355:        assert "HTML" in result["invalid_files"][0][2]
+tests/test_verify_downloads.py:370:        assert result["unmatched"] == 1
+tests/test_verify_downloads.py:371:        assert "9999.pdf" in result["unmatched_files"]
+tests/test_verify_downloads.py:387:        assert result["valid"] == 1
+tests/test_verify_downloads.py:388:        assert result["renamed"] == 1
+tests/test_verify_downloads.py:432:        assert result["valid"] == 3
+tests/test_verify_downloads.py:433:        assert result["renamed"] == 2  # pid1 and pid2 renamed
+tests/test_verify_downloads.py:434:        assert result["already_canonical"] == 1  # pid3
+tests/test_verify_downloads.py:435:        assert result["invalid"] == 1  # pid4
+tests/test_verify_downloads.py:436:        assert result["still_missing"] == 1  # pid4 (invalid doesn't count)
+tests/test_verify_downloads.py:470:        assert result["invalid"] == 1
+tests/test_u1_verify_downloads_name_and_path.py:106:    assert (again["renamed"], again["already_canonical"], again["unmatched"]) == (0, 2, 0)
+tests/test_u1_verify_downloads_name_and_path.py:121:    assert (out["renamed"], out["invalid"], out["conflicts"]) == (1, 1, 0)
+tests/test_u1_verify_downloads_name_and_path.py:135:    assert (out["conflicts"], out["renamed"], out["already_canonical"]) == (1, 0, 0)
+tests/test_u1_verify_downloads_name_and_path.py:136:    ((name, who, reason),) = out["conflict_files"]
+tests/test_u1_verify_downloads_name_and_path.py:150:    assert (out["renamed"], out["already_canonical"]) == (0, 1)
+tests/test_u1_verify_downloads_name_and_path.py:175:    assert (out["conflicts"], out["renamed"]) == (1, 0)
+tests/test_u1_verify_downloads_name_and_path.py:176:    assert sorted((n, p) for n, p, _ in out["conflict_files"]) == sorted((n, pid) for n in names)
+tests/test_u1_verify_downloads_name_and_path.py:187:    assert (out["conflicts"], out["renamed"]) == (1, 0)
+tests/test_u1_verify_downloads_name_and_path.py:188:    assert [(n, p) for n, p, _ in out["conflict_files"]] == [(f"{pid}.pdf", pid)]
+tests/test_u1b_verify_downloads_exact_name.py:90:    assert (out["unmatched_files"], out["matched"], out["renamed"]) == ([name], 0, 0)
+tests/test_u1b_verify_downloads_exact_name.py:102:    assert (out["matched"], out["already_canonical"], out["renamed"], out["unmatched"]) == (2, 2, 0, 0)
+tests/test_u1b_verify_downloads_exact_name.py:120:    assert out["unmatched_files"] == [f"{pid}_Doe_2021.pdf"]
+tests/test_u1b_verify_downloads_exact_name.py:132:    assert (out["still_missing"], out["total_with_pdf"], out["total_included"]) == (1, 1, 2)
+tests/test_u1b_verify_downloads_exact_name.py:142:    assert out["conflicts"] == 1
+tests/test_u1b_verify_downloads_exact_name.py:143:    assert sorted(n for n, _, _ in out["conflict_files"]) == sorted(names)
+## of these, a pin of the whole set of keys: none (read by eye: each reads keys by name)
+## the printed report: every line that reads it
+tests/test_u1_verify_downloads_name_and_path.py:124:def test_k5_a_taken_canonical_name_is_a_conflict_and_the_checked_file_is_recorded(tmp_path, capsys):
+tests/test_u1_verify_downloads_name_and_path.py:138:    printed = capsys.readouterr().out
+tests/test_u1_verify_downloads_name_and_path.py:139:    assert "CONFLICTS (1):" in printed and f"{pid}.pdf (paper_id={pid}): " in printed
+tests/test_u1_verify_downloads_name_and_path.py:140:    assert "Papers renamed:                  0" in printed
+## of these, a pin of the whole text: none (read by eye: K5 of U1's file looks for three substrings, none in a changed line)
+## the four fields or pdf_content_hash after a run, in these files
+(none)
+## an asset row's columns after a run, in these files
+tests/test_verify_downloads.py:472:    def test_full_text_assets_updated(self, tmp_path):
+tests/test_verify_downloads.py:473:        """verify_downloads should update full_text_assets.pdf_path."""
+tests/test_verify_downloads.py:488:            "SELECT pdf_path FROM full_text_assets WHERE paper_id = ?", (pid,),
+tests/test_u1_verify_downloads_name_and_path.py:44:def _rows(tmp_path, pid):
+tests/test_u1_verify_downloads_name_and_path.py:45:    """(download_status, pdf_local_path, acquisition_date) and the paper's full_text_assets paths, as stored."""
+tests/test_u1_verify_downloads_name_and_path.py:48:    a = db._conn.execute("SELECT pdf_path FROM full_text_assets WHERE paper_id = ? ORDER BY id", (pid,)).fetchall()
+tests/test_u1_verify_downloads_name_and_path.py:53:def _stored(tmp_path, pid):
+tests/test_u1_verify_downloads_name_and_path.py:55:    (_, path, _), assets = _rows(tmp_path, pid)
+tests/test_u1_verify_downloads_name_and_path.py:60:def _set_stored(tmp_path, pid, path):
+tests/test_u1_verify_downloads_name_and_path.py:99:    first = {pid: _stored(tmp_path, pid) for pid in pids}
+tests/test_u1_verify_downloads_name_and_path.py:108:    assert {pid: _stored(tmp_path, pid) for pid in pids} == first
+tests/test_u1_verify_downloads_name_and_path.py:117:    stored = _stored(tmp_path, pid)
+tests/test_u1_verify_downloads_name_and_path.py:132:    assert _stored(tmp_path, pid) == str(folder / f"{pid}.pdf")
+tests/test_u1_verify_downloads_name_and_path.py:149:    assert _stored(tmp_path, pid) == str(folder / "EE-003_Kim_2022.pdf")
+tests/test_u1_verify_downloads_name_and_path.py:166:        _set_stored(tmp_path, pid, folder / stored.format(pid=pid))
+tests/test_u1_verify_downloads_name_and_path.py:167:    before = _rows(tmp_path, pid)
+tests/test_u1_verify_downloads_name_and_path.py:171:        assert _rows(tmp_path, pid) == before
+tests/test_u1_verify_downloads_name_and_path.py:173:        assert _stored(tmp_path, pid) == str(folder / recorded.format(pid=pid))
+tests/test_u1_verify_downloads_name_and_path.py:174:        assert _rows(tmp_path, pid)[0][0] == "success"
+tests/test_u1_verify_downloads_name_and_path.py:184:    names, before = _names(folder), _rows(tmp_path, pid)
+tests/test_u1_verify_downloads_name_and_path.py:186:    assert _names(folder) == names and _rows(tmp_path, pid) == before
+tests/test_u1b_verify_downloads_exact_name.py:49:def _rows(tmp_path, pid):
+tests/test_u1b_verify_downloads_exact_name.py:50:    """What is stored for a paper, each path as its file's name: status, path, date, and the full_text_assets paths."""
+tests/test_u1b_verify_downloads_exact_name.py:55:        "SELECT pdf_path FROM full_text_assets WHERE paper_id = ? ORDER BY id", (pid,))]
+tests/test_u1b_verify_downloads_exact_name.py:85:    before = _rows(tmp_path, pid)
+tests/test_u1b_verify_downloads_exact_name.py:89:    assert _rows(tmp_path, pid) == before
+tests/test_u1b_verify_downloads_exact_name.py:111:    before = _rows(tmp_path, pid)
+tests/test_u1b_verify_downloads_exact_name.py:119:    assert _rows(tmp_path, pid) == before
+tests/test_u1b_verify_downloads_exact_name.py:131:    assert _rows(tmp_path, pid)[1] is None
+## of these, a pin this unit changes: none (read by eye: each reads pdf_path, which is written as before)
+## docs/architecture/ and CLAUDE.md: lines that state what the function records or leaves alone
+docs/architecture/modules.md:185:- `verify_downloads(review_name, pdf_dir, dry_run)` — matches a file by a bare id, by its paper's own canonical name, or by a stored `EE-` identifier. Validates %PDF + ≥10 KB + no HTML. Records the path of the file it validated; reports a conflict where the canonical name is taken or a paper has two valid files
+docs/architecture/pipeline.md:107:3. **Verify/rename:** Match downloaded files to papers by a bare id, by the paper's own canonical name, or by a stored `EE-` identifier. Validate: %PDF header, ≥10 KB, no HTML error pages. Rename to canonical `{papers.id}_{Author}_{Year}.pdf`; a file already under its stored `EE-` name is kept, a taken name is never overwritten, and conflicts are reported. Update `papers.pdf_local_path` + `full_text_assets.pdf_path` with the path of the file that was validated
+docs/architecture/pipeline.md:150:1. `full_text_assets.pdf_path` (post-rename canonical path)
+CLAUDE.md:143:- PDF verify/import: filename matching, canonical rename to `{papers.id}_{Author}_{Year}.pdf` (a file under its stored `EE-` name is kept), DB update with the validated file's path, conflicts reported
+CLAUDE.md:144:- DB-driven PDF path resolution: `full_text_assets.pdf_path` → `papers.pdf_local_path` → glob fallback
+## of these, a line made false: none (read by eye). None says that a replaced PDF is reported or that a check is cleared; reported, not edited
+## comments and docstrings of the changed file that state what it records or leaves alone
+1:"""Verify, rename, and register manually downloaded PDFs.
+5:and records in the database the path of the file that was validated. A valid file
+6:under its paper's older EE-{nnn}_{Author}_{Year}.pdf name stays under that name.
+215:    """Verify, rename, and register downloaded PDFs.
+217:    Returns summary dict with counts and details.
+262:    recorded = {}      # paper_id → the validated file, as named when the run ends
+335:            # Also update/insert full_text_assets if not present
+438:        description="Verify, rename, and register downloaded PDFs"
+## of these, a line made false: none; the module docstring, verify_downloads' docstring and the comment at the asset rows' UPDATE gain what R920(b) and (c) rule (C9)

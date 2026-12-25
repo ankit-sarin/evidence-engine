@@ -1,0 +1,28 @@
+gate ids 3869 ref 3856
+only-gate: 13; only-ref: 0
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_a_file_that_cannot_be_hashed_clears_nothing
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k10_the_hash_compared_is_the_parsers
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k11_of_two_valid_files_the_recorded_one_is_compared
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k1_a_replaced_pdf_does_not_keep_a_persons_confirmation
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k2_a_replaced_pdf_does_not_keep_the_models_check
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k3_the_papers_own_content_hash_is_a_stored_hash
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k4_the_same_file_keeps_its_confirmation
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k5_a_paper_with_no_stored_hash_is_left_and_listed
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k6_every_row_gets_the_path_and_keeps_what_its_parse_recorded
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k7_the_summary_and_the_report_name_a_replaced_paper
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k8_a_replaced_paper_that_was_never_checked_is_reported_and_left
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[a name to be changed]
+  only-gate tests/test_u2_verify_downloads_replaced_pdf.py::test_k9_a_dry_run_reports_the_replacement_and_changes_nothing[its own name]
+phases ref 2973 gate 3050
+slower by >10 s: 0
+-- summary line
+=== 3868 passed, 17 deselected, 1 xfailed, 2 warnings in 1220.95s (0:20:20) ====
+-- warnings
+===============================
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+tests/test_kappa.py::test_both_raters_constant_and_identical_is_undefined_not_one
+  /home/ankitsarin/projects/evidence-engine/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:991: RuntimeWarning: invalid value encountered in scalar divide
+    k = xp.sum(w_mat * confusion) / xp.sum(w_mat * expected)

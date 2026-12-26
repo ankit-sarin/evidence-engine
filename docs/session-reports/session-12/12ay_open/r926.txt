@@ -1,0 +1,48 @@
+RULING [evidence-engine 12ay-R926] — the second stop of 12ay-OPEN upheld and its fix
+  approved; from here a narrow reading of R705(d) and R763(c): Claude Code may correct a
+  helper of its own and run the step again once, without a ruling, on four conditions
+STATUS: PI ruling, 2026-12-26 UTC, session 12ay, on architect recommendation, on the PI's
+  words "I want to say yes and also ask cc to change the rule to allow it to correct with narrow scope"
+  and the two 12ay-OPEN stop reports. Transcribe at the next item 0 after 12ay-OPEN's own,
+  by transcribe_ruling.py, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the second 12ay-OPEN stop report, quoted, each on one line):
+    "block number 323,120 | the brief's 323 | DOES NOT AGREE";
+    "Remove | cut -c1-120 from step1b_r.sh (now f9732ac3…bd50), so the block header prints in full. Nothing else in the script changes.";
+    "Leave pairs.py (089baaa1…2981) and check_item0.py exactly as they are.";
+    "The plan is unchanged, nothing is committed or pushed, and HEAD is still 3f017cb, level with origin."
+  READ (docs/plan/STANDING_RULES.md in the architect's clone at
+    3f017cbeb02465f0e2243a44436d79c55fa4af00): R705(d) holds
+    "From here a check command that fails is a stop, including when the check itself is"
+    and R763(c) holds "R705(d) is restated,".
+  INFERRED — BLOCKING (verified before (a) is carried out; false = STOP): the base is as
+    the stop report gives it: HEAD, the plan and the three staged files unchanged since
+    the resume terms' T1, each by its hash.
+
+R926(a) — Both stops of 12ay-OPEN are upheld (R705(d), R763(c)). The fix the second
+  report proposes is approved as it words it: the display-only trim is removed from the
+  append script, nothing else in that script changes, pairs.py and check_item0.py stay
+  byte-unchanged, the new diff is printed, and the pairs program is run again. Every
+  pair agreeing, the open goes on from T3 of the resume terms and then by its brief. The
+  second stop came from the architect's own term T2, which made a loosely specified
+  check a stop: the architect's error.
+R926(b) — Rule from here, the PI's, a reading of R705(d) and R763(c) that narrows them
+  in one case. Where a step stops, or would stop, on a failed check or a crash, Claude
+  Code may make one correction and run that step again once, without a ruling, where
+  all four of these hold. (1) Only a helper of Claude Code's own is changed: a script or
+  program it wrote for the step that is not the check and not a tool of the repository.
+  The check's file is byte-unchanged, its sha256 printed in full before and after. (2)
+  The failed run committed and pushed nothing, and the tree and the staged set are as
+  they stood before it, proved by hashes. (3) The correction changes no condition,
+  expected value, staged set, stop or prediction of the brief or of the check. (4) The
+  diff of the correction is printed whole before the second run, and the failed run's
+  files are kept unedited. The correction is reported as a departure, with its diff and
+  both runs. Everything else stays a stop under R705(d) and R763(c) as they read: a
+  second failure of the same step; any change to the check or to a tool; a condition
+  that failed on its merits; a step that had already committed or pushed; and any doubt
+  as to which case it is.
+R926(c) — (b) binds from this ruling, the rest of 12ay-OPEN included. No rules file is
+  changed now: 12ay-OPEN's item 0 leaves the three rules files untouched, as its brief
+  and its check have it. (b) joins docs/plan/STANDING_RULES.md by a rules adoption at a
+  later item 0, on the PI's word then; until it does, a brief that needs it states it.

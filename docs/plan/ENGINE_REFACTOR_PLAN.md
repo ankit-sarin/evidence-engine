@@ -34105,3 +34105,156 @@ R925(f) — Session 12ax closes now, on these terms (R905(c)). Before /wrap, eve
 | 2026-12-25 | R925(a) — The 12ax closeout is accepted as committed: item 0 861e956 (Block 322; the note on INT-j12-8; r924.txt; the notes program and its output; the brief file), ledger 0cb0e01; the closeout 3f017cb (the closure and the 12ay expected-values block; 12ax_close/'s twenty-eight files; the band computation; the script's run of record, exit 1 on the five differences the brief predicted, four from the engine commits 3d0bbda and d585949 and one for the tree of the 2026-12-25 nightly, and no other), ledger 3cedf07. It is the seventh closeout made by sl1_check.py (R885(c)). The 2026-12-25 nightly ran on 3d0bbda and matched U2's gate in every line read. The look-up of R924(b) names the model loaded in the U2B gate's window: one this repository names nowhere under its five engine paths; R923(b) stands on firmer ground and is not changed. The report's findings: the rehearsal's first run failed on four files that were not in the form its reader takes, and they were rewritten with no measured value changed, as the form orders; that a long test path is shortened in the three diff files is an item for the tools list, carried by the next closure; and where the closure and the lane line differ, on a model another lane has loaded, the lane line is right, R923(c) now reading that case, and the closure is not edited. Its three departures are accepted. The first is a reading: the second rehearsal read the closure one line short of its final text, the expected-values block being byte-identical, and the next open's run is the check of record. The brief's expectation X2 gave x0.9 as 1044.038 where the full precision gives 1044.039: the architect's rounding, the fifth error of the session, with no effect on the band. R925(b) — The band for session 12ay is recorded: 1045–1276 s, as the closeout computed it under R864(a): ±10% of the mean, 1160.043 s, of the last four standard gates on this host state that entered the series with nothing beside them, 1144.90 (R905(b)), 1175.99 (R916(b)), 1159.15 (R917(b)) and 1160.13 s (R919(b)), rounded inward. The series has twenty-seven members, twelve confounded. This ruling records the band and does not choose it. No recount was made (R883(b), clause 7; R924(d)): the rows are 201 by arithmetic on the 12av recount, less INT-j12-7, by class 67 / 33 / 101; by lane 137 SLOW and 64 FAST, or 138 and 63 with C38 counted slow (R901(d)); all readings until the next package close counts them. The count for session 12ax is R924(e)'s, with the fifth error of (a), and this ruling is the PI's ninth. R925(c) — No note for the global primer and no rules file change. R925(d) — The lane line (~/scratch/12ax-close/lane_line_12ax.txt). The clock is read by date -u first; inside the day's window (R812(a)), or within 15 minutes of its opening, hold and say so. Then these checks, each run on the file and printed. (i) Its sha256 is 511d1e8080466c514ec1738b841d0ce92311c178ee275f57d94b0759245c68e0. (ii) It has ten lines, five that begin with the ASCII hyphen and five that begin "+"; its five hyphen lines, each without that first character, equal this lane's five lane lines in ~/claude-config/primer.md, found by content as one run, present once (R834(b)); its "+" lines hold each of 3f017cb, R924, 12ay and "201"; the file is printed whole. Any check false = STOP before anything is applied, and report what stands. Otherwise apply it as R918(d) applied its own: the five lane lines replaced by the five "+" lines, each without its first character, in primer.md, applied from the file; primer.md committed with any uncommitted hook row, the staged names printed first, other lanes' pending rows counted and named (R654(d)); push; level. A state of claude-config that another lane's ordinary work has changed is a reading and does not stop this (R922(d)). Each chain of commands here is joined with && throughout or run as a script file under its own bash. R925(e) — The next session, 12ay, opens by the script from a brief of its own (R883(b)). That brief's item 0 writes this ruling as the next block (Block 323) and copies the applied lane-line file into 12ax_close/ with r925.txt beside it. claude-config is read there at the commit the wrap leaves, the lane lines found by content. Then what the PI rules next. R925(f) — Session 12ax closes now, on these terms (R905(c)). Before /wrap, every claude process of this session is listed, with the evidence for each that it is this session's: its place in the chain of parents of the process now running, or the session file that names it. Each earlier one found stopped is ended by its process id with the terminate signal, SIGTERM, sent once. Never signalled: the process now running or a parent of it; a process that cannot be shown to be this session's; any process of another session or lane. Those are reported and left to the PI, the four the closeout report lists among them: pid 3496017, stopped, and pids 723662, 741777 and 741796. For each process: its id, start time and state before and after. One that does not end is reported, not pursued. On the closeout report nothing of this session's is left to end; the list is made all the same. Then, after (d) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12ay-OPEN. Report the lane-line checks, the commit's full hash and its parent's, the lane-line file's sha256 and bytes, the process list with its evidence and states, the wrap's verdict, and the archive command to be run after /exit. | PI, 2026-12-25, during session 12ax, on architect recommendation, on the PI's words "Close the session. after this" and the 12ax-CLOSE final report (item 0 861e956; closeout 3f017cb) |
 
 The decision log in this file ends at R925.
+
+**Block 324.** *Transcribed 2026-12-26 (item 0 of the 12ay-C1READ brief), in its own commit with R927 (Block 325), r926.txt, r927.txt and the brief file it orders, in the R597(e) form:* ruling R926, made by PI on architect recommendation on 2026-12-26 UTC, during session 12ay, on the PI's words "I want to say yes and also ask cc to change the rule to allow it to correct with narrow scope" and the two 12ay-OPEN stop reports. The 12ay-OPEN resume that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ay-R926] — the second stop of 12ay-OPEN upheld and its fix
+  approved; from here a narrow reading of R705(d) and R763(c): Claude Code may correct a
+  helper of its own and run the step again once, without a ruling, on four conditions
+STATUS: PI ruling, 2026-12-26 UTC, session 12ay, on architect recommendation, on the PI's
+  words "I want to say yes and also ask cc to change the rule to allow it to correct with narrow scope"
+  and the two 12ay-OPEN stop reports. Transcribe at the next item 0 after 12ay-OPEN's own,
+  by transcribe_ruling.py, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the second 12ay-OPEN stop report, quoted, each on one line):
+    "block number 323,120 | the brief's 323 | DOES NOT AGREE";
+    "Remove | cut -c1-120 from step1b_r.sh (now f9732ac3…bd50), so the block header prints in full. Nothing else in the script changes.";
+    "Leave pairs.py (089baaa1…2981) and check_item0.py exactly as they are.";
+    "The plan is unchanged, nothing is committed or pushed, and HEAD is still 3f017cb, level with origin."
+  READ (docs/plan/STANDING_RULES.md in the architect's clone at
+    3f017cbeb02465f0e2243a44436d79c55fa4af00): R705(d) holds
+    "From here a check command that fails is a stop, including when the check itself is"
+    and R763(c) holds "R705(d) is restated,".
+  INFERRED — BLOCKING (verified before (a) is carried out; false = STOP): the base is as
+    the stop report gives it: HEAD, the plan and the three staged files unchanged since
+    the resume terms' T1, each by its hash.
+
+R926(a) — Both stops of 12ay-OPEN are upheld (R705(d), R763(c)). The fix the second
+  report proposes is approved as it words it: the display-only trim is removed from the
+  append script, nothing else in that script changes, pairs.py and check_item0.py stay
+  byte-unchanged, the new diff is printed, and the pairs program is run again. Every
+  pair agreeing, the open goes on from T3 of the resume terms and then by its brief. The
+  second stop came from the architect's own term T2, which made a loosely specified
+  check a stop: the architect's error.
+R926(b) — Rule from here, the PI's, a reading of R705(d) and R763(c) that narrows them
+  in one case. Where a step stops, or would stop, on a failed check or a crash, Claude
+  Code may make one correction and run that step again once, without a ruling, where
+  all four of these hold. (1) Only a helper of Claude Code's own is changed: a script or
+  program it wrote for the step that is not the check and not a tool of the repository.
+  The check's file is byte-unchanged, its sha256 printed in full before and after. (2)
+  The failed run committed and pushed nothing, and the tree and the staged set are as
+  they stood before it, proved by hashes. (3) The correction changes no condition,
+  expected value, staged set, stop or prediction of the brief or of the check. (4) The
+  diff of the correction is printed whole before the second run, and the failed run's
+  files are kept unedited. The correction is reported as a departure, with its diff and
+  both runs. Everything else stays a stop under R705(d) and R763(c) as they read: a
+  second failure of the same step; any change to the check or to a tool; a condition
+  that failed on its merits; a step that had already committed or pushed; and any doubt
+  as to which case it is.
+R926(c) — (b) binds from this ruling, the rest of 12ay-OPEN included. No rules file is
+  changed now: 12ay-OPEN's item 0 leaves the three rules files untouched, as its brief
+  and its check have it. (b) joins docs/plan/STANDING_RULES.md by a rules adoption at a
+  later item 0, on the PI's word then; until it does, a brief that needs it states it.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-26 | R926(a) — Both stops of 12ay-OPEN are upheld (R705(d), R763(c)). The fix the second report proposes is approved as it words it: the display-only trim is removed from the append script, nothing else in that script changes, pairs.py and check_item0.py stay byte-unchanged, the new diff is printed, and the pairs program is run again. Every pair agreeing, the open goes on from T3 of the resume terms and then by its brief. The second stop came from the architect's own term T2, which made a loosely specified check a stop: the architect's error. R926(b) — Rule from here, the PI's, a reading of R705(d) and R763(c) that narrows them in one case. Where a step stops, or would stop, on a failed check or a crash, Claude Code may make one correction and run that step again once, without a ruling, where all four of these hold. (1) Only a helper of Claude Code's own is changed: a script or program it wrote for the step that is not the check and not a tool of the repository. The check's file is byte-unchanged, its sha256 printed in full before and after. (2) The failed run committed and pushed nothing, and the tree and the staged set are as they stood before it, proved by hashes. (3) The correction changes no condition, expected value, staged set, stop or prediction of the brief or of the check. (4) The diff of the correction is printed whole before the second run, and the failed run's files are kept unedited. The correction is reported as a departure, with its diff and both runs. Everything else stays a stop under R705(d) and R763(c) as they read: a second failure of the same step; any change to the check or to a tool; a condition that failed on its merits; a step that had already committed or pushed; and any doubt as to which case it is. R926(c) — (b) binds from this ruling, the rest of 12ay-OPEN included. No rules file is changed now: 12ay-OPEN's item 0 leaves the three rules files untouched, as its brief and its check have it. (b) joins docs/plan/STANDING_RULES.md by a rules adoption at a later item 0, on the PI's word then; until it does, a brief that needs it states it. | PI, 2026-12-26, during session 12ay, on architect recommendation, on the PI's words "I want to say yes and also ask cc to change the rule to allow it to correct with narrow scope" and the two 12ay-OPEN stop reports |
+
+The decision log in this file ends at R926.
+
+**Block 325.** *Transcribed 2026-12-26 (item 0 of the 12ay-C1READ brief), in its own commit with R926 (Block 324), r926.txt, r927.txt and the brief file it orders, in the R597(e) form:* ruling R927, made by PI on architect recommendation on 2026-12-26 UTC, during session 12ay, on the PI's words "1 a 2 a" and the 12ay-OPEN final report (item 0 `e3a5a6214826f84a921ccde80f2ab8ed5b985615`; evidence `8decf4bd2315b57369495422f09fa2459030d4f5`). The 12ay-C1READ brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ay-R927] — the 12ay-OPEN report accepted; its gate, 1201.65 s,
+  enters the series confounded; the architect's rule on other lanes approved with one
+  clause added; next, the read of a fast package of Class 1 rows from P3, search and
+  reporting
+STATUS: PI ruling, 2026-12-26 UTC, session 12ay, on architect recommendation, on the PI's
+  words "1 a 2 a", "A. Fast package, Class 1 rows (recommended)" and
+  "With one clause added (recommended)." and the 12ay-OPEN final report (item 0
+  e3a5a6214826f84a921ccde80f2ab8ed5b985615; evidence
+  8decf4bd2315b57369495422f09fa2459030d4f5). Transcribe at item 0 of 12ay-C1READ by
+  transcribe_ruling.py, in the block after R926's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ay-OPEN final report, quoted, each on one line):
+    "Commit: e3a5a6214826f84a921ccde80f2ab8ed5b985615, holding the plan, r925.txt, lane_line_12ax_r925.txt and brief_12ay_OPEN.md.";
+    "Ledger: 985e8ed4096057786c048c463b25cc212d87763b, one row of this lane and four pending rows of another.";
+    "Exit 0, with 20 lines printed: DIFF 0, EXCUSED 0, READING 19, and the summary.";
+    "Wall time: 1201.65 s, inside the 1045–1276 s band.";
+    "Other lanes' test runs: 280 s summed, covering 80 s of the gate's wall time (7%).";
+    "Launch at a hold's bound: no.";
+    "J: not present at either read.";
+    "Load or generate in the window: none.";
+    "Commit: 8decf4bd2315b57369495422f09fa2459030d4f5, 14,268 insertions, pushed and level.";
+    "Ledger: af49f8d9788b234bfdc0cd10273eb24ff05d8f8b, one row and none of another lane.";
+    and its line that gives the PI's word in the Claude Code session at the first stop
+    as "I approve."
+  READ (the architect's clone at origin main 8decf4bd2315b57369495422f09fa2459030d4f5):
+    its parent e3a5a6214826f84a921ccde80f2ab8ed5b985615, whose parent is
+    3f017cbeb02465f0e2243a44436d79c55fa4af00; the plan's sha256
+    75f0f5daafdc4bf45470b12f075f9e0f360be89b70a5c86854f93bdcb7ed480c, last line
+    "The decision log in this file ends at R925."; 12ay_open/ holding twenty-six files;
+    12ay_open/gate_12ay_open/gate_wall.txt reading "wall: 1201.645227836 s";
+    12ay_open/beside_12ay_open.txt reading
+    "pytest apart: 4, summed 280 s, longest 80 s, wall covered 80 s; first began +10 s, last ended by +90 s",
+    "encode apart: 8, summed 60 s, longest 32 s, wall covered 51 s; first began +16 s, last ended by +80 s"
+    and "## proof, by the gate's own unit: its CPU time in the journal is 3min 24.371s (204.4 s): PROVED".
+  READ (the PI's messages of this architect session): his words quoted in STATUS. The
+    first answers the two decisions put with the read-out of the 12ay-OPEN report: 1,
+    how the gate enters the series, A, confounded; 2, the area of the fast package, A,
+    search and reporting, package P3. The second and third answer, earlier in the
+    session, what comes after the open and the wording of the rule on other lanes.
+
+R927(a) — The 12ay-OPEN final report is accepted as committed: item 0 e3a5a62 (Block 323;
+  r925.txt; the lane-line copy; the brief file), ledger 985e8ed; the evidence 8decf4b
+  (the script's one run at the pinned bytes, exit 0, no difference, nineteen readings,
+  each of a kind the brief predicted; the hold; the read of what ran beside the gate;
+  the Ollama window file; the gate; twenty-five files, none held out), ledger af49f8d.
+  Its two stops before item 0 are upheld (R926(a)). The ruling under which the first
+  corrected script ran is the PI's word "I approve.", given in the Claude Code session
+  to the first stop report's question; no block holds it but this one (the form is
+  R924(a)'s). Its departures are accepted: the sampler restarted before the launch; two
+  evidence files regenerated before staging, no earlier figure changed; the report
+  condensed. That the twenty newer tests' phases were not counted apart is a reading.
+R927(b) — The gate: the 12ay-OPEN gate, 1201.65 s, is a standard gate, green at the
+  required counts, ids 0 / 0, inside the band, and enters this host state's series, its
+  twenty-eighth member, confounded: eight encodes of another lane ran in its window
+  (R864(a), its first test), and other lanes' test runs lasted 280 s together, over the
+  60 s of R919(b). Its launch waited once for another lane's full suite, which ended
+  before the hold's bound; J was not present; its window held no model load and no
+  generate. It is a valid pass and does not enter the mean. The band in force for
+  session 12ay stays 1045–1276 s (R925(b)), and the gate references the 12ay-OPEN brief
+  names are not changed by this ruling. The series has twenty-eight members, thirteen
+  confounded.
+R927(c) — The architect's rule on other lanes: the PI's ruling, in his third words
+  quoted in STATUS. As approved, on one line:
+  ----- BEGIN the rule on other lanes as approved -----
+  A brief or ruling makes no blocking item and no stop of a state that another lane's ordinary work changes: the pending rows of the shared ledger, another lane's commits in claude-config, or a row of this lane that another lane's commit has carried. Each is read, classed and reported, and the work goes on. What stays blocking there is a ledger row of this lane removed or altered, this lane's lane lines not standing (R663(b)), and any other stop a standing rule orders (R654(d): an uncommitted change that is not added ledger rows; divergence from origin).
+  ----- END the rule on other lanes as approved -----
+  It is a rule for the architect, kept with the architect's rules as rule 12. It is not
+  a clause of the rules file and no id joins the list for it. It changes no word of
+  R654(d) or R663(b).
+R927(d) — Next, by the brief below: the package read (R869(d)), read only, of six rows
+  the architect proposes from the lane list of record, each Class 1, in P3, OPEN and
+  FAST: B-F07 and E-METHODS (the methods section and the run's recorded calls), B-F08
+  and INT-g2-1 (the OpenAlex search and its advertised count), INT-j12-16 (the PubMed
+  search and its fetched count) and INT-i12-72 (the pipeline's search stage and the
+  spec's list of databases). The proposal fixes no package: the PI rules the package on
+  the read-out. The lane list of record is not edited, and no row is moved, marked,
+  closed or noted by this ruling. R926(b) is not yet in the rules file; its adoption
+  waits for the PI's word (R926(c)), and the brief below states it. The count for
+  session 12ay so far: two stops, both upheld; two errors of the architect's (the open
+  brief carried no term against a helper ported by substitution; the resume term T2);
+  one gate, entered confounded; three PI rulings, R926, this one, and his word at the
+  first stop.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-26 | R927(a) — The 12ay-OPEN final report is accepted as committed: item 0 e3a5a62 (Block 323; r925.txt; the lane-line copy; the brief file), ledger 985e8ed; the evidence 8decf4b (the script's one run at the pinned bytes, exit 0, no difference, nineteen readings, each of a kind the brief predicted; the hold; the read of what ran beside the gate; the Ollama window file; the gate; twenty-five files, none held out), ledger af49f8d. Its two stops before item 0 are upheld (R926(a)). The ruling under which the first corrected script ran is the PI's word "I approve.", given in the Claude Code session to the first stop report's question; no block holds it but this one (the form is R924(a)'s). Its departures are accepted: the sampler restarted before the launch; two evidence files regenerated before staging, no earlier figure changed; the report condensed. That the twenty newer tests' phases were not counted apart is a reading. R927(b) — The gate: the 12ay-OPEN gate, 1201.65 s, is a standard gate, green at the required counts, ids 0 / 0, inside the band, and enters this host state's series, its twenty-eighth member, confounded: eight encodes of another lane ran in its window (R864(a), its first test), and other lanes' test runs lasted 280 s together, over the 60 s of R919(b). Its launch waited once for another lane's full suite, which ended before the hold's bound; J was not present; its window held no model load and no generate. It is a valid pass and does not enter the mean. The band in force for session 12ay stays 1045–1276 s (R925(b)), and the gate references the 12ay-OPEN brief names are not changed by this ruling. The series has twenty-eight members, thirteen confounded. R927(c) — The architect's rule on other lanes: the PI's ruling, in his third words quoted in STATUS. As approved, on one line: ----- BEGIN the rule on other lanes as approved ----- A brief or ruling makes no blocking item and no stop of a state that another lane's ordinary work changes: the pending rows of the shared ledger, another lane's commits in claude-config, or a row of this lane that another lane's commit has carried. Each is read, classed and reported, and the work goes on. What stays blocking there is a ledger row of this lane removed or altered, this lane's lane lines not standing (R663(b)), and any other stop a standing rule orders (R654(d): an uncommitted change that is not added ledger rows; divergence from origin). ----- END the rule on other lanes as approved ----- It is a rule for the architect, kept with the architect's rules as rule 12. It is not a clause of the rules file and no id joins the list for it. It changes no word of R654(d) or R663(b). R927(d) — Next, by the brief below: the package read (R869(d)), read only, of six rows the architect proposes from the lane list of record, each Class 1, in P3, OPEN and FAST: B-F07 and E-METHODS (the methods section and the run's recorded calls), B-F08 and INT-g2-1 (the OpenAlex search and its advertised count), INT-j12-16 (the PubMed search and its fetched count) and INT-i12-72 (the pipeline's search stage and the spec's list of databases). The proposal fixes no package: the PI rules the package on the read-out. The lane list of record is not edited, and no row is moved, marked, closed or noted by this ruling. R926(b) is not yet in the rules file; its adoption waits for the PI's word (R926(c)), and the brief below states it. The count for session 12ay so far: two stops, both upheld; two errors of the architect's (the open brief carried no term against a helper ported by substitution; the resume term T2); one gate, entered confounded; three PI rulings, R926, this one, and his word at the first stop. | PI, 2026-12-26, during session 12ay, on architect recommendation, on the PI's words "1 a 2 a" and the 12ay-OPEN final report (item 0 e3a5a62; evidence 8decf4b) |
+
+The decision log in this file ends at R927.

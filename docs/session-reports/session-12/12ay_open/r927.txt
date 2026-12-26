@@ -1,0 +1,83 @@
+RULING [evidence-engine 12ay-R927] — the 12ay-OPEN report accepted; its gate, 1201.65 s,
+  enters the series confounded; the architect's rule on other lanes approved with one
+  clause added; next, the read of a fast package of Class 1 rows from P3, search and
+  reporting
+STATUS: PI ruling, 2026-12-26 UTC, session 12ay, on architect recommendation, on the PI's
+  words "1 a 2 a", "A. Fast package, Class 1 rows (recommended)" and
+  "With one clause added (recommended)." and the 12ay-OPEN final report (item 0
+  e3a5a6214826f84a921ccde80f2ab8ed5b985615; evidence
+  8decf4bd2315b57369495422f09fa2459030d4f5). Transcribe at item 0 of 12ay-C1READ by
+  transcribe_ruling.py, in the block after R926's.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ay-OPEN final report, quoted, each on one line):
+    "Commit: e3a5a6214826f84a921ccde80f2ab8ed5b985615, holding the plan, r925.txt, lane_line_12ax_r925.txt and brief_12ay_OPEN.md.";
+    "Ledger: 985e8ed4096057786c048c463b25cc212d87763b, one row of this lane and four pending rows of another.";
+    "Exit 0, with 20 lines printed: DIFF 0, EXCUSED 0, READING 19, and the summary.";
+    "Wall time: 1201.65 s, inside the 1045–1276 s band.";
+    "Other lanes' test runs: 280 s summed, covering 80 s of the gate's wall time (7%).";
+    "Launch at a hold's bound: no.";
+    "J: not present at either read.";
+    "Load or generate in the window: none.";
+    "Commit: 8decf4bd2315b57369495422f09fa2459030d4f5, 14,268 insertions, pushed and level.";
+    "Ledger: af49f8d9788b234bfdc0cd10273eb24ff05d8f8b, one row and none of another lane.";
+    and its line that gives the PI's word in the Claude Code session at the first stop
+    as "I approve."
+  READ (the architect's clone at origin main 8decf4bd2315b57369495422f09fa2459030d4f5):
+    its parent e3a5a6214826f84a921ccde80f2ab8ed5b985615, whose parent is
+    3f017cbeb02465f0e2243a44436d79c55fa4af00; the plan's sha256
+    75f0f5daafdc4bf45470b12f075f9e0f360be89b70a5c86854f93bdcb7ed480c, last line
+    "The decision log in this file ends at R925."; 12ay_open/ holding twenty-six files;
+    12ay_open/gate_12ay_open/gate_wall.txt reading "wall: 1201.645227836 s";
+    12ay_open/beside_12ay_open.txt reading
+    "pytest apart: 4, summed 280 s, longest 80 s, wall covered 80 s; first began +10 s, last ended by +90 s",
+    "encode apart: 8, summed 60 s, longest 32 s, wall covered 51 s; first began +16 s, last ended by +80 s"
+    and "## proof, by the gate's own unit: its CPU time in the journal is 3min 24.371s (204.4 s): PROVED".
+  READ (the PI's messages of this architect session): his words quoted in STATUS. The
+    first answers the two decisions put with the read-out of the 12ay-OPEN report: 1,
+    how the gate enters the series, A, confounded; 2, the area of the fast package, A,
+    search and reporting, package P3. The second and third answer, earlier in the
+    session, what comes after the open and the wording of the rule on other lanes.
+
+R927(a) — The 12ay-OPEN final report is accepted as committed: item 0 e3a5a62 (Block 323;
+  r925.txt; the lane-line copy; the brief file), ledger 985e8ed; the evidence 8decf4b
+  (the script's one run at the pinned bytes, exit 0, no difference, nineteen readings,
+  each of a kind the brief predicted; the hold; the read of what ran beside the gate;
+  the Ollama window file; the gate; twenty-five files, none held out), ledger af49f8d.
+  Its two stops before item 0 are upheld (R926(a)). The ruling under which the first
+  corrected script ran is the PI's word "I approve.", given in the Claude Code session
+  to the first stop report's question; no block holds it but this one (the form is
+  R924(a)'s). Its departures are accepted: the sampler restarted before the launch; two
+  evidence files regenerated before staging, no earlier figure changed; the report
+  condensed. That the twenty newer tests' phases were not counted apart is a reading.
+R927(b) — The gate: the 12ay-OPEN gate, 1201.65 s, is a standard gate, green at the
+  required counts, ids 0 / 0, inside the band, and enters this host state's series, its
+  twenty-eighth member, confounded: eight encodes of another lane ran in its window
+  (R864(a), its first test), and other lanes' test runs lasted 280 s together, over the
+  60 s of R919(b). Its launch waited once for another lane's full suite, which ended
+  before the hold's bound; J was not present; its window held no model load and no
+  generate. It is a valid pass and does not enter the mean. The band in force for
+  session 12ay stays 1045–1276 s (R925(b)), and the gate references the 12ay-OPEN brief
+  names are not changed by this ruling. The series has twenty-eight members, thirteen
+  confounded.
+R927(c) — The architect's rule on other lanes: the PI's ruling, in his third words
+  quoted in STATUS. As approved, on one line:
+  ----- BEGIN the rule on other lanes as approved -----
+  A brief or ruling makes no blocking item and no stop of a state that another lane's ordinary work changes: the pending rows of the shared ledger, another lane's commits in claude-config, or a row of this lane that another lane's commit has carried. Each is read, classed and reported, and the work goes on. What stays blocking there is a ledger row of this lane removed or altered, this lane's lane lines not standing (R663(b)), and any other stop a standing rule orders (R654(d): an uncommitted change that is not added ledger rows; divergence from origin).
+  ----- END the rule on other lanes as approved -----
+  It is a rule for the architect, kept with the architect's rules as rule 12. It is not
+  a clause of the rules file and no id joins the list for it. It changes no word of
+  R654(d) or R663(b).
+R927(d) — Next, by the brief below: the package read (R869(d)), read only, of six rows
+  the architect proposes from the lane list of record, each Class 1, in P3, OPEN and
+  FAST: B-F07 and E-METHODS (the methods section and the run's recorded calls), B-F08
+  and INT-g2-1 (the OpenAlex search and its advertised count), INT-j12-16 (the PubMed
+  search and its fetched count) and INT-i12-72 (the pipeline's search stage and the
+  spec's list of databases). The proposal fixes no package: the PI rules the package on
+  the read-out. The lane list of record is not edited, and no row is moved, marked,
+  closed or noted by this ruling. R926(b) is not yet in the rules file; its adoption
+  waits for the PI's word (R926(c)), and the brief below states it. The count for
+  session 12ay so far: two stops, both upheld; two errors of the architect's (the open
+  brief carried no term against a helper ported by substitution; the resume term T2);
+  one gate, entered confounded; three PI rulings, R926, this one, and his word at the
+  first stop.

@@ -1,0 +1,27 @@
+2026-12-26T23:34:51.033623086Z
+total 1192
+drwx------   23 ankitsarin ankitsarin   4096 2026-12-26 23:16:04.262362796 +0000 .
+drwxrwxrwt 1214 root       root        86016 2026-12-26 23:34:46.074733969 +0000 ..
+drwx------  102 ankitsarin ankitsarin  12288 2026-12-24 00:01:32.784997343 +0000 pytest-5303
+drwx------  241 ankitsarin ankitsarin  36864 2026-12-24 00:01:32.535286782 +0000 pytest-5304
+drwx------  150 ankitsarin ankitsarin  20480 2026-12-24 00:01:32.545154225 +0000 pytest-5305
+drwx------  578 ankitsarin ankitsarin  61440 2026-12-24 00:01:33.017134113 +0000 pytest-5306
+drwx------  241 ankitsarin ankitsarin  20480 2026-12-24 00:01:32.985648176 +0000 pytest-5307
+drwx------  314 ankitsarin ankitsarin  36864 2026-12-24 00:01:32.981699394 +0000 pytest-5308
+drwx------   85 ankitsarin ankitsarin  12288 2026-12-24 00:01:32.982918838 +0000 pytest-5309
+drwx------  386 ankitsarin ankitsarin  40960 2026-12-24 00:01:32.466399062 +0000 pytest-5310
+drwx------  377 ankitsarin ankitsarin  45056 2026-12-24 00:01:06.017212281 +0000 pytest-5311
+drwx------  140 ankitsarin ankitsarin  20480 2026-12-24 00:01:33.115215281 +0000 pytest-5312
+drwx------  197 ankitsarin ankitsarin  20480 2026-12-24 00:01:32.817361939 +0000 pytest-5313
+drwx------  256 ankitsarin ankitsarin  32768 2026-12-24 00:01:32.602432975 +0000 pytest-5314
+drwx------  148 ankitsarin ankitsarin  20480 2026-12-24 00:01:32.664062381 +0000 pytest-5315
+drwx------  384 ankitsarin ankitsarin  36864 2026-12-24 00:01:32.846900125 +0000 pytest-5316
+drwx------    6 ankitsarin ankitsarin   4096 2026-12-24 07:26:29.541873997 +0000 pytest-5394
+drwx------    6 ankitsarin ankitsarin   4096 2026-12-24 07:28:23.514892640 +0000 pytest-5395
+drwx------  423 ankitsarin ankitsarin  45056 2026-12-25 23:00:40.393692304 +0000 pytest-5587
+drwx------ 3880 ankitsarin ankitsarin 434176 2026-12-26 23:34:49.898330901 +0000 pytest-5654
+drwx------  652 ankitsarin ankitsarin  61440 2026-12-26 23:16:20.803420448 +0000 pytest-5656
+drwx------  581 ankitsarin ankitsarin  61440 2026-12-26 23:16:07.501374082 +0000 pytest-5657
+drwx------  455 ankitsarin ankitsarin  40960 2026-12-26 23:16:04.264546259 +0000 pytest-5658
+lrwxrwxrwx    1 ankitsarin ankitsarin     37 2026-12-26 23:15:02.283700341 +0000 pytest-current -> /tmp/pytest-of-ankitsarin/pytest-5658
+1567449107	/tmp/pytest-of-ankitsarin

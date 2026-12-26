@@ -1,0 +1,87 @@
+# 12ay-OPEN 3a: what ran beside the gate (task-only; R887(e)). Two reads of /proc, every process on the host, of every user. The kind is the comm
+# name and nothing else; no command line, path, working directory or unit name of another lane is written.
+# A process that started and ended between the reads is not seen here; the user journal's count of units, below, stands beside that gap.
+read 1: 2026-12-26T23:14:38Z | loadavg 1.22 1.79 2.32 | processes 569
+read 2: 2026-12-26T23:35:02Z | loadavg 1.48 1.70 1.92 | processes 551
+seconds between the reads: 1223.9
+host CPU split between the reads: user 1.8%, nice 0.0%, system 0.6%, idle 93.9%, iowait 3.7%, irq 0.0%, softirq 0.0%, steal 0.0%; busy 0.48 of 20 cores on average
+
+## in both reads, 5 CPU s or more between them (CPU s is the use between the reads)
+pid 759 | start 2026-11-30T00:59:38Z | kind jbd2/nvme0n1p2-8 | CPU s 19.4 | root
+pid 2744 | start 2026-11-30T01:01:23Z | kind python | CPU s 16.5 | this user, another lane
+pid 1469013 | start 2026-12-26T01:52:29Z | kind python | CPU s 16.5 | this user, another lane
+pid 2738 | start 2026-11-30T01:01:23Z | kind python | CPU s 14.8 | this user, another lane
+pid 3814257 | start 2026-12-25T02:22:17Z | kind uvicorn | CPU s 13.0 | this user, another lane
+pid 2857251 | start 2026-12-26T22:19:59Z | kind claude | CPU s 11.7 | this session
+pid 2750 | start 2026-11-30T01:01:23Z | kind python | CPU s 9.4 | this user, another lane
+pid 2769 | start 2026-11-30T01:01:23Z | kind tailscaled | CPU s 8.8 | root
+pid 2856813 | start 2026-12-26T22:19:55Z | kind MainThread | CPU s 5.3 | this session
+
+## in read 1 only, 5 CPU s or more at its read (CPU s is since its start)
+pid 741796 | start 2026-12-25T19:46:24Z | kind claude | CPU s 65.4 | this user, another lane
+pid 741818 | start 2026-12-25T19:46:25Z | kind 2.1.358 | CPU s 29.5 | this user, another lane
+pid 741827 | start 2026-12-25T19:46:25Z | kind 2.1.358 | CPU s 406.6 | this user, another lane
+pid 1800753 | start 2026-12-26T05:49:16Z | kind 2.1.358 | CPU s 19.2 | this user, another lane
+pid 2858565 | start 2026-12-26T22:33:03Z | kind MainThread | CPU s 11.0 | this user, another lane
+pid 3496017 | start 2026-12-23T03:12:10Z | kind claude | CPU s 45.0 | this user, another lane
+
+## in read 2 only, 5 CPU s or more at its read (CPU s is since its start)
+none
+
+## the user journal between launch 2026-12-26T23:14:49Z and exit 2026-12-26T23:34:51Z (15 s added for the unit's own end)
+units started | this lane's: gate-12ay_open.service; the rest by kind: service 38
+units stopped or ended | this lane's: gate-12ay_open.service; the rest by kind: service 38
+
+## J (pid 1483450, start 2026-12-19T21:08:07Z)
+read 1: not present; read 2: not present
+
+## proof, by the gate's own unit: its CPU time in the journal is 3min 24.371s (204.4 s): PROVED
+
+## other lanes' test runs and encodes inside the gate's window, from a read of /proc every 5 s (pids, times and kinds only)
+sampled from -13 s to +827 s of the launch, 168 samples; and from +781 s to +1211 s of the launch, 86 samples; the two overlap, and together they cover the whole window
+encodes seen: 8
+pytest processes seen: 4 | pid, start, last seen (UTC, 2026-12-26), kind, .py arguments:
+pid 2992188 | 23:14:59 | 23:16:01 | pytest | 15
+pid 2992191 | 23:14:59 | 23:16:06 | pytest | 15
+pid 2992193 | 23:14:59 | 23:16:16 | pytest | 15
+pid 2992194 | 23:14:59 | 23:16:01 | pytest | 15
+pid 2994076 | 23:15:05 | 23:15:06 | encode | 0: it names no .py file
+pid 2996351 | 23:15:10 | 23:15:11 | encode | 0: it names no .py file
+pid 2996439 | 23:15:10 | 23:15:11 | encode | 0: it names no .py file
+pid 3000112 | 23:15:20 | 23:15:21 | encode | 0: it names no .py file
+pid 3001296 | 23:15:27 | 23:15:31 | encode | 0: it names no .py file
+pid 3001464 | 23:15:32 | 23:16:01 | encode | 0: it names no .py file
+pid 3002846 | 23:16:00 | 23:16:01 | encode | 0: it names no .py file
+pid 3003855 | 23:16:05 | 23:16:06 | encode | 0: it names no .py file
+together: summed 340 s, longest 80 s, wall covered by at least one 80 s of 1202 (7%); first began +10 s, last ended by +90 s (an end is taken as 2.5 s after the last sample that saw the run)
+pytest apart: 4, summed 280 s, longest 80 s, wall covered 80 s; first began +10 s, last ended by +90 s
+encode apart: 8, summed 60 s, longest 32 s, wall covered 51 s; first began +16 s, last ended by +80 s
+the read does not say whether an encode was started by one of the test runs
+a run shorter than 5 s can be missed; a pytest started under another program's name, or by a worker process alone, is not seen
+
+## services of other lanes that did not both begin and end inside the gate's window (read from systemctl after the gate; pids, times and kinds only)
+user services running, those of the login session itself (message bus, sound, desktop portals) included: 8
+pid 3238 | entered 2026-11-30T01:01:23Z | before the launch | kind dbus-daemon | restarts 0
+pid 3163 | entered 2026-11-30T01:01:23Z | before the launch | kind pipewire | restarts 0
+pid 3181 | entered 2026-11-30T01:01:23Z | before the launch | kind pipewire-pulse | restarts 0
+pid 3160 | entered 2026-11-30T01:01:23Z | before the launch | kind pipewire | restarts 0
+pid 3165 | entered 2026-11-30T01:01:23Z | before the launch | kind user-session-he | restarts 0
+pid 3171 | entered 2026-11-30T01:01:23Z | before the launch | kind wireplumber | restarts 0
+pid 3267 | entered 2026-11-30T01:01:23Z | before the launch | kind xdg-document-po | restarts 0
+pid 3297 | entered 2026-11-30T01:01:23Z | before the launch | kind xdg-permission- | restarts 0
+system services running as this user: 6
+pid 1466320 | entered 2026-12-26T01:36:06Z | before the launch | its kind not written, its process name being a project's | restarts 0
+pid 1469013 | entered 2026-12-26T01:52:29Z | before the launch | kind python | restarts 0
+pid 2738 | entered 2026-11-30T01:01:23Z | before the launch | kind python | restarts 0
+pid 2744 | entered 2026-11-30T01:01:23Z | before the launch | kind python | restarts 0
+pid 2750 | entered 2026-11-30T01:01:23Z | before the launch | kind python | restarts 0
+pid 3814257 | entered 2026-12-25T02:22:17Z | before the launch | kind uvicorn | restarts 0
+the read lists services running after the gate; one that began before the launch and ended inside the window is not seen by it
+
+## the run time of the other lanes' user units inside the gate's window, from the journal, by kind (start and end lines paired by invocation)
+service: 33 units overlapped the gate, 1 of them begun before it; run time inside the window, summed 8.6 s, longest 0.7 s, median 0.2 s; wall covered by at least one 6.4 s; CPU in the journal 0.0 s over 0 units; distinct names 6
+all kinds together: 33 units, summed 8.6 s, wall covered 6.4 s of the gate's 1201.6 s; begun in the window with no end line by 60 s after it: none
+of them begun before the launch: service began -0.0 s, ended +0.2 s of the launch, run 0.2 s
+the read of the journal's text, by unit_class.py, its output held in scratch (unit_class_out.txt); units by distinct name, and those whose text matches:
+scope units: 0 | text matches: {'pytest': 0, 'test (word)': 0, 'encode': 0, 'model call': 0, 'gate/suite': 0, 'render/manim': 0, 'claude': 0}
+service units: 6 | text matches: {'pytest': 0, 'test (word)': 0, 'encode': 0, 'model call': 0, 'gate/suite': 0, 'render/manim': 0, 'claude': 0}

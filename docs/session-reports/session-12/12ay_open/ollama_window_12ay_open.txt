@@ -1,0 +1,16 @@
+# 12ay-OPEN step 3: the Ollama journal inside the gate's window, the lines of `journalctl -u ollama` between the launch and the exit
+# (taken just after the gate, held in scratch, read here by a program). The journal names no caller, and none is named here.
+launch 2026-12-26T23:14:49.369634112Z | exit 2026-12-26T23:34:51.017371605Z
+journal lines 0, of them request lines 0, none
+
+## the requests by method and endpoint
+none
+
+## each POST /api/chat, as the journal has it (time UTC, status, duration, client address)
+none
+
+## load and runner lines (starting runner, llama runner, loading model, llama_model_load, starting llama): 0
+
+## the models resident, by the gate's own two reads of /api/ps (gate_12ay_open/ollama_reads_before.txt and ollama_reads_after.txt)
+before the launch, read 2026-12-26T23:14:38.934813618Z: none
+after the exit, read 2026-12-26T23:34:57.585043337Z: none

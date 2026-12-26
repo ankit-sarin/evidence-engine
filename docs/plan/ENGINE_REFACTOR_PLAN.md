@@ -33979,3 +33979,129 @@ R924(e) — The count for session 12ax: four stops, all upheld; four errors of t
 | 2026-12-25 | R924(a) — The 12ax-U2BFIN final report is accepted as committed: the engine commit d585949 pushed as gated, ledger e0504c3; item 0 077292c (Block 321; r923.txt; the brief file), ledger 926d2eb; the evidence 909f59b (thirty files, none held out), ledger 013fcf1. Its stop at step 3 is upheld: a check that crashes is a stop, its own fault included (R705(d), R763(c)), and the check crashed on two file names of Claude Code's own porting, before it printed a result or ran a control. The ruling under which the corrected check ran is the PI's word "YES", given in the Claude Code session to the question quoted above; no block holds it but this one. The corrected script differs from the crashed one in those two names; it passed in its dry run and in the commit's chain. The evidence commit and its read-out were written before the crash and say nothing of it; they are not edited, and this clause and the session's closure are its record. The report's three departures are accepted. One file was held out in this session and is listed with the held files at the closeout: ~/scratch/12ax-u2/hold_snapshot_needed.txt, of the 12ax-U2 unit, as its read-out gives it. The architect has read the pushed engine commit, and its diff is as the 12ax-U2B stop report said. R924(b) — The report's first finding, on R923(c). The journal gives the model loaded in the U2B gate's window by the digest of a file, and its name was not established; the model resident after the exit is one this repository names nowhere under its five engine paths. R923(b) entered that gate on the PI's ruling of it and is not touched. The closeout makes the look-up R923(c) names, once and read-only: a request that shows a model's record, never one that loads, generates or pulls. It is a reading, written to the closeout's directory. If it shows the loaded file to be a model this repository names, that is a finding for the PI and nothing is changed by the closeout. From the next gate the look-up is part of the gate's own evidence. R924(c) — INT-j12-8 gets one dated note at the item 0 of the brief below, the architect's text: its finding F4 read as R920(b) reads it and met by U2; its finding F5 open, in R923(d)'s terms; its finding on a file matched on the key alone standing. The row stays OPEN. No other row is marked or noted. R924(d) — The close: the PI's ruling, in his words "Close the session. after this", on the choice as put, each on one line; it was put with no recommendation: ----- BEGIN the choice as put ----- - **Close the session.** The closeout writes the expected nightly values for the new engine tree and the row notes for INT-j12-8. - **Another unit.** The next on the paper key is U7, which needs your rulings on D6 and D9 first. ----- END the choice as put ----- In it "your" is the PI. What is ruled: session 12ax closes by the brief below, the closeout made by SL1's script (R885(c)). No recount is made: no package closed in this session (R883(b), clause 7). One note is written, not several: the words "row notes" in the choice as put were loose. The 2026-12-25 nightly is read by the closeout against the gate of the tree it ran on, no committed file governing that tree; the script's one difference for it is predicted in the brief. The wrap ruling follows the closeout's report. R924(e) — The count for session 12ax: four stops, all upheld; four errors of the architect's (R919(c), R921(c), R922(a), R923(d)); three gates, one with nothing beside it and two confounded; eight rulings of the PI's, on thirteen decisions, one of them given in the Claude Code session. Two readings are adopted, R919(b)'s and R923(c)'s, and one instruction of the PI's binds the architect's briefs (R922(d)); no clause of the rules file is stated or changed. | PI, 2026-12-25, during session 12ax, on architect recommendation, on the PI's words "Close the session. after this" and "YES" and the 12ax-U2BFIN final report (item 0 077292c; evidence 909f59b) |
 
 The decision log in this file ends at R924.
+
+**Block 323.** *Transcribed 2026-12-26 (item 0 of the 12ay-OPEN brief), in its own commit with r925.txt, the lane-line copy and the brief file it orders, in the R597(e) form:* ruling R925, made by PI on architect recommendation on 2026-12-25 UTC, during session 12ax, on the PI's words "Close the session. after this" and the 12ax-CLOSE final report (item 0 `861e956032969515476d5110196f3a022c1243d8`; closeout `3f017cbeb02465f0e2243a44436d79c55fa4af00`). The 12ay-OPEN brief that followed the ruling in the paste is not part of the block. The ruling as issued, with its line breaks:
+
+```text
+RULING [evidence-engine 12ax-R925] — wrap ruling: the 12ax closeout accepted; the band for
+  12ay recorded, 1045–1276 s, as the closeout computed it under R864(a); 201 rows, by
+  arithmetic and not by a recount; four stops in session 12ax and five errors of the
+  architect's; no primer note; lane line approved on its checks and applied; close now
+STATUS: PI ruling, 2026-12-25 UTC, session 12ax, on architect recommendation, on the PI's
+  words "Close the session. after this" and the 12ax-CLOSE final report (item 0
+  861e956032969515476d5110196f3a022c1243d8; closeout
+  3f017cbeb02465f0e2243a44436d79c55fa4af00). Transcribe at the next item 0 by
+  transcribe_ruling.py, in the block after R924's, not now.
+
+ASSUMPTIONS IN THIS RULING:
+  MEASURED (the 12ax-CLOSE final report, quoted; wrapped lines joined):
+    "12ax-CLOSE is finished: session 12ax's closeout is committed and pushed.";
+    "Ledger: each ledger commit carries one row of this lane and none of another's.";
+    "Exit 1, 23 lines: DIFF 5, READING 17, one summary line. Nothing on the stop list.";
+    "Result: CLOSE-CHECK PASS, with the same output in the dry run and in the commit's chain.";
+    "The second run exited 0 with 17 checks and one temp-root reading.";
+    "A program then proved that only that one line differs, and that the expected-values block is byte-identical.";
+    "so, under R923(c)'s reading: a model this repository names nowhere under its five engine paths";
+    "This session: pid 724564, started 2026-12-25 19:30:59 UTC, state S. Earlier processes of this session: none running.";
+    "~/scratch/12ax-close/lane_line_12ax.txt: sha256 511d1e8080466c514ec1738b841d0ce92311c178ee275f57d94b0759245c68e0, 16,521 bytes, 10 lines.";
+    and, from its table of commits: item 0's ledger commit
+    0cb0e01a0d465d52b7d893a25e930290eccefec9 and the closeout's
+    3cedf076542cc5f9dcb0b5bc676b657b8091b4ae.
+  READ (the architect's clone at origin main 3f017cbeb02465f0e2243a44436d79c55fa4af00):
+    its parent 861e956032969515476d5110196f3a022c1243d8; twenty-eight files added and
+    the plan changed, nothing else; the plan's sha256
+    18784486de5bdb413a4911e08d4113f16dcf26cd33c9cf14c16357e10a93a2b7, 5399868 bytes, 33981
+    lines, last line "The decision log in this file ends at R924."; 12ax_U2B/r924.txt
+    and 12ax_CLOSE/brief_12ax_CLOSE.md byte-identical to the architect's copies;
+    12ax_close/ holding twenty-eight files and no lane-line file; its
+    band_computation.txt reading "rounded inward: 1045–1276 s"; its
+    sl1_rehearsal_12ax_close.txt ending
+    "SUMMARY checks run 17; differences 0; excused 0; readings changed 1; exit 0"; and
+    its nightly_20261225.txt ending
+    "-- match: collection True; summary True; exit-last True; durations True; journal-empty True; lock True; ids True; head True".
+  READ (the PI's messages of this architect session): his words quoted in STATUS, by
+    which R924(d) ordered the close; the closeout's report came with no further word.
+  INFERRED — BLOCKING (verified before R925(d) is carried out; false = STOP, nothing
+    applied): the lane-line file on the box is the one the closeout drafted, at the
+    sha256 of (d)(i). The architect could not rebuild it from the report's paste, whose
+    line wrapping does not give the file's bytes; it lies in scratch.
+
+R925(a) — The 12ax closeout is accepted as committed: item 0 861e956 (Block 322; the
+  note on INT-j12-8; r924.txt; the notes program and its output; the brief file),
+  ledger 0cb0e01; the closeout 3f017cb (the closure and the 12ay expected-values
+  block; 12ax_close/'s twenty-eight files; the band computation; the script's run of
+  record, exit 1 on the five differences the brief predicted, four from the engine
+  commits 3d0bbda and d585949 and one for the tree of the 2026-12-25 nightly, and no
+  other), ledger 3cedf07. It is the seventh closeout made by sl1_check.py (R885(c)).
+  The 2026-12-25 nightly ran on 3d0bbda and matched U2's gate in every line read. The
+  look-up of R924(b) names the model loaded in the U2B gate's window: one this
+  repository names nowhere under its five engine paths; R923(b) stands on firmer
+  ground and is not changed. The report's findings: the rehearsal's first run
+  failed on four files that were not in the form its reader takes, and they were
+  rewritten with no measured value changed, as the form orders; that a long test
+  path is shortened in the three diff files is an item for the tools list, carried
+  by the next closure; and where the closure and the lane line differ, on a model
+  another lane has loaded, the lane line is right, R923(c) now reading that case,
+  and the closure is not edited. Its three departures are accepted. The first is a
+  reading: the second rehearsal read the closure one line short of its final text,
+  the expected-values block being byte-identical, and the next open's run is the
+  check of record. The brief's expectation X2 gave x0.9 as 1044.038 where the full
+  precision gives 1044.039: the architect's rounding, the fifth error of the session,
+  with no effect on the band.
+R925(b) — The band for session 12ay is recorded: 1045–1276 s, as the closeout computed it
+  under R864(a): ±10% of the mean, 1160.043 s, of the last four standard gates on this
+  host state that entered the series with nothing beside them, 1144.90 (R905(b)),
+  1175.99 (R916(b)), 1159.15 (R917(b)) and 1160.13 s (R919(b)), rounded inward. The
+  series has twenty-seven members, twelve confounded. This ruling records the band
+  and does not choose it. No recount was made (R883(b), clause 7; R924(d)): the rows
+  are 201 by arithmetic on the 12av recount, less INT-j12-7, by class 67 / 33 / 101; by
+  lane 137 SLOW and 64 FAST, or 138 and 63 with C38 counted slow (R901(d)); all
+  readings until the next package close counts them. The count for session 12ax is
+  R924(e)'s, with the fifth error of (a), and this ruling is the PI's ninth.
+R925(c) — No note for the global primer and no rules file change.
+R925(d) — The lane line (~/scratch/12ax-close/lane_line_12ax.txt). The clock is read by
+  date -u first; inside the day's window (R812(a)), or within 15 minutes of its opening,
+  hold and say so. Then these checks, each run on the file and printed.
+  (i) Its sha256 is 511d1e8080466c514ec1738b841d0ce92311c178ee275f57d94b0759245c68e0.
+  (ii) It has ten lines, five that begin with the ASCII hyphen and five that begin "+";
+  its five hyphen lines, each without that first character, equal this lane's five lane
+  lines in ~/claude-config/primer.md, found by content as one run, present once
+  (R834(b)); its "+" lines hold each of 3f017cb, R924, 12ay and "201"; the file is
+  printed whole.
+  Any check false = STOP before anything is applied, and report what stands. Otherwise
+  apply it as R918(d) applied its own: the five lane lines replaced by the five "+"
+  lines, each without its first character, in primer.md, applied from the file;
+  primer.md committed with any uncommitted hook row, the staged names printed first,
+  other lanes' pending rows counted and named (R654(d)); push; level. A state of
+  claude-config that another lane's ordinary work has changed is a reading and does
+  not stop this (R922(d)). Each chain of commands here is joined with && throughout
+  or run as a script file under its own bash.
+R925(e) — The next session, 12ay, opens by the script from a brief of its own (R883(b)).
+  That brief's item 0 writes this ruling as the next block (Block 323) and copies the
+  applied lane-line file into 12ax_close/ with r925.txt beside it. claude-config is
+  read there at the commit the wrap leaves, the lane lines found by content. Then
+  what the PI rules next.
+R925(f) — Session 12ax closes now, on these terms (R905(c)). Before /wrap, every claude
+  process of this session is listed, with the evidence for each that it is this
+  session's: its place in the chain of parents of the process now running, or the
+  session file that names it. Each earlier one found stopped is ended by its process
+  id with the terminate signal, SIGTERM, sent once. Never signalled: the process now
+  running or a parent of it; a process that cannot be shown to be this session's; any
+  process of another session or lane. Those are reported and left to the PI, the four
+  the closeout report lists among them: pid 3496017, stopped, and pids 723662, 741777
+  and 741796. For each process: its id, start time and state before and after. One
+  that does not end is reported, not pursued. On the closeout report nothing of this
+  session's is left to end; the list is made all the same. Then, after (d) has
+  landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and
+  nothing else. The project primer and the global primer record the session as the
+  lane line states it. Lane status: closed clean; next, 12ay-OPEN. Report the
+  lane-line checks, the commit's full hash and its parent's, the lane-line file's
+  sha256 and bytes, the process list with its evidence and states, the wrap's
+  verdict, and the archive command to be run after /exit.
+```
+
+| Date | Ruling | Made by |
+| --- | --- | --- |
+| 2026-12-25 | R925(a) — The 12ax closeout is accepted as committed: item 0 861e956 (Block 322; the note on INT-j12-8; r924.txt; the notes program and its output; the brief file), ledger 0cb0e01; the closeout 3f017cb (the closure and the 12ay expected-values block; 12ax_close/'s twenty-eight files; the band computation; the script's run of record, exit 1 on the five differences the brief predicted, four from the engine commits 3d0bbda and d585949 and one for the tree of the 2026-12-25 nightly, and no other), ledger 3cedf07. It is the seventh closeout made by sl1_check.py (R885(c)). The 2026-12-25 nightly ran on 3d0bbda and matched U2's gate in every line read. The look-up of R924(b) names the model loaded in the U2B gate's window: one this repository names nowhere under its five engine paths; R923(b) stands on firmer ground and is not changed. The report's findings: the rehearsal's first run failed on four files that were not in the form its reader takes, and they were rewritten with no measured value changed, as the form orders; that a long test path is shortened in the three diff files is an item for the tools list, carried by the next closure; and where the closure and the lane line differ, on a model another lane has loaded, the lane line is right, R923(c) now reading that case, and the closure is not edited. Its three departures are accepted. The first is a reading: the second rehearsal read the closure one line short of its final text, the expected-values block being byte-identical, and the next open's run is the check of record. The brief's expectation X2 gave x0.9 as 1044.038 where the full precision gives 1044.039: the architect's rounding, the fifth error of the session, with no effect on the band. R925(b) — The band for session 12ay is recorded: 1045–1276 s, as the closeout computed it under R864(a): ±10% of the mean, 1160.043 s, of the last four standard gates on this host state that entered the series with nothing beside them, 1144.90 (R905(b)), 1175.99 (R916(b)), 1159.15 (R917(b)) and 1160.13 s (R919(b)), rounded inward. The series has twenty-seven members, twelve confounded. This ruling records the band and does not choose it. No recount was made (R883(b), clause 7; R924(d)): the rows are 201 by arithmetic on the 12av recount, less INT-j12-7, by class 67 / 33 / 101; by lane 137 SLOW and 64 FAST, or 138 and 63 with C38 counted slow (R901(d)); all readings until the next package close counts them. The count for session 12ax is R924(e)'s, with the fifth error of (a), and this ruling is the PI's ninth. R925(c) — No note for the global primer and no rules file change. R925(d) — The lane line (~/scratch/12ax-close/lane_line_12ax.txt). The clock is read by date -u first; inside the day's window (R812(a)), or within 15 minutes of its opening, hold and say so. Then these checks, each run on the file and printed. (i) Its sha256 is 511d1e8080466c514ec1738b841d0ce92311c178ee275f57d94b0759245c68e0. (ii) It has ten lines, five that begin with the ASCII hyphen and five that begin "+"; its five hyphen lines, each without that first character, equal this lane's five lane lines in ~/claude-config/primer.md, found by content as one run, present once (R834(b)); its "+" lines hold each of 3f017cb, R924, 12ay and "201"; the file is printed whole. Any check false = STOP before anything is applied, and report what stands. Otherwise apply it as R918(d) applied its own: the five lane lines replaced by the five "+" lines, each without its first character, in primer.md, applied from the file; primer.md committed with any uncommitted hook row, the staged names printed first, other lanes' pending rows counted and named (R654(d)); push; level. A state of claude-config that another lane's ordinary work has changed is a reading and does not stop this (R922(d)). Each chain of commands here is joined with && throughout or run as a script file under its own bash. R925(e) — The next session, 12ay, opens by the script from a brief of its own (R883(b)). That brief's item 0 writes this ruling as the next block (Block 323) and copies the applied lane-line file into 12ax_close/ with r925.txt beside it. claude-config is read there at the commit the wrap leaves, the lane lines found by content. Then what the PI rules next. R925(f) — Session 12ax closes now, on these terms (R905(c)). Before /wrap, every claude process of this session is listed, with the evidence for each that it is this session's: its place in the chain of parents of the process now running, or the session file that names it. Each earlier one found stopped is ended by its process id with the terminate signal, SIGTERM, sent once. Never signalled: the process now running or a parent of it; a process that cannot be shown to be this session's; any process of another session or lane. Those are reported and left to the PI, the four the closeout report lists among them: pid 3496017, stopped, and pids 723662, 741777 and 741796. For each process: its id, start time and state before and after. One that does not end is reported, not pursued. On the closeout report nothing of this session's is left to end; the list is made all the same. Then, after (d) has landed, run /wrap; this ruling authorizes /wrap's own commits and pushes and nothing else. The project primer and the global primer record the session as the lane line states it. Lane status: closed clean; next, 12ay-OPEN. Report the lane-line checks, the commit's full hash and its parent's, the lane-line file's sha256 and bytes, the process list with its evidence and states, the wrap's verdict, and the archive command to be run after /exit. | PI, 2026-12-25, during session 12ax, on architect recommendation, on the PI's words "Close the session. after this" and the 12ax-CLOSE final report (item 0 861e956; closeout 3f017cb) |
+
+The decision log in this file ends at R925.
